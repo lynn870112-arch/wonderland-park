@@ -389,10 +389,13 @@
 
     window.addEventListener("keydown", e => {
       keys[e.key.toLowerCase()] = true;
-         if (e.key.toLowerCase() === "e") {
+         if (e.key.toLowerCase() === "e" && !e.repeat) {
+      const wasRiding = ridingCarousel;
+
       interact();
 
-      if (!ridingCarousel) {
+      // 只有原本就在步行、而且互動後仍在步行時，才觸發遊客對話
+      if (!wasRiding && !ridingCarousel) {
         talkToVisitor();
       }
     }
@@ -527,15 +530,20 @@
         currentRideHorse.getWorldPosition(ridePosition);
         carousel.getWorldPosition(centerPosition);
 
-        // 讓角色從木馬旁邊下來
+        // 讓角色從旋轉木馬外側安全下車
         const outward = ridePosition.clone()
           .sub(centerPosition)
           .setY(0)
           .normalize();
 
-        player.position.copy(ridePosition);
-        player.position.add(outward.multiplyScalar(1.5));
+        // 以旋轉木馬中心為基準，將玩家放在安全距離之外
+        // 旋轉木馬碰撞半徑為 4.25，玩家額外半徑為 0.45
+        player.position.copy(centerPosition);
+        player.position.add(outward.multiplyScalar(6.0));
         player.position.y = 0;
+
+        // 重置角色方向，避免沿用搭乘時的旋轉角度
+        player.rotation.set(0, 0, 0);
 
         ridingCarousel = false;
         currentRideHorse = null;
