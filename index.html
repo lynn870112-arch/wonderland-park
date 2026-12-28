@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Wonderland Park｜奇幻樂園 v0.7.0</title>
+  <title>Wonderland Park｜奇幻樂園 v0.8.0</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -226,7 +226,7 @@
       background: #24394aef; border: 2px solid #e2c78f;
       box-shadow: 3px 3px 0 #17293799; padding: 9px 12px;
       font-size: 13px; line-height: 1.5; pointer-events: none;
-      font-variant-numeric: tabular-nums;
+      font-variant-numeric: tabular-nums; white-space: pre-line;
     }
     .touch-controls #rideStatus {
       left: max(12px, calc(env(safe-area-inset-left) + 8px));
@@ -258,12 +258,17 @@
     @media (orientation: landscape) and (max-height: 520px) {
       .touch-controls #timeToggle { top: max(116px, calc(env(safe-area-inset-top) + 112px)); }
     }
+    /* 次元門的輕微過場光，不遮擋介面，不閃爍。 */
+    #sceneGlow {
+      position: fixed; inset: 0; pointer-events: none; z-index: 2; opacity: 0;
+      background: radial-gradient(ellipse at center, #a4ccff77, #b6a2ff55 58%, #7256aa55);
+    }
   </style>
 </head>
 <body>
   <div id="hud">
     <h1>✦ WONDERLAND PARK</h1>
-    <p>奇幻樂園 · 像素版 0.7.0</p>
+    <p>奇幻樂園 · 像素版 0.8.0</p>
     <p id="touchHelp">左手搖桿移動 · 右手滑動視角<br>雙指縮放（第三人稱）</p>
   </div>
 
@@ -286,6 +291,7 @@
   </div>
   <div id="destinationMarker"></div>
   <div id="rideStatus" role="status" aria-live="polite"></div>
+  <div id="sceneGlow" aria-hidden="true"></div>
 
   <div id="panel">
     <h2>🎠 夢幻旋轉木馬</h2>
@@ -303,7 +309,7 @@
     }
   </script>
 
-  <div id="startupStatus" style="position:fixed;top:125px;left:20px;right:20px;z-index:100;background:#26364b;color:white;padding:16px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere">正在載入遊戲引擎…（像素樂園 v0.7.0）</div>
+  <div id="startupStatus" style="position:fixed;top:125px;left:20px;right:20px;z-index:100;background:#26364b;color:white;padding:16px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere">正在載入遊戲引擎…（像素樂園 v0.8.0）</div>
   <script>
     window.addEventListener('error', function(e) { document.getElementById('startupStatus').style.display='block'; document.getElementById('startupStatus').textContent='遊戲錯誤：'+(e.message || '資源載入失敗')+' '+(e.lineno || ''); });
     window.addEventListener('unhandledrejection', function(e) { document.getElementById('startupStatus').style.display='block'; document.getElementById('startupStatus').textContent='遊戲錯誤：'+String(e.reason); });
@@ -504,7 +510,7 @@
     // 園區外圍裝飾圍牆
     const fenceMat = mat(0xeee0bd);
     for (let i = -22; i <= 22; i += 2) {
-      addBox(i, 0.35, -22, 0.18, 0.8, 0.18, fenceMat);
+      if(i<-9||i>-5)addBox(i, 0.35, -22, 0.18, 0.8, 0.18, fenceMat);
       addBox(i, 0.35, 22, 0.18, 0.8, 0.18, fenceMat);
       if(i<-14||i>-10)addBox(-22, 0.35, i, 0.18, 0.8, 0.18, fenceMat);
       if(i<3||i>7)addBox(22, 0.35, i, 0.18, 0.8, 0.18, fenceMat);
@@ -514,7 +520,10 @@
     const railMat=mat(0xbbaa89);
     for(const edge of [-22,22]){
       for(const y of [.27,.58]){
-        addBox(0,y,edge,44,.10,.10,railMat);
+        if(edge===-22){
+          addBox(-15.5,y,edge,13,.10,.10,railMat);
+          addBox(8.5,y,edge,27,.10,.10,railMat);
+        }else addBox(0,y,edge,44,.10,.10,railMat);
         if(edge===22){
           addBox(edge,y,-9.5,.10,.10,25,railMat);
           addBox(edge,y,14.5,.10,.10,15,railMat);
@@ -609,6 +618,39 @@
     sun.shadow.camera.left=-68;sun.shadow.camera.right=68;
     sun.shadow.camera.top=68;sun.shadow.camera.bottom=-68;
     sun.shadow.camera.updateProjectionMatrix();sun.target.position.set(-2,0,0);
+
+    // ---------- 北側星城區：城堡左側步道通往室內設施 ----------
+    const starLand=new THREE.Group();scene.add(starLand);
+    addBox(0,-.42,-40,46,.72,34,[soil,soil,grassMat,soil,soil,soil],starLand);
+    addBox(0,-.92,-40,45.6,.30,34,mat(0x624c3b),starLand);
+    for(let z=-56;z<=-24;z+=2)for(const x of [-22,22])addBox(x,.35,z,.18,.8,.18,fenceMat,starLand);
+    for(let x=-22;x<=22;x+=2)addBox(x,.35,-56,.18,.8,.18,fenceMat,starLand);
+    for(const y of [.27,.58]){
+      for(const x of [-22,22])addBox(x,y,-40,.10,.10,32,railMat,starLand);
+      addBox(0,y,-56,44,.10,.10,railMat,starLand);
+    }
+    const starSeed=seed;
+    const starPaving=textured(pavingDraw,2,7);
+    addBox(-7,.045,-19.0,3.65,.07,13.4,[goldMat,goldMat,starPaving,goldMat,goldMat,goldMat],starLand);
+    const plazaPaving=textured(pavingDraw,18,3);
+    addBox(0,.044,-26.1,36,.07,5.5,[goldMat,goldMat,plazaPaving,goldMat,goldMat,goldMat],starLand);
+    seed=starSeed;
+    const starExterior=mat(0x465671),starCopper=mat(0xd8ad71),starFacade=mat(0x72849b),starGlass=mat(0x7199b8);
+    const starSignMat=new THREE.MeshStandardMaterial({map:pixelTexture((c,n)=>{
+      c.fillStyle="#1b2943";c.fillRect(0,0,n,n);
+      c.fillStyle="#d7bc88";c.fillRect(3,5,n-6,4);c.fillRect(3,n-9,n-6,4);
+      c.fillStyle="#e9f5ff";c.font="bold 21px monospace";c.textAlign="center";c.textBaseline="middle";
+      c.fillText?.("STAR",n/2,42);c.fillText?.("NEXUS",n/2,82);
+    },1,1,128),roughness:.9,emissive:0x99c4ef,emissiveIntensity:.10});
+    for(const x of [-9.38,-4.62]){
+      addBox(x,1.62,-22,.47,3.24,.50,starExterior,starLand);
+      addBox(x,3.3,-22,.67,.20,.70,starCopper,starLand);
+    }
+    addBox(-7,3.33,-22,5.2,.24,.52,starCopper,starLand);
+    addBox(-7,3.63,-22,2.5,.94,.32,[starExterior,starExterior,starExterior,starExterior,starSignMat,starSignMat],starLand);
+    sun.shadow.camera.left=-76;sun.shadow.camera.right=76;
+    sun.shadow.camera.top=76;sun.shadow.camera.bottom=-76;
+    sun.shadow.camera.updateProjectionMatrix();sun.target.position.set(-2,0,-12);
 
     // ---------- 湖泊 ----------
     const lake = new THREE.Mesh(
@@ -1382,6 +1424,383 @@
       updateSplash(boatU,ridingBoat&&boatDispatch===0);
     }
 
+    // ---------- 星城異境：原創室內無軌道場景劇場 ----------
+    const darkStation=new THREE.Vector3(-12,0,-26.0);
+    const darkBounds={minX:-18.30,maxX:18.30,minZ:-54.30,maxZ:-28.72};
+    const darkShell=new THREE.Group();scene.add(darkShell);
+    const darkInterior=new THREE.Group();scene.add(darkInterior);
+    const darkColliders=[],darkDoors=[];
+    const darkBasicCache=new Map();
+    function darkMatColor(color){
+      if(!darkBasicCache.has(color))darkBasicCache.set(color,new THREE.MeshBasicMaterial({color}));
+      return darkBasicCache.get(color);
+    }
+    // 室內色彩用獨立材質，不受戶外日夜而變成亮白或者漆黑。
+    const hallWall=darkMatColor(0x252b47),hallTrim=darkMatColor(0x435373),
+      hallFloor=darkMatColor(0x20263a),hallCeiling=darkMatColor(0x1a2035);
+    const coolNeon=darkMatColor(0x91e0e6),violetNeon=darkMatColor(0xbda6f5),
+      goldNeon=darkMatColor(0xffd58c),roseNeon=darkMatColor(0xeeb0a7);
+    function darkBox(parent,x,y,z,w,h,d,material,collider=false){
+      const mesh=addBox(x,y,z,w,h,d,material,parent);
+      mesh.castShadow=false;mesh.receiveShadow=false;
+      if(collider)darkColliders.push(mesh);
+      return mesh;
+    }
+    // 外殼屋頂與四面牆：同一個實體牆，內面和外面外觀不同。
+    const shellRoof=mat(0x52617f),shellOuter=starExterior,outerTrim=starCopper,inside=hallWall;
+    darkBox(darkShell,-18.15,3.11,-41.5,.30,6.22,25.3,[inside,shellOuter,shellOuter,shellOuter,shellOuter,shellOuter],true);
+    darkBox(darkShell,18.15,3.11,-41.5,.30,6.22,25.3,[shellOuter,inside,shellOuter,shellOuter,shellOuter,shellOuter],true);
+    darkBox(darkShell,0,3.11,-54.15,36.5,6.22,.30,[shellOuter,shellOuter,shellOuter,shellOuter,inside,shellOuter],true);
+    darkBox(darkShell,0,3.11,-28.85,36.5,6.22,.30,[shellOuter,shellOuter,shellOuter,shellOuter,shellOuter,inside],true);
+    const roof=darkBox(darkShell,0,6.36,-41.5,36.9,.33,25.9,[shellRoof,shellRoof,shellRoof,hallCeiling,shellRoof,shellRoof],true);roof.castShadow=true;
+    // 外部主題建築：階梯式屋頂、對稱的金屬線條、星象裝置。
+    darkBox(darkShell,0,6.63,-41.6,35.7,.22,25.1,outerTrim);
+    darkBox(darkShell,0,6.96,-42.0,23.4,.48,22.0,starFacade);
+    darkBox(darkShell,0,7.30,-42,21.9,.21,20.9,shellRoof);
+    darkBox(darkShell,0,7.62,-43.2,10.4,.45,11.3,starExterior);
+    darkBox(darkShell,0,7.94,-43.2,10.75,.18,11.65,outerTrim);
+    const roofOrb=new THREE.Mesh(new THREE.IcosahedronGeometry(2.10,1),new THREE.MeshStandardMaterial({color:0x8db9c8,emissive:0x305b86,emissiveIntensity:.22,roughness:.55,flatShading:true}));
+    roofOrb.position.set(0,9.7,-43.2);roofOrb.castShadow=true;darkShell.add(roofOrb);
+    const roofRing=new THREE.Mesh(new THREE.TorusGeometry(2.63,.12,5,40),outerTrim);
+    roofRing.position.copy(roofOrb.position);roofRing.rotation.set(.7,.25,.35);darkShell.add(roofRing);
+    // 門面不必穿過實牆：玩家靠近外部登車區後進入車站。
+    for(const x of [-15,-9]){
+      darkBox(darkShell,x,2.02,-28.04,.46,4.05,.50,starFacade);
+      darkBox(darkShell,x,4.12,-28.04,.64,.17,.68,outerTrim);
+    }
+    darkBox(darkShell,-12,4.22,-27.86,6.7,.30,2.2,starExterior);
+    darkBox(darkShell,-12,4.47,-27.86,6.9,.17,2.32,outerTrim);
+    darkBox(darkShell,-12,2.62,-28.53,4.2,4.12,.20,mat(0x34495f));
+    darkBox(darkShell,-12,3.15,-28.39,3.2,.92,.18,[starFacade,starFacade,starFacade,starFacade,starSignMat,starSignMat]);
+    const starDoorGlow=new THREE.MeshStandardMaterial({color:0x9ed7db,emissive:0x77c8df,emissiveIntensity:.5,roughness:.7});
+    for(const x of [-13.79,-10.21]){
+      darkBox(darkShell,x,1.82,-28.38,.13,3.07,.12,starDoorGlow);
+    }
+    for(let x=-5;x<=16;x+=3.3){
+      darkBox(darkShell,x,3.25,-28.62,1.63,2.82,.16,starFacade);
+      darkBox(darkShell,x,3.25,-28.51,1.34,2.5,.08,starGlass);
+      darkBox(darkShell,x,3.25,-28.46,1.21,.09,.08,outerTrim);
+      darkBox(darkShell,x,3.25,-28.46,.09,2.44,.08,outerTrim);
+    }
+    darkBox(darkShell,0,5.86,-28.60,36.3,.27,.32,outerTrim);
+
+    // 兩排三室，以寬門洞連接。地面無可見軌道。
+    const floorTexture=pixelTexture((c,n)=>{
+      c.fillStyle="#222b43";c.fillRect(0,0,n,n);
+      c.fillStyle="#2c3650";c.fillRect(1,1,n/2-2,n/2-2);c.fillRect(n/2+1,n/2+1,n/2-2,n/2-2);
+      c.fillStyle="#1b2338";c.fillRect(0,0,n,1);c.fillRect(0,0,1,n);
+    },18,13,32);
+    const floorMaterial=new THREE.MeshBasicMaterial({map:floorTexture});
+    darkBox(darkInterior,0,-.015,-41.5,36,.11,25.0,floorMaterial);
+    // 以牆段 + 獨立滑門組裝。門中心保持公開路線需要的淨寬。
+    function darkWall(x,y,z,w,h,d,material=hallWall){
+      return darkBox(darkInterior,x,y,z,w,h,d,material,true);
+    }
+    function partitionX(x,zMin,zMax,center,portal=false){
+      const half=2.6,left=center-half,right=center+half;
+      if(left>zMin)darkWall(x,3.1,(left+zMin)/2,.22,6.2,left-zMin);
+      if(right<zMax)darkWall(x,3.1,(right+zMax)/2,.22,6.2,zMax-right);
+      darkWall(x,4.95,center,.24,2.5,2*half,hallTrim);
+      for(const dz of [-half,half]){
+        darkWall(x,1.75,center+dz,.35,3.5,.18,hallTrim);
+        darkBox(darkInterior,x,2.0,center+dz*.93,.29,2.9,.06,portal?violetNeon:coolNeon);
+      }
+      if(!portal){
+        const panels=[];
+        for(const sign of [-1,1]){
+          const panel=darkWall(x,1.78,center+sign*1.28,.17,3.50,2.57,darkMatColor(0x3b4967));
+          panels.push({mesh:panel,sign});
+        }
+        darkDoors.push({axis:"z",x,z:center,panels,open:0});
+      }
+    }
+    function partitionZ(z,xMin,xMax,center){
+      const half=2.6,left=center-half,right=center+half;
+      if(left>xMin)darkWall((left+xMin)/2,3.1,z,left-xMin,6.2,.22);
+      if(right<xMax)darkWall((right+xMax)/2,3.1,z,xMax-right,6.2,.22);
+      darkWall(center,4.95,z,2*half,2.5,.24,hallTrim);
+      for(const dx of [-half,half]){
+        darkWall(center+dx,1.75,z,.18,3.50,.35,hallTrim);
+        darkBox(darkInterior,center+dx*.93,2,z,.06,2.90,.29,coolNeon);
+      }
+      const panels=[];
+      for(const sign of [-1,1]){
+        const panel=darkWall(center+sign*1.28,1.78,z,2.57,3.50,.17,darkMatColor(0x3b4967));
+        panels.push({mesh:panel,sign});
+      }
+      darkDoors.push({axis:"x",x:center,z,panels,open:0});
+    }
+    // 橫向中牆：左、右有門，中間是完整分隔。
+    partitionZ(-42,-18,-6,-12);
+    darkWall(0,3.1,-42,12.0,6.2,.22);
+    partitionZ(-42,6,18,12);
+    partitionX(-6,-54,-42,-48.5);
+    partitionX(6,-54,-42,-48.5);
+    partitionX(-6,-42,-29,-35.5);
+    partitionX(6,-42,-29,-35.5,true); // 次元門本身就是通道
+    // 各室的天花燈與地面邊線清楚區隔場景，但沒有可見導軌。
+    const rooms=[
+      [-12,-35.5,0x4c7192],[-12,-48.0,0x7084bc],[0,-48.0,0x557b99],
+      [12,-48.0,0x95586d],[12,-35.5,0x906cbb],[0,-35.5,0x6a927e]
+    ];
+    for(const [x,z,color] of rooms){
+      const m=darkMatColor(color);
+      for(const dx of [-4.9,4.9]){
+        darkBox(darkInterior,x+dx,.06,z,.09,.025,9.35,m);
+        darkBox(darkInterior,x+dx,5.85,z,.11,.08,10.6,m);
+      }
+      darkBox(darkInterior,x,5.85,z-4.3,8.9,.08,.12,m);
+      darkBox(darkInterior,x,5.85,z+4.3,8.9,.08,.12,m);
+      for(const zz of [-3.0,3.0]){
+        darkBox(darkInterior,x,5.96,z+zz,2.5,.12,.62,hallTrim);
+        darkBox(darkInterior,x,5.87,z+zz,2.19,.04,.37,m);
+      }
+    }
+    // 車站裝飾：原創控制台、等候月台及壁面指示燈。
+    for(const [x,z] of [[-16.15,-33.7],[-8.2,-32.1]]){
+      darkWall(x,.72,z,1.30,1.42,.84,hallTrim);
+      darkBox(darkInterior,x,1.47,z,1.33,.15,.82,coolNeon);
+      darkBox(darkInterior,x,1.60,z-.25,.96,.36,.14,darkMatColor(0x9ac9d9));
+    }
+    darkWall(-16.55,.35,-35.6,2.5,.7,4.1,starExterior);
+    darkBox(darkInterior,-16.55,.72,-35.6,2.5,.08,4.1,hallTrim);
+
+    // 所有室內演出都是原創星城故事，不依賴外部圖片或動畫套件。
+    function showMesh(geometry,material,x,y,z,parent=darkInterior){
+      const m=new THREE.Mesh(geometry,material);m.position.set(x,y,z);parent.add(m);return m;
+    }
+    // 1. 星象觀測站：立體星體與三層軌道光環。
+    const observatoryGroup=new THREE.Group();observatoryGroup.position.set(-16.0,2.58,-48.5);darkInterior.add(observatoryGroup);
+    const starCore=showMesh(new THREE.OctahedronGeometry(.82,0),goldNeon,0,0,0,observatoryGroup);
+    const orbiters=[];
+    for(let i=0;i<3;i++){
+      const ring=showMesh(new THREE.TorusGeometry(1.16+i*.34,.045,5,36),[coolNeon,violetNeon,goldNeon][i],0,0,0,observatoryGroup);
+      ring.rotation.set(.3+i*.55,Math.PI/2+i*.35,i*.6);
+      const satellite=showMesh(new THREE.BoxGeometry(.25,.25,.25),[coolNeon,violetNeon,goldNeon][i],0,0,0,observatoryGroup);
+      orbiters.push({ring,satellite,i});
+    }
+    darkWall(-16.25,.34,-48.5,2.2,.64,3.75,hallTrim);
+    darkBox(darkInterior,-17.70,3.00,-48.5,.07,4.65,7.25,darkMatColor(0x191e34));
+    // 牆上的原創點陣星圖（不需字體、圖片）。
+    const starChartMatrices=[];
+    for(let i=0;i<48;i++){
+      const yy=1.0+((i*37)%41)/10,zz=-51.8+((i*53)%65)/10;
+      starChartMatrices.push(new THREE.Matrix4().makeTranslation(-17.60,yy,zz));
+    }
+    function darkInstances(geometry,material,matrices,parent=darkInterior){
+      const mesh=new THREE.InstancedMesh(geometry,material,matrices.length);
+      matrices.forEach((m,i)=>mesh.setMatrixAt(i,m));mesh.instanceMatrix.needsUpdate=true;
+      mesh.computeBoundingSphere();parent.add(mesh);return mesh;
+    }
+    darkInstances(new THREE.BoxGeometry(.045,.075,.075),coolNeon,starChartMatrices);
+
+    // 2. 星城夜景：立體縮尺城市、亮窗與移動光點。
+    darkBox(darkInterior,0,2.91,-53.81,11.5,5.65,.08,darkMatColor(0x13192d));
+    const skylineColors=[0x2c4164,0x3d5071,0x304667,0x465078];
+    const windowA=[],windowB=[];
+    for(let i=0;i<10;i++){
+      const x=-4.98+i*1.11,h=1.35+((i*17)%8)*.42,d=.88+(i%3)*.12,z=-53.22+(i%2)*.40;
+      const material=darkMatColor(skylineColors[i%4]);
+      darkWall(x,h*.5,z,.91,h,d,material);
+      darkBox(darkInterior,x,h+.08,z,.98,.14,d+.07,darkMatColor(0x5d7394));
+      if(i%3===1)darkBox(darkInterior,x,h+.29,z,.07,.43,.07,coolNeon);
+      for(let yy=.46;yy<h-.18;yy+=.38)for(const dx of [-.24,.24]){
+        const m=new THREE.Matrix4().makeTranslation(x+dx,yy,z+d/2+.035);
+        ((i+Math.round(yy*10))%3===0?windowB:windowA).push(m);
+      }
+    }
+    darkInstances(new THREE.BoxGeometry(.18,.16,.035),coolNeon,windowA);
+    darkInstances(new THREE.BoxGeometry(.18,.16,.035),goldNeon,windowB);
+    const cityFlyers=[];
+    for(let i=0;i<4;i++){
+      const g=new THREE.Group();darkInterior.add(g);
+      darkBox(g,0,0,0,.52,.13,.23,i%2?violetNeon:coolNeon);
+      darkBox(g,.31,0,0,.23,.08,.11,goldNeon);cityFlyers.push(g);
+    }
+
+    // 3. 隕星危機：粒子、慢速警示脈衝與旋轉隕石模型，不做高頻閃爍。
+    const meteorWallMaterial=new THREE.MeshBasicMaterial({color:0x241b37});
+    darkBox(darkInterior,17.79,2.92,-48.5,.08,5.65,10.7,meteorWallMaterial);
+    const shieldGroup=new THREE.Group();shieldGroup.position.set(16.32,2.35,-48.5);shieldGroup.rotation.y=Math.PI/2;darkInterior.add(shieldGroup);
+    const shieldMaterial=new THREE.MeshBasicMaterial({color:0x91b6e5,transparent:true,opacity:.20,depthWrite:false,side:THREE.DoubleSide});
+    const shield=showMesh(new THREE.CircleGeometry(1.82,32),shieldMaterial,0,0,0,shieldGroup);
+    showMesh(new THREE.TorusGeometry(1.91,.075,6,36),violetNeon,0,0,0,shieldGroup);
+    const meteorBits=[];
+    for(let i=0;i<10;i++){
+      const m=showMesh(new THREE.IcosahedronGeometry(.23+(i%4)*.11,0),darkMatColor([0xc77779,0x9d788d,0xdba078][i%3]),0,0,0);
+      const tail=showMesh(new THREE.ConeGeometry(.11,1.0,5),roseNeon,0,0,0);tail.rotation.z=Math.PI/2;
+      meteorBits.push({m,tail,i});
+    }
+    const warningMat=new THREE.MeshBasicMaterial({color:0xf5a09a});
+    for(const z of [-52.1,-44.9]){
+      darkBox(darkInterior,17.71,5.06,z,.14,.21,1.16,warningMat);
+    }
+
+    // 4. 次元門：真正穿過的發光圓環和透明能量幕。
+    const portalGroup=new THREE.Group();portalGroup.position.set(6,2.05,-35.5);portalGroup.rotation.y=Math.PI/2;darkInterior.add(portalGroup);
+    const portalRingMaterial=new THREE.MeshBasicMaterial({color:0xb5a1ee});
+    showMesh(new THREE.TorusGeometry(2.36,.10,6,48),portalRingMaterial,0,0,0,portalGroup);
+    showMesh(new THREE.TorusGeometry(2.49,.05,5,48),coolNeon,0,0,0,portalGroup);
+    const portalVeilMaterial=new THREE.MeshBasicMaterial({color:0x8fa7ec,transparent:true,opacity:.10,depthWrite:false,side:THREE.DoubleSide});
+    showMesh(new THREE.CircleGeometry(2.26,40),portalVeilMaterial,0,0,0,portalGroup);
+    const portalParticles=[];
+    for(let i=0;i<16;i++){
+      const p=showMesh(new THREE.BoxGeometry(.10+(i%3)*.04,.10,.10),i%2?coolNeon:violetNeon,0,0,0,portalGroup);portalParticles.push(p);
+    }
+
+    // 5. 星核復原：變色能量核心與柱形光帶。
+    const finaleGroup=new THREE.Group();finaleGroup.position.set(0,2.65,-30.65);darkInterior.add(finaleGroup);
+    const finaleMaterial=new THREE.MeshBasicMaterial({color:0x9a91c9});
+    const finaleCore=showMesh(new THREE.OctahedronGeometry(1.0,0),finaleMaterial,0,0,0,finaleGroup);
+    const finaleRings=[];
+    for(let i=0;i<3;i++){
+      const ring=showMesh(new THREE.TorusGeometry(1.30+i*.27,.06,5,36),i%2?coolNeon:goldNeon,0,0,0,finaleGroup);
+      ring.rotation.set(i*.7,.5+i*.47,i*.3);finaleRings.push(ring);
+    }
+    darkWall(0,.52,-30.42,3.6,1.03,2.1,hallTrim);
+    const finaleBars=[];
+    for(const x of [-4,-3,-2,2,3,4]){
+      const m=new THREE.MeshBasicMaterial({color:0x536b79});
+      const bar=darkBox(darkInterior,x,2.6,-29.10,.17,4.4,.15,m);finaleBars.push(bar);
+    }
+
+    // 開放式無軌道乘車車輛，車體方向可以與運動方向完全不同。
+    const darkCar=new THREE.Group();scene.add(darkCar);
+    const carBody=darkMatColor(0x526b8a),carTrim=darkMatColor(0x8dcad7),carSeat=darkMatColor(0x303b59),
+      carUnderside=darkMatColor(0x253244);
+    darkBox(darkCar,0,.24,0,1.62,.37,2.18,carBody);
+    darkBox(darkCar,0,.07,0,1.38,.19,1.92,carUnderside);
+    for(const side of [-1,1]){
+      darkBox(darkCar,side*.77,.48,0,.17,.44,2.12,carBody);
+      darkBox(darkCar,side*.79,.73,0,.15,.08,2.17,carTrim);
+      for(const z of [-.72,.72]){
+        const wheel=showMesh(new THREE.CylinderGeometry(.20,.20,.14,8),carUnderside,side*.75,.12,z,darkCar);
+        wheel.rotation.z=Math.PI/2;
+      }
+    }
+    darkBox(darkCar,0,.49,1.03,1.45,.34,.16,carBody);
+    darkBox(darkCar,0,.70,1.05,1.47,.10,.13,coolNeon);
+    darkBox(darkCar,0,.52,-1.04,1.44,.47,.15,carBody);
+    darkBox(darkCar,0,.48,-.35,1.24,.19,.62,carSeat);
+    darkBox(darkCar,0,.77,-.62,1.24,.43,.18,carSeat);
+    darkBox(darkCar,0,.43,.44,1.30,.14,.36,carTrim);
+    for(const side of [-1,1])darkBox(darkCar,side*.56,.37,-1.12,.21,.11,.05,roseNeon);
+    const darkStart={x:-12,z:-35.5,yaw:Math.PI};
+    const darkSegments=[];
+    let darkDuration=0, darkLast={...darkStart};
+    function darkAdd(kind,x,z,yaw,seconds,scene,label,line){
+      darkSegments.push({kind,from:{...darkLast},to:{x,z,yaw},start:darkDuration,end:darkDuration+seconds,duration:seconds,scene,label,line});
+      darkDuration+=seconds;darkLast={x,z,yaw};
+    }
+    const north=Math.PI,east=Math.PI/2,west=-Math.PI/2,south=0;
+    // 位移、旋轉、停留全部分離，以資料描述劇情時間軸。
+    darkAdd("move",-12,-48.5,north,8.4,"observatory","進入星象觀測站","星城的星核訊號突然變弱了。");
+    darkAdd("turn",-12,-48.5,west,1.6,"observatory","星象觀測","請尋找異常訊號的來源。");
+    darkAdd("hold",-12,-48.5,west,5.2,"observatory","星象觀測","星圖顯示有一場隕星風暴接近星城。");
+    darkAdd("turn",-12,-48.5,east,1.7,"city","前往星城","我們必須前往城市能源中樞。");
+    darkAdd("move",0,-48.5,east,6.3,"city","漂浮星城","請看窗外，整座城市由星核維持運作。");
+    darkAdd("turn",0,-48.5,north,1.5,"city","漂浮星城","觀察城市夜景。");
+    darkAdd("hold",0,-48.5,north,4.7,"city","漂浮星城","星城的防護系統正在啟動。");
+    darkAdd("turn",0,-48.5,east,1.3,"meteor","警示傳來","偵測到異常能量，請保持鎮定。");
+    darkAdd("move",12,-48.5,east,6.2,"meteor","隕星危機","隕星風暴已逼近防護罩！");
+    darkAdd("hold",12,-48.5,east,5.0,"meteor","隕星危機","防護罩暫時撐住了，我們必須撤離。");
+    darkAdd("turn",12,-48.5,north,1.4,"meteor","緊急撤離","車輛準備倒退離開。");
+    darkAdd("reverse",12,-35.5,north,6.4,"portal","緊急撤離","保持車頭朝向警示區，倒退離開。");
+    darkAdd("turn",12,-35.5,west,1.5,"portal","次元門","備用傳送門正在開啟。");
+    darkAdd("hold",12,-35.5,west,3.8,"portal","次元門","能量穩定，準備穿越！");
+    darkAdd("move",0,-35.5,west,6.1,"finale","穿越次元門","正在進入星核能源室。");
+    darkAdd("turn",0,-35.5,south,1.4,"finale","星核復原","能量連結已重新建立。");
+    darkAdd("hold",0,-35.5,south,5.1,"finale","星核復原","星城重新亮起，任務完成！");
+    darkAdd("turn",0,-35.5,west,1.4,"station","返回車站","感謝你協助守護星城。");
+    darkAdd("move",-12,-35.5,west,6.2,"station","返回車站","正在返回登車月台。");
+    darkAdd("turn",-12,-35.5,north,1.5,"station","抵達車站","歡迎再來星城異境。");
+    function darkPoseAt(time){
+      const t=THREE.MathUtils.clamp(time,0,darkDuration);
+      const segment=darkSegments.find(v=>t<v.end)||darkSegments[darkSegments.length-1];
+      const p=THREE.MathUtils.clamp((t-segment.start)/segment.duration,0,1);
+      const ease=p*p*(3-2*p),a=segment.from,b=segment.to;
+      const delta=Math.atan2(Math.sin(b.yaw-a.yaw),Math.cos(b.yaw-a.yaw));
+      return {x:a.x+(b.x-a.x)*ease,z:a.z+(b.z-a.z)*ease,yaw:a.yaw+delta*ease,segment,local:p};
+    }
+    function poseDarkCar(t){
+      const p=darkPoseAt(t);darkCar.position.set(p.x,.06,p.z);darkCar.rotation.set(0,p.yaw,0);return p;
+    }
+    poseDarkCar(0);
+    // 在外面不渲染看不到的數百個室內物件，減少手機負擔。
+    darkInterior.visible=false;darkCar.visible=false;
+    const meteorIdleColor=new THREE.Color(0x241b37),meteorAlertColor=new THREE.Color(0x53303e);
+    const finaleIdleColor=new THREE.Color(0x9a91c9),finaleActiveColor=new THREE.Color(0xffd58c);
+    let darkAlert=0,darkRestored=0;
+    function updateDarkDoors(dt,active){
+      const step=Math.max(0,Math.min(.15,dt));
+      for(const door of darkDoors){
+        const distance=Math.hypot(darkCar.position.x-door.x,darkCar.position.z-door.z);
+        const target=active&&distance<5.2?1:0;
+        // 0.65 秒足夠打開；最靠近門時保證完全開啟。
+        door.open=THREE.MathUtils.clamp(door.open+Math.sign(target-door.open)*Math.min(Math.abs(target-door.open),step*1.7),0,1);
+        if(active&&distance<2.65)door.open=1;
+        for(const {mesh,sign} of door.panels){
+          mesh.position[door.axis]=(door.axis==="x"?door.x:door.z)+sign*(1.28+door.open*2.61);
+          mesh.updateMatrixWorld(true);
+        }
+      }
+    }
+    function updateDarkShow(elapsed,dt){
+      if(!ridingDark)return;
+      updateDarkDoors(dt,true);
+      const pose=darkPoseAt(darkTime),sceneName=pose.segment.scene;
+      const gain=1-Math.exp(-Math.min(.15,Math.max(0,dt))*2.7);
+      darkAlert=lerp(darkAlert,sceneName==="meteor"?1:0,gain);
+      const restoredNow=(sceneName==="finale"&&pose.segment.kind==="hold")||(sceneName==="station"&&darkTime>darkDuration*.80);
+      darkRestored=lerp(darkRestored,restoredNow?1:0,gain);
+      starCore.rotation.set(elapsed*.36,elapsed*.56,elapsed*.19);
+      for(const {ring,satellite,i} of orbiters){
+        ring.rotation.z+=Math.min(.15,dt)*(.15+i*.13);
+        const a=elapsed*(.65+i*.22)+i*2.1,r=1.18+i*.34;
+        satellite.position.set(Math.sin(a+i*.5)*r*.42,Math.cos(a)*r,Math.sin(a)*r);
+      }
+      for(let i=0;i<cityFlyers.length;i++){
+        const phase=((elapsed*.10+i*.26)%1+1)%1;
+        cityFlyers[i].position.set(-5+10*phase,2.72+(i%3)*.51,-51.65-(i%2)*.20);
+      }
+      const pulse=.5+.5*Math.sin(elapsed*2.25);
+      meteorWallMaterial.color.copy(meteorIdleColor).lerp(meteorAlertColor,darkAlert*(.65+.35*pulse));
+      shieldMaterial.opacity=.14+darkAlert*(.20+.12*pulse);
+      warningMat.color.setRGB(.32+darkAlert*(.32+.22*pulse),.20+darkAlert*.12,.28+darkAlert*.07);
+      for(const {m,tail,i} of meteorBits){
+        const p=((elapsed*(.15+(i%3)*.034)+i*.37)%1+1)%1;
+        m.position.set(17.60-p*2.35,1.05+(i%5)*.77+.16*Math.sin(elapsed+i),-52.0+(i%7)*1.13);
+        m.rotation.set(elapsed*.46+i,elapsed*.8+i*.4,elapsed*.31);
+        m.scale.setScalar(.65+darkAlert*.35);
+        tail.position.copy(m.position).add(new THREE.Vector3(.43,0,0));tail.visible=darkAlert>.1;
+      }
+      const portalActive=sceneName==="portal"||sceneName==="finale"&&pose.segment.kind==="move";
+      const portalPulse=.5+.5*Math.sin(elapsed*2.0);
+      portalVeilMaterial.opacity=portalActive?.12+.08*portalPulse:.045;
+      const transit=sceneName==="finale"&&pose.segment.kind==="move"?Math.exp(-Math.pow((pose.x-6)/1.25,2))*.60:0;
+      sceneGlow.style.opacity=String(transit);
+      portalRingMaterial.color.setRGB(.53+.23*portalPulse,.51+.18*portalPulse,.85+.10*portalPulse);
+      for(let i=0;i<portalParticles.length;i++){
+        const a=i/portalParticles.length*Math.PI*2+elapsed*.52,r=2.18+.12*Math.sin(elapsed+i);
+        portalParticles[i].position.set(Math.cos(a)*r,Math.sin(a)*r,.08*Math.sin(elapsed*.9+i));
+      }
+      finaleCore.rotation.set(elapsed*.30,elapsed*.50,elapsed*.21);
+      finaleMaterial.color.copy(finaleIdleColor).lerp(finaleActiveColor,darkRestored);
+      finaleRings.forEach((ring,i)=>{ring.rotation.y+=Math.min(.15,dt)*(.24+i*.1);});
+      finaleBars.forEach((bar,i)=>bar.material.color.setRGB(.18+darkRestored*.45,.25+darkRestored*.45,.38+darkRestored*.18));
+    }
+    // 室內第三人稱攝影機碰撞：射線檢查牆面、門板與大型展品，避免穿牆。
+    const darkCameraRay=new THREE.Raycaster();
+    function indoorCameraPosition(target,desired){
+      const delta=desired.clone().sub(target),dist=delta.length();
+      if(dist<.001)return target.clone();
+      darkShell.updateMatrixWorld(true);darkInterior.updateMatrixWorld(true);
+      darkCameraRay.set(target,delta.clone().normalize());darkCameraRay.near=.02;darkCameraRay.far=dist;
+      const hit=darkCameraRay.intersectObjects(darkColliders,false)[0];
+      const safeDist=hit?Math.max(.12,hit.distance-.23):dist;
+      return target.clone().addScaledVector(delta,safeDist/dist);
+    }
+
     // ---------- 樹木 ----------
     function makeTree(x, z, scale = 1) {
       const tree = new THREE.Group();
@@ -1486,7 +1905,7 @@
       // 夜間轉成較高而柔和的冷色月光，避免第一人稱地面變成全黑。
       const moonFactor=THREE.MathUtils.smoothstep(parkNight,.56,1);
       sun.position.set(-2+lerp(26*Math.cos(phaseAngle),-15,moonFactor),
-        lerp(11+17*Math.max(0,solarHeight),25,moonFactor),lerp(12,-13,moonFactor));
+        lerp(11+17*Math.max(0,solarHeight),25,moonFactor),-12+lerp(12,-13,moonFactor));
       // 光源與天空天體相對於園區固定，不跟著玩家轉動。
       sunDisc.position.set(94*Math.cos(phaseAngle),94*solarHeight, -21);
       sunDisc.lookAt(0,0,0);
@@ -1512,6 +1931,7 @@
       attractionLights.forEach(({light,power})=>light.intensity=power*parkNight);
       stationLight.intensity=.7+parkNight*15;
       dockLight.intensity=.65+parkNight*14;lostLampMat.emissiveIntensity=.45+parkNight*1.05;
+      starDoorGlow.emissiveIntensity=.5+parkNight*1.0;starSignMat.emissiveIntensity=.10+parkNight*.55;
     }
     function updateTimeLabel(){
       const minute=Math.floor(parkHour*60)%1440;
@@ -1552,7 +1972,9 @@
     let coasterLookYaw=0,coasterLookPitch=0,coasterOrbitYaw=0,coasterOrbitDistance=7.5;
     let ridingBoat=false,boatU=0,boatDispatch=0,boatPriorMode="third";
     let boatLookYaw=0,boatLookPitch=0,boatOrbitYaw=0,boatOrbitDistance=7.8,boatGuideEnabled=true;
-    function isRiding() { return ridingCarousel || ridingFerris || ridingCoaster || ridingBoat; }
+    let ridingDark=false,darkTime=0,darkDispatch=0,darkPriorMode="third";
+    let darkLookYaw=0,darkLookPitch=0,darkOrbitYaw=0,darkOrbitDistance=4.2;
+    function isRiding() { return ridingCarousel || ridingFerris || ridingCoaster || ridingBoat || ridingDark; }
     scene.add(player);
     player.position.set(0, 0, 8);
 
@@ -1616,6 +2038,7 @@
     const interactButton = document.querySelector("#interactButton");
     const destinationMarker = document.querySelector("#destinationMarker");
     const rideStatus = document.querySelector("#rideStatus");
+    const sceneGlow = document.querySelector("#sceneGlow");
     const joystick = document.querySelector("#joystick");
     const joystickKnob = document.querySelector("#joystickKnob");
     const touchMedia = window.matchMedia?.("(pointer: coarse)");
@@ -1629,7 +2052,8 @@
     function syncRideControls() {
       joystick.setAttribute("aria-disabled", String(isRiding()));
       let label = "互動";
-      if(ridingBoat) label=boatDispatch>0?"取消搭乘":"乘坐中";
+      if(ridingDark) label=darkDispatch>0?"取消搭乘":"乘坐中";
+      else if(ridingBoat) label=boatDispatch>0?"取消搭乘":"乘坐中";
       else if(ridingCoaster) label=coasterDispatch>0?"取消搭乘":"乘坐中";
       else if(ferrisWaiting) label = "取消等候";
       else if(ridingFerris && ferrisExitRequested) label = "取消下車";
@@ -1714,7 +2138,12 @@
     });
 
     function rotateView(dx, dy) {
-      if(ridingBoat && cameraMode==="first"){
+      if(ridingDark&&cameraMode==="first"){
+        darkLookYaw=THREE.MathUtils.clamp(darkLookYaw-dx*.005,-Math.PI,Math.PI);
+        darkLookPitch=THREE.MathUtils.clamp(darkLookPitch-dy*.004,-.68,.62);
+      }else if(ridingDark){
+        darkOrbitYaw-=dx*.006;
+      }else if(ridingBoat && cameraMode==="first"){
         // 主動轉頭即接管鏡頭，從當下導覽角度延續，不會跳回正前方。
         if(boatGuideEnabled){boatLookYaw+=boatGuideAngle(boatU);boatGuideEnabled=false;}
         boatLookYaw=THREE.MathUtils.clamp(boatLookYaw-dx*.005,-Math.PI,Math.PI);
@@ -1752,7 +2181,9 @@
 
     function pinchZoom(ratio) {
       if (cameraMode !== "third" || !Number.isFinite(ratio) || ratio <= 0) return;
-      if(ridingBoat){
+      if(ridingDark){
+        darkOrbitDistance=THREE.MathUtils.clamp(darkOrbitDistance/ratio,2.8,6.2);
+      }else if(ridingBoat){
         boatOrbitDistance=THREE.MathUtils.clamp(boatOrbitDistance/ratio,5.2,14);
       }else if(ridingCoaster){
         coasterOrbitDistance=THREE.MathUtils.clamp(coasterOrbitDistance/ratio,5,13);
@@ -1840,6 +2271,10 @@
 
     renderer.domElement.addEventListener("wheel", e => {
       if (cameraMode !== "third") return;
+      if(ridingDark){
+        darkOrbitDistance=THREE.MathUtils.clamp(darkOrbitDistance+e.deltaY*.012,2.8,6.2);
+        return;
+      }
       if(ridingBoat){
         boatOrbitDistance=THREE.MathUtils.clamp(boatOrbitDistance+e.deltaY*.015,5.2,14);
         return;
@@ -1928,7 +2363,10 @@
       const expansion=x>=24&&x<=50.85&&z>=-20&&z<=20;
       const westGate=x>=-24&&x<=-20&&z>=-13.65&&z<=-10.35;
       const westExpansion=x>=-56&&x<=-24&&z>=-20&&z<=20;
-      if(!originalPark&&!eastGate&&!expansion&&!westGate&&!westExpansion)return false;
+      const northGate=z<=-20&&z>=-24&&x>=-8.65&&x<=-5.35;
+      const northExpansion=x>=-20&&x<=20&&z>=-55.0&&z<=-24;
+      if(!originalPark&&!eastGate&&!expansion&&!westGate&&!westExpansion&&!northGate&&!northExpansion)return false;
+      if(x>darkBounds.minX-.25&&x<darkBounds.maxX+.25&&z>darkBounds.minZ-.25&&z<darkBounds.maxZ+.25)return false;
       // 雨林水道與動物區整體封閉，只有東側碼頭可步行靠近。
       if(x>boatBounds.minX-.20&&x<boatBounds.maxX+.20&&z>boatBounds.minZ-.25&&z<boatBounds.maxZ+.25)return false;
       if(x>coasterBounds.minX-.25&&x<coasterBounds.maxX+.25&&z>coasterBounds.minZ-.25&&z<coasterBounds.maxZ+.25)return false;
@@ -1986,7 +2424,7 @@
       let found = false;
       let iterations = 0;
 
-      while (open.length && iterations < 23000) {
+      while (open.length && iterations < 32000) {
         iterations++;
         open.sort((a,b) => a.f - b.f);
         const current = open.shift();
@@ -2156,7 +2594,10 @@
       rideStatus.style.display=text?"block":"none";
     }
     function updateFerrisStatus() {
-      if(ridingBoat){
+      if(ridingDark){
+        const active=darkPoseAt(darkTime).segment;
+        writeRideStatus("星城異境｜"+(darkDispatch>0?"即將出發 · "+Math.ceil(darkDispatch)+" 秒":active.label+" · "+Math.floor(darkTime/darkDuration*100)+"%\n"+active.line));
+      }else if(ridingBoat){
         writeRideStatus("遠古失落世界｜"+(boatDispatch>0?"即將啟航 · "+Math.ceil(boatDispatch)+" 秒":boatStage(boatU)+" · "+Math.floor(boatU*100)+"%"));
       }else if(ridingCoaster) {
         writeRideStatus("琥珀礦山｜"+(coasterDispatch>0?"即將出發 · "+Math.ceil(coasterDispatch)+" 秒":coasterStage(coasterU)+" · "+Math.floor(coasterU*100)+"%"));
@@ -2168,6 +2609,10 @@
         writeRideStatus("星光摩天輪｜等候座艙 · 約 "+Math.ceil(cabinArrival(nextCabin()))+" 秒");
       } else if(!ridingCarousel && nearFerrisStation()) {
         writeRideStatus(touchControls?"星光摩天輪｜按互動搭乘":"星光摩天輪｜按 E 搭乘");
+      } else if(!isRiding()&&nearDarkStation()){
+        writeRideStatus(touchControls?"星城異境｜按互動搭乘":"星城異境｜按 E 搭乘");
+      } else if(!isRiding()&&player.position.z<-18&&player.position.z>-25.5&&Math.abs(player.position.x+7)<2.3){
+        writeRideStatus("星城異境｜沿北側入口前進");
       } else if(!isRiding()&&nearBoatStation()){
         writeRideStatus(touchControls?"遠古失落世界｜按互動搭乘":"遠古失落世界｜按 E 搭乘");
       } else if(!isRiding()&&player.position.x<-16&&player.position.x>-26&&Math.abs(player.position.z+12)<2.3){
@@ -2341,11 +2786,51 @@
       }
     }
 
+    // ---------- 室內無軌道乘車狀態：固定劇情時間軸、車身獨立旋轉 ----------
+    function nearDarkStation(){
+      return Math.hypot(player.position.x-darkStation.x,player.position.z-darkStation.z)<2.2;
+    }
+    function boardDark(){
+      if(isRiding()||ferrisWaiting||!nearDarkStation())return false;
+      ridingDark=true;darkTime=0;darkDispatch=2.5;darkPriorMode=cameraMode;
+      darkLookYaw=0;darkLookPitch=-.06;darkOrbitYaw=0;darkOrbitDistance=4.2;
+      darkAlert=0;darkRestored=0;darkInterior.visible=true;darkCar.visible=true;
+      poseDarkCar(0);updateDarkDoors(0,true);stopRideMovement();setCameraMode("first");syncRideControls();
+      showToast("星城異境即將出發！請準備進入星城。");updateFerrisStatus();return true;
+    }
+    function leaveDark(){
+      if(!ridingDark||!(darkTime>=darkDuration||darkDispatch>0&&darkTime===0))return false;
+      const prior=darkPriorMode;
+      ridingDark=false;darkDispatch=0;darkTime=0;poseDarkCar(0);
+      darkInterior.visible=false;darkCar.visible=false;sceneGlow.style.opacity="0";
+      for(const door of darkDoors){door.open=0;for(const {mesh,sign} of door.panels)mesh.position[door.axis]=(door.axis==="x"?door.x:door.z)+sign*1.28;}
+      player.position.copy(darkStation);player.rotation.set(0,0,0);
+      playerLegs.forEach(leg=>leg.rotation.x=0);
+      stopRideMovement();setCameraMode(prior);syncRideControls();updateFerrisStatus();
+      showToast("星城任務結束，已安全返回入口！");return true;
+    }
+    function updateDarkRide(dt){
+      if(!ridingDark)return;
+      const delta=Math.max(0,Math.min(.15,dt));
+      if(darkDispatch>0){
+        darkDispatch=Math.max(0,darkDispatch-delta);
+        if(darkDispatch===0)syncRideControls();
+      }else{
+        darkTime=Math.min(darkDuration,darkTime+delta);poseDarkCar(darkTime);
+        if(darkTime>=darkDuration)leaveDark();
+      }
+    }
+
     function interact() {
       autoPath = [];
       autoDestination = null;
       destinationMarker.style.display = "none";
 
+      if(ridingDark){
+        if(darkDispatch>0)leaveDark();
+        else showToast("任務進行中，車輛將於返回車站後自動下車。");
+        return true;
+      }
       if(ridingBoat){
         if(boatDispatch>0)leaveBoat();
         else showToast("乘船遊進行中，船隻返抵碼頭後會自動下船。");
@@ -2415,6 +2900,7 @@
         updateFerrisStatus();return true;
       }
 
+      if(nearDarkStation())return boardDark();
       if(nearBoatStation())return boardBoat();
       if(nearCoasterStation())return boardCoaster();
 
@@ -2666,6 +3152,8 @@
       updateCoaster(dt);
       updateBoat(dt);
       updateLostWorld(elapsed,dt);
+      updateDarkRide(dt);
+      updateDarkShow(elapsed,dt);
       updateFerris(dt);
       const walking=!isRiding() && Math.hypot(player.position.x-previousX,player.position.z-previousZ)>.001;
       playerLegs.forEach((leg,i)=>{leg.rotation.x=walking?Math.sin(elapsed*12+i*Math.PI)*.48:0;});
@@ -2675,7 +3163,10 @@
       horses.forEach((horse,i)=>{horse.position.y=1.6+Math.sin(elapsed*2+i)*.12;});
       lake.material.map.offset.x=(elapsed*.014)%1;
       // 搭乘時以木馬鞍座為基準，而非把站立角色放在鞍座上方。
-      if(ridingBoat){
+      if(ridingDark){
+        player.position.copy(darkCar.localToWorld(new THREE.Vector3(0,.43,-.16)));
+        player.quaternion.copy(darkCar.quaternion);playerLegs.forEach(leg=>leg.rotation.x=-1.35);
+      }else if(ridingBoat){
         player.position.copy(lostBoat.localToWorld(new THREE.Vector3(0,.46,.28)));
         player.quaternion.copy(lostBoat.quaternion);playerLegs.forEach(leg=>leg.rotation.x=-1.35);
       }else if(ridingCoaster){
@@ -2696,7 +3187,10 @@
       if (cameraMode === "first") {
         player.visible = false;
         let eye, yaw, pitch;
-        if(ridingBoat){
+        if(ridingDark){
+          eye=darkCar.localToWorld(new THREE.Vector3(0,1.34,-.10));
+          yaw=darkCar.rotation.y+darkLookYaw;pitch=darkLookPitch;
+        }else if(ridingBoat){
           const f=boatFrame(boatU);
           eye=lostBoat.localToWorld(new THREE.Vector3(0,1.40,.30));
           yaw=Math.atan2(f.forward.x,f.forward.z)+boatLookYaw+boatGuideAngle(boatU);
@@ -2732,7 +3226,12 @@
         camera.lookAt(eye.clone().add(lookDirection));
       } else {
         player.visible = true;
-        if(ridingBoat){
+        if(ridingDark){
+          const target=darkCar.localToWorld(new THREE.Vector3(0,1.16,0));
+          const yaw=darkCar.rotation.y+Math.PI+darkOrbitYaw;
+          const desired=target.clone().add(new THREE.Vector3(Math.sin(yaw)*darkOrbitDistance,2.0,Math.cos(yaw)*darkOrbitDistance));
+          camera.position.copy(indoorCameraPosition(target,desired));camera.lookAt(target);
+        }else if(ridingBoat){
           const f=boatFrame(boatU),target=lostBoat.localToWorld(new THREE.Vector3(0,1.18,0));
           const yaw=Math.atan2(f.forward.x,f.forward.z)+Math.PI+boatOrbitYaw;
           camera.position.copy(target).add(new THREE.Vector3(Math.sin(yaw)*boatOrbitDistance,3.0,Math.cos(yaw)*boatOrbitDistance));
