@@ -3,8 +3,8 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Wonderland Park｜奇幻樂園 v0.3</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Wonderland Park｜奇幻樂園 v0.3.2</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -155,16 +155,82 @@
       #interactButton { right: 10px; bottom: max(12px, env(safe-area-inset-bottom)); padding: 11px 16px; }
       #toast { font-size: 13px; padding: 9px 12px; }
     }
+    /* 固定式搖桿：只在觸控裝置顯示。獨立於 3D 畫布，支援雙手同時操作。 */
+    #touchHelp, #joystick { display: none; }
+    .touch-controls { touch-action: none; overscroll-behavior: none; -webkit-user-select: none; user-select: none; }
+    .touch-controls #help { display: none; }
+    .touch-controls #touchHelp { display: block; margin-top: 6px; color: #ebd7ab; font-size: 11px; line-height: 1.5; }
+    .touch-controls #hud {
+      top: max(12px, calc(env(safe-area-inset-top) + 8px));
+      left: max(12px, calc(env(safe-area-inset-left) + 8px));
+      padding: 9px 12px; max-width: calc(100% - 166px);
+    }
+    .touch-controls #hud h1 { font-size: clamp(12px, 2.5vw, 18px); letter-spacing: .5px; }
+    .touch-controls #viewToggle, .touch-controls #pixelToggle {
+      right: max(12px, calc(env(safe-area-inset-right) + 8px));
+      min-height: 42px; font-size: 12px; padding: 8px 12px;
+    }
+    .touch-controls #viewToggle { top: max(12px, calc(env(safe-area-inset-top) + 8px)); }
+    .touch-controls #pixelToggle { top: max(64px, calc(env(safe-area-inset-top) + 60px)); }
+    .touch-controls #interactButton {
+      right: max(17px, calc(env(safe-area-inset-right) + 13px));
+      bottom: max(22px, calc(env(safe-area-inset-bottom) + 14px));
+      min-width: 72px; min-height: 52px; padding: 12px 18px;
+      font-size: 15px; touch-action: none;
+    }
+    .touch-controls #toast {
+      bottom: max(158px, calc(env(safe-area-inset-bottom) + 148px));
+      font-size: 13px; padding: 9px 12px;
+      width: max-content; max-width: 88%;
+    }
+    .touch-controls #joystick {
+      display: block;
+      position: fixed;
+      z-index: 7;
+      left: max(17px, calc(env(safe-area-inset-left) + 13px));
+      bottom: max(22px, calc(env(safe-area-inset-bottom) + 14px));
+      width: 116px; height: 116px;
+      border: 2px solid #e2c78fc9;
+      border-radius: 50%;
+      background: #24394a88;
+      box-shadow: 3px 3px 0 #1729378c, inset 0 0 0 7px #17293730;
+      touch-action: none;
+      -webkit-user-select: none; user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      cursor: grab;
+    }
+    #joystick:active { cursor: grabbing; }
+    #joystick[aria-disabled="true"] { opacity: .28; pointer-events: none; }
+    #joystick .stick-arrow { position: absolute; color: #fff1cbd9; font: 13px/1 sans-serif; pointer-events: none; }
+    #joystick .stick-up { top: 8px; left: 50%; transform: translateX(-50%); }
+    #joystick .stick-down { bottom: 8px; left: 50%; transform: translateX(-50%); }
+    #joystick .stick-left { left: 8px; top: 50%; transform: translateY(-50%); }
+    #joystick .stick-right { right: 8px; top: 50%; transform: translateY(-50%); }
+    #joystickKnob {
+      position: absolute; left: 50%; top: 50%; width: 44px; height: 44px;
+      transform: translate(-50%, -50%);
+      border: 2px solid #fff0c4; border-radius: 50%;
+      background: #e2c78fcf;
+      box-shadow: 2px 3px 0 #17293799, inset 0 0 0 4px #f0ddb13d;
+      pointer-events: none;
+    }
+    @media (orientation: landscape) and (max-height: 520px) {
+      .touch-controls #joystick { width: 106px; height: 106px; }
+      .touch-controls #joystickKnob { width: 40px; height: 40px; }
+      .touch-controls #toast { bottom: max(14px, calc(env(safe-area-inset-bottom) + 8px)); max-width: calc(100% - 300px); }
+      .touch-controls #touchHelp { font-size: 10px; }
+    }
   </style>
 </head>
 <body>
   <div id="hud">
     <h1>✦ WONDERLAND PARK</h1>
-    <p>奇幻樂園 · 像素版 0.3</p>
+    <p>奇幻樂園 · 像素版 0.3.2</p>
+    <p id="touchHelp">左手搖桿移動 · 右手滑動視角<br>雙指縮放（第三人稱）</p>
   </div>
 
   <div id="help">
-    移動：W A S D 或方向鍵／手機點擊地面<br>
+    移動：WASD 或方向鍵／點擊地面<br>
     旋轉視角：滑鼠拖曳／手機滑動<br>
     第三人稱可用滑鼠滾輪縮放<br>
     互動：靠近設施後按 E／手機按「互動」
@@ -172,6 +238,13 @@
   <button id="viewToggle" type="button">切換第一人稱</button>
   <button id="pixelToggle" type="button" aria-pressed="true">像素畫質：開</button>
   <button id="interactButton" type="button">互動 E</button>
+  <div id="joystick" role="group" aria-label="移動搖桿" aria-disabled="false">
+    <span class="stick-arrow stick-up" aria-hidden="true">▲</span>
+    <span class="stick-arrow stick-left" aria-hidden="true">◀</span>
+    <span class="stick-arrow stick-right" aria-hidden="true">▶</span>
+    <span class="stick-arrow stick-down" aria-hidden="true">▼</span>
+    <div id="joystickKnob" aria-hidden="true"></div>
+  </div>
   <div id="destinationMarker"></div>
 
   <div id="panel">
@@ -190,7 +263,7 @@
     }
   </script>
 
-  <div id="startupStatus" style="position:fixed;top:125px;left:20px;right:20px;z-index:100;background:#26364b;color:white;padding:16px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere">正在載入遊戲引擎…（像素樂園 v0.3）</div>
+  <div id="startupStatus" style="position:fixed;top:125px;left:20px;right:20px;z-index:100;background:#26364b;color:white;padding:16px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere">正在載入遊戲引擎…（像素樂園 v0.3.2）</div>
   <script>
     window.addEventListener('error', function(e) { document.getElementById('startupStatus').style.display='block'; document.getElementById('startupStatus').textContent='遊戲錯誤：'+(e.message || '資源載入失敗')+' '+(e.lineno || ''); });
     window.addEventListener('unhandledrejection', function(e) { document.getElementById('startupStatus').style.display='block'; document.getElementById('startupStatus').textContent='遊戲錯誤：'+String(e.reason); });
@@ -506,7 +579,8 @@
       const a = i / 8 * Math.PI * 2;
       const horse = new THREE.Group();
       horse.position.set(Math.cos(a) * 2.5, 1.6, Math.sin(a) * 2.5);
-      horse.rotation.y = -a;
+      // 木馬的頭在局部 +X，將木馬面向旋轉前進的切線方向。
+      horse.rotation.y = Math.PI / 2 - a;
 
       const coat=mat([0xffe6c2,0xe3b186,0xe7d8ea,0xf5bcc3][i%4]);
       const mane=mat([0x996249,0x876697,0x5d728e,0xa55b78][i%4]);
@@ -611,7 +685,21 @@
     let cameraAngle = Math.PI / 4;
     let cameraDistance = 24;
     let cameraPitch = -0.12;
+    // 搭乘視角使用相對於木馬的偏移角度，獨立於平常散步的視角。
+    let rideLookYaw = 0;
+    let rideLookPitch = -0.04;
+    let rideOrbitYaw = 0;
+    let rideOrbitDistance = 7.5;
+
+    function rideHeading() {
+      if (!currentRideHorse) return cameraAngle;
+      const forward = new THREE.Vector3(1, 0, 0).applyQuaternion(
+        currentRideHorse.getWorldQuaternion(new THREE.Quaternion())
+      );
+      return Math.atan2(forward.x, forward.z);
+    }
     let dragging = false;
+    let mousePointerId = null;
     let pointerStartX = 0;
     let pointerStartY = 0;
     let lastX = 0;
@@ -620,12 +708,86 @@
     const viewToggle = document.querySelector("#viewToggle");
     const interactButton = document.querySelector("#interactButton");
     const destinationMarker = document.querySelector("#destinationMarker");
+    const joystick = document.querySelector("#joystick");
+    const joystickKnob = document.querySelector("#joystickKnob");
+    const touchMedia = window.matchMedia?.("(pointer: coarse)");
+    let touchControls = false;
+    let joystickId = null;
+    let joystickX = 0; // 向右為正
+    let joystickY = 0; // 向前為正
+    const canvasTouches = new Map();
+    let pinchDistance = 0;
+
+    function syncRideControls() {
+      joystick.setAttribute("aria-disabled", String(ridingCarousel));
+      interactButton.textContent = ridingCarousel
+        ? (touchControls ? "下車" : "下車 E")
+        : (touchControls ? "互動" : "互動 E");
+    }
+
+    function enableTouchControls() {
+      touchControls = true;
+      document.body.classList.add("touch-controls");
+      syncRideControls();
+    }
+
+    // 粗略指標／觸控裝置顯示固定搖桿，混合裝置仍可使用鍵鼠。
+    if (touchMedia?.matches || (navigator.maxTouchPoints || 0) > 0) enableTouchControls();
+    touchMedia?.addEventListener?.("change", e => { if (e.matches) enableTouchControls(); });
+
+    function releaseCapture(element, pointerId) {
+      if (pointerId !== null && element.hasPointerCapture?.(pointerId)) {
+        element.releasePointerCapture(pointerId);
+      }
+    }
+
+    function stopJoystick() {
+      const oldId = joystickId;
+      joystickId = null;
+      joystickX = joystickY = 0;
+      joystickKnob.style.transform = "translate(-50%, -50%)";
+      releaseCapture(joystick, oldId);
+    }
+
+    function updateJoystick(e) {
+      const r = joystick.getBoundingClientRect();
+      const radius = Math.max(1, Math.min(r.width, r.height) * 0.5 - joystickKnob.offsetWidth * 0.5 - 4);
+      const vx = e.clientX - (r.left + r.width / 2);
+      const vy = e.clientY - (r.top + r.height / 2);
+      const length = Math.hypot(vx, vy);
+      const scale = length > radius ? radius / length : 1;
+      const cx = vx * scale, cy = vy * scale;
+      joystickKnob.style.transform = `translate(calc(-50% + ${cx}px), calc(-50% + ${cy}px))`;
+      // 中央 12% 死區避免手指抖動導致角色漂移；力度越大走得越快。
+      const magnitude = Math.min(1, length / radius);
+      const strength = magnitude <= .12 ? 0 : (magnitude - .12) / .88;
+      joystickX = length ? vx / length * strength : 0;
+      joystickY = length ? -vy / length * strength : 0;
+    }
+
+    joystick.addEventListener("pointerdown", e => {
+      if (ridingCarousel || joystickId !== null || (e.pointerType === "mouse" && e.button !== 0)) return;
+      e.preventDefault();
+      joystickId = e.pointerId;
+      joystick.setPointerCapture(e.pointerId);
+      autoPath = [];
+      autoDestination = null;
+      destinationMarker.style.display = "none";
+      updateJoystick(e);
+    });
+    joystick.addEventListener("pointermove", e => {
+      if (e.pointerId === joystickId) { e.preventDefault(); updateJoystick(e); }
+    });
+    function endJoystick(e) { if (e.pointerId === joystickId) stopJoystick(); }
+    joystick.addEventListener("pointerup", endJoystick);
+    joystick.addEventListener("pointercancel", endJoystick);
+    joystick.addEventListener("lostpointercapture", endJoystick);
 
     function setCameraMode(mode) {
       cameraMode = mode;
       viewToggle.textContent = mode === "third" ? "切換第一人稱" : "切換第三人稱";
       showToast(mode === "first" ? "已切換第一人稱視角" : "已切換第三人稱視角");
-      if (mode === "first") {
+      if (mode === "first" && !ridingCarousel) {
         cameraPitch = -0.12;
         cameraAngle = player.rotation.y;
       }
@@ -641,42 +803,114 @@
       if (!wasRiding && !ridingCarousel) talkToVisitor();
     });
 
+    function rotateView(dx, dy) {
+      if (ridingCarousel && cameraMode === "first") {
+        rideLookYaw -= dx * 0.005;
+        rideLookPitch = THREE.MathUtils.clamp(rideLookPitch - dy * 0.004, -0.65, 0.30);
+      } else if (ridingCarousel) {
+        rideOrbitYaw = THREE.MathUtils.clamp(rideOrbitYaw - dx * 0.006, -Math.PI/2, Math.PI/2);
+      } else if (cameraMode === "third") {
+        cameraAngle -= dx * 0.006;
+      } else {
+        cameraAngle -= dx * 0.005;
+        cameraPitch = THREE.MathUtils.clamp(cameraPitch - dy * 0.004, -0.75, 0.35);
+      }
+    }
+
+    function getPinchDistance() {
+      if (canvasTouches.size !== 2) return 0;
+      const [a,b] = [...canvasTouches.values()];
+      return Math.hypot(a.x-b.x, a.y-b.y);
+    }
+
+    function pinchZoom(ratio) {
+      if (cameraMode !== "third" || !Number.isFinite(ratio) || ratio <= 0) return;
+      if (ridingCarousel) {
+        rideOrbitDistance = THREE.MathUtils.clamp(rideOrbitDistance / ratio, 5.5, 13);
+      } else {
+        cameraDistance = THREE.MathUtils.clamp(cameraDistance / ratio, 13, 38);
+      }
+    }
+
+    function stopCanvasInput() {
+      const ids = [...canvasTouches.keys()];
+      canvasTouches.clear();
+      pinchDistance = 0;
+      const oldMouse = mousePointerId;
+      mousePointerId = null;
+      dragging = false;
+      ids.forEach(id => releaseCapture(renderer.domElement,id));
+      releaseCapture(renderer.domElement,oldMouse);
+    }
+
     renderer.domElement.addEventListener("pointerdown", e => {
-      if (e.pointerType === "mouse" && e.button !== 0) return;
+      if (e.pointerType === "touch") {
+        // 每個手指各有 pointerId；左手被搖桿捕捉，右手被畫布捕捉。
+        enableTouchControls();
+        if (canvasTouches.size >= 2) return;
+        e.preventDefault();
+        canvasTouches.set(e.pointerId, {x:e.clientX, y:e.clientY});
+        renderer.domElement.setPointerCapture(e.pointerId);
+        pinchDistance = getPinchDistance();
+        return;
+      }
+      if ((e.pointerType === "mouse" && e.button !== 0) || dragging) return;
       dragging = true;
+      mousePointerId = e.pointerId;
       pointerMoved = false;
       pointerStartX = lastX = e.clientX;
       pointerStartY = lastY = e.clientY;
       renderer.domElement.setPointerCapture(e.pointerId);
     });
 
-    renderer.domElement.addEventListener("pointerup", e => {
-      if (!dragging) return;
-      dragging = false;
-      const distance = Math.hypot(e.clientX - pointerStartX, e.clientY - pointerStartY);
-      if (!pointerMoved && distance < 10) {
-        setMoveDestination(e.clientX, e.clientY);
-      }
-    });
-    renderer.domElement.addEventListener("pointercancel", () => dragging = false);
-
     renderer.domElement.addEventListener("pointermove", e => {
-      if (!dragging) return;
-      const dx = e.clientX - lastX;
-      const dy = e.clientY - lastY;
-      if (Math.hypot(e.clientX - pointerStartX, e.clientY - pointerStartY) > 7) pointerMoved = true;
-      if (cameraMode === "third") {
-        cameraAngle -= dx * 0.006;
-      } else {
-        cameraAngle -= dx * 0.005;
-        cameraPitch = THREE.MathUtils.clamp(cameraPitch - dy * 0.004, -0.75, 0.35);
+      if (e.pointerType === "touch") {
+        const prev = canvasTouches.get(e.pointerId);
+        if (!prev) return;
+        e.preventDefault();
+        canvasTouches.set(e.pointerId,{x:e.clientX,y:e.clientY});
+        if (canvasTouches.size === 2) {
+          const distance = getPinchDistance();
+          if (pinchDistance > 1 && distance > 1) pinchZoom(distance / pinchDistance);
+          pinchDistance = distance;
+        } else {
+          rotateView(e.clientX - prev.x, e.clientY - prev.y);
+        }
+        return;
       }
+      if (!dragging || mousePointerId !== e.pointerId) return;
+      const dx = e.clientX - lastX, dy = e.clientY - lastY;
+      if (Math.hypot(e.clientX - pointerStartX, e.clientY - pointerStartY) > 7) pointerMoved = true;
+      rotateView(dx,dy);
       lastX = e.clientX;
       lastY = e.clientY;
     });
 
+    function endCanvasPointer(e, allowClick) {
+      if (e.pointerType === "touch") {
+        if (!canvasTouches.delete(e.pointerId)) return;
+        pinchDistance = getPinchDistance();
+        releaseCapture(renderer.domElement,e.pointerId);
+        // 手機不再點地自動移動；剩下的手指可直接繼續轉頭。
+        return;
+      }
+      if (!dragging || e.pointerId !== mousePointerId) return;
+      dragging = false;
+      mousePointerId = null;
+      const distance = Math.hypot(e.clientX - pointerStartX, e.clientY - pointerStartY);
+      if (allowClick && !pointerMoved && distance < 10) setMoveDestination(e.clientX,e.clientY);
+      releaseCapture(renderer.domElement,e.pointerId);
+    }
+    renderer.domElement.addEventListener("pointerup", e => endCanvasPointer(e,true));
+    renderer.domElement.addEventListener("pointercancel", e => endCanvasPointer(e,false));
+    renderer.domElement.addEventListener("lostpointercapture", e => endCanvasPointer(e,false));
+
     renderer.domElement.addEventListener("wheel", e => {
       if (cameraMode !== "third") return;
+      if (ridingCarousel) {
+        rideOrbitDistance = THREE.MathUtils.clamp(rideOrbitDistance + e.deltaY * 0.015, 5.5, 13);
+        return;
+      }
       cameraDistance = THREE.MathUtils.clamp(
         cameraDistance + e.deltaY * 0.025, 13, 38
       );
@@ -703,9 +937,17 @@
       keys[e.key.toLowerCase()] = false;
     });
 
-    window.addEventListener("blur", () => {
+    function clearHeldInputs() {
       Object.keys(keys).forEach(k => keys[k] = false);
+      stopJoystick();
+      stopCanvasInput();
+    }
+    window.addEventListener("blur", clearHeldInputs);
+    window.addEventListener("pagehide", clearHeldInputs);
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) clearHeldInputs();
     });
+    window.addEventListener("orientationchange", clearHeldInputs);
 
     // 不可穿越的圓形障礙物
     const solidCircles = [
@@ -853,26 +1095,52 @@
       destinationMarker.style.display = "block";
     }
 
-    // 玩家移動：鍵盤優先；沒有鍵盤輸入時執行點地自動移動
-    function updatePlayer() {
-      if (ridingCarousel) return;
-      let dx = 0;
-      let dz = 0;
+    // 玩家移動：鍵盤優先，搖桿其次，桌機點地尋路最後。
+    function updatePlayer(frameScale = 1) {
+      if (ridingCarousel || frameScale <= 0) return;
+      let dx = 0, dz = 0;
+      let strength = 1;
+      let followingPath = false;
+      let pathDistance = Infinity;
       if (keys["w"] || keys["arrowup"]) dz -= 1;
       if (keys["s"] || keys["arrowdown"]) dz += 1;
       if (keys["a"] || keys["arrowleft"]) dx -= 1;
       if (keys["d"] || keys["arrowright"]) dx += 1;
 
-      if (dx !== 0 || dz !== 0) {
+      const keyboardInput = dx !== 0 || dz !== 0;
+      const stickInput = !keyboardInput && Math.hypot(joystickX, joystickY) > 0;
+      if (keyboardInput || stickInput) {
         autoPath = [];
         autoDestination = null;
         destinationMarker.style.display = "none";
+
+        if (stickInput) {
+          const forward = joystickY, right = joystickX;
+          strength = Math.min(1, Math.hypot(right,forward));
+          // 搖桿在第一、第三人稱都依螢幕方向；第一人稱朝目標看，
+          // 第三人稱的攝影機則由玩家外側朝內看，前／右基底正好相反。
+          const sign = cameraMode === "first" ? 1 : -1;
+          dx = sign * (Math.sin(cameraAngle) * forward - Math.cos(cameraAngle) * right);
+          dz = sign * (Math.cos(cameraAngle) * forward + Math.sin(cameraAngle) * right);
+        } else if (cameraMode === "first") {
+          // 桌機第一人稱鍵盤與 v0.3.1 相同；第三人稱仍是原來的地圖座標。
+          const right = dx, forward = -dz;
+          dx = Math.sin(cameraAngle) * forward - Math.cos(cameraAngle) * right;
+          dz = Math.cos(cameraAngle) * forward + Math.sin(cameraAngle) * right;
+        }
       } else if (autoPath.length) {
         const next = autoPath[0];
         const vx = next.x - player.position.x;
         const vz = next.z - player.position.z;
         const distance = Math.hypot(vx, vz);
         if (distance < 0.12) {
+          // 到達格點前仍檢查碰撞，避免自動移動瞬間跨越障礙物。
+          if (!canMoveTo(next.x,next.z)) {
+            autoPath = [];
+            autoDestination = null;
+            destinationMarker.style.display = "none";
+            return;
+          }
           player.position.x = next.x;
           player.position.z = next.z;
           autoPath.shift();
@@ -884,18 +1152,22 @@
         }
         dx = vx / distance;
         dz = vz / distance;
+        followingPath = true;
+        pathDistance = distance;
       }
 
       if (dx !== 0 || dz !== 0) {
         const length = Math.hypot(dx, dz);
         dx /= length;
         dz /= length;
-        const speed = autoPath.length ? 0.10 : 0.12;
+        // 以 60 FPS 為基準，依每幀時間及搖桿力度調整速度，
+        // 避免高更新率手機移動得比桌機快。
+        const speed = Math.min(pathDistance, (followingPath ? 0.10 : 0.12) * strength * frameScale);
         const nextX = player.position.x + dx * speed;
         const nextZ = player.position.z + dz * speed;
         if (canMoveTo(nextX, player.position.z)) player.position.x = nextX;
         if (canMoveTo(player.position.x, nextZ)) player.position.z = nextZ;
-        player.rotation.y = Math.atan2(dx, dz);
+        player.rotation.y = cameraMode === "first" ? cameraAngle : Math.atan2(dx, dz);
       }
     }
 
@@ -938,10 +1210,14 @@
         player.position.y = 0;
 
         // 重置角色方向，避免沿用搭乘時的旋轉角度
-        player.rotation.set(0, 0, 0);
+        // 回到原本散步時的視角，而非沿用木馬的相對鏡頭角度。
+        player.rotation.set(0, cameraMode === "first" ? cameraAngle : 0, 0);
+        playerLegs.forEach(leg => { leg.rotation.x = 0; });
 
         ridingCarousel = false;
         currentRideHorse = null;
+        stopJoystick();
+        syncRideControls();
 
         showToast("已離開旋轉木馬，繼續探索樂園吧！");
         return;
@@ -957,8 +1233,14 @@
 
         // 選擇第一匹木馬
         currentRideHorse = horses[0];
+        rideLookYaw = 0;
+        rideLookPitch = -0.04;
+        rideOrbitYaw = 0;
+        rideOrbitDistance = 7.5;
+        stopJoystick();
+        syncRideControls();
 
-        showToast("🎠 搭乘旋轉木馬！再次按 E 可以下來。");
+        showToast(touchControls ? "🎠 拖曳可觀看四周，按下車離開。" : "🎠 搭乘旋轉木馬！拖曳可觀看四周，再按 E 下車。");
       } else {
         showToast("再靠近一點，才能搭乘旋轉木馬！");
       }
@@ -1173,13 +1455,16 @@
 
     // ---------- 動畫 ----------
     const clock = new THREE.Clock();
+    let lastFrameTime = null;
 
     function animate() {
       requestAnimationFrame(animate);
       const elapsed = clock.getElapsedTime();
+      const frameScale = lastFrameTime === null ? 1 : THREE.MathUtils.clamp((elapsed - lastFrameTime) * 60, 0, 2);
+      lastFrameTime = elapsed;
 
       const previousX=player.position.x, previousZ=player.position.z;
-      updatePlayer();
+      updatePlayer(frameScale);
       const walking=!ridingCarousel && Math.hypot(player.position.x-previousX,player.position.z-previousZ)>.001;
       playerLegs.forEach((leg,i)=>{leg.rotation.x=walking?Math.sin(elapsed*12+i*Math.PI)*.48:0;});
       updateVisitors(elapsed);
@@ -1187,44 +1472,60 @@
       carousel.rotation.y = elapsed * 0.35;
       horses.forEach((horse,i)=>{horse.position.y=1.6+Math.sin(elapsed*2+i)*.12;});
       lake.material.map.offset.x=(elapsed*.014)%1;
-            // 搭乘時，讓玩家跟著木馬一起移動
+      // 搭乘時以木馬鞍座為基準，而非把站立角色放在鞍座上方。
       if (ridingCarousel && currentRideHorse) {
-        const ridePosition = new THREE.Vector3();
-
-        currentRideHorse.getWorldPosition(ridePosition);
-
-        player.position.copy(ridePosition);
-        player.position.y += .53;
-
-        // 讓角色方向跟著木馬
-        player.quaternion.copy(
-          currentRideHorse.getWorldQuaternion(
-            new THREE.Quaternion()
-          )
-        );
+        const seat = currentRideHorse.localToWorld(new THREE.Vector3(-.04, .04, 0));
+        player.position.copy(seat);
+        player.rotation.set(0, rideHeading(), 0);
+        playerLegs.forEach(leg => { leg.rotation.x = -1.35; });
       }
       if (cameraMode === "first") {
-        // 第一人稱：鏡頭位於角色眼睛高度，隱藏自身模型避免穿模
         player.visible = false;
-        const eye = player.position.clone();
-        eye.y += 1.52;
+        let eye, yaw, pitch;
+        if (ridingCarousel && currentRideHorse) {
+          // 直接綁定木馬上的眼睛位置，降低約 0.8 個單位至棚頂下方。
+          // +X 的少量偏移讓鏡頭處於扶桿前側，而非穿進柱子裡。
+          eye = currentRideHorse.localToWorld(new THREE.Vector3(.14, 1.25, 0));
+          yaw = rideHeading() + rideLookYaw;
+          pitch = rideLookPitch;
+        } else {
+          eye = player.position.clone();
+          eye.y += 1.52;
+          yaw = cameraAngle;
+          pitch = cameraPitch;
+        }
         camera.position.copy(eye);
         const lookDirection = new THREE.Vector3(
-          Math.sin(cameraAngle) * Math.cos(cameraPitch),
-          Math.sin(cameraPitch),
-          Math.cos(cameraAngle) * Math.cos(cameraPitch)
+          Math.sin(yaw) * Math.cos(pitch),
+          Math.sin(pitch),
+          Math.cos(yaw) * Math.cos(pitch)
         );
         camera.lookAt(eye.clone().add(lookDirection));
       } else {
         player.visible = true;
-        const target = player.position.clone();
-        const offset = new THREE.Vector3(
-          Math.sin(cameraAngle) * cameraDistance * 0.65,
-          cameraDistance * 0.8,
-          Math.cos(cameraAngle) * cameraDistance * 0.65
-        );
-        camera.position.copy(target).add(offset);
-        camera.lookAt(target.x, target.y + 1, target.z);
+        if (ridingCarousel && currentRideHorse) {
+          // 外側跟拍：鏡頭隨著乘客旋轉，比原本俯視鏡頭更接近設施。
+          const horsePosition = currentRideHorse.getWorldPosition(new THREE.Vector3());
+          const radial = horsePosition.clone().sub(carousel.position).setY(0);
+          const yaw = Math.atan2(radial.x, radial.z) + rideOrbitYaw;
+          const target = player.position.clone().add(new THREE.Vector3(0,.9,0));
+          const offset = new THREE.Vector3(
+            Math.sin(yaw) * rideOrbitDistance,
+            1.6,
+            Math.cos(yaw) * rideOrbitDistance
+          );
+          camera.position.copy(target).add(offset);
+          camera.lookAt(target);
+        } else {
+          const target = player.position.clone();
+          const offset = new THREE.Vector3(
+            Math.sin(cameraAngle) * cameraDistance * 0.65,
+            cameraDistance * 0.8,
+            Math.cos(cameraAngle) * cameraDistance * 0.65
+          );
+          camera.position.copy(target).add(offset);
+          camera.lookAt(target.x, target.y + 1, target.z);
+        }
       }
 
       camera.updateMatrixWorld();
