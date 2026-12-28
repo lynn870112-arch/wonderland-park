@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Wonderland Park｜奇幻樂園 v0.9.0</title>
+  <title>Wonderland Park｜奇幻樂園 v0.10.0</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -270,6 +270,8 @@
     #interactButton[data-action="guide-dark"] {
       background:#d5e9e4;color:#294653;border-color:#e2fff0;
     }
+    #interactButton[data-action="board-skyfall"] {background:#e6c47e;color:#3b344b;border-color:#fff0bb;}
+    #interactButton[data-action="guide-skyfall"] {background:#c4d9e1;color:#3b344b;border-color:#e2f0f8;}
     /* 效能儀表：獨立於畫布與互動鍵，測量時也可以繼續玩。 */
     #perfToggle, #perfPanel, #perfPanel button {
       font-family: inherit; color: #fff1cb; background: #24394aef;
@@ -326,7 +328,7 @@
 <body>
   <div id="hud">
     <h1>✦ WONDERLAND PARK</h1>
-    <p>奇幻樂園 · 像素版 0.9.0</p>
+    <p>奇幻樂園 · 像素版 0.10.0</p>
     <p id="touchHelp">左手搖桿移動 · 右手滑動視角<br>雙指縮放（第三人稱）</p>
   </div>
 
@@ -380,7 +382,7 @@
     }
   </script>
 
-  <div id="startupStatus" style="position:fixed;top:125px;left:20px;right:20px;z-index:100;background:#26364b;color:white;padding:16px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere">正在載入遊戲引擎…（像素樂園 v0.9.0）</div>
+  <div id="startupStatus" style="position:fixed;top:125px;left:20px;right:20px;z-index:100;background:#26364b;color:white;padding:16px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere">正在載入遊戲引擎…（像素樂園 v0.10.0）</div>
   <script>
     window.addEventListener('error', function(e) { document.getElementById('startupStatus').style.display='block'; document.getElementById('startupStatus').textContent='遊戲錯誤：'+(e.message || '資源載入失敗')+' '+(e.lineno || ''); });
     window.addEventListener('unhandledrejection', function(e) { document.getElementById('startupStatus').style.display='block'; document.getElementById('startupStatus').textContent='遊戲錯誤：'+String(e.reason); });
@@ -2012,12 +2014,167 @@
     function indoorCameraPosition(target,desired){
       const delta=desired.clone().sub(target),dist=delta.length();
       if(dist<.001)return target.clone();
-      darkShell.updateMatrixWorld(true);darkInterior.updateMatrixWorld(true);
+      // 射線只需要牆、門與碰撞展品的矩陣；不必重算所有星城裝飾物件。
+      for(const collider of darkColliders)collider.updateWorldMatrix(true,false);
       darkCameraRay.set(target,delta.clone().normalize());darkCameraRay.near=.02;darkCameraRay.far=dist;
       const hit=darkCameraRay.intersectObjects(darkColliders,false)[0];
       const safeDist=hit?Math.max(.12,hit.distance-.23):dist;
       return target.clone().addScaledVector(delta,safeDist/dist);
     }
+
+    // ---------- 天穹之塔 Skyfall Tower：星能驅動的古文明自由落體 ----------
+    // 東側探險區南側，既有步道與礦山不變；中央草地預留給後續地標花圃。
+    const skyfallCenter=new THREE.Vector3(41,0,17.4);
+    const skyfallStation=new THREE.Vector3(36.05,0,17.4);
+    const skyfallBounds={minX:37.70,maxX:43.06,minZ:15.34,maxZ:19.46};
+    const skyfallBoardingBounds={minX:34.65,maxX:37.43,minZ:15.45,maxZ:19.35};
+    const skyfallBaseY=.55, skyfallTopY=24.2;
+    const skyfallHeading=-Math.PI/2;
+    const skyfallStructure=new THREE.Group();
+    skyfallStructure.position.copy(skyfallCenter);scene.add(skyfallStructure);
+    const skyfallWalkway=new THREE.Group();scene.add(skyfallWalkway);
+    const skyfallCarriage=new THREE.Group();
+    skyfallCarriage.position.set(skyfallCenter.x,skyfallBaseY,skyfallCenter.z);scene.add(skyfallCarriage);
+    const skyfallMetal=mat(0x3f526a,.62),skyfallBronze=mat(0xb48760,.66),
+      skyfallGold=mat(0xe8c385,.62),skyfallStone=mat(0x8e91a3),
+      skyfallInk=mat(0x29354c),skyfallTeal=mat(0x438f92),
+      skyfallSeat=mat(0x775d86),skyfallSoft=mat(0xa283af);
+    const skyfallGlow=new THREE.MeshStandardMaterial({color:0x90dcd7,emissive:0x4bb5bd,emissiveIntensity:.48,roughness:.68});
+    const skyfallBeacon=new THREE.MeshStandardMaterial({color:0xe8c3ff,emissive:0xa98beb,emissiveIntensity:.7,roughness:.55,flatShading:true});
+    const skyfallWarn=new THREE.MeshStandardMaterial({color:0xffd385,emissive:0xe2a554,emissiveIntensity:.44,roughness:.8});
+    const sfBox=(x,y,z,w,h,d,m,p=skyfallStructure)=>addBox(x,y,z,w,h,d,m,p);
+    const sfCyl=(x,y,z,rt,rb,h,m,p=skyfallStructure)=>addCylinder(x,y,z,rt,rb,h,m,p);
+    // 細部造型全部原創方塊、低面數柱及晶體，燈光採發光材質而不是新點光源。
+    const skyfallSeed=seed;
+    const skyfallPathMat=textured(pavingDraw,2,7);
+    const skyfallPlazaMat=textured(pavingDraw,4,2.6);
+    const skyfallSignMat=new THREE.MeshStandardMaterial({map:pixelTexture((c,n)=>{
+      c.fillStyle="#2f425c";c.fillRect(0,0,n,n);
+      c.fillStyle="#d8b67c";c.fillRect(4,5,n-8,4);c.fillRect(4,n-9,n-8,4);
+      c.fillStyle="#b6f1e0";c.textAlign="center";c.textBaseline="middle";
+      c.font="bold 23px monospace";c.fillText?.("SKYFALL",n/2,43);c.fillText?.("TOWER",n/2,82);
+    },1,1,128),roughness:.8,emissive:0x9fbecc,emissiveIntensity:.12});
+    seed=skyfallSeed;
+    const skyfallPave=(x,z,w,d,m)=>sfBox(x,.046,z,w,.075,d,[skyfallBronze,skyfallBronze,m,skyfallBronze,skyfallBronze,skyfallBronze],skyfallWalkway);
+    skyfallPave(27.4,11.25,3.45,13.0,skyfallPathMat);
+    skyfallPave(31.95,17.4,9.1,3.45,skyfallPathMat);
+    skyfallPave(38.65,17.4,9.70,4.94,skyfallPlazaMat);
+    // 地面金色箭頭與青色登車線，步行與 A* 共用同一區域。
+    function skyfallArrow(x,z,yaw){
+      const g=new THREE.Group();g.position.set(x,.102,z);g.rotation.y=yaw;skyfallWalkway.add(g);
+      sfBox(0,0,-.18,.15,.018,.83,skyfallGold,g);
+      for(const side of [-1,1]){
+        const a=sfBox(side*.16,.001,.27,.13,.018,.57,skyfallGold,g);a.rotation.y=-side*.64;
+      }
+    }
+    for(const z of [9,12.8,16.0])skyfallArrow(27.4,z,0);
+    for(const x of [30.3,33.4])skyfallArrow(x,17.4,Math.PI/2);
+    const sb=skyfallBoardingBounds,sbw=sb.maxX-sb.minX,sbd=sb.maxZ-sb.minZ;
+    for(const z of [sb.minZ+.10,sb.maxZ-.10])sfBox((sb.minX+sb.maxX)/2,.115,z,sbw,.025,.12,skyfallGlow,skyfallWalkway);
+    for(const x of [sb.minX+.10,sb.maxX-.10])sfBox(x,.115,17.4,.12,.025,sbd,skyfallGlow,skyfallWalkway);
+    const sfBoardMat=new THREE.MeshBasicMaterial({map:pixelTexture((c,n)=>{
+      c.fillStyle="#34565f";c.fillRect(0,0,n,n);
+      c.fillStyle="#acf3df";c.fillRect(3,4,n-6,4);c.fillRect(3,n-8,n-6,4);
+      c.font="bold 25px monospace";c.textAlign="center";c.textBaseline="middle";c.fillStyle="#ffffff";
+      c.fillText?.("BOARD",n/2,44);c.fillText?.("HERE",n/2,85);
+    },1,1,128)});
+    const sfGroundSign=new THREE.Mesh(new THREE.PlaneGeometry(2.0,1.5),sfBoardMat);
+    sfGroundSign.rotation.x=-Math.PI/2;sfGroundSign.position.set(skyfallStation.x,.138,skyfallStation.z);skyfallWalkway.add(sfGroundSign);
+    // 往南的園區導引牌：位在步道邊緣，避免擋住走道。
+    sfBox(25.65,1.18,8.0,.24,2.36,.24,skyfallMetal,skyfallWalkway);
+    sfBox(25.65,2.30,8.0,1.78,.72,.15,[skyfallMetal,skyfallMetal,skyfallMetal,skyfallMetal,skyfallSignMat,skyfallSignMat],skyfallWalkway);
+    // 踏台和塔身。塔身採四柱格構，有階梯形銅邊、青色光條與塔頂星核。
+    sfBox(-.63,.16,0,4.95,.32,3.90,skyfallStone);
+    sfBox(-.63,.33,0,4.72,.10,3.72,skyfallBronze);
+    sfBox(0,.85,0,2.80,1.62,2.90,skyfallMetal);
+    sfBox(0,1.72,0,2.95,.22,2.95,skyfallGold);
+    sfBox(0,13.80,0,1.10,24.5,1.10,skyfallInk);
+    for(const x of [-1.12,1.12])for(const z of [-1.12,1.12]){
+      sfBox(x,14.02,z,.31,25.2,.31,skyfallMetal);
+      sfBox(x,14.02,z,.13,25.2,.13,skyfallBronze);
+      sfBox(x,2.0,z,.55,.48,.55,skyfallGold);
+    }
+    // 西側升降導軌延伸到最高停止點。車廂在柱外，保留乘客與塔身淨空。
+    for(const z of [-.76,.76]){
+      sfBox(-1.45,13.25,z,.18,25.3,.19,skyfallGold);
+      sfBox(-1.55,13.25,z,.055,25.3,.065,skyfallGlow);
+    }
+    for(let y=3.8;y<=24.6;y+=3.4){
+      for(const z of [-1.16,1.16])sfBox(0,y,z,2.62,.31,.32,skyfallBronze);
+      for(const x of [-1.16,1.16])sfBox(x,y,0,.29,.30,2.62,skyfallBronze);
+      // 南北面斜撐，西側保留車廂導軌。
+      for(const z of [-1.16,1.16]){
+        const brace=sfBox(0,y+1.45,z,.17,3.35,.16,skyfallMetal);
+        brace.rotation.z=(Math.round(y/3.4)%2?1:-1)*.61;
+      }
+      for(const z of [-1.12,1.12])sfBox(1.34,y,z,.38,.26,.38,skyfallGlow);
+    }
+    // 站牌在東側柱的南面，不進入升降車廂運動包絡。
+    sfBox(.25,2.83,1.55,2.25,.86,.13,[skyfallMetal,skyfallMetal,skyfallMetal,skyfallMetal,skyfallSignMat,skyfallSignMat]);
+    // 星形塔冠採階梯化輪廓，比既有城堡、摩天輪更高。
+    sfBox(0,26.65,0,3.12,.34,3.12,skyfallGold);
+    sfBox(0,27.05,0,3.48,.45,3.48,skyfallMetal);
+    sfBox(0,27.35,0,2.85,.16,2.85,skyfallGlow);
+    for(const x of [-1.55,1.55])for(const z of [-1.55,1.55]){
+      sfBox(x,27.88,z,.37,1.03,.37,skyfallBronze);
+      sfBox(x,28.48,z,.49,.25,.49,skyfallGold);
+      sfBox(x,28.78,z,.26,.40,.26,skyfallGlow);
+    }
+    sfCyl(0,27.70,0,.88,1.20,.58,skyfallBronze);
+    sfCyl(0,28.0,0,.79,.98,.18,skyfallGold);
+    const skyfallCrystal=new THREE.Mesh(new THREE.OctahedronGeometry(1.0,0),skyfallBeacon);
+    skyfallCrystal.position.set(0,29.0,0);skyfallCrystal.scale.set(.92,1.25,.92);skyfallStructure.add(skyfallCrystal);
+    // 西向三座露天座椅，朝向中央園區；第一人稱眼睛在扶手上方。
+    sfBox(-2.37,.0,0,1.92,.22,3.45,skyfallMetal,skyfallCarriage);
+    sfBox(-2.39,.16,0,1.94,.10,3.43,skyfallGold,skyfallCarriage);
+    sfBox(-1.55,1.04,0,.23,1.84,3.39,skyfallMetal,skyfallCarriage);
+    for(const z of [-1.11,0,1.11]){
+      sfBox(-2.14,.48,z,.80,.23,.82,skyfallSeat,skyfallCarriage);
+      sfBox(-1.79,1.13,z,.28,1.23,.80,skyfallSoft,skyfallCarriage);
+      sfBox(-1.78,1.78,z,.30,.24,.76,skyfallGold,skyfallCarriage);
+      for(const dz of [-.44,.44]){
+        sfBox(-2.28,.87,z+dz,.96,.18,.10,skyfallBronze,skyfallCarriage);
+      }
+      sfBox(-2.91,1.02,z,.13,.13,.80,skyfallGold,skyfallCarriage);
+      sfBox(-2.63,.22,z,.55,.11,.70,skyfallInk,skyfallCarriage);
+    }
+    for(const z of [-1.74,1.74]){
+      sfBox(-2.40,.70,z,1.80,1.16,.13,skyfallTeal,skyfallCarriage);
+      sfBox(-2.40,1.32,z,1.84,.10,.18,skyfallGold,skyfallCarriage);
+    }
+    sfBox(-3.30,.16,0,.09,.11,3.40,skyfallGlow,skyfallCarriage);
+    sfBox(-1.44,1.85,0,.23,.19,3.37,skyfallWarn,skyfallCarriage);
+    const skyfallSegments=[
+      {label:"升向天穹",line:"星能引擎啟動・欣賞逐漸展開的樂園",kind:"lift",seconds:10.5,from:skyfallBaseY,to:skyfallTopY},
+      {label:"天穹觀景",line:"高空停留・自由轉頭欣賞園區",kind:"hold",seconds:4,from:skyfallTopY,to:skyfallTopY},
+      {label:"引力釋放",line:"星能失衡・第一次自由落體",kind:"drop",seconds:2.7,from:skyfallTopY,to:3.5},
+      {label:"星能反推",line:"能量重新注入・再次升高",kind:"lift",seconds:3.8,from:3.5,to:13.0},
+      {label:"懸空蓄力",line:"第二次釋放即將開始",kind:"hold",seconds:1.6,from:13.0,to:13.0},
+      {label:"星墜俯衝",line:"第二次自由落體・接近地面",kind:"drop",seconds:1.9,from:13.0,to:2.2},
+      {label:"緩衝返站",line:"回到月台・準備下車",kind:"return",seconds:2.2,from:2.2,to:skyfallBaseY}
+    ];
+    let skyfallDuration=0;
+    skyfallSegments.forEach(seg=>{seg.start=skyfallDuration;skyfallDuration+=seg.seconds;seg.end=skyfallDuration;});
+    // 連續速度曲線：升降為平滑加減速，落下先加速再於下段制動；不瞬間位移或穿過地面。
+    function skyfallPoseAt(time){
+      const t=THREE.MathUtils.clamp(time,0,skyfallDuration);
+      const seg=skyfallSegments.find(s=>t<s.end)||skyfallSegments[skyfallSegments.length-1];
+      const p=THREE.MathUtils.clamp((t-seg.start)/seg.seconds,0,1);
+      let f=p*p*(3-2*p), derivative=6*p*(1-p);
+      if(seg.kind==="drop"){
+        const a=.72;
+        f=p<=a?p*p/a:1-(1-p)*(1-p)/(1-a);
+        derivative=p<=a?2*p/a:2*(1-p)/(1-a);
+      }
+      if(seg.kind==="hold"){f=0;derivative=0;}
+      return {y:seg.from+(seg.to-seg.from)*f,velocity:(seg.to-seg.from)*derivative/seg.seconds,segment:seg};
+    }
+    function poseSkyfall(time){
+      const pose=skyfallPoseAt(time);
+      skyfallCarriage.position.y=pose.y;
+      return pose;
+    }
+    poseSkyfall(0);
 
     // ---------- 樹木 ----------
     function makeTree(x, z, scale = 1) {
@@ -2150,6 +2307,10 @@
       stationLight.intensity=.7+parkNight*15;
       dockLight.intensity=.65+parkNight*14;lostLampMat.emissiveIntensity=.45+parkNight*1.05;
       starDoorGlow.emissiveIntensity=.5+parkNight*1.0;starSignMat.emissiveIntensity=.10+parkNight*.55;
+      skyfallGlow.emissiveIntensity=.48+parkNight*1.18;
+      skyfallBeacon.emissiveIntensity=.70+parkNight*1.30;
+      skyfallWarn.emissiveIntensity=.44+parkNight*.75;
+      skyfallSignMat.emissiveIntensity=.12+parkNight*.50;
     }
     function updateTimeLabel(){
       const minute=Math.floor(parkHour*60)%1440;
@@ -2195,7 +2356,9 @@
     let boatLookYaw=0,boatLookPitch=0,boatOrbitYaw=0,boatOrbitDistance=7.8,boatGuideEnabled=true;
     let ridingDark=false,darkTime=0,darkDispatch=0,darkPriorMode="third";
     let darkLookYaw=0,darkLookPitch=0,darkOrbitYaw=0,darkOrbitDistance=4.2;
-    function isRiding() { return ridingCarousel || ridingFerris || ridingCoaster || ridingBoat || ridingDark; }
+    let ridingSkyfall=false,skyfallTime=0,skyfallDispatch=0,skyfallPriorMode="third";
+    let skyfallLookYaw=-.34,skyfallLookPitch=-.30,skyfallOrbitYaw=0,skyfallOrbitDistance=7.6;
+    function isRiding() { return ridingCarousel || ridingFerris || ridingCoaster || ridingBoat || ridingDark || ridingSkyfall; }
     scene.add(player);
     player.position.set(0, 0, 8);
 
@@ -2277,7 +2440,8 @@
     function refreshInteractLabel(){
       let label = "互動", action="";
 
-      if(ridingDark) label=darkDispatch>0?"取消搭乘":"乘坐中";
+      if(ridingSkyfall) label=skyfallDispatch>0?"取消搭乘":"乘坐中";
+      else if(ridingDark) label=darkDispatch>0?"取消搭乘":"乘坐中";
       else if(ridingBoat) label=boatDispatch>0?"取消搭乘":"乘坐中";
       else if(ridingCoaster) label=coasterDispatch>0?"取消搭乘":"乘坐中";
       else if(ferrisWaiting) label = "取消等候";
@@ -2285,6 +2449,8 @@
       else if(isRiding()) label = "下車";
       else if(nearDarkStation()){label="搭乘星城";action="board-dark";}
       else if(nearDarkPlaza()){label="前往入口";action="guide-dark";}
+      else if(nearSkyfallStation()){label="搭乘天穹";action="board-skyfall";}
+      else if(nearSkyfallPlaza()){label="前往天穹";action="guide-skyfall";}
       const text=touchControls?label:label+" E";
       if(interactButton.textContent!==text){
         interactButton.textContent=text;
@@ -2369,7 +2535,13 @@
     });
 
     function rotateView(dx, dy) {
-      if(ridingDark&&cameraMode==="first"){
+      if(ridingSkyfall&&cameraMode==="first"){
+        skyfallLookYaw=angleWrap(skyfallLookYaw-dx*.005+Math.PI)-Math.PI;
+        skyfallLookPitch=THREE.MathUtils.clamp(skyfallLookPitch-dy*.004,-1.18,.62);
+      }else if(ridingSkyfall){
+        // 僅在車廂外側環繞，不讓跟拍視角穿過塔身。
+        skyfallOrbitYaw=THREE.MathUtils.clamp(skyfallOrbitYaw-dx*.006,-1.24,1.24);
+      }else if(ridingDark&&cameraMode==="first"){
         darkLookYaw=THREE.MathUtils.clamp(darkLookYaw-dx*.005,-Math.PI,Math.PI);
         darkLookPitch=THREE.MathUtils.clamp(darkLookPitch-dy*.004,-.68,.62);
       }else if(ridingDark){
@@ -2412,7 +2584,9 @@
 
     function pinchZoom(ratio) {
       if (cameraMode !== "third" || !Number.isFinite(ratio) || ratio <= 0) return;
-      if(ridingDark){
+      if(ridingSkyfall){
+        skyfallOrbitDistance=THREE.MathUtils.clamp(skyfallOrbitDistance/ratio,5.0,13.0);
+      }else if(ridingDark){
         darkOrbitDistance=THREE.MathUtils.clamp(darkOrbitDistance/ratio,2.8,6.2);
       }else if(ridingBoat){
         boatOrbitDistance=THREE.MathUtils.clamp(boatOrbitDistance/ratio,5.2,14);
@@ -2502,6 +2676,10 @@
 
     renderer.domElement.addEventListener("wheel", e => {
       if (cameraMode !== "third") return;
+      if(ridingSkyfall){
+        skyfallOrbitDistance=THREE.MathUtils.clamp(skyfallOrbitDistance+e.deltaY*.015,5.0,13.0);
+        return;
+      }
       if(ridingDark){
         darkOrbitDistance=THREE.MathUtils.clamp(darkOrbitDistance+e.deltaY*.012,2.8,6.2);
         return;
@@ -2557,6 +2735,7 @@
 
     // 不可穿越的圓形障礙物
     const solidCircles = [
+      { x:25.65,z:8.0,r:.15 },
       { x: -28.6, z: -14.05, r: .17 },
       { x: -28.6, z: -9.35, r: .17 },
       // 湖泊
@@ -2603,6 +2782,7 @@
       // 雨林水道與動物區整體封閉，只有東側碼頭可步行靠近。
       if(x>boatBounds.minX-.20&&x<boatBounds.maxX+.20&&z>boatBounds.minZ-.25&&z<boatBounds.maxZ+.25)return false;
       if(x>coasterBounds.minX-.25&&x<coasterBounds.maxX+.25&&z>coasterBounds.minZ-.25&&z<coasterBounds.maxZ+.25)return false;
+      if(x>skyfallBounds.minX-.22&&x<skyfallBounds.maxX+.22&&z>skyfallBounds.minZ-.22&&z<skyfallBounds.maxZ+.22)return false;
 
       // 圓形障礙物
       for (const obstacle of solidCircles) {
@@ -2829,7 +3009,10 @@
     }
     function updateFerrisStatus() {
       refreshInteractLabel();
-      if(ridingDark){
+      if(ridingSkyfall){
+        const p=skyfallPoseAt(skyfallTime);
+        writeRideStatus("天穹之塔｜"+(skyfallDispatch>0?"星能蓄力・"+Math.ceil(skyfallDispatch)+" 秒":p.segment.label+" · "+"離站 "+Math.round(p.y-skyfallBaseY)+" m\n"+p.segment.line));
+      }else if(ridingDark){
         const active=darkPoseAt(darkTime).segment;
         writeRideStatus("星城異境｜"+(darkDispatch>0?"即將出發 · "+Math.ceil(darkDispatch)+" 秒":active.label+" · "+Math.floor(darkTime/darkDuration*100)+"%\n"+active.line));
       }else if(ridingBoat){
@@ -2854,10 +3037,14 @@
         writeRideStatus(touchControls?"遠古失落世界｜按互動搭乘":"遠古失落世界｜按 E 搭乘");
       } else if(!isRiding()&&player.position.x<-16&&player.position.x>-26&&Math.abs(player.position.z+12)<2.3){
         writeRideStatus("遠古失落世界 ← 西側雨林入口");
+      } else if(!isRiding()&&nearSkyfallStation()){
+        writeRideStatus(touchControls?"天穹之塔｜已抵達登車區，按「搭乘天穹」":"天穹之塔｜已抵達登車區，按 E 搭乘");
+      } else if(!isRiding()&&nearSkyfallPlaza()){
+        writeRideStatus(touchControls?"天穹之塔｜沿金色箭頭，或按「前往天穹」":"天穹之塔｜沿金色箭頭，或按 E 自動前往");
       } else if(!isRiding()&&nearCoasterStation()) {
         writeRideStatus(touchControls?"琥珀礦山｜按互動搭乘":"琥珀礦山｜按 E 搭乘");
       } else if(!isRiding()&&player.position.x>17&&player.position.x<26&&Math.abs(player.position.z-5)<2.4){
-        writeRideStatus("東側探險區 → 琥珀礦山");
+        writeRideStatus("東側探險區｜琥珀礦山直走・天穹之塔往南");
       } else writeRideStatus("");
     }
     function stopRideMovement() {
@@ -3079,11 +3266,95 @@
       }
     }
 
+    // ---------- 天穹之塔搭乘狀態與導引 ----------
+    function nearSkyfallStation(){
+      const {x,z}=player.position,b=skyfallBoardingBounds;
+      return x>=b.minX&&x<=b.maxX&&z>=b.minZ&&z<=b.maxZ&&canMoveTo(x,z);
+    }
+    function nearSkyfallPlaza(){
+      const {x,z}=player.position;
+      const inPlaza=(x>=24.8&&x<=31.5&&z>=7.2&&z<=19.9)||(x>31.5&&x<37.45&&z>=14.5&&z<=19.9);
+      // 玩家初始化於中央園區，先檢查座標，避免觸控初始化時存取尚未建立的碰撞資料。
+      return inPlaza&&!nearSkyfallStation()&&!nearCoasterStation()&&canMoveTo(x,z);
+    }
+    function guideSkyfallEntrance(){
+      if(isRiding()||ferrisWaiting)return false;
+      if(nearSkyfallStation())return boardSkyfall();
+      if(!nearSkyfallPlaza())return false;
+      const p=player.position;
+      let path;
+      if(p.z<15.7){
+        const bend=new THREE.Vector3(27.5,0,17.5);
+        const first=findPath(p.x,p.z,bend.x,bend.z),second=findPath(bend.x,bend.z,skyfallStation.x,skyfallStation.z);
+        path=first.length&&second.length?first.concat(second):[];
+      }else path=findPath(p.x,p.z,skyfallStation.x,skyfallStation.z);
+      if(!path.length){showToast("沿金色箭頭走到天穹之塔的青色登車區。");return true;}
+      autoPath=path;autoDestination=skyfallStation.clone();autoDestination.y=.05;
+      destinationMarker.style.display="block";
+      showToast(touchControls?"前往天穹登車區，到達後按「搭乘天穹」。":"正在前往天穹登車區，到達後按 E 搭乘。");
+      return true;
+    }
+    function placeSkyfallRider(){
+      player.position.copy(skyfallCarriage.localToWorld(new THREE.Vector3(-2.15,.53,0)));
+      player.rotation.set(0,skyfallHeading,0);
+      playerLegs.forEach(leg=>leg.rotation.x=-1.35);
+    }
+    function boardSkyfall(){
+      if(isRiding()||ferrisWaiting||!nearSkyfallStation())return false;
+      ridingSkyfall=true;skyfallTime=0;skyfallDispatch=2.5;skyfallPriorMode=cameraMode;
+      skyfallLookYaw=-.34;skyfallLookPitch=-.30;skyfallOrbitYaw=0;skyfallOrbitDistance=7.6;
+      poseSkyfall(0);stopRideMovement();setCameraMode("first");placeSkyfallRider();syncRideControls();
+      showToast("天穹之塔｜星能引擎即將啟動，向天際出發！");updateFerrisStatus();return true;
+    }
+    function leaveSkyfall(){
+      if(!ridingSkyfall||!(skyfallTime>=skyfallDuration||skyfallDispatch>0&&skyfallTime===0))return false;
+      const prior=skyfallPriorMode;
+      ridingSkyfall=false;skyfallTime=0;skyfallDispatch=0;poseSkyfall(0);
+      player.position.copy(skyfallStation);player.rotation.set(0,0,0);
+      playerLegs.forEach(leg=>leg.rotation.x=0);
+      stopRideMovement();setCameraMode(prior);syncRideControls();updateFerrisStatus();
+      showToast("星能已穩定，歡迎回到天穹之塔月台！");return true;
+    }
+    function updateSkyfall(dt){
+      if(!ridingSkyfall)return;
+      let step=Math.max(0,Math.min(.15,dt));
+      if(skyfallDispatch>0){
+        const used=Math.min(step,skyfallDispatch);
+        skyfallDispatch=Math.max(0,skyfallDispatch-used);step-=used;
+        if(skyfallDispatch<=1e-9){skyfallDispatch=0;syncRideControls();}
+      }
+      if(skyfallDispatch===0&&step>0){
+        skyfallTime=Math.min(skyfallDuration,skyfallTime+step);
+        poseSkyfall(skyfallTime);
+        if(skyfallTime>=skyfallDuration){leaveSkyfall();return;}
+      }
+      // 角色隨座椅而動，任何時間都不能直接在空中下車。
+      if(ridingSkyfall)placeSkyfallRider();
+    }
+    function updateSkyfallEffects(elapsed){
+      skyfallCrystal.rotation.y=elapsed*.31;
+      // 柔和的能量脈衝，不使用畫面閃光或額外點光源。
+      const dropping=ridingSkyfall&&skyfallDispatch===0&&skyfallPoseAt(skyfallTime).segment.kind==="drop";
+      skyfallWarn.emissiveIntensity=.44+parkNight*.75+(dropping?.70:0)*(.75+.25*Math.sin(elapsed*3));
+    }
+    function skyfallOrbitCamera(target){
+      const yaw=skyfallHeading+skyfallOrbitYaw;
+      const desired=target.clone().add(new THREE.Vector3(Math.sin(yaw)*skyfallOrbitDistance,2.6,Math.cos(yaw)*skyfallOrbitDistance));
+      // 接近地面時限制跟拍橫向偏移，避免進入鄰近礦山飛車或跨過園區圍欄。
+      if(target.y<6)desired.z=THREE.MathUtils.clamp(desired.z,14.1,20.7);
+      return desired;
+    }
+
     function interact() {
       autoPath = [];
       autoDestination = null;
       destinationMarker.style.display = "none";
 
+      if(ridingSkyfall){
+        if(skyfallDispatch>0)leaveSkyfall();
+        else showToast("星能升降進行中，返回月台後自動下車。");
+        return true;
+      }
       if(ridingDark){
         if(darkDispatch>0)leaveDark();
         else showToast("任務進行中，車輛將於返回車站後自動下車。");
@@ -3162,6 +3433,8 @@
       if(nearDarkPlaza())return guideDarkEntrance();
       if(nearBoatStation())return boardBoat();
       if(nearCoasterStation())return boardCoaster();
+      if(nearSkyfallStation())return boardSkyfall();
+      if(nearSkyfallPlaza())return guideSkyfallEntrance();
 
       // 尚未搭乘：判斷是否靠近旋轉木馬
       const distance = player.position.distanceTo(
@@ -3433,7 +3706,8 @@
     }
     // 場景根節點直接方塊是固定圍欄、花草、路燈、地面；不遞迴處理任何角色或設施。
     for(const [parent,name] of [[scene,"central"],[amberLand,"amber-land"],[lostLand,"lost-land"],
-      [starLand,"star-land"],[castle,"castle"],[coasterZone,"mine"],[boatZone,"river"]]){
+      [starLand,"star-land"],[castle,"castle"],[coasterZone,"mine"],[boatZone,"river"],
+      [skyfallStructure,"skyfall-tower"],[skyfallWalkway,"skyfall-walkway"],[skyfallCarriage,"skyfall-carriage"]]){
       batchStaticBoxes(parent,name);
     }
     batchReport.reduction=batchReport.source-batchReport.batches;
@@ -3476,6 +3750,8 @@
       updateAmbientDecorations(elapsed,dt);
       updateDarkRide(dt);
       updateDarkShow(elapsed,dt);
+      updateSkyfall(dt);
+      updateSkyfallEffects(elapsed);
       updateFerris(dt);
       const walking=!isRiding() && Math.hypot(player.position.x-previousX,player.position.z-previousZ)>.001;
       playerLegs.forEach((leg,i)=>{leg.rotation.x=walking?Math.sin(elapsed*12+i*Math.PI)*.48:0;});
@@ -3484,7 +3760,9 @@
       carousel.rotation.y = elapsed * 0.35;
       horses.forEach((horse,i)=>{horse.position.y=1.6+Math.sin(elapsed*2+i)*.12;});
       // 搭乘時以木馬鞍座為基準，而非把站立角色放在鞍座上方。
-      if(ridingDark){
+      if(ridingSkyfall){
+        placeSkyfallRider();
+      }else if(ridingDark){
         player.position.copy(darkCar.localToWorld(new THREE.Vector3(0,.43,-.16)));
         player.quaternion.copy(darkCar.quaternion);playerLegs.forEach(leg=>leg.rotation.x=-1.35);
       }else if(ridingBoat){
@@ -3508,7 +3786,10 @@
       if (cameraMode === "first") {
         player.visible = false;
         let eye, yaw, pitch;
-        if(ridingDark){
+        if(ridingSkyfall){
+          eye=skyfallCarriage.localToWorld(new THREE.Vector3(-2.50,1.93,0));
+          yaw=skyfallHeading+skyfallLookYaw;pitch=skyfallLookPitch;
+        }else if(ridingDark){
           eye=darkCar.localToWorld(new THREE.Vector3(0,1.34,-.10));
           yaw=darkCar.rotation.y+darkLookYaw;pitch=darkLookPitch;
         }else if(ridingBoat){
@@ -3547,7 +3828,10 @@
         camera.lookAt(eye.clone().add(lookDirection));
       } else {
         player.visible = true;
-        if(ridingDark){
+        if(ridingSkyfall){
+          const target=skyfallCarriage.localToWorld(new THREE.Vector3(-2.15,1.25,0));
+          camera.position.copy(skyfallOrbitCamera(target));camera.lookAt(target);
+        }else if(ridingDark){
           const target=darkCar.localToWorld(new THREE.Vector3(0,1.16,0));
           const yaw=darkCar.rotation.y+Math.PI+darkOrbitYaw;
           const desired=target.clone().add(new THREE.Vector3(Math.sin(yaw)*darkOrbitDistance,2.0,Math.cos(yaw)*darkOrbitDistance));
