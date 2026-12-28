@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Wonderland Park｜奇幻樂園 v0.4.0</title>
+  <title>Wonderland Park｜奇幻樂園 v0.5.0</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -236,12 +236,34 @@
     @media (orientation: landscape) and (max-height: 520px) {
       .touch-controls #rideStatus { top: max(100px, calc(env(safe-area-inset-top) + 88px)); }
     }
+    /* 園區時鐘：右側獨立按鈕，不占用搖桿或乘坐狀態的位置。 */
+    #timeToggle {
+      position: fixed; right: 20px; top: 124px; z-index: 5;
+      min-width: 130px; min-height: 44px; padding: 8px 10px;
+      color: #fff1cb; background: #24394aef; border: 2px solid #e2c78f;
+      border-radius: 2px; box-shadow: 3px 3px 0 #17293799;
+      font-family: inherit; font-weight: bold; font-size: 13px;
+      font-variant-numeric: tabular-nums; cursor: pointer; touch-action: manipulation;
+    }
+    @media (max-width: 560px) {
+      #timeToggle { right: 10px; top: max(110px, calc(env(safe-area-inset-top) + 100px)); min-width: 112px; font-size: 12px; }
+      #rideStatus { top: 100px; left: 10px; max-width: calc(100% - 146px); }
+    }
+    .touch-controls #timeToggle {
+      right: max(12px, calc(env(safe-area-inset-right) + 8px));
+      top: max(116px, calc(env(safe-area-inset-top) + 112px));
+      min-width: 116px; min-height: 42px; font-size: 12px;
+    }
+    .touch-controls #rideStatus { max-width: min(300px, calc(100% - 166px)); }
+    @media (orientation: landscape) and (max-height: 520px) {
+      .touch-controls #timeToggle { top: max(116px, calc(env(safe-area-inset-top) + 112px)); }
+    }
   </style>
 </head>
 <body>
   <div id="hud">
     <h1>✦ WONDERLAND PARK</h1>
-    <p>奇幻樂園 · 像素版 0.4.0</p>
+    <p>奇幻樂園 · 像素版 0.5.0</p>
     <p id="touchHelp">左手搖桿移動 · 右手滑動視角<br>雙指縮放（第三人稱）</p>
   </div>
 
@@ -253,6 +275,7 @@
   </div>
   <button id="viewToggle" type="button">切換第一人稱</button>
   <button id="pixelToggle" type="button" aria-pressed="true">像素畫質：開</button>
+  <button id="timeToggle" type="button" title="切換時間：自動循環、白天、黃昏、夜晚、清晨" aria-label="園區時間，點擊切換時段">15:30｜自動</button>
   <button id="interactButton" type="button">互動 E</button>
   <div id="joystick" role="group" aria-label="移動搖桿" aria-disabled="false">
     <span class="stick-arrow stick-up" aria-hidden="true">▲</span>
@@ -280,7 +303,7 @@
     }
   </script>
 
-  <div id="startupStatus" style="position:fixed;top:125px;left:20px;right:20px;z-index:100;background:#26364b;color:white;padding:16px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere">正在載入遊戲引擎…（像素樂園 v0.4.0）</div>
+  <div id="startupStatus" style="position:fixed;top:125px;left:20px;right:20px;z-index:100;background:#26364b;color:white;padding:16px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere">正在載入遊戲引擎…（像素樂園 v0.5.0）</div>
   <script>
     window.addEventListener('error', function(e) { document.getElementById('startupStatus').style.display='block'; document.getElementById('startupStatus').textContent='遊戲錯誤：'+(e.message || '資源載入失敗')+' '+(e.lineno || ''); });
     window.addEventListener('unhandledrejection', function(e) { document.getElementById('startupStatus').style.display='block'; document.getElementById('startupStatus').textContent='遊戲錯誤：'+String(e.reason); });
@@ -324,7 +347,8 @@
       38, window.innerWidth / window.innerHeight, 0.1, 200
     );
 
-    scene.add(new THREE.HemisphereLight(0xf3f4e4, 0x506b69, 1.85));
+    const ambientSky = new THREE.HemisphereLight(0xf3f4e4, 0x506b69, 1.85);
+    scene.add(ambientSky);
 
     const sun = new THREE.DirectionalLight(0xffebc7, 1.65);
     sun.position.set(-15, 25, 12);
@@ -333,6 +357,45 @@
     Object.assign(sun.shadow.camera, { left: -34, right: 34, top: 34, bottom: -34, near: .5, far: 90 });
     sun.shadow.normalBias = .025;
     scene.add(sun);
+
+    // ---------- 天空：平滑日夜漸層、像素星辰與太陽／月亮 ----------
+    // 天空不接受陰影、不參與碰撞。單層低面數天空球 + 一個 Points 星群。
+    const skyUniforms = { horizon:{value:new THREE.Color(0x91c7dc)}, zenith:{value:new THREE.Color(0x63a7d0)} };
+    const skyDome = new THREE.Mesh(new THREE.SphereGeometry(125,24,12),new THREE.ShaderMaterial({
+      uniforms:skyUniforms, side:THREE.BackSide, depthWrite:false,
+      vertexShader:`
+        varying vec3 skyRay;
+        void main(){ skyRay=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }
+      `,
+      fragmentShader:`
+        uniform vec3 horizon;
+        uniform vec3 zenith;
+        varying vec3 skyRay;
+        void main(){
+          float h=smoothstep(-0.06,0.8,normalize(skyRay).y);
+          gl_FragColor=vec4(mix(horizon,zenith,h),1.0);
+          #include <colorspace_fragment>
+        }
+      `
+    }));
+    skyDome.renderOrder=-100;skyDome.frustumCulled=false;scene.add(skyDome);
+
+    // 使用獨立亂數，不會改變原本草地、樹木、花朵與 NPC。
+    let skySeed=17051;
+    function skyRnd(){skySeed=(Math.imul(skySeed,1664525)+1013904223)>>>0;return skySeed/4294967296;}
+    const starPositions=[];
+    for(let i=0;i<420;i++){
+      const az=skyRnd()*Math.PI*2, altitude=.025+skyRnd()*.95;
+      const r=105, c=Math.cos(altitude);
+      starPositions.push(r*Math.cos(az)*c,r*Math.sin(altitude),r*Math.sin(az)*c);
+    }
+    const starGeometry=new THREE.BufferGeometry();
+    starGeometry.setAttribute("position",new THREE.Float32BufferAttribute(starPositions,3));
+    const starsMaterial=new THREE.PointsMaterial({color:0xfff1d9,size:.31,transparent:true,opacity:0,depthWrite:false,fog:false,toneMapped:false});
+    const stars=new THREE.Points(starGeometry,starsMaterial);stars.renderOrder=-90;scene.add(stars);
+    const sunDisc=new THREE.Mesh(new THREE.CircleGeometry(3.8,16),new THREE.MeshBasicMaterial({color:0xffe6a4,transparent:true,opacity:1,depthWrite:false,fog:false,toneMapped:false,side:THREE.DoubleSide}));
+    const moonDisc=new THREE.Mesh(new THREE.CircleGeometry(2.5,12),new THREE.MeshBasicMaterial({color:0xf5e8c8,transparent:true,opacity:0,depthWrite:false,fog:false,toneMapped:false,side:THREE.DoubleSide}));
+    for(const disc of [sunDisc,moonDisc]){disc.renderOrder=-85;scene.add(disc);}
 
     // ---------- 原創像素材質（內嵌產生，無需另外下載圖檔） ----------
     const materials = new Map();
@@ -534,9 +597,11 @@
     addBox(0, 1.15, 2.55, 1.7, 2.3, 0.15, mat(0x684c3b), castle);
     addSphere(0, 2.25, 2.65, 0.45, goldMat, castle);
 
-    // 城堡窗戶
+    // 城堡窗戶：共用獨立發光材質，可在白天保持原來玻璃配色。
+    const castleGlass=new THREE.MeshStandardMaterial({color:0x79b9d4,emissive:0xffbd63,emissiveIntensity:0,roughness:.7});
+    const towerGlass=new THREE.MeshStandardMaterial({color:0x486a86,emissive:0xffbc61,emissiveIntensity:0,roughness:.7});
     for (const x of [-2.5, 2.5]) {
-      addBox(x, 2.5, 2.56, 0.55, 0.9, 0.08, mat(0x79b9d4), castle);
+      addBox(x, 2.5, 2.56, 0.55, 0.9, 0.08, castleGlass, castle);
     }
 
     // 像素城堡觀景細節：城垛、彩色玻璃、旗幟
@@ -550,7 +615,7 @@
     for(const x of [-3.2,3.2]){
       addCylinder(x,7.4,0,1.12,1.12,.27,goldMat,castle);
       for(const y of [4.8,6.3]){
-        addBox(x,y,1.0,.44,.76,.1,mat(0x486a86),castle);
+        addBox(x,y,1.0,.44,.76,.1,towerGlass,castle);
         addBox(x,y,1.065,.07,.76,.04,goldMat,castle);
       }
     }
@@ -586,10 +651,11 @@
     addCylinder(0,3.58,0,3.47,3.47,.16,mat(0x7f587e),carousel);
     addCylinder(0,5.24,0,.24,.37,.22,goldMat,carousel);
     const lampGlow= new THREE.MeshStandardMaterial({color:0xffe5a2,emissive:0xf3b857,emissiveIntensity:.32});
+    const roseLampGlow=new THREE.MeshStandardMaterial({color:0xeac5c8,emissive:0xe98dba,emissiveIntensity:0,roughness:.8});
     for(let i=0;i<24;i++){
       const a=i/24*Math.PI*2;
       const x=Math.cos(a)*3.48,z=Math.sin(a)*3.48;
-      addBox(x,3.60,z,.22,.25,.22,i%2===0?lampGlow:mat(0xeac5c8),carousel).rotation.y=-a;
+      addBox(x,3.60,z,.22,.25,.22,i%2===0?lampGlow:roseLampGlow,carousel).rotation.y=-a;
     }
     const horses = [];
     for (let i = 0; i < 8; i++) {
@@ -688,6 +754,25 @@
         addBox(x,y,z,.23,.23,.23,wheelLight,wheelRotor);
       }
     }
+    // 雙面輪圈的彩色小燈，用 InstancedMesh 減少繪製次數。
+    const rimBulbMaterials=[
+      new THREE.MeshStandardMaterial({color:0xffe3a0,emissive:0xffc16d,emissiveIntensity:0,roughness:.85}),
+      new THREE.MeshStandardMaterial({color:0xf5b7cc,emissive:0xf390b8,emissiveIntensity:0,roughness:.85}),
+      new THREE.MeshStandardMaterial({color:0xabddd2,emissive:0x82d9cc,emissiveIntensity:0,roughness:.85})
+    ];
+    const rimBulbGeo=new THREE.BoxGeometry(.16,.16,.13);
+    rimBulbMaterials.forEach((material,band)=>{
+      const bulbs=new THREE.InstancedMesh(rimBulbGeo,material,20);
+      let index=0;
+      for(const z of [-.57,.57]){
+        for(let i=0;i<30;i++) if(i%3===band){
+          const a=-Math.PI/2+(i+.5)*Math.PI*2/30;
+          bulbs.setMatrixAt(index++,new THREE.Matrix4().makeTranslation(Math.cos(a)*ferrisRadius,Math.sin(a)*ferrisRadius,z));
+        }
+      }
+      bulbs.instanceMatrix.needsUpdate=true;bulbs.computeBoundingSphere();wheelRotor.add(bulbs);
+    });
+    const cabinLampMaterial=new THREE.MeshStandardMaterial({color:0xffe0a0,emissive:0xffc875,emissiveIntensity:0,roughness:.85});
     const ferrisCabins=[];
     for(let i=0;i<ferrisCount;i++){
       const a=-Math.PI/2+i*Math.PI*2/ferrisCount;
@@ -717,6 +802,8 @@
       addBox(0,-.04,0,.42,.10,.42,wheelGold,cabin);
       addBox(0,-1.50,-.45,1.31,.15,.42,wheelDark,cabin);
       addBox(0,-1.27,-.68,1.31,.36,.12,color,cabin);
+      const ceilingLight=addBox(0,-.36,0,.29,.05,.29,cabinLampMaterial,cabin);
+      ceilingLight.castShadow=false;
       ferrisCabins.push({group:cabin,phase:a,index:i});
     }
     // 候車入口牌，以原創點陣字型製作，無外部圖檔。
@@ -776,6 +863,7 @@
     }
 
     // ---------- 路燈 ----------
+    const pathLights=[];
     function makeLamp(x, z) {
       addCylinder(x, 1.2, z, 0.07, 0.1, 2.4, mat(0x39485a));
       addBox(x,2.47,z,.38,.53,.38,lampGlow);
@@ -784,9 +872,115 @@
       addBox(x,2.93,z,.22,.15,.22,goldMat);
       const light = new THREE.PointLight(0xffd994, 0.6, 7);
       light.position.set(x, 2.5, z);
-      scene.add(light);
+      scene.add(light);pathLights.push(light);
     }
     [-14,-7,0,7,14].forEach(x => makeLamp(x, 5));
+    // 限制額外點光源數量，全部不投射陰影，手機負擔較低。
+    const attractionLights=[];
+    for(const config of [[-12,3.05,4,13,8],[10.7,2.80,-5,12,8],[0,2.7,-12.1,17,9]]){
+      const [x,y,z,power,range]=config;
+      const light=new THREE.PointLight(0xffcf90,0,range,2);
+      light.position.set(x,y,z);scene.add(light);attractionLights.push({light,power});
+    }
+
+    // ---------- 日夜循環：自動一圈六分鐘，亦可鎖定指定時段 ----------
+    const parkDaySeconds=360;
+    const timeModes=[
+      {label:"自動",hour:null},{label:"白天",hour:12},
+      {label:"黃昏",hour:18},{label:"夜晚",hour:22},{label:"清晨",hour:6}
+    ];
+    let parkHour=15.5, timeModeIndex=0;
+    const timeToggle=document.querySelector("#timeToggle");
+    const phase=(h,horizon,zenith,sky,ground,key,ambient,directional,night)=>({
+      h,horizon:new THREE.Color(horizon),zenith:new THREE.Color(zenith),
+      sky:new THREE.Color(sky),ground:new THREE.Color(ground),key:new THREE.Color(key),
+      ambient,directional,night
+    });
+    // 所有色彩在關鍵時刻之間連續插值：不突然切換貼圖或改變模型。
+    const timePalette=[
+      phase(0,0x293856,0x111a35,0xa6bce5,0x576583,0xb9ceff,.83,.38,1),
+      phase(4.5,0x293856,0x111a35,0xa6bce5,0x576583,0xb9ceff,.83,.38,1),
+      phase(6,0xe2ab9e,0x8f9dbb,0xf9d8c3,0x6d8290,0xffb985,1.27,.88,.45),
+      phase(8,0x91c7dc,0x6aaad0,0xf3f4e4,0x506b69,0xffebc7,1.85,1.65,0),
+      phase(15.5,0x91c7dc,0x6ca9cf,0xf3f4e4,0x506b69,0xffebc7,1.85,1.65,0),
+      phase(18,0xf0b196,0x9283ad,0xf7cab9,0x766e86,0xffaa73,1.32,1.1,.55),
+      phase(19.5,0x515a80,0x202d4f,0xb2badf,0x5c6984,0xc9c8f5,.9,.48,.92),
+      phase(21,0x293856,0x111a35,0xa6bce5,0x576583,0xb9ceff,.83,.38,1),
+      phase(24,0x293856,0x111a35,0xa6bce5,0x576583,0xb9ceff,.83,.38,1)
+    ];
+    const glassDay=new THREE.Color(0x79b9d4),towerDay=new THREE.Color(0x486a86);
+    const glassNight=new THREE.Color(0xffcf83);
+    let parkNight=0;
+    const lerp=(a,b,t)=>a+(b-a)*t;
+    function setParkLighting(hour){
+      hour=((hour%24)+24)%24;
+      let i=0;while(i<timePalette.length-2 && hour>=timePalette[i+1].h)i++;
+      const a=timePalette[i],b=timePalette[i+1], t=(hour-a.h)/(b.h-a.h);
+      // 線性色彩空間插值，傍晚亮燈及夜空變化都保持連續。
+      scene.background.copy(a.horizon).lerp(b.horizon,t);
+      scene.fog.color.copy(scene.background);
+      skyUniforms.horizon.value.copy(scene.background);
+      skyUniforms.zenith.value.copy(a.zenith).lerp(b.zenith,t);
+      ambientSky.color.copy(a.sky).lerp(b.sky,t);
+      ambientSky.groundColor.copy(a.ground).lerp(b.ground,t);
+      ambientSky.intensity=lerp(a.ambient,b.ambient,t);
+      sun.color.copy(a.key).lerp(b.key,t);
+      sun.intensity=lerp(a.directional,b.directional,t);
+      parkNight=lerp(a.night,b.night,t);
+      const phaseAngle=(hour-6)/24*Math.PI*2;
+      const solarHeight=Math.sin(phaseAngle);
+      // 夜間轉成較高而柔和的冷色月光，避免第一人稱地面變成全黑。
+      const moonFactor=THREE.MathUtils.smoothstep(parkNight,.56,1);
+      sun.position.set(lerp(26*Math.cos(phaseAngle),-15,moonFactor),
+        lerp(11+17*Math.max(0,solarHeight),25,moonFactor),lerp(12,-13,moonFactor));
+      // 光源與天空天體相對於園區固定，不跟著玩家轉動。
+      sunDisc.position.set(94*Math.cos(phaseAngle),94*solarHeight, -21);
+      sunDisc.lookAt(0,0,0);
+      sunDisc.material.opacity=THREE.MathUtils.smoothstep(solarHeight,-.06,.09)*(1-parkNight*.7);
+      sunDisc.visible=sunDisc.material.opacity>.01;
+      moonDisc.position.set(-80*Math.cos(phaseAngle),-48*solarHeight,-66);
+      moonDisc.lookAt(0,0,0);
+      moonDisc.material.opacity=parkNight*THREE.MathUtils.smoothstep(-solarHeight,-.08,.12);
+      moonDisc.visible=moonDisc.material.opacity>.01;
+      starsMaterial.opacity=THREE.MathUtils.smoothstep(parkNight,.52,1)*.90;
+      stars.visible=starsMaterial.opacity>.01;
+
+      // 建築窗戶與兩項設施的暖色燈光；白天維持原本色彩。
+      castleGlass.color.copy(glassDay).lerp(glassNight,parkNight);
+      towerGlass.color.copy(towerDay).lerp(glassNight,parkNight);
+      castleGlass.emissiveIntensity=parkNight*.95;towerGlass.emissiveIntensity=parkNight*.82;
+      lampGlow.emissiveIntensity=.32+parkNight*1.35;
+      roseLampGlow.emissiveIntensity=parkNight*1.25;
+      wheelLight.emissiveIntensity=.24+parkNight*1.28;
+      rimBulbMaterials.forEach(m=>m.emissiveIntensity=parkNight*1.45);
+      cabinLampMaterial.emissiveIntensity=parkNight*.95;
+      pathLights.forEach(light=>light.intensity=.6+parkNight*22);
+      attractionLights.forEach(({light,power})=>light.intensity=power*parkNight);
+    }
+    function updateTimeLabel(){
+      const minute=Math.floor(parkHour*60)%1440;
+      const text=String(Math.floor(minute/60)).padStart(2,"0")+":"+String(minute%60).padStart(2,"0")+"｜"+timeModes[timeModeIndex].label;
+      if(timeToggle.textContent!==text){
+        timeToggle.textContent=text;
+        timeToggle.setAttribute("aria-label","園區時間 "+text+"，點擊切換時段");
+      }
+    }
+    function updateParkTime(dt){
+      if(timeModeIndex===0){
+        // 暫停分頁後不瞬間跳到新的時段，依實際遊玩時間推進。
+        parkHour=(parkHour+Math.min(.15,Math.max(0,dt))*24/parkDaySeconds)%24;
+      }
+      setParkLighting(parkHour);
+      updateTimeLabel();
+    }
+    function cycleTimeMode(){
+      timeModeIndex=(timeModeIndex+1)%timeModes.length;
+      const selected=timeModes[timeModeIndex];
+      if(selected.hour!==null)parkHour=selected.hour;
+      updateParkTime(0);
+    }
+    timeToggle.addEventListener("click",cycleTimeMode);
+    updateParkTime(0);
 
     // ---------- 玩家角色 ----------
     const player = new THREE.Group();
@@ -1727,6 +1921,7 @@
       const dt = lastFrameTime === null ? 1/60 : Math.max(0,elapsed-lastFrameTime);
       const frameScale = THREE.MathUtils.clamp(dt*60,0,2);
       lastFrameTime = elapsed;
+      updateParkTime(dt);
 
       const previousX=player.position.x, previousZ=player.position.z;
       updatePlayer(frameScale);
