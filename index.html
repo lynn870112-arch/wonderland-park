@@ -14,7 +14,7 @@
       background: #101a2b;
       color: white;
     }
-    #game { width: 100vw; height: 100vh; display: block; }
+    #game { width: 100vw; height: 100vh; display: block; touch-action: none; }
     #hud {
       position: fixed;
       top: 20px;
@@ -64,6 +64,47 @@
       cursor: pointer;
       font-weight: bold;
     }
+    #viewToggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 5;
+      border: 1px solid #ffffff66;
+      border-radius: 999px;
+      padding: 11px 16px;
+      background: #182b46eF;
+      color: #fff0c9;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 5px 18px #0003;
+    }
+    #interactButton {
+      position: fixed;
+      right: 20px;
+      bottom: 22px;
+      z-index: 6;
+      border: 1px solid #ffffff66;
+      border-radius: 14px;
+      padding: 14px 20px;
+      background: #e9b95f;
+      color: #263044;
+      font-weight: bold;
+      font-size: 15px;
+      box-shadow: 0 5px 18px #0004;
+      cursor: pointer;
+    }
+    #destinationMarker {
+      position: fixed;
+      z-index: 4;
+      width: 22px;
+      height: 22px;
+      border: 3px solid #fff3a6;
+      border-radius: 50%;
+      box-shadow: 0 0 0 5px #fff3a633, 0 0 16px #fff;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      display: none;
+    }
     #toast {
       position: fixed;
       bottom: 26px;
@@ -86,11 +127,14 @@
   </div>
 
   <div id="help">
-    移動：W A S D 或方向鍵<br>
-    旋轉視角：滑鼠按住拖曳<br>
-    縮放：滑鼠滾輪<br>
-    互動：靠近設施後按 E
+    移動：W A S D 或方向鍵／手機點擊地面<br>
+    旋轉視角：滑鼠拖曳／手機滑動<br>
+    第三人稱可用滑鼠滾輪縮放<br>
+    互動：靠近設施後按 E／手機按「互動」
   </div>
+  <button id="viewToggle" type="button">切換第一人稱</button>
+  <button id="interactButton" type="button">互動 E</button>
+  <div id="destinationMarker"></div>
 
   <div id="panel">
     <h2>🎠 夢幻旋轉木馬</h2>
@@ -354,36 +398,81 @@
     player.add(head);
 
     // ---------- 鏡頭控制 ----------
+    let cameraMode = "third"; // third：第三人稱；first：第一人稱
     let cameraAngle = Math.PI / 4;
     let cameraDistance = 24;
+    let cameraPitch = -0.12;
     let dragging = false;
+    let pointerStartX = 0;
+    let pointerStartY = 0;
     let lastX = 0;
     let lastY = 0;
+    let pointerMoved = false;
+    const viewToggle = document.querySelector("#viewToggle");
+    const interactButton = document.querySelector("#interactButton");
+    const destinationMarker = document.querySelector("#destinationMarker");
+
+    function setCameraMode(mode) {
+      cameraMode = mode;
+      viewToggle.textContent = mode === "third" ? "切換第一人稱" : "切換第三人稱";
+      showToast(mode === "first" ? "已切換第一人稱視角" : "已切換第三人稱視角");
+      if (mode === "first") {
+        cameraPitch = -0.12;
+        cameraAngle = player.rotation.y;
+      }
+    }
+
+    viewToggle.addEventListener("click", () => {
+      setCameraMode(cameraMode === "third" ? "first" : "third");
+    });
+
+    interactButton.addEventListener("click", () => {
+      const wasRiding = ridingCarousel;
+      interact();
+      if (!wasRiding && !ridingCarousel) talkToVisitor();
+    });
 
     renderer.domElement.addEventListener("pointerdown", e => {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
       dragging = true;
-      lastX = e.clientX;
-      lastY = e.clientY;
+      pointerMoved = false;
+      pointerStartX = lastX = e.clientX;
+      pointerStartY = lastY = e.clientY;
       renderer.domElement.setPointerCapture(e.pointerId);
     });
 
-    renderer.domElement.addEventListener("pointerup", () => dragging = false);
+    renderer.domElement.addEventListener("pointerup", e => {
+      if (!dragging) return;
+      dragging = false;
+      const distance = Math.hypot(e.clientX - pointerStartX, e.clientY - pointerStartY);
+      if (distance < 10) {
+        setMoveDestination(e.clientX, e.clientY);
+      }
+    });
     renderer.domElement.addEventListener("pointercancel", () => dragging = false);
 
     renderer.domElement.addEventListener("pointermove", e => {
       if (!dragging) return;
-      cameraAngle -= (e.clientX - lastX) * 0.006;
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      if (Math.hypot(e.clientX - pointerStartX, e.clientY - pointerStartY) > 7) pointerMoved = true;
+      if (cameraMode === "third") {
+        cameraAngle -= dx * 0.006;
+      } else {
+        cameraAngle -= dx * 0.005;
+        cameraPitch = THREE.MathUtils.clamp(cameraPitch - dy * 0.004, -0.75, 0.35);
+      }
       lastX = e.clientX;
       lastY = e.clientY;
     });
 
     renderer.domElement.addEventListener("wheel", e => {
+      if (cameraMode !== "third") return;
       cameraDistance = THREE.MathUtils.clamp(
         cameraDistance + e.deltaY * 0.025, 13, 38
       );
-    });
+    }, { passive: true });
 
-    
     // ---------- 玩家移動與碰撞系統 ----------
     const keys = {};
 
@@ -472,37 +561,132 @@
       return true;
     }
 
-    // 玩家移動
+    // ---------- 點地自動移動（A* 簡易尋路） ----------
+    let autoPath = [];
+    let autoDestination = null;
+    const pathGridStep = 0.5;
+    const raycaster = new THREE.Raycaster();
+    const groundPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+    const pointerNdc = new THREE.Vector2();
+
+    function gridKey(gx, gz) { return `${gx},${gz}`; }
+    function worldToGrid(value) { return Math.round(value / pathGridStep); }
+    function gridToWorld(value) { return value * pathGridStep; }
+
+    function findPath(startX, startZ, endX, endZ) {
+      const sx = worldToGrid(startX), sz = worldToGrid(startZ);
+      const ex = worldToGrid(endX), ez = worldToGrid(endZ);
+      const startKey = gridKey(sx, sz), endKey = gridKey(ex, ez);
+      const open = [{ x: sx, z: sz, g: 0, f: Math.hypot(ex - sx, ez - sz) }];
+      const cameFrom = new Map();
+      const costs = new Map([[startKey, 0]]);
+      const closed = new Set();
+      const dirs = [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
+      let found = false;
+      let iterations = 0;
+
+      while (open.length && iterations < 5000) {
+        iterations++;
+        open.sort((a,b) => a.f - b.f);
+        const current = open.shift();
+        const key = gridKey(current.x, current.z);
+        if (closed.has(key)) continue;
+        if (key === endKey) { found = true; break; }
+        closed.add(key);
+
+        for (const [dx,dz] of dirs) {
+          const nx = current.x + dx, nz = current.z + dz;
+          const wx = gridToWorld(nx), wz = gridToWorld(nz);
+          const nextKey = gridKey(nx,nz);
+          if (closed.has(nextKey) || !canMoveTo(wx,wz)) continue;
+          // 避免斜向穿過障礙物的角落
+          if (dx !== 0 && dz !== 0 && (!canMoveTo(gridToWorld(current.x + dx), gridToWorld(current.z)) || !canMoveTo(gridToWorld(current.x), gridToWorld(current.z + dz)))) continue;
+          const newCost = current.g + (dx !== 0 && dz !== 0 ? 1.414 : 1);
+          if (newCost >= (costs.get(nextKey) ?? Infinity)) continue;
+          costs.set(nextKey, newCost);
+          cameFrom.set(nextKey, key);
+          open.push({ x:nx, z:nz, g:newCost, f:newCost + Math.hypot(ex-nx, ez-nz) });
+        }
+      }
+      if (!found) return [];
+      const path = [];
+      let key = endKey;
+      while (key !== startKey) {
+        const [gx,gz] = key.split(',').map(Number);
+        path.push(new THREE.Vector3(gridToWorld(gx), 0, gridToWorld(gz)));
+        key = cameFrom.get(key);
+        if (!key) return [];
+      }
+      path.reverse();
+      return path;
+    }
+
+    function setMoveDestination(clientX, clientY) {
+      if (ridingCarousel) return;
+      pointerNdc.x = (clientX / window.innerWidth) * 2 - 1;
+      pointerNdc.y = -(clientY / window.innerHeight) * 2 + 1;
+      raycaster.setFromCamera(pointerNdc, camera);
+      const point = new THREE.Vector3();
+      if (!raycaster.ray.intersectPlane(groundPlane, point)) return;
+      if (!canMoveTo(point.x, point.z)) {
+        showToast("這個位置無法抵達，請點選其他地面。");
+        return;
+      }
+      const path = findPath(player.position.x, player.position.z, point.x, point.z);
+      if (!path.length) {
+        showToast("目前找不到通往該位置的路線。");
+        return;
+      }
+      autoPath = path;
+      autoDestination = new THREE.Vector3(point.x, 0.04, point.z);
+      const projected = point.clone().project(camera);
+      destinationMarker.style.left = `${clientX}px`;
+      destinationMarker.style.top = `${clientY}px`;
+      destinationMarker.style.display = "block";
+    }
+
+    // 玩家移動：鍵盤優先；沒有鍵盤輸入時執行點地自動移動
     function updatePlayer() {
-            // 搭乘設施時，暫停一般移動
       if (ridingCarousel) return;
       let dx = 0;
       let dz = 0;
-
       if (keys["w"] || keys["arrowup"]) dz -= 1;
       if (keys["s"] || keys["arrowdown"]) dz += 1;
       if (keys["a"] || keys["arrowleft"]) dx -= 1;
       if (keys["d"] || keys["arrowright"]) dx += 1;
 
       if (dx !== 0 || dz !== 0) {
+        autoPath = [];
+        autoDestination = null;
+        destinationMarker.style.display = "none";
+      } else if (autoPath.length) {
+        const next = autoPath[0];
+        const vx = next.x - player.position.x;
+        const vz = next.z - player.position.z;
+        const distance = Math.hypot(vx, vz);
+        if (distance < 0.12) {
+          player.position.x = next.x;
+          player.position.z = next.z;
+          autoPath.shift();
+          if (!autoPath.length) {
+            autoDestination = null;
+            destinationMarker.style.display = "none";
+          }
+          return;
+        }
+        dx = vx / distance;
+        dz = vz / distance;
+      }
+
+      if (dx !== 0 || dz !== 0) {
         const length = Math.hypot(dx, dz);
         dx /= length;
         dz /= length;
-
-        const speed = 0.12;
-
+        const speed = autoPath.length ? 0.10 : 0.12;
         const nextX = player.position.x + dx * speed;
         const nextZ = player.position.z + dz * speed;
-
-        // X、Z 分開判斷，碰到障礙物時仍能沿邊緣移動
-        if (canMoveTo(nextX, player.position.z)) {
-          player.position.x = nextX;
-        }
-
-        if (canMoveTo(player.position.x, nextZ)) {
-          player.position.z = nextZ;
-        }
-
+        if (canMoveTo(nextX, player.position.z)) player.position.x = nextX;
+        if (canMoveTo(player.position.x, nextZ)) player.position.z = nextZ;
         player.rotation.y = Math.atan2(dx, dz);
       }
     }
@@ -521,6 +705,9 @@
 
     
     function interact() {
+      autoPath = [];
+      autoDestination = null;
+      destinationMarker.style.display = "none";
 
       // 如果已經在搭乘，就離開旋轉木馬
       if (ridingCarousel) {
@@ -593,280 +780,4 @@
 
     const P = (x, z, stop = 0) => ({ x, z, stop });
 
-    const walkingRoutes = [
-      // 1. 沿著主道路散步，到湖邊拍照
-      [
-        P(-2, 5), P(4, 5), P(10, 5),
-        P(12, 5), P(10, 7), P(8.5, 8, 4),
-        P(10, 7), P(12, 5), P(4, 5)
-      ],
-
-      // 2. 沿著左側道路前往城堡廣場
-      [
-        P(-7, 4), P(-7, -3), P(-7, -10),
-        P(-4, -12), P(0, -12), P(0, -10.1, 4),
-        P(0, -12), P(-7, -12), P(-7, -3)
-      ],
-
-      // 3. 沿著右側道路欣賞城堡
-      [
-        P(8, 3), P(8, -5), P(8, -10),
-        P(5, -12), P(1, -12), P(1, -10.1, 3),
-        P(1, -12), P(8, -12), P(8, -5)
-      ],
-
-      // 4. 到旋轉木馬附近探索
-      [
-        P(-2, 5), P(-7, 5), P(-8, 5),
-        P(-8.5, 6.5), P(-8.5, 7.5, 4),
-        P(-8.5, 6.5), P(-8, 5), P(-7, 5)
-      ],
-
-      // 5. 到湖邊休息
-      [
-        P(8, 5), P(12, 5), P(10, 7),
-        P(9, 8), P(8, 8, 5),
-        P(9, 8), P(10, 7), P(12, 5)
-      ],
-
-      // 6. 到園區草地散步
-      [
-        P(-2, 5), P(-9, 5), P(-14, 5),
-        P(-16, 7), P(-17, 8, 4),
-        P(-16, 7), P(-14, 5), P(-9, 5)
-      ]
-    ];
-
-    // 建立遊客外觀
-    function createVisitor(color, routeIndex) {
-      const visitor = new THREE.Group();
-
-      // 身體
-      const body = new THREE.Mesh(
-        new THREE.CapsuleGeometry(0.28, 0.48, 4, 8),
-        mat(color)
-      );
-      body.position.y = 0.62;
-      body.castShadow = true;
-      visitor.add(body);
-
-      // 頭部
-      const head = new THREE.Mesh(
-        new THREE.SphereGeometry(0.25, 16, 12),
-        mat(0xffd1ad)
-      );
-      head.position.y = 1.15;
-      head.castShadow = true;
-      visitor.add(head);
-
-      // 頭髮
-      const hair = new THREE.Mesh(
-        new THREE.SphereGeometry(0.26, 16, 10),
-        mat(0x594334)
-      );
-      hair.position.set(0, 1.28, -0.04);
-      hair.scale.set(1, 0.65, 1);
-      visitor.add(hair);
-
-      // 腳
-      const legs = [];
-
-      for (const side of [-1, 1]) {
-        const leg = new THREE.Mesh(
-          new THREE.BoxGeometry(0.13, 0.38, 0.15),
-          mat(0x46516b)
-        );
-
-        leg.position.set(side * 0.12, 0.19, 0);
-        visitor.add(leg);
-        legs.push(leg);
-      }
-
-      const route = walkingRoutes[routeIndex];
-
-      visitor.position.set(route[0].x, 0, route[0].z);
-      scene.add(visitor);
-
-      visitors.push({
-        group: visitor,
-        route: route,
-        targetIndex: 1,
-        speed: 0.018 + Math.random() * 0.009,
-        phase: Math.random() * Math.PI * 2,
-        legs: legs,
-        waiting: false,
-        pauseUntil: 0
-      });
-    }
-
-    // 建立六位遊客
-    visitorColors.forEach((color, index) => {
-      createVisitor(color, index);
-    });
-
-    // 更新遊客行為
-    function updateVisitors(elapsed) {
-      visitors.forEach((visitor, index) => {
-        const group = visitor.group;
-
-        // 正在景點休息
-        if (visitor.waiting) {
-          if (elapsed >= visitor.pauseUntil) {
-            visitor.waiting = false;
-            visitor.targetIndex =
-              (visitor.targetIndex + 1) % visitor.route.length;
-          }
-        }
-
-        let walking = false;
-
-        if (!visitor.waiting) {
-          const target = visitor.route[visitor.targetIndex];
-
-          const dx = target.x - group.position.x;
-          const dz = target.z - group.position.z;
-          const distance = Math.hypot(dx, dz);
-
-          if (distance < 0.16) {
-            // 抵達目的地
-            if (target.stop > 0) {
-              visitor.waiting = true;
-              visitor.pauseUntil = elapsed + target.stop;
-            } else {
-              visitor.targetIndex =
-                (visitor.targetIndex + 1) % visitor.route.length;
-            }
-          } else {
-            walking = true;
-
-            const moveX = dx / distance * visitor.speed;
-            const moveZ = dz / distance * visitor.speed;
-
-            // 輕微避讓其他遊客
-            let avoidX = 0;
-            let avoidZ = 0;
-
-            visitors.forEach((other, otherIndex) => {
-              if (index === otherIndex) return;
-
-              const ox = group.position.x - other.group.position.x;
-              const oz = group.position.z - other.group.position.z;
-              const separation = Math.hypot(ox, oz);
-
-              if (separation > 0 && separation < 0.8) {
-                const force = (0.8 - separation) * 0.012;
-                avoidX += ox / separation * force;
-                avoidZ += oz / separation * force;
-              }
-            });
-
-            group.position.x += moveX + avoidX;
-            group.position.z += moveZ + avoidZ;
-
-            group.rotation.y = Math.atan2(
-              moveX + avoidX,
-              moveZ + avoidZ
-            );
-          }
-        }
-
-        // 行走動畫
-        visitor.legs.forEach((leg, i) => {
-          leg.rotation.x = walking
-            ? Math.sin(elapsed * 9 + visitor.phase + i * Math.PI) * 0.45
-            : 0;
-        });
-
-        // 身體輕微上下晃動
-        group.position.y = walking
-          ? Math.abs(Math.sin(elapsed * 9 + visitor.phase)) * 0.04
-          : 0;
-      });
-    }
-
-    // 玩家與遊客互動
-    function talkToVisitor() {
-      let nearest = null;
-      let nearestDistance = 2.5;
-
-      visitors.forEach(visitor => {
-        const distance = player.position.distanceTo(
-          visitor.group.position
-        );
-
-        if (distance < nearestDistance) {
-          nearestDistance = distance;
-          nearest = visitor;
-        }
-      });
-
-      if (nearest) {
-        const messages = [
-          "這裡真的好漂亮，我想再多待一會兒！",
-          "我最喜歡這座旋轉木馬了！",
-          "今天的天氣真適合來遊樂園。",
-          "聽說城堡晚上會有很棒的燈光秀！",
-          "希望時間可以過得慢一點。",
-          "下次我還想帶朋友一起來！"
-        ];
-
-        showToast(messages[visitors.indexOf(nearest)]);
-      }
-    }
-
-
-    // ---------- 動畫 ----------
-    const clock = new THREE.Clock();
-
-    function animate() {
-      requestAnimationFrame(animate);
-      const elapsed = clock.getElapsedTime();
-
-      updatePlayer();
-      updateVisitors(elapsed);
-
-      carousel.rotation.y = elapsed * 0.35;
-            // 搭乘時，讓玩家跟著木馬一起移動
-      if (ridingCarousel && currentRideHorse) {
-        const ridePosition = new THREE.Vector3();
-
-        currentRideHorse.getWorldPosition(ridePosition);
-
-        player.position.copy(ridePosition);
-        player.position.y += 1.15;
-
-        // 讓角色方向跟著木馬
-        player.quaternion.copy(
-          currentRideHorse.getWorldQuaternion(
-            new THREE.Quaternion()
-          )
-        );
-      }
-      horses.forEach((horse, i) => {
-        horse.position.y = 1.6 + Math.sin(elapsed * 2 + i) * 0.12;
-      });
-
-      const target = player.position.clone();
-      const offset = new THREE.Vector3(
-        Math.sin(cameraAngle) * cameraDistance * 0.65,
-        cameraDistance * 0.8,
-        Math.cos(cameraAngle) * cameraDistance * 0.65
-      );
-      camera.position.copy(target).add(offset);
-      camera.lookAt(target.x, target.y + 1, target.z);
-
-      renderer.render(scene, camera);
-    }
-
-    animate();
-
-    // ---------- 畫面尺寸 ----------
-    window.addEventListener("resize", () => {
-      camera.aspect = window.innerWidth / window.innerHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(window.innerWidth, window.innerHeight);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    });
-  </script>
-</body>
-</html>
+    const wa
