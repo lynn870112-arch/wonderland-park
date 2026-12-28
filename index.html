@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Wonderland Park｜奇幻樂園 v0.8.1</title>
+  <title>Wonderland Park｜奇幻樂園 v0.9.0</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -270,12 +270,63 @@
     #interactButton[data-action="guide-dark"] {
       background:#d5e9e4;color:#294653;border-color:#e2fff0;
     }
+    /* 效能儀表：獨立於畫布與互動鍵，測量時也可以繼續玩。 */
+    #perfToggle, #perfPanel, #perfPanel button {
+      font-family: inherit; color: #fff1cb; background: #24394aef;
+      border: 2px solid #e2c78f; border-radius: 2px;
+    }
+    #perfToggle {
+      position: fixed; right: 20px; top: 176px; z-index: 5;
+      padding: 8px 10px; min-width: 130px; min-height: 44px;
+      font-size: 13px; font-weight: bold; cursor: pointer; touch-action: manipulation;
+      font-variant-numeric: tabular-nums; box-shadow: 3px 3px 0 #17293799;
+    }
+    #perfPanel {
+      position: fixed; z-index: 8; right: 20px; top: 228px;
+      width: min(270px, calc(100vw - 40px)); max-height: calc(100dvh - 244px);
+      padding: 12px; overflow: auto; touch-action: pan-y;
+      box-shadow: 3px 3px 0 #17293799; font-size: 12px; line-height: 1.5;
+    }
+    #perfPanel[hidden] { display: none; }
+    #perfPanel h2 { margin: 0 0 9px; font-size: 15px; color: #fff0c4; }
+    #perfChoices { display: grid; grid-template-columns: repeat(3,1fr); gap: 5px; }
+    #perfPanel button {
+      min-height: 40px; padding: 5px 3px; cursor: pointer;
+      font-size: 12px; touch-action: manipulation;
+    }
+    #perfPanel button[aria-pressed="true"] { background: #e2c78f; color: #24394a; font-weight: bold; }
+    #perfActive { color: #bde1d7; margin: 8px 0 4px; }
+    #perfStats { white-space: pre-line; font-variant-numeric: tabular-nums; margin: 0; }
+    #perfTip { color: #c6d8dc; margin: 8px 0; font-size: 11px; }
+    #perfClose { width: 100%; }
+    @media (max-width: 560px) {
+      #perfToggle { right: 10px; top: max(160px, calc(env(safe-area-inset-top) + 150px)); min-width: 112px; font-size: 12px; }
+      #perfPanel { right: 10px; top: max(212px, calc(env(safe-area-inset-top) + 202px)); max-height: calc(100dvh - 230px - env(safe-area-inset-top)); }
+    }
+    .touch-controls #perfToggle {
+      right: max(12px, calc(env(safe-area-inset-right) + 8px));
+      top: max(168px, calc(env(safe-area-inset-top) + 164px));
+      min-width: 116px; min-height: 42px; font-size: 12px;
+    }
+    .touch-controls #perfPanel {
+      right: max(12px, calc(env(safe-area-inset-right) + 8px));
+      top: max(216px, calc(env(safe-area-inset-top) + 212px));
+      max-height: calc(100dvh - 228px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    }
+    @media (orientation: landscape) and (max-height: 520px) {
+      #perfPanel, .touch-controls #perfPanel {
+        top: max(12px, calc(env(safe-area-inset-top) + 8px));
+        right: max(154px, calc(env(safe-area-inset-right) + 150px));
+        width: min(245px, calc(100vw - 170px));
+        max-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+      }
+    }
   </style>
 </head>
 <body>
   <div id="hud">
     <h1>✦ WONDERLAND PARK</h1>
-    <p>奇幻樂園 · 像素版 0.8.1</p>
+    <p>奇幻樂園 · 像素版 0.9.0</p>
     <p id="touchHelp">左手搖桿移動 · 右手滑動視角<br>雙指縮放（第三人稱）</p>
   </div>
 
@@ -288,6 +339,19 @@
   <button id="viewToggle" type="button">切換第一人稱</button>
   <button id="pixelToggle" type="button" aria-pressed="true">像素畫質：開</button>
   <button id="timeToggle" type="button" title="切換時間：自動循環、白天、黃昏、夜晚、清晨" aria-label="園區時間，點擊切換時段">15:30｜自動</button>
+  <button id="perfToggle" type="button" aria-controls="perfPanel" aria-expanded="false">效能 · -- FPS</button>
+  <section id="perfPanel" aria-label="效能設定" hidden>
+    <h2>效能設定</h2>
+    <div id="perfChoices" role="group" aria-label="畫質模式">
+      <button id="qualityStandard" type="button" aria-pressed="true">標準</button>
+      <button id="qualitySmooth" type="button" aria-pressed="false">流暢</button>
+      <button id="qualityAuto" type="button" aria-pressed="false">自動</button>
+    </div>
+    <p id="perfActive">目前：標準畫質</p>
+    <p id="perfStats">正在測量畫面更新率…</p>
+    <p id="perfTip">標準保留原畫質及陰影；流暢降低渲染解析度並關閉即時陰影；自動依 FPS 調整。設施速度不受畫質切換影響。</p>
+    <button id="perfClose" type="button">關閉設定</button>
+  </section>
   <button id="interactButton" type="button">互動 E</button>
   <div id="joystick" role="group" aria-label="移動搖桿" aria-disabled="false">
     <span class="stick-arrow stick-up" aria-hidden="true">▲</span>
@@ -316,7 +380,7 @@
     }
   </script>
 
-  <div id="startupStatus" style="position:fixed;top:125px;left:20px;right:20px;z-index:100;background:#26364b;color:white;padding:16px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere">正在載入遊戲引擎…（像素樂園 v0.8.1）</div>
+  <div id="startupStatus" style="position:fixed;top:125px;left:20px;right:20px;z-index:100;background:#26364b;color:white;padding:16px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere">正在載入遊戲引擎…（像素樂園 v0.9.0）</div>
   <script>
     window.addEventListener('error', function(e) { document.getElementById('startupStatus').style.display='block'; document.getElementById('startupStatus').textContent='遊戲錯誤：'+(e.message || '資源載入失敗')+' '+(e.lineno || ''); });
     window.addEventListener('unhandledrejection', function(e) { document.getElementById('startupStatus').style.display='block'; document.getElementById('startupStatus').textContent='遊戲錯誤：'+String(e.reason); });
@@ -338,11 +402,23 @@
     });
     // 畫面以低解析度渲染，再用 nearest-neighbor 放大，形成真正的像素邊緣。
     let pixelMode = true;
+    // 效能模式與像素開關彼此獨立；預設標準等同前版的畫面設定。
+    const qualityTiers=[
+      {name:"流暢", short:225, long:540, nativeScale:.72, nativeCap:1, shadows:false, shadowInterval:0},
+      {name:"均衡", short:275, long:640, nativeScale:.85, nativeCap:1.25, shadows:true, shadowInterval:.10},
+      {name:"標準", short:320, long:760, nativeScale:1, nativeCap:1.5, shadows:true, shadowInterval:0}
+    ];
+    let qualityMode="standard", qualityTier=2, shadowElapsed=0;
     function resizeRender() {
-      const w = window.innerWidth, h = window.innerHeight;
-      const scale = pixelMode ? Math.min(1, 320 / Math.min(w,h), 760 / Math.max(w,h)) : Math.min(window.devicePixelRatio || 1, 1.5);
-      renderer.setPixelRatio(1);
-      renderer.setSize(Math.max(1, Math.round(w * scale)), Math.max(1, Math.round(h * scale)), false);
+      const w=Math.max(1,window.innerWidth), h=Math.max(1,window.innerHeight);
+      const q=qualityTiers[qualityTier];
+      const scale=pixelMode?Math.min(1,q.short/Math.min(w,h),q.long/Math.max(w,h)):
+        Math.min(window.devicePixelRatio||1,q.nativeCap)*q.nativeScale;
+      const rw=Math.max(1,Math.round(w*scale)),rh=Math.max(1,Math.round(h*scale));
+      if(renderer.domElement.width!==rw||renderer.domElement.height!==rh){
+        renderer.setPixelRatio(1);
+        renderer.setSize(rw,rh,false);
+      }
     }
     resizeRender();
     const pixelToggle = document.querySelector("#pixelToggle");
@@ -351,10 +427,105 @@
       pixelToggle.textContent = pixelMode ? "像素畫質：開" : "像素畫質：關";
       pixelToggle.setAttribute("aria-pressed", String(pixelMode));
       renderer.domElement.style.imageRendering = pixelMode ? "pixelated" : "auto";
-      resizeRender();
+      resizeRender();resetPerf();autoCooldown=4;refreshPerfUI();
     });
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFShadowMap;
+    renderer.shadowMap.autoUpdate=true;
+    const perfToggle=document.querySelector("#perfToggle"), perfPanel=document.querySelector("#perfPanel"),
+      perfStats=document.querySelector("#perfStats"),perfActive=document.querySelector("#perfActive");
+    const qualityButtons={
+      standard:document.querySelector("#qualityStandard"),
+      smooth:document.querySelector("#qualitySmooth"),
+      auto:document.querySelector("#qualityAuto")
+    };
+    let perfFPS=null,perfMs=null,perfLast=null,perfFrames=0,perfSum=0;
+    let autoLow=0,autoHigh=0,autoCooldown=0;
+    let batchReport={source:0,batches:0,reduction:0};
+    function writeChanged(el,text){if(el.textContent!==text)el.textContent=text;}
+    function refreshPerfUI(){
+      writeChanged(perfToggle,"效能 · "+(perfFPS===null?"--":Math.round(perfFPS))+" FPS");
+      if(perfPanel.hidden)return;
+      writeChanged(perfActive,"目前："+(qualityMode==="auto"?"自動／":"")+qualityTiers[qualityTier].name+"畫質");
+      const info=renderer.info?.render,mem=renderer.info?.memory;
+      const fmt=n=>Number.isFinite(n)?Math.round(n).toLocaleString("zh-TW"):"—";
+      writeChanged(perfStats,[
+        "FPS： "+(perfFPS===null?"測量中":perfFPS.toFixed(1)),
+        "平均每幀： "+(perfMs===null?"—":perfMs.toFixed(1)+" ms"),
+        "渲染解析度： "+renderer.domElement.width+" × "+renderer.domElement.height,
+        "主畫面批次： "+fmt(info?.calls)+"　三角形： "+fmt(info?.triangles),
+        "GPU 幾何資料： "+fmt(mem?.geometries),
+        "靜態合批： "+batchReport.source+" → "+batchReport.batches+" 批（全園已合併部分）"
+      ].join("\n"));
+    }
+    function togglePerfPanel(open){
+      perfPanel.hidden=!open;
+      perfToggle.setAttribute("aria-expanded",String(open));
+      if(open)refreshPerfUI();
+    }
+    perfPanel.hidden=true;
+    perfToggle.addEventListener("click",()=>togglePerfPanel(perfPanel.hidden));
+    document.querySelector("#perfClose").addEventListener("click",()=>togglePerfPanel(false));
+    function resetPerf(resetReadout=true){
+      perfLast=null;perfFrames=0;perfSum=0;autoLow=0;autoHigh=0;
+      if(resetReadout){perfFPS=null;perfMs=null;}
+    }
+    function applyQualityTier(tier){
+      if(qualityTier!==tier){
+        qualityTier=tier;shadowElapsed=0;
+        const q=qualityTiers[tier];
+        renderer.shadowMap.enabled=q.shadows;
+        // Three r170 的光源陰影數量變化會讓標準材質切換對應 shader，
+        // 避免僅停掉 shadow render 後仍使用舊陰影貼圖。
+        sun.castShadow=q.shadows;
+        renderer.shadowMap.autoUpdate=q.shadows&&q.shadowInterval===0;
+        renderer.shadowMap.needsUpdate=q.shadows;
+        resizeRender();
+      }
+      refreshPerfUI();
+    }
+    function setQualityMode(mode){
+      if(!Object.hasOwn(qualityButtons,mode))return;
+      qualityMode=mode;
+      Object.entries(qualityButtons).forEach(([key,button])=>button.setAttribute("aria-pressed",String(key===mode)));
+      resetPerf();autoCooldown=4;
+      // 自動接續目前畫質，避免選取時瞬間變高再降級。
+      if(mode!=="auto")applyQualityTier(mode==="standard"?2:0);
+      refreshPerfUI();
+    }
+    Object.entries(qualityButtons).forEach(([key,button])=>button.addEventListener("click",()=>setQualityMode(key)));
+    function evaluateAutoQuality(fps,seconds){
+      if(qualityMode!=="auto")return;
+      if(autoCooldown>0){autoCooldown=Math.max(0,autoCooldown-seconds);return;}
+      autoLow=fps<40?autoLow+1:0;
+      autoHigh=fps>=55?autoHigh+1:0;
+      if(autoLow>=3&&qualityTier>0){applyQualityTier(qualityTier-1);autoCooldown=6;autoLow=autoHigh=0;}
+      else if(autoHigh>=8&&qualityTier<2){applyQualityTier(qualityTier+1);autoCooldown=12;autoLow=autoHigh=0;}
+    }
+    // 使用真實 requestAnimationFrame 的時間，不以模擬速度或顯示器標稱 Hz 推估。
+    function samplePerformance(now){
+      if(document.hidden){resetPerf();return;}
+      if(perfLast===null){perfLast=now;return;}
+      const interval=now-perfLast;perfLast=now;
+      if(interval<=0)return;
+      if(interval>1500){resetPerf();perfLast=now;refreshPerfUI();return;}
+      perfFrames++;perfSum+=interval;
+      if(perfSum<1000)return;
+      perfMs=perfSum/perfFrames;perfFPS=1000/perfMs;
+      const seconds=perfSum/1000;
+      perfFrames=0;perfSum=0;
+      evaluateAutoQuality(perfFPS,seconds);
+      refreshPerfUI();
+    }
+    function prepareShadows(dt){
+      const q=qualityTiers[qualityTier];
+      if(q.shadows&&q.shadowInterval>0){
+        shadowElapsed+=Math.min(.15,Math.max(0,dt));
+        if(shadowElapsed>=q.shadowInterval){
+          renderer.shadowMap.needsUpdate=true;shadowElapsed%=q.shadowInterval;
+        }
+      }
+    }
 
     const camera = new THREE.PerspectiveCamera(
       38, window.innerWidth / window.innerHeight, 0.1, 200
@@ -477,10 +648,14 @@
     const roofMat = mat(0x625489);
     const darkMat = mat(0x374653);
 
+    const boxGeometries=new Map();
+    function reusableBox(w,h,d){
+      const key=[w,h,d].join(",");
+      if(!boxGeometries.has(key))boxGeometries.set(key,new THREE.BoxGeometry(w,h,d));
+      return boxGeometries.get(key);
+    }
     function addBox(x, y, z, w, h, d, material, parent = scene) {
-      const mesh = new THREE.Mesh(
-        new THREE.BoxGeometry(w, h, d), material
-      );
+      const mesh = new THREE.Mesh(reusableBox(w,h,d), material);
       mesh.position.set(x, y, z);
       mesh.castShadow = true;
       mesh.receiveShadow = true;
@@ -1984,12 +2159,15 @@
         timeToggle.setAttribute("aria-label","園區時間 "+text+"，點擊切換時段");
       }
     }
-    function updateParkTime(dt){
-      if(timeModeIndex===0){
-        // 暫停分頁後不瞬間跳到新的時段，依實際遊玩時間推進。
-        parkHour=(parkHour+Math.min(.15,Math.max(0,dt))*24/parkDaySeconds)%24;
+    let lightingElapsed=0;
+    function updateParkTime(dt,optimized=false){
+      const step=Math.min(.15,Math.max(0,dt));
+      if(timeModeIndex===0)parkHour=(parkHour+step*24/parkDaySeconds)%24;
+      lightingElapsed+=step;
+      // 手動切換立即更新。固定時段不重算光色；自動時段每秒十次，時鐘仍逐幀推進。
+      if(!optimized||(timeModeIndex===0&&lightingElapsed>=.10)){
+        setParkLighting(parkHour);lightingElapsed=0;
       }
-      setParkLighting(parkHour);
       updateTimeLabel();
     }
     function cycleTimeMode(){
@@ -2372,6 +2550,8 @@
     window.addEventListener("pagehide", clearHeldInputs);
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) clearHeldInputs();
+      resetPerf();autoCooldown=4;shadowElapsed=0;
+      refreshPerfUI();
     });
     window.addEventListener("orientationchange", clearHeldInputs);
 
@@ -2644,7 +2824,8 @@
     }
     function writeRideStatus(text) {
       if(rideStatus.textContent!==text) rideStatus.textContent=text;
-      rideStatus.style.display=text?"block":"none";
+      const display=text?"block":"none";
+      if(rideStatus.style.display!==display)rideStatus.style.display=display;
     }
     function updateFerrisStatus() {
       refreshInteractLabel();
@@ -3103,7 +3284,7 @@
     });
 
     // 更新遊客行為
-    function updateVisitors(elapsed) {
+    function updateVisitors(elapsed,frameScale=1) {
       visitors.forEach((visitor, index) => {
         const group = visitor.group;
 
@@ -3137,8 +3318,9 @@
           } else {
             walking = true;
 
-            const moveX = dx / distance * visitor.speed;
-            const moveZ = dz / distance * visitor.speed;
+            const step=Math.min(distance,visitor.speed*frameScale);
+            const moveX = dx / distance * step;
+            const moveZ = dz / distance * step;
 
             // 輕微避讓其他遊客
             let avoidX = 0;
@@ -3152,7 +3334,7 @@
               const separation = Math.hypot(ox, oz);
 
               if (separation > 0 && separation < 0.8) {
-                const force = (0.8 - separation) * 0.012;
+                const force = (0.8 - separation) * 0.012 * frameScale;
                 avoidX += ox / separation * force;
                 avoidZ += oz / separation * force;
               }
@@ -3213,33 +3395,94 @@
     }
 
 
+    // ---------- 靜態場景合批 ----------
+    // 僅處理這些固定場景父層的直接子方塊；所有車輛、門、角色、恐龍、攝影機碰撞物均不處理。
+    // 每 16 單位分區，保留視錐裁切效率。位置、旋轉、材質、陰影與原模型相同。
+    const batchUnitBox=reusableBox(1,1,1);
+    function batchStaticBoxes(parent,name){
+      const groups=new Map();
+      for(const mesh of parent.children.slice()){
+        if(!mesh.isMesh||mesh.isInstancedMesh||mesh.geometry.type!=="BoxGeometry"||
+           Array.isArray(mesh.material)||mesh.material.transparent||mesh.material.opacity!==1||
+           mesh.children.length||!mesh.visible||mesh.renderOrder!==0||!mesh.frustumCulled)continue;
+        const {x,z}=mesh.position, key=[mesh.material.id,mesh.castShadow,mesh.receiveShadow,
+          Math.floor(x/16),Math.floor(z/16)].join("|");
+        if(!groups.has(key))groups.set(key,[]);
+        groups.get(key).push(mesh);
+      }
+      const matrix=new THREE.Matrix4(),scale=new THREE.Vector3();
+      for(const meshes of groups.values()){
+        if(meshes.length<3)continue;
+        const a=meshes[0];
+        const batch=new THREE.InstancedMesh(batchUnitBox,a.material,meshes.length);
+        batch.name="static:"+name;
+        batch.castShadow=a.castShadow;batch.receiveShadow=a.receiveShadow;
+        meshes.forEach((mesh,i)=>{
+          const p=mesh.geometry.parameters;
+          scale.copy(mesh.scale).multiply(new THREE.Vector3(p.width,p.height,p.depth));
+          matrix.compose(mesh.position,mesh.quaternion,scale);
+          batch.setMatrixAt(i,matrix);
+        });
+        batch.instanceMatrix.needsUpdate=true;
+        batch.computeBoundingSphere();batch.computeBoundingBox();
+        batch.matrixAutoUpdate=false;
+        for(const mesh of meshes)parent.remove(mesh);
+        parent.add(batch);
+        batchReport.source+=meshes.length;batchReport.batches++;
+      }
+    }
+    // 場景根節點直接方塊是固定圍欄、花草、路燈、地面；不遞迴處理任何角色或設施。
+    for(const [parent,name] of [[scene,"central"],[amberLand,"amber-land"],[lostLand,"lost-land"],
+      [starLand,"star-land"],[castle,"castle"],[coasterZone,"mine"],[boatZone,"river"]]){
+      batchStaticBoxes(parent,name);
+    }
+    batchReport.reduction=batchReport.source-batchReport.batches;
+    // 釋放合批後沒有任何場景物件引用的幾何資料。
+    const usedGeometries=new Set();
+    scene.traverse(o=>{if(o.geometry)usedGeometries.add(o.geometry);});
+    for(const [key,geometry] of boxGeometries){
+      if(!usedGeometries.has(geometry)&&geometry!==batchUnitBox){geometry.dispose();boxGeometries.delete(key);}
+    }
+    // 遠處水流、霧氣、恐龍改為每 .20 秒更新一次；近距離或乘船時完整逐幀更新。
+    // 從不隱藏整個可看見的園區；回到近處立即恢復，飛車、摩天輪、車輛、玩家、門不降頻。
+    let lostWorldLast=null;
+    function updateAmbientDecorations(elapsed,dt){
+      const near=ridingBoat||Math.hypot(player.position.x+42,player.position.z)<42||
+        Math.hypot(camera.position.x+42,camera.position.z)<42;
+      if(near||lostWorldLast===null||elapsed-lostWorldLast>=.20){
+        const step=lostWorldLast===null?dt:Math.max(0,elapsed-lostWorldLast);
+        updateLostWorld(elapsed,Math.min(.15,step));lostWorldLast=elapsed;
+      }
+      lake.material.map.offset.x=(elapsed*.014)%1;
+    }
+
     // ---------- 動畫 ----------
     const clock = new THREE.Clock();
     let lastFrameTime = null;
 
-    function animate() {
+    function animate(rafTime) {
       requestAnimationFrame(animate);
+      const measureTime=Number.isFinite(rafTime)?rafTime:performance.now();
       const elapsed = clock.getElapsedTime();
       const dt = lastFrameTime === null ? 1/60 : Math.max(0,elapsed-lastFrameTime);
       const frameScale = THREE.MathUtils.clamp(dt*60,0,2);
       lastFrameTime = elapsed;
-      updateParkTime(dt);
+      updateParkTime(dt,true);
 
       const previousX=player.position.x, previousZ=player.position.z;
       updatePlayer(frameScale);
       updateCoaster(dt);
       updateBoat(dt);
-      updateLostWorld(elapsed,dt);
+      updateAmbientDecorations(elapsed,dt);
       updateDarkRide(dt);
       updateDarkShow(elapsed,dt);
       updateFerris(dt);
       const walking=!isRiding() && Math.hypot(player.position.x-previousX,player.position.z-previousZ)>.001;
       playerLegs.forEach((leg,i)=>{leg.rotation.x=walking?Math.sin(elapsed*12+i*Math.PI)*.48:0;});
-      updateVisitors(elapsed);
+      updateVisitors(elapsed,frameScale);
 
       carousel.rotation.y = elapsed * 0.35;
       horses.forEach((horse,i)=>{horse.position.y=1.6+Math.sin(elapsed*2+i)*.12;});
-      lake.material.map.offset.x=(elapsed*.014)%1;
       // 搭乘時以木馬鞍座為基準，而非把站立角色放在鞍座上方。
       if(ridingDark){
         player.position.copy(darkCar.localToWorld(new THREE.Vector3(0,.43,-.16)));
@@ -3364,7 +3607,9 @@
         destinationMarker.style.left=((p.x+1)*window.innerWidth/2)+"px";
         destinationMarker.style.top=((1-p.y)*window.innerHeight/2)+"px";
       }
+      prepareShadows(dt);
       renderer.render(scene, camera);
+      samplePerformance(measureTime);
     }
 
     animate();
@@ -3375,6 +3620,8 @@
       camera.aspect = window.innerWidth / window.innerHeight;
       camera.updateProjectionMatrix();
       resizeRender();
+      resetPerf();autoCooldown=4;renderer.shadowMap.needsUpdate=qualityTiers[qualityTier].shadows;
+      refreshPerfUI();
     });
     } catch (error) {
       status.style.display = 'block';
