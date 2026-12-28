@@ -380,21 +380,91 @@
       );
     });
 
-    // ---------- 玩家移動 ----------
+    
+    // ---------- 玩家移動與碰撞系統 ----------
     const keys = {};
+
     window.addEventListener("keydown", e => {
       keys[e.key.toLowerCase()] = true;
       if (e.key.toLowerCase() === "e") interact();
     });
+
     window.addEventListener("keyup", e => {
       keys[e.key.toLowerCase()] = false;
     });
+
     window.addEventListener("blur", () => {
       Object.keys(keys).forEach(k => keys[k] = false);
     });
 
+    // 不可穿越的圓形障礙物
+    const solidCircles = [
+      // 湖泊
+      { x: 13, z: 11, r: 5.1 },
+
+      // 旋轉木馬
+      { x: -12, z: 4, r: 4.25 },
+
+      // 樹木
+      { x: -19, z: -16, r: 0.8 },
+      { x: -17, z: -9, r: 0.8 },
+      { x: -19, z: 0, r: 0.8 },
+      { x: -19, z: 12, r: 0.8 },
+      { x: 19, z: -17, r: 0.8 },
+      { x: 19, z: -8, r: 0.8 },
+      { x: 19, z: 3, r: 0.8 },
+      { x: 19, z: 17, r: 0.8 },
+      { x: -10, z: -18, r: 0.8 },
+      { x: 10, z: -19, r: 0.8 },
+      { x: -15, z: 17, r: 0.8 },
+      { x: 5, z: 17, r: 0.8 }
+    ];
+
+    // 城堡的矩形碰撞範圍
+    const castleBounds = {
+      minX: -4.5,
+      maxX: 4.5,
+      minZ: -19,
+      maxZ: -12.5
+    };
+
+    // 判斷玩家能不能走到指定位置
+    function canMoveTo(x, z) {
+      // 園區邊界
+      if (x < -20 || x > 20 || z < -20 || z > 20) {
+        return false;
+      }
+
+      // 圓形障礙物
+      for (const obstacle of solidCircles) {
+        const distance = Math.hypot(
+          x - obstacle.x,
+          z - obstacle.z
+        );
+
+        if (distance < obstacle.r + 0.45) {
+          return false;
+        }
+      }
+
+      // 城堡障礙物
+      if (
+        x > castleBounds.minX - 0.35 &&
+        x < castleBounds.maxX + 0.35 &&
+        z > castleBounds.minZ - 0.35 &&
+        z < castleBounds.maxZ + 0.35
+      ) {
+        return false;
+      }
+
+      return true;
+    }
+
+    // 玩家移動
     function updatePlayer() {
-      let dx = 0, dz = 0;
+      let dx = 0;
+      let dz = 0;
+
       if (keys["w"] || keys["arrowup"]) dz -= 1;
       if (keys["s"] || keys["arrowdown"]) dz += 1;
       if (keys["a"] || keys["arrowleft"]) dx -= 1;
@@ -404,13 +474,23 @@
         const length = Math.hypot(dx, dz);
         dx /= length;
         dz /= length;
-        player.position.x += dx * 0.12;
-        player.position.z += dz * 0.12;
+
+        const speed = 0.12;
+
+        const nextX = player.position.x + dx * speed;
+        const nextZ = player.position.z + dz * speed;
+
+        // X、Z 分開判斷，碰到障礙物時仍能沿邊緣移動
+        if (canMoveTo(nextX, player.position.z)) {
+          player.position.x = nextX;
+        }
+
+        if (canMoveTo(player.position.x, nextZ)) {
+          player.position.z = nextZ;
+        }
+
         player.rotation.y = Math.atan2(dx, dz);
       }
-
-      player.position.x = THREE.MathUtils.clamp(player.position.x, -20, 20);
-      player.position.z = THREE.MathUtils.clamp(player.position.z, -20, 20);
     }
 
     // ---------- 設施互動 ----------
