@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Wonderland Park｜奇幻樂園</title>
+  <title>Wonderland Park｜奇幻樂園 v0.3</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -14,7 +14,25 @@
       background: #101a2b;
       color: white;
     }
-    #game { width: 100vw; height: 100vh; display: block; touch-action: none; }
+    #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; image-rendering: pixelated; }
+    #hud, #help, #toast, #panel { z-index: 3; }
+    body { background: #283d4b; }
+    #hud, #help, #panel, #toast {
+      color: #fff7dc; background: #24394aee; border: 2px solid #e2c78f;
+      border-radius: 2px; box-shadow: 4px 4px 0 #17293799;
+    }
+    #hud h1 { color: #fff0c4; }
+    #hud p { color: #c2e2d8; }
+    #help { max-width: calc(100% - 148px); }
+    #viewToggle, #interactButton, #pixelToggle {
+      font-family: inherit; min-height: 44px; touch-action: manipulation;
+    }
+    #pixelToggle {
+      position: fixed; top: 72px; right: 20px; z-index: 5;
+      color: #fff1cb; background: #24394aee; border: 2px solid #e2c78f;
+      border-radius: 2px; padding: 8px 12px; cursor: pointer; font-weight: bold;
+      box-shadow: 3px 3px 0 #17293799;
+    }
     #hud {
       position: fixed;
       top: 20px;
@@ -118,12 +136,31 @@
       transition: opacity .25s;
       pointer-events: none;
     }
+    /* 遊戲介面保留清晰文字，只有 3D 場景採像素渲染 */
+    #hud, #help, #panel, #toast, #viewToggle, #interactButton {
+      border: 2px solid #e2c78f; border-radius: 2px;
+      box-shadow: 3px 3px 0 #17293799;
+    }
+    #hud, #help, #panel, #toast, #viewToggle { background: #24394aef; backdrop-filter: none; }
+    #interactButton { background: #f2ca79; }
+    #toast { bottom: 104px; max-width: 86%; text-align: center; }
+    #destinationMarker { border-radius: 0; transform: translate(-50%, -50%) rotate(45deg); box-shadow: 2px 2px 0 #29394a; }
+    @media (max-width: 560px) {
+      #hud { top: max(10px, env(safe-area-inset-top)); left: 10px; padding: 9px 10px; max-width: calc(100% - 145px); }
+      #hud h1 { font-size: 13px; letter-spacing: .5px; }
+      #hud p { font-size: 10px; }
+      #viewToggle { right: 10px; top: max(10px, env(safe-area-inset-top)); font-size: 12px; padding: 8px; }
+      #pixelToggle { right: 10px; top: max(60px, calc(env(safe-area-inset-top) + 50px)); font-size: 12px; }
+      #help { left: 10px; bottom: max(12px, env(safe-area-inset-bottom)); font-size: 10px; padding: 7px 9px; line-height: 1.5; max-width: calc(100% - 134px); }
+      #interactButton { right: 10px; bottom: max(12px, env(safe-area-inset-bottom)); padding: 11px 16px; }
+      #toast { font-size: 13px; padding: 9px 12px; }
+    }
   </style>
 </head>
 <body>
   <div id="hud">
     <h1>✦ WONDERLAND PARK</h1>
-    <p>A little world of magic and memories</p>
+    <p>奇幻樂園 · 像素版 0.3</p>
   </div>
 
   <div id="help">
@@ -133,6 +170,7 @@
     互動：靠近設施後按 E／手機按「互動」
   </div>
   <button id="viewToggle" type="button">切換第一人稱</button>
+  <button id="pixelToggle" type="button" aria-pressed="true">像素畫質：開</button>
   <button id="interactButton" type="button">互動 E</button>
   <div id="destinationMarker"></div>
 
@@ -152,7 +190,7 @@
     }
   </script>
 
-  <div id="startupStatus" style="position:fixed;top:125px;left:20px;right:20px;z-index:100;background:#26364b;color:white;padding:16px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere">正在載入遊戲引擎…（診斷版 2.1）</div>
+  <div id="startupStatus" style="position:fixed;top:125px;left:20px;right:20px;z-index:100;background:#26364b;color:white;padding:16px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere">正在載入遊戲引擎…（像素樂園 v0.3）</div>
   <script>
     window.addEventListener('error', function(e) { document.getElementById('startupStatus').style.display='block'; document.getElementById('startupStatus').textContent='遊戲錯誤：'+(e.message || '資源載入失敗')+' '+(e.lineno || ''); });
     window.addEventListener('unhandledrejection', function(e) { document.getElementById('startupStatus').style.display='block'; document.getElementById('startupStatus').textContent='遊戲錯誤：'+String(e.reason); });
@@ -165,38 +203,113 @@
 
     // ---------- 基本場景 ----------
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x9bbbd5);
-    scene.fog = new THREE.Fog(0x9bbbd5, 35, 90);
+    scene.background = new THREE.Color(0x91c7dc);
+    scene.fog = new THREE.Fog(0x91c7dc, 48, 110);
 
     const renderer = new THREE.WebGLRenderer({
       canvas: document.querySelector("#game"),
-      antialias: true
+      antialias: false
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.setSize(window.innerWidth, window.innerHeight);
+    // 畫面以低解析度渲染，再用 nearest-neighbor 放大，形成真正的像素邊緣。
+    let pixelMode = true;
+    function resizeRender() {
+      const w = window.innerWidth, h = window.innerHeight;
+      const scale = pixelMode ? Math.min(1, 320 / Math.min(w,h), 760 / Math.max(w,h)) : Math.min(window.devicePixelRatio || 1, 1.5);
+      renderer.setPixelRatio(1);
+      renderer.setSize(Math.max(1, Math.round(w * scale)), Math.max(1, Math.round(h * scale)), false);
+    }
+    resizeRender();
+    const pixelToggle = document.querySelector("#pixelToggle");
+    pixelToggle.addEventListener("click", () => {
+      pixelMode = !pixelMode;
+      pixelToggle.textContent = pixelMode ? "像素畫質：開" : "像素畫質：關";
+      pixelToggle.setAttribute("aria-pressed", String(pixelMode));
+      renderer.domElement.style.imageRendering = pixelMode ? "pixelated" : "auto";
+      resizeRender();
+    });
     renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.type = THREE.PCFShadowMap;
 
     const camera = new THREE.PerspectiveCamera(
       38, window.innerWidth / window.innerHeight, 0.1, 200
     );
 
-    scene.add(new THREE.HemisphereLight(0xe5f3ff, 0x526447, 2));
+    scene.add(new THREE.HemisphereLight(0xf3f4e4, 0x506b69, 1.85));
 
-    const sun = new THREE.DirectionalLight(0xffedcf, 2.2);
+    const sun = new THREE.DirectionalLight(0xffebc7, 1.65);
     sun.position.set(-15, 25, 12);
     sun.castShadow = true;
-    sun.shadow.mapSize.set(2048, 2048);
+    sun.shadow.mapSize.set(1024, 1024);
+    Object.assign(sun.shadow.camera, { left: -34, right: 34, top: 34, bottom: -34, near: .5, far: 90 });
+    sun.shadow.normalBias = .025;
     scene.add(sun);
 
-    // ---------- 材質與工具 ----------
-    const mat = (color, roughness = 0.85) =>
-      new THREE.MeshStandardMaterial({ color, roughness });
-
-    const grassMat = mat(0x6caa72);
-    const pathMat = mat(0xd9c49a);
-    const stoneMat = mat(0xb7c4ce);
-    const goldMat = mat(0xe9bd68, 0.4);
+    // ---------- 原創像素材質（內嵌產生，無需另外下載圖檔） ----------
+    const materials = new Map();
+    const mat = (color, roughness = 0.85) => {
+      const key = color + ":" + roughness;
+      if (!materials.has(key)) materials.set(key, new THREE.MeshStandardMaterial({ color, roughness, flatShading: true }));
+      return materials.get(key);
+    };
+    let seed = 5507;
+    function rnd() {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      return seed / 4294967296;
+    }
+    function pixelTexture(draw, rx=1, rz=1, size=32) {
+      const tile = document.createElement("canvas");
+      tile.width = tile.height = size;
+      const ctx = tile.getContext("2d");
+      ctx.imageSmoothingEnabled = false;
+      draw(ctx, size);
+      const texture = new THREE.CanvasTexture(tile);
+      texture.colorSpace = THREE.SRGBColorSpace;
+      texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
+      texture.magFilter = THREE.NearestFilter;
+      texture.minFilter = THREE.NearestMipmapNearestFilter;
+      texture.repeat.set(rx,rz);
+      return texture;
+    }
+    function textured(draw, rx, rz, size=32) {
+      return new THREE.MeshStandardMaterial({ map: pixelTexture(draw,rx,rz,size), roughness: 1, flatShading:true });
+    }
+    const grassDraw = (c,n) => {
+      c.fillStyle="#689b62"; c.fillRect(0,0,n,n);
+      for(let i=0;i<95;i++){
+        c.fillStyle=["#739e66","#5e905b","#80aa6d","#74985b"][Math.floor(rnd()*4)];
+        c.fillRect(Math.floor(rnd()*n),Math.floor(rnd()*n),1+Math.floor(rnd()*3),1+Math.floor(rnd()*2));
+      }
+      for(let i=0;i<8;i++){
+        const x=Math.floor(rnd()*29),y=Math.floor(rnd()*29);
+        c.fillStyle="#497d54";c.fillRect(x,y,1,3);c.fillRect(x+1,y+1,1,1);
+        c.fillStyle="#a1bd72";c.fillRect(x,y,1,1);
+      }
+    };
+    const pavingDraw = (c,n) => {
+      c.fillStyle="#a99476";c.fillRect(0,0,n,n);
+      for(let y=0;y<n;y+=8) for(let x=-8;x<n;x+=16){
+        const a=x+((y/8)%2)*8;
+        c.fillStyle=["#d5bd91","#dcca9e","#cdb287","#e2caa0"][Math.floor(rnd()*4)];
+        c.fillRect(a+1,y+1,15,7);
+        c.fillStyle="#efe0b0";c.fillRect(a+2,y+1,13,1);
+      }
+    };
+    const brickDraw = (c,n) => {
+      c.fillStyle="#c8aeae";c.fillRect(0,0,n,n);
+      for(let y=0;y<n;y+=8) for(let x=-8;x<n;x+=16){
+        const a=x+((y/8)%2)*8;
+        c.fillStyle=["#ead9bd","#e8d2b7","#f0e1c7","#d9c0ad"][Math.floor(rnd()*4)];
+        c.fillRect(a+1,y+1,15,7);
+        c.fillStyle="#fff0d2";c.fillRect(a+1,y+1,15,1);
+      }
+    };
+    const grassMat = textured(grassDraw, 23, 23);
+    const stoneMat = mat(0xa6b6af);
+    const goldMat = mat(0xe5b35b, 0.65);
+    const castleMat = textured(brickDraw,4,3);
+    const towerMat = textured(brickDraw,2,5);
+    const roofMat = mat(0x625489);
+    const darkMat = mat(0x374653);
 
     function addBox(x, y, z, w, h, d, material, parent = scene) {
       const mesh = new THREE.Mesh(
@@ -231,7 +344,9 @@
     }
 
     // ---------- 園區地面 ----------
-    addBox(0, -0.35, 0, 46, 0.6, 46, grassMat);
+    const soil = mat(0x94734f);
+    addBox(0, -0.42, 0, 46, .72, 46, [soil,soil,grassMat,soil,soil,soil]);
+    addBox(0,-.92,0,45.6,.30,45.6,mat(0x624c3b));
 
     // 園區外圍裝飾圍牆
     const fenceMat = mat(0xeee0bd);
@@ -242,23 +357,47 @@
       addBox(22, 0.35, i, 0.18, 0.8, 0.18, fenceMat);
     }
 
-    // 主要道路
-    addBox(0, 0.01, 5, 34, 0.08, 4, pathMat);
-    addBox(-7, 0.02, -3, 4, 0.09, 20, pathMat);
-    addBox(8, 0.02, -5, 4, 0.09, 18, pathMat);
-    addBox(0, 0.02, -12, 25, 0.09, 3, pathMat);
+    // 圍欄與磚路（原本的道路座標保持不變）
+    const railMat=mat(0xbbaa89);
+    for(const edge of [-22,22]){
+      for(const y of [.27,.58]){
+        addBox(0,y,edge,44,.10,.10,railMat);
+        addBox(edge,y,0,.10,.10,44,railMat);
+      }
+    }
+    const roads = [[0,5,34,4],[ -7,-3,4,20],[8,-5,4,18],[0,-12,25,3],[0,14.5,3.5,16]];
+    roads.forEach(([x,z,w,d],i) => {
+      const y=.01+i*.008;
+      const top = textured(pavingDraw, w/2,d/2);
+      const trim = mat(0xb59b6d);
+      addBox(x,y-.022,z,w+.12,.06,d+.12,trim);
+      addBox(x,y,z,w,.08,d,[trim,trim,top,trim,trim,trim]);
+    });
+    // 大門放在可行走邊界之外，不改變玩家碰撞區域
+    for(const x of [-2.2,2.2]){
+      addBox(x,1.65,21.5,.65,3.3,.65,castleMat);
+      addBox(x,3.38,21.5,.85,.24,.85,goldMat);
+      addBox(x,3.66,21.5,.42,.4,.42,roofMat);
+    }
+    addBox(0,3.25,21.5,4.5,.68,.44,roofMat);
+    addBox(0,3.67,21.5,4.8,.18,.60,goldMat);
+    addBox(0,3.95,21.5,1.1,.42,.55,mat(0xaa6381));
 
     // ---------- 湖泊 ----------
     const lake = new THREE.Mesh(
-      new THREE.CircleGeometry(5, 48),
-      new THREE.MeshStandardMaterial({
-        color: 0x65b8d1,
-        roughness: 0.22,
-        metalness: 0.15
-      })
+      new THREE.CircleGeometry(5, 24),
+      textured((c,n)=>{
+        c.fillStyle="#438fa8";c.fillRect(0,0,n,n);
+        for(let i=0;i<40;i++){
+          c.fillStyle=["#579eb4","#77b8c2","#357e99"][Math.floor(rnd()*3)];
+          c.fillRect(Math.floor(rnd()*n),Math.floor(rnd()*n),2+Math.floor(rnd()*6),1);
+        }
+      },5,5)
     );
     lake.rotation.x = -Math.PI / 2;
-    lake.position.set(13, 0.08, 11);
+    lake.position.set(13, 0.12, 11);
+    const shore = new THREE.Mesh(new THREE.RingGeometry(5,5.34,24),mat(0xe1c991));
+    shore.rotation.x=-Math.PI/2;shore.position.set(13,.116,11);scene.add(shore);
     lake.receiveShadow = true;
     scene.add(lake);
 
@@ -267,7 +406,7 @@
       const a = i / 18 * Math.PI * 2;
       const x = 13 + Math.cos(a) * 5.2;
       const z = 11 + Math.sin(a) * 5.2;
-      addSphere(x, 0.12, z, 0.22, stoneMat);
+      addBox(x,0.14,z,.36,.27,.30,stoneMat).rotation.y=a;
     }
 
     // ---------- 奇幻城堡 ----------
@@ -275,14 +414,14 @@
     castle.position.set(0, 0, -16);
     scene.add(castle);
 
-    addBox(0, 2, 0, 8, 4, 5, mat(0xe8dfd2), castle);
+    addBox(0, 2, 0, 8, 4, 5, castleMat, castle);
     addBox(0, 4.1, 0, 8.5, 0.35, 5.5, goldMat, castle);
 
     // 中央高塔
-    addBox(0, 5.5, -0.5, 2.4, 4, 2.4, mat(0xf0e6d6), castle);
+    addBox(0, 5.5, -0.5, 2.4, 4, 2.4, towerMat, castle);
     const towerRoof = new THREE.Mesh(
       new THREE.ConeGeometry(1.8, 3, 4),
-      mat(0x765b9e)
+      roofMat
     );
     towerRoof.position.set(0, 9, -0.5);
     towerRoof.rotation.y = Math.PI / 4;
@@ -291,7 +430,7 @@
 
     // 兩側塔樓
     for (const x of [-3.2, 3.2]) {
-      addCylinder(x, 3.8, 0, 0.95, 1.05, 7.6, mat(0xf5e9d7), castle);
+      addCylinder(x, 3.8, 0, 0.95, 1.05, 7.6, towerMat, castle);
       const roof = new THREE.Mesh(
         new THREE.ConeGeometry(1.25, 2.6, 8),
         mat(0x9b668f)
@@ -310,25 +449,58 @@
       addBox(x, 2.5, 2.56, 0.55, 0.9, 0.08, mat(0x79b9d4), castle);
     }
 
+    // 像素城堡觀景細節：城垛、彩色玻璃、旗幟
+    const archMat=mat(0xb79368);
+    addBox(0,1.4,2.64,2.1,2.8,.16,archMat,castle);
+    addBox(0,1.18,2.76,1.55,2.35,.13,mat(0x614557),castle);
+    addBox(0,2.45,2.76,1.12,.3,.13,mat(0x614557),castle);
+    for(const x of [-3.3,-2.2,-1.1,0,1.1,2.2,3.3]){
+      for(const z of [-2.45,2.45]) addBox(x,4.48,z,.62,.64,.55,castleMat,castle);
+    }
+    for(const x of [-3.2,3.2]){
+      addCylinder(x,7.4,0,1.12,1.12,.27,goldMat,castle);
+      for(const y of [4.8,6.3]){
+        addBox(x,y,1.0,.44,.76,.1,mat(0x486a86),castle);
+        addBox(x,y,1.065,.07,.76,.04,goldMat,castle);
+      }
+    }
+    for(const x of [-2.5,2.5]){
+      addBox(x,2.5,2.65,.07,.9,.06,goldMat,castle);
+      addBox(x,2.5,2.65,.55,.07,.06,goldMat,castle);
+    }
+    addBox(0,10.8,-.5,.065,1.2,.065,goldMat,castle);
+    addBox(.51,11.05,-.5,1.02,.49,.08,mat(0xc35c7d),castle);
+    addBox(.85,11.05,-.5,.34,.15,.09,mat(0xeeb773),castle);
+
     // ---------- 旋轉木馬 ----------
     const carousel = new THREE.Group();
     carousel.position.set(-12, 0, 4);
     scene.add(carousel);
 
     addCylinder(0, 0.25, 0, 4, 4, 0.5, goldMat, carousel);
-    addCylinder(0, 0.55, 0, 3.5, 3.5, 0.15, mat(0x9a6caf), carousel);
+    addCylinder(0, 0.55, 0, 3.5, 3.5, 0.15, textured(pavingDraw,4,4), carousel);
     addCylinder(0, 2.1, 0, 0.25, 0.25, 3, goldMat, carousel);
 
     // 木馬底座與頂棚
     addCylinder(0, 3.7, 0, 0.4, 0.4, 0.2, goldMat, carousel);
     const canopy = new THREE.Mesh(
-      new THREE.ConeGeometry(3.5, 1.5, 32),
-      mat(0xd77d9b)
+      new THREE.ConeGeometry(3.5, 1.5, 16),
+      mat(0xc36c93)
     );
     canopy.position.y = 4.4;
     canopy.castShadow = true;
     carousel.add(canopy);
 
+    // 彩色屋頂與馬戲團燈飾
+    addCylinder(0,3.77,0,3.55,3.55,.22,goldMat,carousel);
+    addCylinder(0,3.58,0,3.47,3.47,.16,mat(0x7f587e),carousel);
+    addCylinder(0,5.24,0,.24,.37,.22,goldMat,carousel);
+    const lampGlow= new THREE.MeshStandardMaterial({color:0xffe5a2,emissive:0xf3b857,emissiveIntensity:.32});
+    for(let i=0;i<24;i++){
+      const a=i/24*Math.PI*2;
+      const x=Math.cos(a)*3.48,z=Math.sin(a)*3.48;
+      addBox(x,3.60,z,.22,.25,.22,i%2===0?lampGlow:mat(0xeac5c8),carousel).rotation.y=-a;
+    }
     const horses = [];
     for (let i = 0; i < 8; i++) {
       const a = i / 8 * Math.PI * 2;
@@ -336,9 +508,22 @@
       horse.position.set(Math.cos(a) * 2.5, 1.6, Math.sin(a) * 2.5);
       horse.rotation.y = -a;
 
-      addBox(0, 0.25, 0, 0.85, 0.5, 0.35, mat(i % 2 ? 0xffe5a6 : 0xe9a8bf), horse);
-      addBox(0.32, 0.58, 0, 0.3, 0.55, 0.3, mat(0xffe5a6), horse);
-      addBox(0, 1.0, 0, 0.08, 2.0, 0.08, goldMat, horse);
+      const coat=mat([0xffe6c2,0xe3b186,0xe7d8ea,0xf5bcc3][i%4]);
+      const mane=mat([0x996249,0x876697,0x5d728e,0xa55b78][i%4]);
+      addBox(0,.25,0,.90,.49,.41,coat,horse);
+      addBox(.35,.55,0,.29,.55,.34,coat,horse);
+      addBox(.51,.79,0,.40,.29,.31,coat,horse);
+      addBox(.72,.72,0,.22,.22,.28,coat,horse);
+      addBox(.35,.99,0,.13,.19,.18,coat,horse);
+      addBox(.19,.66,0,.16,.50,.37,mane,horse);
+      addBox(-.54,.14,0,.23,.47,.18,mane,horse);
+      for(const x of [-.29,.29]) for(const z of [-.14,.14]){
+        addBox(x,-.14,z,.15,.37,.15,coat,horse);
+        addBox(x+.04,-.32,z,.20,.12,.16,mane,horse);
+      }
+      for(const z of [-.17,.17]) addBox(.55,.82,z,.07,.065,.035,darkMat,horse);
+      addBox(-.02,.52,0,.38,.11,.51,mat(0xa75b86),horse);
+      addBox(0,1.0,0,.08,2,.08,goldMat,horse);
       carousel.add(horse);
       horses.push(horse);
     }
@@ -346,13 +531,16 @@
     // ---------- 樹木 ----------
     function makeTree(x, z, scale = 1) {
       const tree = new THREE.Group();
-      tree.position.set(x, 0, z);
-      tree.scale.setScalar(scale);
-      scene.add(tree);
-      addCylinder(0, 0.8, 0, 0.25, 0.35, 1.6, mat(0x79523a), tree);
-      addSphere(0, 2, 0, 1.1, mat(0x397c54), tree);
-      addSphere(-0.55, 2.3, 0.1, 0.7, mat(0x4d9560), tree);
-      addSphere(0.55, 2.3, -0.1, 0.7, mat(0x4d9560), tree);
+      tree.position.set(x,0,z);tree.scale.setScalar(scale);scene.add(tree);
+      addBox(0,.87,0,.42,1.74,.42,mat(0x80513c),tree);
+      const variants = [[0x3c785a,0x518d64,0x7ca961],[0x507d63,0x71986f,0xa7b76f],[0xa56883,0xc58095,0xe6a6a7]];
+      const colors=variants[Math.floor(rnd()*variants.length)].map(c=>mat(c));
+      addBox(0,1.98,0,1.9,1.12,1.75,colors[0],tree);
+      addBox(-.30,2.55,-.12,1.66,.76,1.42,colors[1],tree);
+      addBox(.33,2.56,.20,1.23,.74,1.35,colors[1],tree);
+      addBox(-.12,3.04,0,1.12,.48,1.14,colors[2],tree);
+      addBox(-.75,2.23,.65,.38,.44,.42,colors[2],tree);
+      addBox(.66,2.42,-.42,.40,.45,.38,colors[2],tree);
     }
 
     [
@@ -361,20 +549,25 @@
       [-10,-18],[10,-19],[-15,17],[5,17]
     ].forEach(([x,z], i) => makeTree(x, z, 0.8 + (i % 3) * 0.15));
 
-    // ---------- 花朵 ----------
-    const flowerColors = [0xffc2d1, 0xffe18a, 0xc7b6ff, 0xffffff];
-    for (let i = 0; i < 45; i++) {
-      const x = (Math.random() - 0.5) * 38;
-      const z = (Math.random() - 0.5) * 38;
-      if (Math.abs(x) < 3 && Math.abs(z - 5) < 4) continue;
-      if (Math.hypot(x - 13, z - 11) < 6) continue;
-      addSphere(x, 0.18, z, 0.12, mat(flowerColors[i % 4]));
+    // ---------- 草坪像素花叢 ----------
+    const flowerColors=[0xe59bb1,0xf5d478,0xc4b0dd,0xf4ebce];
+    for(let i=0;i<100;i++){
+      const x=(rnd()-.5)*39,z=(rnd()-.5)*39;
+      if(roads.some(([rx,rz,w,d])=>Math.abs(x-rx)<w/2+.2&&Math.abs(z-rz)<d/2+.2))continue;
+      if(Math.hypot(x-13,z-11)<5.6||Math.hypot(x+12,z-4)<4.7||(Math.abs(x)<5&&z<-12))continue;
+      const flower=mat(flowerColors[i%4]);
+      addBox(x,.10,z,.055,.20,.055,mat(0x39784e));
+      addBox(x,.24,z,.19,.11,.19,flower);
+      addBox(x,.31,z,.07,.045,.07,mat(0xf6d27c));
     }
 
     // ---------- 路燈 ----------
     function makeLamp(x, z) {
       addCylinder(x, 1.2, z, 0.07, 0.1, 2.4, mat(0x39485a));
-      addSphere(x, 2.55, z, 0.28, mat(0xffe5a1));
+      addBox(x,2.47,z,.38,.53,.38,lampGlow);
+      addBox(x,2.15,z,.48,.14,.48,darkMat);
+      addBox(x,2.80,z,.52,.15,.52,darkMat);
+      addBox(x,2.93,z,.22,.15,.22,goldMat);
       const light = new THREE.PointLight(0xffd994, 0.6, 7);
       light.position.set(x, 2.5, z);
       scene.add(light);
@@ -389,21 +582,29 @@
     scene.add(player);
     player.position.set(0, 0, 8);
 
-    const body = new THREE.Mesh(
-      new THREE.CapsuleGeometry(0.38, 0.8, 4, 8),
-      mat(0x536fbd)
-    );
-    body.position.y = 0.85;
-    body.castShadow = true;
-    player.add(body);
-
-    const head = new THREE.Mesh(
-      new THREE.SphereGeometry(0.34, 16, 12),
-      mat(0xffd2ad)
-    );
-    head.position.y = 1.55;
-    head.castShadow = true;
-    player.add(head);
+    // 方塊角色，保留原本身高與碰撞範圍。
+    function blockCharacter(parent,color,scale=1,hairColor=0x594334){
+      const root=new THREE.Group();parent.add(root);root.scale.setScalar(scale);
+      const skin=mat(0xf3c3a0),shirt=mat(color),pants=mat(0x414d67),hair=mat(hairColor);
+      addBox(0,.83,0,.53,.62,.31,shirt,root);
+      addBox(0,1.40,0,.51,.51,.46,skin,root);
+      addBox(0,1.63,-.035,.54,.17,.49,hair,root);
+      addBox(0,1.44,-.20,.53,.30,.12,hair,root);
+      for(const side of [-1,1]){
+        addBox(side*.36,.84,0,.16,.48,.19,shirt,root);
+        addBox(side*.36,.57,0,.15,.16,.16,skin,root);
+        addBox(side*.115,1.43,.239,.066,.079,.026,darkMat,root);
+      }
+      addBox(0,1.30,.239,.09,.028,.025,mat(0xb87c70),root);
+      const legs=[];
+      for(const side of [-1,1]){
+        const pivot=new THREE.Group();root.add(pivot);pivot.position.set(side*.14,.57,0);
+        addBox(0,-.20,0,.20,.40,.23,pants,pivot);
+        addBox(0,-.45,.055,.23,.18,.33,darkMat,pivot);legs.push(pivot);
+      }
+      return legs;
+    }
+    const playerLegs=blockCharacter(player,0x536fad,1.02,0x45394b);
 
     // ---------- 鏡頭控制 ----------
     let cameraMode = "third"; // third：第三人稱；first：第一人稱
@@ -453,7 +654,7 @@
       if (!dragging) return;
       dragging = false;
       const distance = Math.hypot(e.clientX - pointerStartX, e.clientY - pointerStartY);
-      if (distance < 10) {
+      if (!pointerMoved && distance < 10) {
         setMoveDestination(e.clientX, e.clientY);
       }
     });
@@ -647,7 +848,6 @@
       }
       autoPath = path;
       autoDestination = new THREE.Vector3(point.x, 0.04, point.z);
-      const projected = point.clone().project(camera);
       destinationMarker.style.left = `${clientX}px`;
       destinationMarker.style.top = `${clientY}px`;
       destinationMarker.style.display = "block";
@@ -836,46 +1036,7 @@
     function createVisitor(color, routeIndex) {
       const visitor = new THREE.Group();
 
-      // 身體
-      const body = new THREE.Mesh(
-        new THREE.CapsuleGeometry(0.28, 0.48, 4, 8),
-        mat(color)
-      );
-      body.position.y = 0.62;
-      body.castShadow = true;
-      visitor.add(body);
-
-      // 頭部
-      const head = new THREE.Mesh(
-        new THREE.SphereGeometry(0.25, 16, 12),
-        mat(0xffd1ad)
-      );
-      head.position.y = 1.15;
-      head.castShadow = true;
-      visitor.add(head);
-
-      // 頭髮
-      const hair = new THREE.Mesh(
-        new THREE.SphereGeometry(0.26, 16, 10),
-        mat(0x594334)
-      );
-      hair.position.set(0, 1.28, -0.04);
-      hair.scale.set(1, 0.65, 1);
-      visitor.add(hair);
-
-      // 腳
-      const legs = [];
-
-      for (const side of [-1, 1]) {
-        const leg = new THREE.Mesh(
-          new THREE.BoxGeometry(0.13, 0.38, 0.15),
-          mat(0x46516b)
-        );
-
-        leg.position.set(side * 0.12, 0.19, 0);
-        visitor.add(leg);
-        legs.push(leg);
-      }
+      const legs=blockCharacter(visitor,color,.82,[0x594334,0x694d3c,0x9b6849,0x514257,0x56463d,0xa4664a][routeIndex]);
 
       const route = walkingRoutes[routeIndex];
 
@@ -1017,10 +1178,15 @@
       requestAnimationFrame(animate);
       const elapsed = clock.getElapsedTime();
 
+      const previousX=player.position.x, previousZ=player.position.z;
       updatePlayer();
+      const walking=!ridingCarousel && Math.hypot(player.position.x-previousX,player.position.z-previousZ)>.001;
+      playerLegs.forEach((leg,i)=>{leg.rotation.x=walking?Math.sin(elapsed*12+i*Math.PI)*.48:0;});
       updateVisitors(elapsed);
 
       carousel.rotation.y = elapsed * 0.35;
+      horses.forEach((horse,i)=>{horse.position.y=1.6+Math.sin(elapsed*2+i)*.12;});
+      lake.material.map.offset.x=(elapsed*.014)%1;
             // 搭乘時，讓玩家跟著木馬一起移動
       if (ridingCarousel && currentRideHorse) {
         const ridePosition = new THREE.Vector3();
@@ -1028,7 +1194,7 @@
         currentRideHorse.getWorldPosition(ridePosition);
 
         player.position.copy(ridePosition);
-        player.position.y += 1.15;
+        player.position.y += .53;
 
         // 讓角色方向跟著木馬
         player.quaternion.copy(
@@ -1037,15 +1203,11 @@
           )
         );
       }
-      horses.forEach((horse, i) => {
-        horse.position.y = 1.6 + Math.sin(elapsed * 2 + i) * 0.12;
-      });
-
       if (cameraMode === "first") {
         // 第一人稱：鏡頭位於角色眼睛高度，隱藏自身模型避免穿模
         player.visible = false;
         const eye = player.position.clone();
-        eye.y += ridingCarousel ? 2.15 : 1.62;
+        eye.y += 1.52;
         camera.position.copy(eye);
         const lookDirection = new THREE.Vector3(
           Math.sin(cameraAngle) * Math.cos(cameraPitch),
@@ -1065,6 +1227,14 @@
         camera.lookAt(target.x, target.y + 1, target.z);
       }
 
+      camera.updateMatrixWorld();
+      if(autoDestination){
+        const p=autoDestination.clone().project(camera);
+        const visible=p.z>=-1&&p.z<=1&&Math.abs(p.x)<=1&&Math.abs(p.y)<=1;
+        destinationMarker.style.display=visible?"block":"none";
+        destinationMarker.style.left=((p.x+1)*window.innerWidth/2)+"px";
+        destinationMarker.style.top=((1-p.y)*window.innerHeight/2)+"px";
+      }
       renderer.render(scene, camera);
     }
 
@@ -1075,8 +1245,7 @@
     window.addEventListener("resize", () => {
       camera.aspect = window.innerWidth / window.innerHeight;
       camera.updateProjectionMatrix();
-      renderer.setSize(window.innerWidth, window.innerHeight);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      resizeRender();
     });
     } catch (error) {
       status.style.display = 'block';
