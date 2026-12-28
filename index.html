@@ -386,7 +386,10 @@
 
     window.addEventListener("keydown", e => {
       keys[e.key.toLowerCase()] = true;
-      if (e.key.toLowerCase() === "e") interact();
+      if (e.key.toLowerCase() === "e") {
+  interact();
+  talkToVisitor();
+}
     });
 
     window.addEventListener("keyup", e => {
@@ -518,6 +521,195 @@
       panel.style.display = "none";
     });
 
+    // ---------- 遊客 NPC 系統 ----------
+
+    const visitors = [];
+    const visitorColors = [
+      0xe58d9e,
+      0x75a9d9,
+      0xe6b75f,
+      0x8eaf83,
+      0xa98bd0,
+      0xe6a16c
+    ];
+
+    // NPC 會沿著園區道路行走
+    const walkingRoutes = [
+      [
+        [-2, 5], [-2, -3], [-7, -3], [-7, 5]
+      ],
+      [
+        [3, 5], [8, 5], [8, -5], [3, -5]
+      ],
+      [
+        [-7, 2], [-7, -10], [0, -10], [0, -12]
+      ],
+      [
+        [8, 3], [8, -10], [3, -12], [0, -12]
+      ],
+      [
+        [-2, 5], [5, 5], [8, 5], [12, 5]
+      ],
+      [
+        [8, 5], [8, -5], [8, -10], [3, -12]
+      ]
+    ];
+
+    function createVisitor(color, routeIndex) {
+      const visitor = new THREE.Group();
+
+      // 身體
+      const body = new THREE.Mesh(
+        new THREE.CapsuleGeometry(0.28, 0.48, 4, 8),
+        mat(color)
+      );
+      body.position.y = 0.62;
+      body.castShadow = true;
+      visitor.add(body);
+
+      // 頭部
+      const head = new THREE.Mesh(
+        new THREE.SphereGeometry(0.25, 16, 12),
+        mat(0xffd1ad)
+      );
+      head.position.y = 1.15;
+      head.castShadow = true;
+      visitor.add(head);
+
+      // 頭髮
+      const hair = new THREE.Mesh(
+        new THREE.SphereGeometry(0.26, 16, 10),
+        mat(0x594334)
+      );
+      hair.position.set(0, 1.28, -0.04);
+      hair.scale.set(1, 0.65, 1);
+      visitor.add(hair);
+
+      // 腳
+      const legs = [];
+      for (const side of [-1, 1]) {
+        const leg = new THREE.Mesh(
+          new THREE.BoxGeometry(0.13, 0.38, 0.15),
+          mat(0x46516b)
+        );
+        leg.position.set(side * 0.12, 0.19, 0);
+        visitor.add(leg);
+        legs.push(leg);
+      }
+
+      visitor.position.set(
+        walkingRoutes[routeIndex][0][0],
+        0,
+        walkingRoutes[routeIndex][0][1]
+      );
+
+      scene.add(visitor);
+
+      visitors.push({
+        group: visitor,
+        route: walkingRoutes[routeIndex],
+        targetIndex: 1,
+        speed: 0.025 + Math.random() * 0.015,
+        phase: Math.random() * Math.PI * 2,
+        legs: legs,
+        color: color
+      });
+    }
+
+    // 建立六位遊客
+    visitorColors.forEach((color, index) => {
+      createVisitor(color, index);
+    });
+
+    // NPC 行走動畫
+    function updateVisitors(elapsed) {
+      visitors.forEach((visitor, index) => {
+        const group = visitor.group;
+        const target = visitor.route[visitor.targetIndex];
+
+        const dx = target[0] - group.position.x;
+        const dz = target[1] - group.position.z;
+        const distance = Math.hypot(dx, dz);
+
+        if (distance < 0.15) {
+          visitor.targetIndex =
+            (visitor.targetIndex + 1) % visitor.route.length;
+        } else {
+          const moveX = dx / distance * visitor.speed;
+          const moveZ = dz / distance * visitor.speed;
+
+          // 簡易避讓：避免遊客彼此重疊
+          let avoidX = 0;
+          let avoidZ = 0;
+
+          visitors.forEach((other, otherIndex) => {
+            if (index === otherIndex) return;
+
+            const ox = group.position.x - other.group.position.x;
+            const oz = group.position.z - other.group.position.z;
+            const separation = Math.hypot(ox, oz);
+
+            if (separation > 0 && separation < 0.9) {
+              const force = (0.9 - separation) * 0.025;
+              avoidX += ox / separation * force;
+              avoidZ += oz / separation * force;
+            }
+          });
+
+          group.position.x += moveX + avoidX;
+          group.position.z += moveZ + avoidZ;
+
+          group.rotation.y = Math.atan2(
+            moveX + avoidX,
+            moveZ + avoidZ
+          );
+        }
+
+        // 腳部擺動
+        const walking = distance > 0.15;
+        visitor.legs.forEach((leg, i) => {
+          leg.rotation.x = walking
+            ? Math.sin(elapsed * 9 + visitor.phase + i * Math.PI) * 0.45
+            : 0;
+        });
+
+        // 身體輕微上下晃動
+        group.position.y = walking
+          ? Math.abs(Math.sin(elapsed * 9 + visitor.phase)) * 0.04
+          : 0;
+      });
+    }
+
+    // 玩家與遊客互動
+    function talkToVisitor() {
+      let nearest = null;
+      let nearestDistance = 2.5;
+
+      visitors.forEach(visitor => {
+        const distance = player.position.distanceTo(
+          visitor.group.position
+        );
+
+        if (distance < nearestDistance) {
+          nearestDistance = distance;
+          nearest = visitor;
+        }
+      });
+
+      if (nearest) {
+        const messages = [
+          "這裡真的好漂亮，我想再多待一會兒！",
+          "我最喜歡這座旋轉木馬了！",
+          "今天的天氣真適合來遊樂園。",
+          "聽說城堡晚上會有很棒的燈光秀！",
+          "希望時間可以過得慢一點。",
+          "下次我還想帶朋友一起來！"
+        ];
+
+        showToast(messages[visitors.indexOf(nearest)]);
+      }
+    }
+
     // ---------- 動畫 ----------
     const clock = new THREE.Clock();
 
@@ -526,6 +718,7 @@
       const elapsed = clock.getElapsedTime();
 
       updatePlayer();
+      updateVisitors(elapsed);
 
       carousel.rotation.y = elapsed * 0.35;
       horses.forEach((horse, i) => {
