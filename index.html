@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Wonderland Park｜奇幻樂園 v0.5.0</title>
+  <title>Wonderland Park｜奇幻樂園 v0.6.0</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -263,7 +263,7 @@
 <body>
   <div id="hud">
     <h1>✦ WONDERLAND PARK</h1>
-    <p>奇幻樂園 · 像素版 0.5.0</p>
+    <p>奇幻樂園 · 像素版 0.6.0</p>
     <p id="touchHelp">左手搖桿移動 · 右手滑動視角<br>雙指縮放（第三人稱）</p>
   </div>
 
@@ -303,7 +303,7 @@
     }
   </script>
 
-  <div id="startupStatus" style="position:fixed;top:125px;left:20px;right:20px;z-index:100;background:#26364b;color:white;padding:16px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere">正在載入遊戲引擎…（像素樂園 v0.5.0）</div>
+  <div id="startupStatus" style="position:fixed;top:125px;left:20px;right:20px;z-index:100;background:#26364b;color:white;padding:16px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere">正在載入遊戲引擎…（像素樂園 v0.6.0）</div>
   <script>
     window.addEventListener('error', function(e) { document.getElementById('startupStatus').style.display='block'; document.getElementById('startupStatus').textContent='遊戲錯誤：'+(e.message || '資源載入失敗')+' '+(e.lineno || ''); });
     window.addEventListener('unhandledrejection', function(e) { document.getElementById('startupStatus').style.display='block'; document.getElementById('startupStatus').textContent='遊戲錯誤：'+String(e.reason); });
@@ -507,7 +507,7 @@
       addBox(i, 0.35, -22, 0.18, 0.8, 0.18, fenceMat);
       addBox(i, 0.35, 22, 0.18, 0.8, 0.18, fenceMat);
       addBox(-22, 0.35, i, 0.18, 0.8, 0.18, fenceMat);
-      addBox(22, 0.35, i, 0.18, 0.8, 0.18, fenceMat);
+      if(i<3||i>7)addBox(22, 0.35, i, 0.18, 0.8, 0.18, fenceMat);
     }
 
     // 圍欄與磚路（原本的道路座標保持不變）
@@ -515,7 +515,10 @@
     for(const edge of [-22,22]){
       for(const y of [.27,.58]){
         addBox(0,y,edge,44,.10,.10,railMat);
-        addBox(edge,y,0,.10,.10,44,railMat);
+        if(edge===22){
+          addBox(edge,y,-9.5,.10,.10,25,railMat);
+          addBox(edge,y,14.5,.10,.10,15,railMat);
+        }else addBox(edge,y,0,.10,.10,44,railMat);
       }
     }
     const roads = [[0,5,34,4],[ -7,-3,4,20],[8,-5,4,18],[0,-12,25,3],[0,14.5,3.5,16]];
@@ -535,6 +538,41 @@
     addBox(0,3.25,21.5,4.5,.68,.44,roofMat);
     addBox(0,3.67,21.5,4.8,.18,.60,goldMat);
     addBox(0,3.95,21.5,1.1,.42,.55,mat(0xaa6381));
+
+    // ---------- 東側探險區：園區首度擴建，原本園區座標不變 ----------
+    const amberLand = new THREE.Group();scene.add(amberLand);
+    addBox(38,-.42,0,30,.72,46,[soil,soil,grassMat,soil,soil,soil],amberLand);
+    addBox(38,-.92,0,30,.30,45.6,mat(0x624c3b),amberLand);
+    for(let x=24;x<=52;x+=2)for(const z of [-22,22])addBox(x,.35,z,.18,.8,.18,fenceMat,amberLand);
+    for(let z=-22;z<=22;z+=2)addBox(52,.35,z,.18,.8,.18,fenceMat,amberLand);
+    for(const y of [.27,.58]){
+      for(const z of [-22,22])addBox(37,y,z,30,.10,.10,railMat,amberLand);
+      addBox(52,y,0,.1,.10,44,railMat,amberLand);
+    }
+    // 接續主園區中央步道，保留亂數狀態，以免改變原有花草模型。
+    const amberSeedBefore=seed;
+    const amberPaver=textured(pavingDraw,8,2);
+    addBox(24,.045,5,15,.07,4,[goldMat,goldMat,amberPaver,goldMat,goldMat,goldMat],amberLand);
+    seed=amberSeedBefore;
+    // 開放式主題區入口牌，不佔用中央行走通道。
+    const amberWood=mat(0x79513f), amberRust=mat(0xab7652), amberSand=mat(0xbc9869);
+    const amberSignMat=new THREE.MeshStandardMaterial({map:pixelTexture((c,n)=>{
+      c.fillStyle="#493b32";c.fillRect(0,0,n,n);
+      c.fillStyle="#efc77e";c.fillRect(3,5,n-6,4);c.fillRect(3,n-9,n-6,4);
+      c.fillStyle="#ffe6a7";c.font="bold 22px monospace";c.textAlign="center";c.textBaseline="middle";
+      c.fillText?.("AMBER",n/2,44);c.fillText?.("MINE",n/2,83);
+    },1,1,128),roughness:.9});
+    for(const z of [2.7,7.3]){
+      addBox(22,1.65,z,.48,3.3,.48,amberWood,amberLand);
+      addBox(22,3.37,z,.7,.18,.7,goldMat,amberLand);
+    }
+    addBox(22,3.45,5,.48,.22,5.1,amberWood,amberLand);
+    addBox(22,3.65,5,.32,.9,2.25,[amberSignMat,amberSignMat,amberWood,amberWood,amberWood,amberWood],amberLand);
+    sun.shadow.camera.left=-53;sun.shadow.camera.right=53;
+    sun.shadow.camera.top=53;sun.shadow.camera.bottom=-53;
+    sun.shadow.camera.updateProjectionMatrix();
+    // 日夜光線隨園區擴建仍能涵蓋新區域。
+    sun.target.position.set(12,0,0);scene.add(sun.target);
 
     // ---------- 湖泊 ----------
     const lake = new THREE.Mesh(
@@ -828,6 +866,154 @@
     addBox(0,2.12,2.72,3.05,.58,.17,[wheelGold,wheelGold,wheelGold,wheelGold,stationSign,stationSign],ferris);
     seed=seedBeforeFerris;
 
+    // ---------- 琥珀礦山探險：共用曲線路徑的第一座主題飛車 ----------
+    const coasterZone=new THREE.Group();scene.add(coasterZone);
+    const coasterStation=new THREE.Vector3(30.4,0,5);
+    const coasterBounds={minX:31.9,maxX:51.15,minZ:-16.3,maxZ:13.3};
+    const coasterCurve=new THREE.CatmullRomCurve3([
+      [34,1.2,5],[34,1.2,1.5],[34.5,3.2,-3.5],[35.8,7.1,-8.5],
+      [39.1,9.0,-12.8],[44,8.0,-13],[48.4,4.5,-9],[48.7,1.45,-4.3],
+      [46.8,1.65,.3],[46.5,3.0,5.9],[43.0,5.1,10],[38.5,3.7,11.5],
+      [34.3,1.2,10],[34,1.2,8]
+    ].map(v=>new THREE.Vector3(...v)),true,"centripetal");
+    coasterCurve.arcLengthDivisions=1600;coasterCurve.updateArcLengths();
+    const coasterLength=coasterCurve.getLength();
+    const trackUp=new THREE.Vector3(0,1,0);
+    // 以世界向上計算正交座標系，車體隨坡度傾斜、不突兀翻滾。
+    function coasterFrame(u){
+      const p=coasterCurve.getPointAt(THREE.MathUtils.clamp(u,0,1));
+      const forward=coasterCurve.getTangentAt(THREE.MathUtils.clamp(u,0,1)).normalize();
+      const right=new THREE.Vector3().crossVectors(trackUp,forward).normalize();
+      const up=new THREE.Vector3().crossVectors(forward,right).normalize();
+      const q=new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(right,up,forward));
+      return {p,forward,right,up,q};
+    }
+    function trackPart(u,x,y,z,w,h,d,material,parent=coasterZone){
+      const f=coasterFrame(u),p=f.p.clone().addScaledVector(f.right,x).addScaledVector(f.up,y).addScaledVector(f.forward,z);
+      const m=addBox(p.x,p.y,p.z,w,h,d,material,parent);
+      m.quaternion.copy(f.q);return m;
+    }
+    // 兩條連續金屬軌與低面數枕木，均由同一個曲線生成。
+    const railSteel=mat(0xbac3b6,.52), railTie=mat(0x795343), mineSupport=mat(0x68493a);
+    for(const side of [-1,1]){
+      const offsetPoints=[];
+      for(let i=0;i<240;i++){
+        const f=coasterFrame(i/240);
+        offsetPoints.push(f.p.clone().addScaledVector(f.right,side*.55));
+      }
+      const railPath=new THREE.CatmullRomCurve3(offsetPoints,true,"centripetal");
+      const rail=new THREE.Mesh(new THREE.TubeGeometry(railPath,300,.083,5,true),railSteel);
+      rail.castShadow=true;rail.receiveShadow=true;coasterZone.add(rail);
+    }
+    const tieCount=Math.ceil(coasterLength/.53);
+    const ties=new THREE.InstancedMesh(new THREE.BoxGeometry(1.52,.12,.25),railTie,tieCount);
+    for(let i=0;i<tieCount;i++){
+      const f=coasterFrame(i/tieCount);
+      ties.setMatrixAt(i,new THREE.Matrix4().compose(f.p.clone().addScaledVector(f.up,-.12),f.q,new THREE.Vector3(1,1,1)));
+    }
+    ties.instanceMatrix.needsUpdate=true;ties.computeBoundingSphere();
+    ties.castShadow=true;ties.receiveShadow=true;coasterZone.add(ties);
+    for(let u=.075;u<.96;u+=.045){
+      const f=coasterFrame(u);
+      if(f.p.y<1.3||u>=.49&&u<=.63)continue;
+      for(const side of [-1,1]){
+        const p=f.p.clone().addScaledVector(f.right,side*.78);
+        const h=Math.max(.35,p.y-.12);
+        addBox(p.x,h/2,p.z,.23,h,.23,mineSupport,coasterZone);
+      }
+      trackPart(u,0,-.26,0,1.85,.22,.26,amberRust);
+    }
+
+    // 車站、月台、仿木梁與暖色屋頂。玩家從西側步道搭乘。
+    const stationRoofMat=mat(0x7f5960), stationFloor=mat(0xd2b088);
+    addBox(32.7,.35,5.4,1.62,.70,5.3,stationFloor,coasterZone);
+    addBox(34.1,.34,5.4,3.9,.24,5.3,amberWood,coasterZone);
+    for(const x of [32.1,36.0])for(const z of [2.7,8.0]){
+      addBox(x,2.2,z,.25,4.4,.25,amberWood,coasterZone);
+      addBox(x,4.32,z,.39,.2,.39,goldMat,coasterZone);
+    }
+    addBox(34.05,4.48,5.4,4.4,.22,5.9,stationRoofMat,coasterZone);
+    addBox(34.05,4.80,5.4,3.5,.35,5.6,stationRoofMat,coasterZone);
+    addBox(34.05,5.04,5.4,2.3,.16,5.4,goldMat,coasterZone);
+    addBox(31.94,2.95,5.4,.15,.70,2.4,[amberSignMat,amberSignMat,amberWood,amberWood,amberWood,amberWood],coasterZone);
+    const amberLamp=new THREE.MeshStandardMaterial({color:0xffd796,emissive:0xffac43,emissiveIntensity:.8,roughness:.8});
+    for(const z of [2.7,8.0])addBox(31.93,3.52,z,.24,.34,.24,amberLamp,coasterZone);
+
+    // 堆疊岩柱與原創晶礦地形；不使用任何既有樂園的角色或關卡。
+    const rockMat=[mat(0x9e765b),mat(0xc19468),mat(0x886c58),mat(0xb69b78)];
+    function rockStack(x,z,w,d,h){
+      for(let k=0;k<3;k++){
+        const f=1-k*.24, bh=h/3;
+        addBox(x+(k%2)*w*.08,bh*(k+.5),z,w*f,bh+.025,d*f,rockMat[k%rockMat.length],coasterZone);
+      }
+    }
+    for(const rock of [[36.3,-15.2,3.0,1.8,5.6],[40.2,-15.5,3.7,1.5,6.8],[45.2,-15.4,2.4,1.5,5.5],
+      [50.5,-9.8,1.1,3.5,4.8],[50.5,-.4,1.05,3.8,3.8],[39.5,-5.8,4.5,3.2,4.6],
+      [40.1,1.0,3.3,3.4,5.1],[40.0,6,2.8,2.2,2.8],[48.5,10.2,2,2.3,3.1]]){
+      rockStack(...rock);
+    }
+    // 礦洞以曲線局部座標生成，四周保留足夠的通車淨空。
+    const caveStart=.49,caveEnd=.63;
+    const caveSteps=12,cavePanelDepth=coasterLength*(caveEnd-caveStart)/caveSteps+ .23;
+    const crystalMat=new THREE.MeshStandardMaterial({color:0xf6be6d,emissive:0xffa347,emissiveIntensity:1.15,roughness:.6,flatShading:true});
+    const tealCrystal=new THREE.MeshStandardMaterial({color:0x84d2c5,emissive:0x5ebbb8,emissiveIntensity:.85,roughness:.65,flatShading:true});
+    for(let k=0;k<caveSteps;k++){
+      const u=caveStart+(k+.5)*(caveEnd-caveStart)/caveSteps;
+      for(const side of [-1,1]){
+        trackPart(u,side*2.16,1.43,0,.68,3.7,cavePanelDepth,rockMat[k%4]);
+        // 水晶固定於洞壁、遠離乘客視線中央和車體。
+        if(k%2===0){
+          const v=trackPart(u,side*1.72,.78+(k%3)*.28,0,.27,.85,.32,k%4===0?crystalMat:tealCrystal);
+          v.rotateZ(side*.34);
+        }
+      }
+      trackPart(u,0,3.18,0,4.45,.72,cavePanelDepth,rockMat[(k+1)%4]);
+      trackPart(u,0,-.32,0,4.1,.20,cavePanelDepth,rockMat[2]);
+    }
+    // 礦洞內低負荷暖光，白天及夜晚都可欣賞晶礦。
+    const caveLight=new THREE.PointLight(0xffb86a,16,8,2);
+    caveLight.position.copy(coasterFrame(.55).p).add(new THREE.Vector3(0,2.5,0));
+    scene.add(caveLight);
+    const stationLight=new THREE.PointLight(0xffce8d,.7,8,2);
+    stationLight.position.set(32.5,3.4,5.4);scene.add(stationLight);
+
+    // 一列原創礦車：車頭與車廂各自沿著同一條路徑取樣。
+    const mineTrain=new THREE.Group();scene.add(mineTrain);
+    const mineRear=new THREE.Group();scene.add(mineRear);
+    const cartPaint=mat(0x9a5547), cartTrim=mat(0xd79a53);
+    function makeMineCart(cart,front){
+      addBox(0,.24,0,1.32,.32,1.72,amberWood,cart);
+      addBox(0,.48,0,1.28,.13,1.70,cartTrim,cart);
+      for(const x of [-.63,.63]){
+        addBox(x,.66,0,.14,.43,1.75,cartPaint,cart);
+        addBox(x,.87,0,.19,.08,1.76,cartTrim,cart);
+        for(const z of [-.59,.59]){
+          const wheel=addCylinder(x+(x>0?.10:-.10),.03,z,.20,.20,.17,darkMat,cart);
+          wheel.rotation.z=Math.PI/2;
+        }
+      }
+      addBox(0,.66,-.81,1.29,.45,.15,cartPaint,cart);
+      addBox(0,.59,.82,1.29,.31,.15,cartPaint,cart);
+      addBox(0,.68,-.26,1.10,.17,.43,darkMat,cart);
+      addBox(0,.90,-.53,1.10,.34,.11,cartTrim,cart);
+      if(front)addBox(0,.60,.92,.32,.28,.12,amberLamp,cart);
+    }
+    makeMineCart(mineTrain,true);makeMineCart(mineRear,false);
+    function poseMineTrain(u){
+      const f=coasterFrame(u);
+      mineTrain.position.copy(f.p).addScaledVector(f.up,.13);mineTrain.quaternion.copy(f.q);
+      const rearU=((u-2.02/coasterLength)%1+1)%1;
+      const back=coasterFrame(rearU);
+      mineRear.position.copy(back.p).addScaledVector(back.up,.13);mineRear.quaternion.copy(back.q);
+    }
+    poseMineTrain(0);
+
+    // 主題區步道旁的礦石小景，放在行走路線之外。
+    for(const [x,z,k] of [[25.7,8.6,0],[27.4,8.3,1],[29.3,8.9,2],[26.1,1.8,3],[29.1,1.6,4]]){
+      addBox(x,.21,z,.64,.37,.51,rockMat[k%4],amberLand);
+      addBox(x+.20,.14,z+.30,.32,.24,.28,rockMat[(k+1)%4],amberLand);
+    }
+
     // ---------- 樹木 ----------
     function makeTree(x, z, scale = 1) {
       const tree = new THREE.Group();
@@ -931,7 +1117,7 @@
       const solarHeight=Math.sin(phaseAngle);
       // 夜間轉成較高而柔和的冷色月光，避免第一人稱地面變成全黑。
       const moonFactor=THREE.MathUtils.smoothstep(parkNight,.56,1);
-      sun.position.set(lerp(26*Math.cos(phaseAngle),-15,moonFactor),
+      sun.position.set(12+lerp(26*Math.cos(phaseAngle),-15,moonFactor),
         lerp(11+17*Math.max(0,solarHeight),25,moonFactor),lerp(12,-13,moonFactor));
       // 光源與天空天體相對於園區固定，不跟著玩家轉動。
       sunDisc.position.set(94*Math.cos(phaseAngle),94*solarHeight, -21);
@@ -956,6 +1142,7 @@
       cabinLampMaterial.emissiveIntensity=parkNight*.95;
       pathLights.forEach(light=>light.intensity=.6+parkNight*22);
       attractionLights.forEach(({light,power})=>light.intensity=power*parkNight);
+      stationLight.intensity=.7+parkNight*15;
     }
     function updateTimeLabel(){
       const minute=Math.floor(parkHour*60)%1440;
@@ -992,7 +1179,9 @@
     let ferrisExitRequested = false;
     let currentFerrisCabin = null;
     let ferrisAngle = 0;
-    function isRiding() { return ridingCarousel || ridingFerris; }
+    let ridingCoaster=false, coasterU=0, coasterDispatch=0, coasterPriorMode="third";
+    let coasterLookYaw=0,coasterLookPitch=0,coasterOrbitYaw=0,coasterOrbitDistance=7.5;
+    function isRiding() { return ridingCarousel || ridingFerris || ridingCoaster; }
     scene.add(player);
     player.position.set(0, 0, 8);
 
@@ -1069,7 +1258,8 @@
     function syncRideControls() {
       joystick.setAttribute("aria-disabled", String(isRiding()));
       let label = "互動";
-      if(ferrisWaiting) label = "取消等候";
+      if(ridingCoaster) label=coasterDispatch>0?"取消搭乘":"乘坐中";
+      else if(ferrisWaiting) label = "取消等候";
       else if(ridingFerris && ferrisExitRequested) label = "取消下車";
       else if(isRiding()) label = "下車";
       interactButton.textContent = touchControls ? label : label+" E";
@@ -1152,7 +1342,12 @@
     });
 
     function rotateView(dx, dy) {
-      if(ridingFerris && cameraMode==="first"){
+      if(ridingCoaster && cameraMode==="first"){
+        coasterLookYaw=THREE.MathUtils.clamp(coasterLookYaw-dx*.005,-1.65,1.65);
+        coasterLookPitch=THREE.MathUtils.clamp(coasterLookPitch-dy*.004,-.65,.55);
+      } else if(ridingCoaster){
+        coasterOrbitYaw-=dx*.006;
+      } else if(ridingFerris && cameraMode==="first"){
         ferrisLookYaw -= dx*.005;
         ferrisLookPitch = THREE.MathUtils.clamp(ferrisLookPitch-dy*.004,-.95,.42);
       } else if(ridingFerris) {
@@ -1178,7 +1373,9 @@
 
     function pinchZoom(ratio) {
       if (cameraMode !== "third" || !Number.isFinite(ratio) || ratio <= 0) return;
-      if (ridingFerris) {
+      if(ridingCoaster){
+        coasterOrbitDistance=THREE.MathUtils.clamp(coasterOrbitDistance/ratio,5,13);
+      } else if (ridingFerris) {
         ferrisOrbitDistance=THREE.MathUtils.clamp(ferrisOrbitDistance/ratio,6,18);
       } else if (ridingCarousel) {
         rideOrbitDistance = THREE.MathUtils.clamp(rideOrbitDistance / ratio, 5.5, 13);
@@ -1262,6 +1459,10 @@
 
     renderer.domElement.addEventListener("wheel", e => {
       if (cameraMode !== "third") return;
+      if(ridingCoaster){
+        coasterOrbitDistance=THREE.MathUtils.clamp(coasterOrbitDistance+e.deltaY*.015,5,13);
+        return;
+      }
       if (ridingFerris) {
         ferrisOrbitDistance=THREE.MathUtils.clamp(ferrisOrbitDistance+e.deltaY*.015,6,18);
         return;
@@ -1335,9 +1536,11 @@
     // 判斷玩家能不能走到指定位置
     function canMoveTo(x, z) {
       // 園區邊界
-      if (x < -20 || x > 20 || z < -20 || z > 20) {
-        return false;
-      }
+      const originalPark=x>=-20&&x<=20&&z>=-20&&z<=20;
+      const eastGate=x>=20&&x<=24&&z>=3.35&&z<=6.65;
+      const expansion=x>=24&&x<=50.85&&z>=-20&&z<=20;
+      if(!originalPark&&!eastGate&&!expansion)return false;
+      if(x>coasterBounds.minX-.25&&x<coasterBounds.maxX+.25&&z>coasterBounds.minZ-.25&&z<coasterBounds.maxZ+.25)return false;
 
       // 圓形障礙物
       for (const obstacle of solidCircles) {
@@ -1392,7 +1595,7 @@
       let found = false;
       let iterations = 0;
 
-      while (open.length && iterations < 5000) {
+      while (open.length && iterations < 14000) {
         iterations++;
         open.sort((a,b) => a.f - b.f);
         const current = open.shift();
@@ -1562,7 +1765,9 @@
       rideStatus.style.display=text?"block":"none";
     }
     function updateFerrisStatus() {
-      if(ridingFerris && currentFerrisCabin){
+      if(ridingCoaster) {
+        writeRideStatus("琥珀礦山｜"+(coasterDispatch>0?"即將出發 · "+Math.ceil(coasterDispatch)+" 秒":coasterStage(coasterU)+" · "+Math.floor(coasterU*100)+"%"));
+      } else if(ridingFerris && currentFerrisCabin){
         const secs=Math.ceil(cabinArrival(currentFerrisCabin));
         const progress=secs===0?"座艙位於月台":("回到月台約 "+secs+" 秒");
         writeRideStatus("星光摩天輪｜"+(ferrisExitRequested?"已預約下車 · "+progress:"乘坐中 · "+progress));
@@ -1570,6 +1775,10 @@
         writeRideStatus("星光摩天輪｜等候座艙 · 約 "+Math.ceil(cabinArrival(nextCabin()))+" 秒");
       } else if(!ridingCarousel && nearFerrisStation()) {
         writeRideStatus(touchControls?"星光摩天輪｜按互動搭乘":"星光摩天輪｜按 E 搭乘");
+      } else if(!isRiding()&&nearCoasterStation()) {
+        writeRideStatus(touchControls?"琥珀礦山｜按互動搭乘":"琥珀礦山｜按 E 搭乘");
+      } else if(!isRiding()&&player.position.x>17&&player.position.x<26&&Math.abs(player.position.z-5)<2.4){
+        writeRideStatus("東側探險區 → 琥珀礦山");
       } else writeRideStatus("");
     }
     function stopRideMovement() {
@@ -1616,11 +1825,66 @@
       updateFerrisStatus();
     }
 
+    // ---------- 飛車搭乘：由月台出發，一圈結束自動安全下車 ----------
+    const coasterSpeedNodes=[[0,.85],[.045,2.2],[.13,1.7],[.27,1.8],[.34,3.4],[.455,9.8],[.49,3.6],[.53,2.7],[.59,2.7],[.64,4.8],[.76,4.8],[.88,4.4],[.96,2.25],[1,.75]];
+    function coasterSpeedAt(u){
+      let i=0;while(i<coasterSpeedNodes.length-2&&u>coasterSpeedNodes[i+1][0])i++;
+      const [a,av]=coasterSpeedNodes[i],[b,bv]=coasterSpeedNodes[i+1];
+      return lerp(av,bv,THREE.MathUtils.smoothstep(u,a,b));
+    }
+    function coasterStage(u){
+      if(u<.08)return "離開車站";
+      if(u<.30)return "爬升礦山";
+      if(u<.39)return "山頂觀景";
+      if(u<caveStart)return "俯衝山谷";
+      if(u<caveEnd)return "探索晶礦洞穴";
+      if(u<.90)return "穿越山谷";
+      return "減速返站";
+    }
+    function nearCoasterStation(){
+      return Math.hypot(player.position.x-coasterStation.x,player.position.z-coasterStation.z)<2.2;
+    }
+    function boardCoaster(){
+      if(isRiding()||ferrisWaiting||!nearCoasterStation())return false;
+      ridingCoaster=true;coasterU=0;coasterDispatch=2.3;
+      coasterPriorMode=cameraMode;coasterLookYaw=0;coasterLookPitch=0;
+      coasterOrbitYaw=0;coasterOrbitDistance=7.5;
+      poseMineTrain(0);stopRideMovement();setCameraMode("first");syncRideControls();
+      showToast("琥珀礦山探險即將出發！拖曳觀看四周。");updateFerrisStatus();return true;
+    }
+    function leaveCoaster(){
+      // 只允許出發前取消，或列車完整返回站內。
+      if(!ridingCoaster||!(coasterU>=1||coasterDispatch>0&&coasterU===0))return false;
+      const prior=coasterPriorMode;
+      ridingCoaster=false;coasterDispatch=0;coasterU=0;poseMineTrain(0);
+      player.position.copy(coasterStation);
+      player.rotation.set(0,-Math.PI/2,0);playerLegs.forEach(leg=>leg.rotation.x=0);
+      stopRideMovement();setCameraMode(prior);syncRideControls();updateFerrisStatus();
+      showToast("已回到琥珀礦山月台，歡迎繼續探索！");return true;
+    }
+    function updateCoaster(dt){
+      if(!ridingCoaster)return;
+      const step=Math.max(0,Math.min(.15,dt));
+      if(coasterDispatch>0){
+        coasterDispatch=Math.max(0,coasterDispatch-step);
+        if(coasterDispatch===0)syncRideControls();
+      }else{
+        coasterU=Math.min(1,coasterU+coasterSpeedAt(coasterU)*step/coasterLength);
+        poseMineTrain(coasterU);
+        if(coasterU>=1)leaveCoaster();
+      }
+    }
+
     function interact() {
       autoPath = [];
       autoDestination = null;
       destinationMarker.style.display = "none";
 
+      if(ridingCoaster){
+        if(coasterDispatch>0)leaveCoaster();
+        else showToast("乘坐中，列車回到月台後會自動下車。");
+        return true;
+      }
       // 摩天輪：高空只能預約下車，到站才離開；再次按可取消預約。
       if(ridingFerris){
         if(ferrisExitRequested){
@@ -1680,6 +1944,8 @@
         updateFerrisStatus();return true;
       }
 
+      if(nearCoasterStation())return boardCoaster();
+
       // 尚未搭乘：判斷是否靠近旋轉木馬
       const distance = player.position.distanceTo(
         carousel.position
@@ -1700,7 +1966,7 @@
         showToast(touchControls ? "🎠 拖曳可觀看四周，按下車離開。" : "🎠 搭乘旋轉木馬！拖曳可觀看四周，再按 E 下車。");
         return true;
       }
-      showToast("靠近旋轉木馬或摩天輪的月台再互動。");
+      showToast("靠近旋轉木馬、摩天輪或琥珀礦山的月台再互動。");
       return false;
     }
 
@@ -1925,6 +2191,7 @@
 
       const previousX=player.position.x, previousZ=player.position.z;
       updatePlayer(frameScale);
+      updateCoaster(dt);
       updateFerris(dt);
       const walking=!isRiding() && Math.hypot(player.position.x-previousX,player.position.z-previousZ)>.001;
       playerLegs.forEach((leg,i)=>{leg.rotation.x=walking?Math.sin(elapsed*12+i*Math.PI)*.48:0;});
@@ -1934,7 +2201,11 @@
       horses.forEach((horse,i)=>{horse.position.y=1.6+Math.sin(elapsed*2+i)*.12;});
       lake.material.map.offset.x=(elapsed*.014)%1;
       // 搭乘時以木馬鞍座為基準，而非把站立角色放在鞍座上方。
-      if (ridingCarousel && currentRideHorse) {
+      if(ridingCoaster){
+        player.position.copy(mineTrain.localToWorld(new THREE.Vector3(0,.50,-.20)));
+        player.quaternion.copy(mineTrain.quaternion);
+        playerLegs.forEach(leg=>leg.rotation.x=-1.35);
+      } else if (ridingCarousel && currentRideHorse) {
         const seat = currentRideHorse.localToWorld(new THREE.Vector3(-.04, .04, 0));
         player.position.copy(seat);
         player.rotation.set(0, rideHeading(), 0);
@@ -1948,7 +2219,12 @@
       if (cameraMode === "first") {
         player.visible = false;
         let eye, yaw, pitch;
-        if(ridingFerris && currentFerrisCabin) {
+        if(ridingCoaster){
+          const f=coasterFrame(coasterU);
+          eye=mineTrain.localToWorld(new THREE.Vector3(0,1.30,-.05));
+          yaw=Math.atan2(f.forward.x,f.forward.z)+coasterLookYaw;
+          pitch=THREE.MathUtils.clamp(Math.asin(f.forward.y)*.88+coasterLookPitch,-1.15,1.15);
+        }else if(ridingFerris && currentFerrisCabin) {
           // 置於座艙窗內、腰牆上方；面向園區中央的高空景觀。
           eye=currentFerrisCabin.group.localToWorld(new THREE.Vector3(0,-.55,-.18));
           yaw=ferrisHeading()+ferrisLookYaw;
@@ -1974,7 +2250,19 @@
         camera.lookAt(eye.clone().add(lookDirection));
       } else {
         player.visible = true;
-        if(ridingFerris && currentFerrisCabin) {
+        if(ridingCoaster){
+          const f=coasterFrame(coasterU);
+          const target=mineTrain.localToWorld(new THREE.Vector3(0,1.12,0));
+          if(coasterU>=caveStart-.03&&coasterU<=caveEnd+.03){
+            // 洞內跟拍不穿牆，沿軌道向後取樣而非直接繞到外側。
+            const back=coasterFrame(Math.max(0,coasterU-2.6/coasterLength));
+            camera.position.copy(back.p).addScaledVector(back.up,1.9);
+          }else{
+            const yaw=Math.atan2(f.forward.x,f.forward.z)+Math.PI+coasterOrbitYaw;
+            camera.position.copy(target).add(new THREE.Vector3(Math.sin(yaw)*coasterOrbitDistance,2.9,Math.cos(yaw)*coasterOrbitDistance));
+          }
+          camera.lookAt(target);
+        }else if(ridingFerris && currentFerrisCabin) {
           const target=player.position.clone().add(new THREE.Vector3(0,1,0));
           const yaw=ferrisHeading()+ferrisOrbitYaw;
           const offset=new THREE.Vector3(Math.sin(yaw)*ferrisOrbitDistance,3.1,Math.cos(yaw)*ferrisOrbitDistance);
