@@ -1,0 +1,478 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wonderland Park｜奇幻樂園</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      overflow: hidden;
+      font-family: "Microsoft JhengHei", sans-serif;
+      background: #101a2b;
+      color: white;
+    }
+    #game { width: 100vw; height: 100vh; display: block; }
+    #hud {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      padding: 16px 20px;
+      border: 1px solid #ffffff40;
+      border-radius: 14px;
+      background: #14243acc;
+      backdrop-filter: blur(8px);
+      pointer-events: none;
+    }
+    #hud h1 { margin: 0 0 6px; font-size: 20px; letter-spacing: 2px; }
+    #hud p { margin: 0; color: #c9d8ec; font-size: 12px; }
+    #help {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: #14243acc;
+      color: #dce8f5;
+      font-size: 12px;
+      line-height: 1.8;
+      pointer-events: none;
+    }
+    #panel {
+      display: none;
+      position: fixed;
+      right: 22px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 260px;
+      padding: 22px;
+      border: 1px solid #ffffff55;
+      border-radius: 16px;
+      background: #182b46ee;
+      box-shadow: 0 10px 40px #0008;
+    }
+    #panel h2 { margin: 0 0 10px; color: #ffdc91; }
+    #panel p { color: #d5e1f0; line-height: 1.7; font-size: 14px; }
+    #close {
+      border: 0;
+      border-radius: 8px;
+      padding: 9px 15px;
+      background: #e9b95f;
+      color: #263044;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    #toast {
+      position: fixed;
+      bottom: 26px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 12px 20px;
+      border-radius: 30px;
+      background: #172a45e8;
+      color: #fff0c9;
+      opacity: 0;
+      transition: opacity .25s;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="hud">
+    <h1>✦ WONDERLAND PARK</h1>
+    <p>A little world of magic and memories</p>
+  </div>
+
+  <div id="help">
+    移動：W A S D 或方向鍵<br>
+    旋轉視角：滑鼠按住拖曳<br>
+    縮放：滑鼠滾輪<br>
+    互動：靠近設施後按 E
+  </div>
+
+  <div id="panel">
+    <h2>🎠 夢幻旋轉木馬</h2>
+    <p>歡迎來到奇幻樂園！<br>坐上旋轉木馬，暫時忘記日常的煩惱，在音樂與燈光中享受美好時光。</p>
+    <button id="close">我知道了</button>
+  </div>
+  <div id="toast"></div>
+  <canvas id="game"></canvas>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+      }
+    }
+  </script>
+
+  <script type="module">
+    import * as THREE from "three";
+
+    // ---------- 基本場景 ----------
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x9bbbd5);
+    scene.fog = new THREE.Fog(0x9bbbd5, 35, 90);
+
+    const renderer = new THREE.WebGLRenderer({
+      canvas: document.querySelector("#game"),
+      antialias: true
+    });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+    const camera = new THREE.PerspectiveCamera(
+      38, window.innerWidth / window.innerHeight, 0.1, 200
+    );
+
+    scene.add(new THREE.HemisphereLight(0xe5f3ff, 0x526447, 2));
+
+    const sun = new THREE.DirectionalLight(0xffedcf, 2.2);
+    sun.position.set(-15, 25, 12);
+    sun.castShadow = true;
+    sun.shadow.mapSize.set(2048, 2048);
+    scene.add(sun);
+
+    // ---------- 材質與工具 ----------
+    const mat = (color, roughness = 0.85) =>
+      new THREE.MeshStandardMaterial({ color, roughness });
+
+    const grassMat = mat(0x6caa72);
+    const pathMat = mat(0xd9c49a);
+    const stoneMat = mat(0xb7c4ce);
+    const goldMat = mat(0xe9bd68, 0.4);
+
+    function addBox(x, y, z, w, h, d, material, parent = scene) {
+      const mesh = new THREE.Mesh(
+        new THREE.BoxGeometry(w, h, d), material
+      );
+      mesh.position.set(x, y, z);
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      parent.add(mesh);
+      return mesh;
+    }
+
+    function addCylinder(x, y, z, rt, rb, h, material, parent = scene) {
+      const mesh = new THREE.Mesh(
+        new THREE.CylinderGeometry(rt, rb, h, 16), material
+      );
+      mesh.position.set(x, y, z);
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      parent.add(mesh);
+      return mesh;
+    }
+
+    function addSphere(x, y, z, r, material, parent = scene) {
+      const mesh = new THREE.Mesh(
+        new THREE.SphereGeometry(r, 16, 12), material
+      );
+      mesh.position.set(x, y, z);
+      mesh.castShadow = true;
+      parent.add(mesh);
+      return mesh;
+    }
+
+    // ---------- 園區地面 ----------
+    addBox(0, -0.35, 0, 46, 0.6, 46, grassMat);
+
+    // 園區外圍裝飾圍牆
+    const fenceMat = mat(0xeee0bd);
+    for (let i = -22; i <= 22; i += 2) {
+      addBox(i, 0.35, -22, 0.18, 0.8, 0.18, fenceMat);
+      addBox(i, 0.35, 22, 0.18, 0.8, 0.18, fenceMat);
+      addBox(-22, 0.35, i, 0.18, 0.8, 0.18, fenceMat);
+      addBox(22, 0.35, i, 0.18, 0.8, 0.18, fenceMat);
+    }
+
+    // 主要道路
+    addBox(0, 0.01, 5, 34, 0.08, 4, pathMat);
+    addBox(-7, 0.02, -3, 4, 0.09, 20, pathMat);
+    addBox(8, 0.02, -5, 4, 0.09, 18, pathMat);
+    addBox(0, 0.02, -12, 25, 0.09, 3, pathMat);
+
+    // ---------- 湖泊 ----------
+    const lake = new THREE.Mesh(
+      new THREE.CircleGeometry(5, 48),
+      new THREE.MeshStandardMaterial({
+        color: 0x65b8d1,
+        roughness: 0.22,
+        metalness: 0.15
+      })
+    );
+    lake.rotation.x = -Math.PI / 2;
+    lake.position.set(13, 0.08, 11);
+    lake.receiveShadow = true;
+    scene.add(lake);
+
+    // 湖邊小石頭
+    for (let i = 0; i < 18; i++) {
+      const a = i / 18 * Math.PI * 2;
+      const x = 13 + Math.cos(a) * 5.2;
+      const z = 11 + Math.sin(a) * 5.2;
+      addSphere(x, 0.12, z, 0.22, stoneMat);
+    }
+
+    // ---------- 奇幻城堡 ----------
+    const castle = new THREE.Group();
+    castle.position.set(0, 0, -16);
+    scene.add(castle);
+
+    addBox(0, 2, 0, 8, 4, 5, mat(0xe8dfd2), castle);
+    addBox(0, 4.1, 0, 8.5, 0.35, 5.5, goldMat, castle);
+
+    // 中央高塔
+    addBox(0, 5.5, -0.5, 2.4, 4, 2.4, mat(0xf0e6d6), castle);
+    const towerRoof = new THREE.Mesh(
+      new THREE.ConeGeometry(1.8, 3, 4),
+      mat(0x765b9e)
+    );
+    towerRoof.position.set(0, 9, -0.5);
+    towerRoof.rotation.y = Math.PI / 4;
+    towerRoof.castShadow = true;
+    castle.add(towerRoof);
+
+    // 兩側塔樓
+    for (const x of [-3.2, 3.2]) {
+      addCylinder(x, 3.8, 0, 0.95, 1.05, 7.6, mat(0xf5e9d7), castle);
+      const roof = new THREE.Mesh(
+        new THREE.ConeGeometry(1.25, 2.6, 8),
+        mat(0x9b668f)
+      );
+      roof.position.set(x, 8.9, 0);
+      roof.castShadow = true;
+      castle.add(roof);
+    }
+
+    // 城堡大門
+    addBox(0, 1.15, 2.55, 1.7, 2.3, 0.15, mat(0x684c3b), castle);
+    addSphere(0, 2.25, 2.65, 0.45, goldMat, castle);
+
+    // 城堡窗戶
+    for (const x of [-2.5, 2.5]) {
+      addBox(x, 2.5, 2.56, 0.55, 0.9, 0.08, mat(0x79b9d4), castle);
+    }
+
+    // ---------- 旋轉木馬 ----------
+    const carousel = new THREE.Group();
+    carousel.position.set(-12, 0, 4);
+    scene.add(carousel);
+
+    addCylinder(0, 0.25, 0, 4, 4, 0.5, goldMat, carousel);
+    addCylinder(0, 0.55, 0, 3.5, 3.5, 0.15, mat(0x9a6caf), carousel);
+    addCylinder(0, 2.1, 0, 0.25, 0.25, 3, goldMat, carousel);
+
+    // 木馬底座與頂棚
+    addCylinder(0, 3.7, 0, 0.4, 0.4, 0.2, goldMat, carousel);
+    const canopy = new THREE.Mesh(
+      new THREE.ConeGeometry(3.5, 1.5, 32),
+      mat(0xd77d9b)
+    );
+    canopy.position.y = 4.4;
+    canopy.castShadow = true;
+    carousel.add(canopy);
+
+    const horses = [];
+    for (let i = 0; i < 8; i++) {
+      const a = i / 8 * Math.PI * 2;
+      const horse = new THREE.Group();
+      horse.position.set(Math.cos(a) * 2.5, 1.6, Math.sin(a) * 2.5);
+      horse.rotation.y = -a;
+
+      addBox(0, 0.25, 0, 0.85, 0.5, 0.35, mat(i % 2 ? 0xffe5a6 : 0xe9a8bf), horse);
+      addBox(0.32, 0.58, 0, 0.3, 0.55, 0.3, mat(0xffe5a6), horse);
+      addBox(0, 1.0, 0, 0.08, 2.0, 0.08, goldMat, horse);
+      carousel.add(horse);
+      horses.push(horse);
+    }
+
+    // ---------- 樹木 ----------
+    function makeTree(x, z, scale = 1) {
+      const tree = new THREE.Group();
+      tree.position.set(x, 0, z);
+      tree.scale.setScalar(scale);
+      scene.add(tree);
+      addCylinder(0, 0.8, 0, 0.25, 0.35, 1.6, mat(0x79523a), tree);
+      addSphere(0, 2, 0, 1.1, mat(0x397c54), tree);
+      addSphere(-0.55, 2.3, 0.1, 0.7, mat(0x4d9560), tree);
+      addSphere(0.55, 2.3, -0.1, 0.7, mat(0x4d9560), tree);
+    }
+
+    [
+      [-19,-16],[-17,-9],[-19,0],[-19,12],
+      [19,-17],[19,-8],[19,3],[19,17],
+      [-10,-18],[10,-19],[-15,17],[5,17]
+    ].forEach(([x,z], i) => makeTree(x, z, 0.8 + (i % 3) * 0.15));
+
+    // ---------- 花朵 ----------
+    const flowerColors = [0xffc2d1, 0xffe18a, 0xc7b6ff, 0xffffff];
+    for (let i = 0; i < 45; i++) {
+      const x = (Math.random() - 0.5) * 38;
+      const z = (Math.random() - 0.5) * 38;
+      if (Math.abs(x) < 3 && Math.abs(z - 5) < 4) continue;
+      if (Math.hypot(x - 13, z - 11) < 6) continue;
+      addSphere(x, 0.18, z, 0.12, mat(flowerColors[i % 4]));
+    }
+
+    // ---------- 路燈 ----------
+    function makeLamp(x, z) {
+      addCylinder(x, 1.2, z, 0.07, 0.1, 2.4, mat(0x39485a));
+      addSphere(x, 2.55, z, 0.28, mat(0xffe5a1));
+      const light = new THREE.PointLight(0xffd994, 0.6, 7);
+      light.position.set(x, 2.5, z);
+      scene.add(light);
+    }
+    [-14,-7,0,7,14].forEach(x => makeLamp(x, 5));
+
+    // ---------- 玩家角色 ----------
+    const player = new THREE.Group();
+    scene.add(player);
+    player.position.set(0, 0, 8);
+
+    const body = new THREE.Mesh(
+      new THREE.CapsuleGeometry(0.38, 0.8, 4, 8),
+      mat(0x536fbd)
+    );
+    body.position.y = 0.85;
+    body.castShadow = true;
+    player.add(body);
+
+    const head = new THREE.Mesh(
+      new THREE.SphereGeometry(0.34, 16, 12),
+      mat(0xffd2ad)
+    );
+    head.position.y = 1.55;
+    head.castShadow = true;
+    player.add(head);
+
+    // ---------- 鏡頭控制 ----------
+    let cameraAngle = Math.PI / 4;
+    let cameraDistance = 24;
+    let dragging = false;
+    let lastX = 0;
+    let lastY = 0;
+
+    renderer.domElement.addEventListener("pointerdown", e => {
+      dragging = true;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      renderer.domElement.setPointerCapture(e.pointerId);
+    });
+
+    renderer.domElement.addEventListener("pointerup", () => dragging = false);
+    renderer.domElement.addEventListener("pointercancel", () => dragging = false);
+
+    renderer.domElement.addEventListener("pointermove", e => {
+      if (!dragging) return;
+      cameraAngle -= (e.clientX - lastX) * 0.006;
+      lastX = e.clientX;
+      lastY = e.clientY;
+    });
+
+    renderer.domElement.addEventListener("wheel", e => {
+      cameraDistance = THREE.MathUtils.clamp(
+        cameraDistance + e.deltaY * 0.025, 13, 38
+      );
+    });
+
+    // ---------- 玩家移動 ----------
+    const keys = {};
+    window.addEventListener("keydown", e => {
+      keys[e.key.toLowerCase()] = true;
+      if (e.key.toLowerCase() === "e") interact();
+    });
+    window.addEventListener("keyup", e => {
+      keys[e.key.toLowerCase()] = false;
+    });
+    window.addEventListener("blur", () => {
+      Object.keys(keys).forEach(k => keys[k] = false);
+    });
+
+    function updatePlayer() {
+      let dx = 0, dz = 0;
+      if (keys["w"] || keys["arrowup"]) dz -= 1;
+      if (keys["s"] || keys["arrowdown"]) dz += 1;
+      if (keys["a"] || keys["arrowleft"]) dx -= 1;
+      if (keys["d"] || keys["arrowright"]) dx += 1;
+
+      if (dx !== 0 || dz !== 0) {
+        const length = Math.hypot(dx, dz);
+        dx /= length;
+        dz /= length;
+        player.position.x += dx * 0.12;
+        player.position.z += dz * 0.12;
+        player.rotation.y = Math.atan2(dx, dz);
+      }
+
+      player.position.x = THREE.MathUtils.clamp(player.position.x, -20, 20);
+      player.position.z = THREE.MathUtils.clamp(player.position.z, -20, 20);
+    }
+
+    // ---------- 設施互動 ----------
+    const panel = document.querySelector("#panel");
+    const toast = document.querySelector("#toast");
+    let toastTimer;
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.style.opacity = 1;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.style.opacity = 0, 1800);
+    }
+
+    function interact() {
+      const distance = player.position.distanceTo(carousel.position);
+      if (distance < 6) {
+        panel.style.display = "block";
+      } else {
+        showToast("再靠近一點，才能使用遊樂設施！");
+      }
+    }
+
+    document.querySelector("#close").addEventListener("click", () => {
+      panel.style.display = "none";
+    });
+
+    // ---------- 動畫 ----------
+    const clock = new THREE.Clock();
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const elapsed = clock.getElapsedTime();
+
+      updatePlayer();
+
+      carousel.rotation.y = elapsed * 0.35;
+      horses.forEach((horse, i) => {
+        horse.position.y = 1.6 + Math.sin(elapsed * 2 + i) * 0.12;
+      });
+
+      const target = player.position.clone();
+      const offset = new THREE.Vector3(
+        Math.sin(cameraAngle) * cameraDistance * 0.65,
+        cameraDistance * 0.8,
+        Math.cos(cameraAngle) * cameraDistance * 0.65
+      );
+      camera.position.copy(target).add(offset);
+      camera.lookAt(target.x, target.y + 1, target.z);
+
+      renderer.render(scene, camera);
+    }
+
+    animate();
+
+    // ---------- 畫面尺寸 ----------
+    window.addEventListener("resize", () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    });
+  </script>
+</body>
+</html>
