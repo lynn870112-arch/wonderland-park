@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Wonderland Park｜奇幻樂園 v0.10.0</title>
+  <title>Wonderland Park｜奇幻樂園 v0.11.0</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -323,12 +323,81 @@
         max-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
       }
     }
+    /* v0.11：單一右上角工具列，所有詳細面板互斥；保持清楚的 44px 觸控區。 */
+    :root{
+      --dock-top:max(14px,calc(env(safe-area-inset-top,0px) + 8px));
+      --dock-right:max(14px,calc(env(safe-area-inset-right,0px) + 8px));
+      --dock-width:150px;
+      --dock-surface:#24394aF5;
+      --dock-border:#e2c78f;
+    }
+    #uiDock{position:fixed;top:var(--dock-top);right:var(--dock-right);z-index:10;width:var(--dock-width);
+      display:grid;gap:5px;}
+    #uiDock .dock-buttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;}
+    #uiDock button{
+      position:static;inset:auto;min-width:0;width:100%;min-height:44px;padding:5px 2px;
+      font-family:inherit;font-size:12px;font-weight:700;letter-spacing:.1px;line-height:1.2;
+      color:#fff1cb;background:var(--dock-surface);border:2px solid var(--dock-border);border-radius:2px;
+      box-shadow:2px 2px 0 #17293799;cursor:pointer;touch-action:manipulation;font-variant-numeric:tabular-nums;
+    }
+    #uiDock #perfToggle{position:static;inset:auto;min-width:0;width:100%;min-height:44px;padding:5px 2px;font-size:12px;}
+    #uiDock #timeToggle{font-size:14px;padding:6px 4px;min-height:42px;}
+    #uiDock button[aria-expanded="true"]{background:#e2c78f;color:#24394a;}
+    #uiDock button:focus-visible,.dock-panel button:focus-visible{outline:2px solid #c3f3e3;outline-offset:2px;}
+    #uiPanels{
+      position:fixed;z-index:9;right:var(--dock-right);top:calc(var(--dock-top) + 98px);
+      width:min(344px,calc(100vw - var(--dock-right) - max(14px,env(safe-area-inset-left,0px))));
+      pointer-events:none;
+    }
+    #uiPanels .dock-panel{
+      position:static;inset:auto;pointer-events:auto;width:100%;margin:0;
+      max-height:max(90px,calc(100dvh - var(--dock-top) - 113px - env(safe-area-inset-bottom,0px)));
+      overflow:auto;overscroll-behavior:contain;touch-action:pan-y;
+      padding:11px 12px;color:#fff1cb;background:var(--dock-surface);
+      border:2px solid var(--dock-border);border-radius:2px;box-shadow:3px 3px 0 #17293799;font-size:12px;line-height:1.5;
+    }
+    .touch-controls{touch-action:auto;}
+    #uiPanels .dock-panel[hidden]{display:none!important;}
+    .dock-panel .dock-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px;}
+    #uiPanels .dock-panel h2{font-size:15px;margin:0;color:#fff0c4;}
+    #uiPanels .dock-panel button{font-family:inherit;color:#fff1cb;background:#354c5c;border:1px solid #c9b482;border-radius:2px;min-height:42px;cursor:pointer;font-size:12px;padding:5px 8px;touch-action:manipulation;}
+    #uiPanels .dock-panel .dock-close{width:auto;min-width:44px;min-height:36px;padding:4px 10px;}
+    #uiPanels #viewToggle,#uiPanels #pixelToggle{position:static;inset:auto;width:100%;min-width:0;min-height:44px;box-shadow:none;font-size:13px;}
+    #viewCurrent,#mapLocation{color:#bde1d7;margin:5px 0 8px;font-weight:bold;}
+    #uiPanels #perfPanel button[aria-pressed="true"]{background:#e2c78f;color:#24394a;font-weight:bold;}
+    #uiPanels #perfChoices{margin:7px 0 0;}
+    #uiPanels #perfPanel #perfTip{font-size:11px;}
+    #mapFrame{position:relative;width:100%;overflow:hidden;background:#27434b;border:1px solid #9caf98;aspect-ratio:680/646;}
+    #mapCanvas{width:100%;height:100%;display:block;}
+    #mapLabels{position:absolute;inset:0;pointer-events:none;z-index:1;container-type:inline-size;}
+    #mapLabels span{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font:700 10px/1.2 "Microsoft JhengHei","PingFang TC","Noto Sans CJK TC",sans-serif;color:#fff3d6;text-shadow:-1px -1px #233c41,1px -1px #233c41,-1px 1px #233c41,1px 1px #233c41;}
+    #mapPlayer{position:absolute;z-index:2;color:#a4f0ff;font-size:18px;font-weight:bold;line-height:1;
+      transform:translate(-50%,-50%);text-shadow:-1px -1px 0 #183141,1px -1px 0 #183141,-1px 1px 0 #183141,1px 1px 0 #183141,0 0 3px #fff;pointer-events:none;}
+    #mapDestination{display:none;position:absolute;width:11px;height:11px;border:2px solid #ffe69a;transform:translate(-50%,-50%) rotate(45deg);z-index:1;pointer-events:none;}
+    #mapLegend{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px;color:#dfd8bc;font-size:11px;margin:7px 0 0;}
+    #mapLegend span:first-child{color:#a4f0ff;}
+    #hud,.touch-controls #hud{max-width:calc(100vw - var(--dock-width) - var(--dock-right) - max(14px,env(safe-area-inset-left,0px)) - 8px);}
+    @media (max-width:560px){
+      :root{--dock-top:max(10px,calc(env(safe-area-inset-top,0px) + 8px));--dock-right:max(10px,calc(env(safe-area-inset-right,0px) + 8px));--dock-width:142px;}
+      #hud,.touch-controls #hud{padding:8px 10px;}
+      #uiDock #timeToggle{min-height:42px;}
+      #uiDock button{min-height:44px;font-size:12px;}
+      #uiPanels{width:min(326px,calc(100vw - var(--dock-right) - max(10px,env(safe-area-inset-left,0px))));}
+    }
+    @media (orientation:landscape) and (max-height:520px){
+      #uiPanels{
+        top:var(--dock-top);right:calc(var(--dock-right) + var(--dock-width) + 10px);
+        width:min(318px,calc(100vw - var(--dock-width) - var(--dock-right) - 24px - env(safe-area-inset-left,0px)));
+      }
+      #uiPanels .dock-panel{max-height:max(90px,calc(100dvh - var(--dock-top) - 12px - env(safe-area-inset-bottom,0px)));}
+      #uiPanels #mapPanel{width:min(100%,calc((100dvh - var(--dock-top) - 106px - env(safe-area-inset-bottom,0px))*1.05));margin-left:auto;min-width:220px;}
+    }
   </style>
 </head>
 <body>
   <div id="hud">
     <h1>✦ WONDERLAND PARK</h1>
-    <p>奇幻樂園 · 像素版 0.10.0</p>
+    <p>奇幻樂園 · 像素版 0.11.0</p>
     <p id="touchHelp">左手搖桿移動 · 右手滑動視角<br>雙指縮放（第三人稱）</p>
   </div>
 
@@ -338,22 +407,44 @@
     第三人稱可用滑鼠滾輪縮放<br>
     互動：靠近設施後按 E／手機按「互動」
   </div>
-  <button id="viewToggle" type="button">切換第一人稱</button>
-  <button id="pixelToggle" type="button" aria-pressed="true">像素畫質：開</button>
-  <button id="timeToggle" type="button" title="切換時間：自動循環、白天、黃昏、夜晚、清晨" aria-label="園區時間，點擊切換時段">15:30｜自動</button>
-  <button id="perfToggle" type="button" aria-controls="perfPanel" aria-expanded="false">效能 · -- FPS</button>
-  <section id="perfPanel" aria-label="效能設定" hidden>
-    <h2>效能設定</h2>
-    <div id="perfChoices" role="group" aria-label="畫質模式">
-      <button id="qualityStandard" type="button" aria-pressed="true">標準</button>
-      <button id="qualitySmooth" type="button" aria-pressed="false">流暢</button>
-      <button id="qualityAuto" type="button" aria-pressed="false">自動</button>
+  <nav id="uiDock" aria-label="園區工具列">
+    <button id="timeToggle" type="button" title="切換時間：自動循環、白天、黃昏、夜晚、清晨" aria-label="園區時間，點擊切換時段">15:30｜自動</button>
+    <div class="dock-buttons">
+      <button id="viewMenu" type="button" aria-label="視角設定" aria-controls="viewPanel" aria-expanded="false" title="視角設定">3P</button>
+      <button id="perfToggle" type="button" aria-label="畫質與效能設定" aria-controls="perfPanel" aria-expanded="false" title="畫質與效能設定">設定</button>
+      <button id="mapToggle" type="button" aria-label="園區小地圖" aria-controls="mapPanel" aria-expanded="false" title="園區小地圖">地圖</button>
     </div>
-    <p id="perfActive">目前：標準畫質</p>
-    <p id="perfStats">正在測量畫面更新率…</p>
-    <p id="perfTip">標準保留原畫質及陰影；流暢降低渲染解析度並關閉即時陰影；自動依 FPS 調整。設施速度不受畫質切換影響。</p>
-    <button id="perfClose" type="button">關閉設定</button>
-  </section>
+  </nav>
+  <div id="uiPanels">
+    <section id="viewPanel" class="dock-panel" aria-label="視角設定" hidden>
+      <div class="dock-heading"><h2>視角</h2><button id="viewClose" class="dock-close" type="button">關閉</button></div>
+      <p id="viewCurrent">目前：第三人稱</p>
+      <button id="viewToggle" type="button">切換第一人稱</button>
+    </section>
+    <section id="perfPanel" class="dock-panel" aria-label="畫質與效能設定" hidden>
+      <div class="dock-heading"><h2>畫質與效能</h2><button id="perfClose" class="dock-close" type="button">關閉</button></div>
+      <button id="pixelToggle" type="button" aria-pressed="true">像素畫質：開</button>
+      <div id="perfChoices" role="group" aria-label="畫質模式">
+        <button id="qualityStandard" type="button" aria-pressed="true">標準</button>
+        <button id="qualitySmooth" type="button" aria-pressed="false">流暢</button>
+        <button id="qualityAuto" type="button" aria-pressed="false">自動</button>
+      </div>
+      <p id="perfActive">目前：標準畫質</p>
+      <p id="perfStats">正在測量畫面更新率…</p>
+      <p id="perfTip">流暢模式降低渲染解析度並關閉即時陰影；自動依 FPS 調整。</p>
+    </section>
+    <section id="mapPanel" class="dock-panel" aria-label="園區小地圖" hidden>
+      <div class="dock-heading"><h2>園區地圖</h2><button id="mapClose" class="dock-close" type="button">關閉</button></div>
+      <p id="mapLocation">目前：中央園區</p>
+      <div id="mapFrame">
+        <canvas id="mapCanvas" width="680" height="646" role="img" aria-label="北向上的 Wonderland Park 平面導覽圖，包含六座遊樂設施及入口服務廣場"></canvas>
+        <div id="mapLabels" aria-hidden="true"></div>
+        <span id="mapDestination" aria-hidden="true"></span>
+        <span id="mapPlayer" aria-hidden="true">▲</span>
+      </div>
+      <p id="mapLegend"><span>▲ 玩家朝向</span><span>◇ 尋路目的地</span><span>北 ↑</span></p>
+    </section>
+  </div>
   <button id="interactButton" type="button">互動 E</button>
   <div id="joystick" role="group" aria-label="移動搖桿" aria-disabled="false">
     <span class="stick-arrow stick-up" aria-hidden="true">▲</span>
@@ -382,7 +473,7 @@
     }
   </script>
 
-  <div id="startupStatus" style="position:fixed;top:125px;left:20px;right:20px;z-index:100;background:#26364b;color:white;padding:16px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere">正在載入遊戲引擎…（像素樂園 v0.10.0）</div>
+  <div id="startupStatus" style="position:fixed;top:125px;left:20px;right:20px;z-index:100;background:#26364b;color:white;padding:16px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere">正在載入遊戲引擎…（像素樂園 v0.11.0）</div>
   <script>
     window.addEventListener('error', function(e) { document.getElementById('startupStatus').style.display='block'; document.getElementById('startupStatus').textContent='遊戲錯誤：'+(e.message || '資源載入失敗')+' '+(e.lineno || ''); });
     window.addEventListener('unhandledrejection', function(e) { document.getElementById('startupStatus').style.display='block'; document.getElementById('startupStatus').textContent='遊戲錯誤：'+String(e.reason); });
@@ -436,6 +527,28 @@
     renderer.shadowMap.autoUpdate=true;
     const perfToggle=document.querySelector("#perfToggle"), perfPanel=document.querySelector("#perfPanel"),
       perfStats=document.querySelector("#perfStats"),perfActive=document.querySelector("#perfActive");
+    const viewMenu=document.querySelector("#viewMenu"),viewPanel=document.querySelector("#viewPanel"),
+      viewCurrent=document.querySelector("#viewCurrent"),mapToggle=document.querySelector("#mapToggle"),
+      mapPanel=document.querySelector("#mapPanel");
+    const dockPanels={view:[viewMenu,viewPanel],perf:[perfToggle,perfPanel],map:[mapToggle,mapPanel]};
+    let activeDockPanel=null;
+    // 只打開一個詳細面板；地圖可持續開啟並正常移動。工具列點擊不進入 3D 畫布。
+    function setDockPanel(name){
+      activeDockPanel=name;
+      for(const [key,[button,panel]] of Object.entries(dockPanels)){
+        const open=key===name;panel.hidden=!open;button.setAttribute("aria-expanded",String(open));
+      }
+      if(name==="perf")refreshPerfUI();
+      if(name==="view")refreshViewUI();
+      if(name==="map")refreshMap(true);
+    }
+    for(const [key,[button,panel]] of Object.entries(dockPanels)){
+      panel.hidden=true;button.setAttribute("aria-expanded","false");
+      button.addEventListener("click",()=>setDockPanel(activeDockPanel===key?null:key));
+    }
+    viewMenu.textContent="3P";perfToggle.textContent="設定";mapToggle.textContent="地圖";
+    document.querySelector("#viewClose").addEventListener("click",()=>setDockPanel(null));
+    document.querySelector("#mapClose").addEventListener("click",()=>setDockPanel(null));
     const qualityButtons={
       standard:document.querySelector("#qualityStandard"),
       smooth:document.querySelector("#qualitySmooth"),
@@ -446,7 +559,7 @@
     let batchReport={source:0,batches:0,reduction:0};
     function writeChanged(el,text){if(el.textContent!==text)el.textContent=text;}
     function refreshPerfUI(){
-      writeChanged(perfToggle,"效能 · "+(perfFPS===null?"--":Math.round(perfFPS))+" FPS");
+      // FPS 數值只在設定面板內顯示；收合時仍量測，以供自動畫質使用。
       if(perfPanel.hidden)return;
       writeChanged(perfActive,"目前："+(qualityMode==="auto"?"自動／":"")+qualityTiers[qualityTier].name+"畫質");
       const info=renderer.info?.render,mem=renderer.info?.memory;
@@ -461,12 +574,9 @@
       ].join("\n"));
     }
     function togglePerfPanel(open){
-      perfPanel.hidden=!open;
-      perfToggle.setAttribute("aria-expanded",String(open));
-      if(open)refreshPerfUI();
+      if(open)setDockPanel("perf");
+      else if(activeDockPanel==="perf")setDockPanel(null);
     }
-    perfPanel.hidden=true;
-    perfToggle.addEventListener("click",()=>togglePerfPanel(perfPanel.hidden));
     document.querySelector("#perfClose").addEventListener("click",()=>togglePerfPanel(false));
     function resetPerf(resetReadout=true){
       perfLast=null;perfFrames=0;perfSum=0;autoLow=0;autoHigh=0;
@@ -695,7 +805,7 @@
     const fenceMat = mat(0xeee0bd);
     for (let i = -22; i <= 22; i += 2) {
       if(i<-9||i>-5)addBox(i, 0.35, -22, 0.18, 0.8, 0.18, fenceMat);
-      addBox(i, 0.35, 22, 0.18, 0.8, 0.18, fenceMat);
+      if(Math.abs(i)>2)addBox(i, 0.35, 22, 0.18, 0.8, 0.18, fenceMat);
       if(i<-14||i>-10)addBox(-22, 0.35, i, 0.18, 0.8, 0.18, fenceMat);
       if(i<3||i>7)addBox(22, 0.35, i, 0.18, 0.8, 0.18, fenceMat);
     }
@@ -707,7 +817,10 @@
         if(edge===-22){
           addBox(-15.5,y,edge,13,.10,.10,railMat);
           addBox(8.5,y,edge,27,.10,.10,railMat);
-        }else addBox(0,y,edge,44,.10,.10,railMat);
+        }else{
+          addBox(-12.5,y,edge,19,.10,.10,railMat);
+          addBox(12.5,y,edge,19,.10,.10,railMat);
+        }
         if(edge===22){
           addBox(edge,y,-9.5,.10,.10,25,railMat);
           addBox(edge,y,14.5,.10,.10,15,railMat);
@@ -725,7 +838,7 @@
       addBox(x,y-.022,z,w+.12,.06,d+.12,trim);
       addBox(x,y,z,w,.08,d,[trim,trim,top,trim,trim,trim]);
     });
-    // 大門放在可行走邊界之外，不改變玩家碰撞區域
+    // 南側正門開放通往新入口服務廣場；保留原來的大門外觀。
     for(const x of [-2.2,2.2]){
       addBox(x,1.65,21.5,.65,3.3,.65,castleMat);
       addBox(x,3.38,21.5,.85,.24,.85,goldMat);
@@ -2176,6 +2289,186 @@
     }
     poseSkyfall(0);
 
+    // ---------- 星願花園：樂園原創星形花圃，保留四周道路 ----------
+    const gardenCenter={x:0,z:-4.8,r:3.75};
+    const wishGarden=new THREE.Group();wishGarden.position.set(gardenCenter.x,0,gardenCenter.z);scene.add(wishGarden);
+    const gardenStone=mat(0xd4b68d),gardenTrim=mat(0xe8d3a0),gardenSoil=mat(0x69543f);
+    const gardenLeaf=mat(0x4a8b59),gardenStem=mat(0x40744f);
+    const gardenPetals=[mat(0xffd36d),mat(0xe99fae),mat(0xbb9ad7),mat(0xf8e9cd),mat(0xd67d98)];
+    const gardenGlow=new THREE.MeshStandardMaterial({color:0xf8e0a1,emissive:0xf8c470,emissiveIntensity:.20,roughness:.75});
+    addCylinder(0,.115,0,3.75,3.75,.27,gardenStone,wishGarden);
+    addCylinder(0,.265,0,3.48,3.48,.10,gardenSoil,wishGarden);
+    for(let i=0;i<32;i++){
+      const a=i*Math.PI*2/32,r=3.57;
+      addBox(Math.cos(a)*r,.30,Math.sin(a)*r,.69,.17,.29,i%4===0?goldMat:gardenTrim,wishGarden).rotation.y=Math.PI/2-a;
+    }
+    // 以花朵陣列形成圖案，而非貼上既有樂園圖案。花心是金色五角星、外環是玫瑰與紫色花帶。
+    const starVertices=Array.from({length:10},(_,i)=>{
+      const a=-Math.PI/2+i*Math.PI/5,r=i%2===0?2.64:1.10;
+      return {x:Math.cos(a)*r,z:Math.sin(a)*r};
+    });
+    function insideWishStar(x,z){
+      let inside=false;
+      for(let i=0,j=starVertices.length-1;i<starVertices.length;j=i++){
+        const a=starVertices[i],b=starVertices[j];
+        if((a.z>z)!==(b.z>z)&&x<(b.x-a.x)*(z-a.z)/(b.z-a.z)+a.x)inside=!inside;
+      }
+      return inside;
+    }
+    const gardenMatrices=new Map(),gardenBloomRecords=[];
+    const gardenDummy=new THREE.Object3D();
+    function gardenStamp(material,x,y,z,w,h,d,angle=0){
+      if(!gardenMatrices.has(material))gardenMatrices.set(material,[]);
+      gardenDummy.position.set(x,y,z);gardenDummy.scale.set(w,h,d);gardenDummy.rotation.set(0,angle,0);gardenDummy.updateMatrix();
+      gardenMatrices.get(material).push(gardenDummy.matrix.clone());
+    }
+    for(let iz=-11;iz<=11;iz++)for(let ix=-11;ix<=11;ix++){
+      const x=ix*.30,z=iz*.30,r=Math.hypot(x,z);
+      if(r>3.39)continue;
+      const variant=(ix*17+iz*29+700)%5,star=insideWishStar(x,z);
+      const colorIndex=star?0:r>3.0?(variant%2?1:4):r>2.72?3:(variant%3===0?1:2);
+      const h=.15+.025*(variant%3),y=.33+h;
+      gardenStamp(gardenStem,x,.33+h/2,z,.055,h,.055);
+      gardenStamp(gardenLeaf,x+.055,.38,z-.045,.14,.045,.11,.4);
+      gardenStamp(gardenPetals[colorIndex],x,y,z,.235,.105,.235,variant*.15);
+      gardenBloomRecords.push({x,z,star,colorIndex});
+    }
+    let gardenInstanceCount=0;
+    for(const [material,matrices] of gardenMatrices){
+      const inst=new THREE.InstancedMesh(reusableBox(1,1,1),material,matrices.length);
+      inst.name="garden:flowers";inst.castShadow=false;inst.receiveShadow=true;
+      matrices.forEach((m,i)=>inst.setMatrixAt(i,m));inst.instanceMatrix.needsUpdate=true;inst.computeBoundingSphere();inst.computeBoundingBox();
+      wishGarden.add(inst);gardenInstanceCount+=matrices.length;
+    }
+    for(const a of [0,Math.PI/2,Math.PI,Math.PI*1.5]){
+      const x=Math.cos(a)*3.47,z=Math.sin(a)*3.47;
+      addBox(x,.50,z,.22,.40,.22,skyfallMetal,wishGarden);
+      addBox(x,.75,z,.27,.19,.27,gardenGlow,wishGarden);
+    }
+
+    // ---------- 南側入口服務廣場：共用營運資料雛形 ----------
+    // 當前只建立外觀、容量資料與互動資訊，未開始收費／如廁需求／營業時間判定。
+    const parkServices=[
+      {id:"tickets",name:"售票亭",label:"售票",level:1,capacity:2,baseCapacity:2,upgradeStep:2,unit:"個售票窗口",
+        station:new THREE.Vector3(-6.0,0,30.2),bounds:{minX:-9.0,maxX:-3.1,minZ:25.65,maxZ:28.65}},
+      {id:"restrooms",name:"公共廁所",label:"廁所",level:1,capacity:4,baseCapacity:4,upgradeStep:2,unit:"人",
+        station:new THREE.Vector3(8.0,0,31.65),bounds:{minX:4.8,maxX:11.2,minZ:26.1,maxZ:30.15}},
+      {id:"parking",name:"停車場",label:"停車",level:1,capacity:12,baseCapacity:12,upgradeStep:6,unit:"個車位",
+        station:new THREE.Vector3(0,0,34.1),bounds:{minX:-16.7,maxX:16.7,minZ:33.5,maxZ:46.7}}
+    ];
+    const serviceCollisionRects=parkServices.filter(s=>s.id!=="parking").map(s=>s.bounds);
+    const southLand=new THREE.Group();scene.add(southLand);
+    const ticketGroup=new THREE.Group();scene.add(ticketGroup);
+    const restroomGroup=new THREE.Group();scene.add(restroomGroup);
+    const parkingGroup=new THREE.Group();scene.add(parkingGroup);
+    const serviceGround=mat(0xac987a),serviceTrim=mat(0xdcc39c),serviceWall=mat(0xf0dcc0),
+      serviceTurquoise=mat(0x649b98),serviceRoof=mat(0x786783),serviceRose=mat(0xc77b8f),
+      serviceWindow=mat(0x567a8c),serviceDark=mat(0x364b5b);
+    const serviceSignGlow=new THREE.MeshStandardMaterial({color:0xffe5bc,emissive:0xe8b46b,emissiveIntensity:.24,roughness:.76});
+    const serviceSeed=seed;
+    const arrivalPave=textured(pavingDraw,10,7);
+    const serviceSign=(title,subtitle,bg="#3d536c")=>new THREE.MeshStandardMaterial({map:pixelTexture((ctx,n)=>{
+      ctx.fillStyle=bg;ctx.fillRect(0,0,n,n);ctx.fillStyle="#e9c88f";ctx.fillRect(3,5,n-6,4);ctx.fillRect(3,n-9,n-6,4);
+      ctx.fillStyle="#fff5d9";ctx.textAlign="center";ctx.textBaseline="middle";
+      ctx.font="bold 23px monospace";ctx.fillText?.(title,n/2,n*.38);ctx.font="bold 19px monospace";ctx.fillText?.(subtitle,n/2,n*.67);
+    },1,1,128),roughness:.8,emissive:0xc4cdd4,emissiveIntensity:.10});
+    const ticketsSign=serviceSign("TICKETS","ENTRANCE"),wcSign=serviceSign("WC","RESTROOM","#436b6e"),parkSign=serviceSign("P","PARKING","#435b79");
+    seed=serviceSeed;
+    addBox(0,-.42,36,46,.72,26,[soil,soil,grassMat,soil,soil,soil],southLand);
+    addBox(0,-.92,36,45.6,.30,25.6,mat(0x624c3b),southLand);
+    // 延伸正門步道，南側平台的邊界、圍欄與行走區對齊。
+    function arrivalPath(x,z,w,d){
+      addBox(x,.033,z,w+.10,.065,d+.10,serviceGround,southLand);
+      addBox(x,.054,z,w,.075,d,[serviceTrim,serviceTrim,arrivalPave,serviceTrim,serviceTrim,serviceTrim],southLand);
+    }
+    arrivalPath(0,25.5,3.55,7.0);
+    arrivalPath(0,29.6,32.6,8.4);
+    arrivalPath(0,34.8,3.8,4.2);
+    for(const x of [-22,22])for(let z=24;z<=48;z+=2)addBox(x,.35,z,.18,.8,.18,fenceMat,southLand);
+    for(let x=-22;x<=22;x+=2)addBox(x,.35,48,.18,.8,.18,fenceMat,southLand);
+    for(const y of [.27,.58]){
+      for(const x of [-22,22])addBox(x,y,36,.10,.10,24,railMat,southLand);
+      addBox(0,y,48,44,.10,.10,railMat,southLand);
+    }
+    // 兩個售票窗口，兩間淡色小亭共享入口風格；前方可接近，不穿過模型。
+    for(const [i,x] of [-7.45,-4.65].entries()){
+      addBox(x,.14,27.15,2.50,.28,2.90,serviceTrim,ticketGroup);
+      addBox(x,1.40,27.15,2.35,2.55,2.65,serviceWall,ticketGroup);
+      addBox(x,1.49,28.49,1.65,1.13,.08,serviceWindow,ticketGroup);
+      addBox(x,.95,28.59,1.81,.13,.31,serviceTrim,ticketGroup);
+      addBox(x,1.51,28.55,.085,1.13,.11,serviceTurquoise,ticketGroup);
+      for(const side of [-1,1])addBox(x+side*1.12,1.47,28.52,.14,2.68,.14,serviceTurquoise,ticketGroup);
+      addBox(x,2.88,27.12,2.71,.20,2.97,serviceTrim,ticketGroup);
+      addBox(x,3.09,27.12,2.42,.31,2.68,i?serviceRose:serviceRoof,ticketGroup);
+      addBox(x,3.34,27.12,1.79,.20,2.07,i?serviceRose:serviceRoof,ticketGroup);
+      addBox(x,2.44,28.58,1.87,.65,.10,[serviceDark,serviceDark,serviceDark,serviceDark,ticketsSign,serviceDark],ticketGroup);
+      addBox(x,2.13,28.59,1.91,.07,.12,serviceSignGlow,ticketGroup);
+    }
+    // 入口側公共廁所：兩扇門、清楚標示，暫不建立內部與需求系統。
+    addBox(8,.15,28.12,6.1,.30,3.84,serviceTrim,restroomGroup);
+    addBox(8,1.48,28.12,5.75,2.66,3.45,serviceWall,restroomGroup);
+    addBox(8,2.88,28.12,6.42,.23,4.05,serviceTurquoise,restroomGroup);
+    addBox(8,3.16,28.12,5.81,.38,3.55,serviceRoof,restroomGroup);
+    addBox(8,3.44,28.12,4.8,.20,2.72,serviceRoof,restroomGroup);
+    for(const x of [6.45,9.55]){
+      addBox(x,1.23,29.87,1.25,2.16,.12,serviceDark,restroomGroup);
+      addBox(x,1.24,29.94,1.08,2.02,.09,serviceTurquoise,restroomGroup);
+      addBox(x+.36,1.18,30.01,.10,.16,.08,goldMat,restroomGroup);
+      addBox(x,2.50,29.94,.44,.22,.11,serviceSignGlow,restroomGroup);
+    }
+    addBox(8,2.35,29.98,1.58,.73,.10,[serviceDark,serviceDark,serviceDark,serviceDark,wcSign,serviceDark],restroomGroup);
+    addBox(8,1.20,29.89,.18,2.3,.15,serviceTrim,restroomGroup);
+
+    // 12 個實際畫出的車格，中間留出車道與中央人行通道。
+    const asphalt=mat(0x58636b),parkingLine=mat(0xe7d9af),parkingCurb=mat(0xbaa987),
+      tires=mat(0x303a45),carGlass=mat(0x6e9aaa);
+    addBox(0,.027,40.10,33.4,.065,13.2,[parkingCurb,parkingCurb,asphalt,parkingCurb,parkingCurb,parkingCurb],parkingGroup);
+    addBox(0,.076,40.1,2.65,.022,12.8,serviceTrim,parkingGroup);
+    const parkingSlots=[],displayCars=[];
+    const carColors=[0xbc777c,0x5c8ea3,0xe2c28a,0x7c9670,0x9c87b1,0xd4d9cc];
+    for(const [row,z] of [37.0,44.0].entries()){
+      for(const [col,x] of [-12,-8,-4,4,8,12].entries()){
+        const showCar=(row*6+col)%3!==1;
+        parkingSlots.push({x,z,showCar});
+        for(const side of [-1,1])addBox(x+side*1.41,.071,z-0.05,.085,.017,4.05,parkingLine,parkingGroup);
+        addBox(x,.072,z+(row===0?-2:2),2.90,.018,.10,parkingLine,parkingGroup);
+        if(!showCar)continue;
+        const color=mat(carColors[(row*6+col)%carColors.length]);
+        addBox(x,.40,z,1.70,.53,2.74,color,parkingGroup);
+        addBox(x,.83,z-.10,1.42,.39,1.51,carGlass,parkingGroup);
+        addBox(x,1.06,z-.10,1.47,.13,1.62,color,parkingGroup);
+        for(const sx of [-1,1])for(const dz of [-.85,.85])addBox(x+sx*.86,.23,z+dz,.22,.39,.49,tires,parkingGroup);
+        for(const sx of [-1,1])addBox(x+sx*.52,.46,z+(row===0?-1.39:1.39),.30,.16,.08,serviceSignGlow,parkingGroup);
+        const b={minX:x-.99,maxX:x+.99,minZ:z-1.43,maxZ:z+1.43};
+        serviceCollisionRects.push(b);displayCars.push({x,z,bounds:b});
+      }
+    }
+    // 斑馬線標示中央步行走道。
+    for(let i=0;i<7;i++)addBox(0,.092,38.9+i*.47,2.48,.022,.22,parkingLine,parkingGroup);
+    for(const side of [-1,1]){
+      const x=side*15.6;
+      addBox(x,.12,40.1,.35,.21,12.6,parkingCurb,parkingGroup);
+      addBox(x,1.1,34.8,.17,2.2,.17,serviceDark,parkingGroup);
+      addBox(x,2.17,34.8,.35,.28,.35,serviceSignGlow,parkingGroup);
+    }
+    addBox(-2.45,1.25,34.0,.22,2.5,.22,serviceDark,parkingGroup);
+    addBox(-2.45,2.25,34.0,1.42,1.02,.12,[serviceDark,serviceDark,serviceDark,serviceDark,parkSign,parkSign],parkingGroup);
+    serviceCollisionRects.push({minX:-2.57,maxX:-2.33,minZ:33.88,maxZ:34.12});
+    // 邊緣擺放矮植栽、照明與座椅，均在中央動線之外。
+    for(const x of [-17.7,17.7]){
+      for(const z of [26,31.5]){
+        addBox(x,.30,z,1.62,.48,1.62,gardenStone,southLand);
+        addBox(x,.68,z,1.30,.52,1.30,gardenLeaf,southLand);
+        addBox(x,1.06,z,.95,.28,.95,gardenPetals[1],southLand);
+        serviceCollisionRects.push({minX:x-.82,maxX:x+.82,minZ:z-.82,maxZ:z+.82});
+      }
+    }
+    for(const x of [-2.1,2.1]){
+      addBox(x,1.20,25.0,.13,2.4,.13,serviceDark,southLand);
+      addBox(x,2.45,25.0,.34,.42,.34,serviceSignGlow,southLand);
+      serviceCollisionRects.push({minX:x-.13,maxX:x+.13,minZ:24.87,maxZ:25.13});
+    }
+
     // ---------- 樹木 ----------
     function makeTree(x, z, scale = 1) {
       const tree = new THREE.Group();
@@ -2202,6 +2495,7 @@
     for(let i=0;i<100;i++){
       const x=(rnd()-.5)*39,z=(rnd()-.5)*39;
       if(roads.some(([rx,rz,w,d])=>Math.abs(x-rx)<w/2+.2&&Math.abs(z-rz)<d/2+.2))continue;
+      if(Math.hypot(x-gardenCenter.x,z-gardenCenter.z)<gardenCenter.r+.3)continue;
       if(Math.hypot(x-13,z-11)<5.6||Math.hypot(x+12,z-4)<4.7||(Math.abs(x)<5&&z<-12))continue;
       if(x>ferrisBounds.minX-.6&&x<ferrisBounds.maxX+.6&&z>ferrisBounds.minZ-.6&&z<ferrisBounds.maxZ+.6)continue;
       const flower=mat(flowerColors[i%4]);
@@ -2311,6 +2605,9 @@
       skyfallBeacon.emissiveIntensity=.70+parkNight*1.30;
       skyfallWarn.emissiveIntensity=.44+parkNight*.75;
       skyfallSignMat.emissiveIntensity=.12+parkNight*.50;
+      gardenGlow.emissiveIntensity=.20+parkNight*1.1;
+      serviceSignGlow.emissiveIntensity=.24+parkNight*.85;
+      for(const sign of [ticketsSign,wcSign,parkSign])sign.emissiveIntensity=.10+parkNight*.60;
     }
     function updateTimeLabel(){
       const minute=Math.floor(parkHour*60)%1440;
@@ -2451,6 +2748,7 @@
       else if(nearDarkPlaza()){label="前往入口";action="guide-dark";}
       else if(nearSkyfallStation()){label="搭乘天穹";action="board-skyfall";}
       else if(nearSkyfallPlaza()){label="前往天穹";action="guide-skyfall";}
+      else if(nearParkService()){label="查看資訊";action="service-info";}
       const text=touchControls?label:label+" E";
       if(interactButton.textContent!==text){
         interactButton.textContent=text;
@@ -2516,9 +2814,15 @@
     joystick.addEventListener("pointercancel", endJoystick);
     joystick.addEventListener("lostpointercapture", endJoystick);
 
+    function refreshViewUI(){
+      viewToggle.textContent=cameraMode==="third"?"切換第一人稱":"切換第三人稱";
+      viewMenu.textContent=cameraMode==="third"?"3P":"1P";
+      viewMenu.setAttribute("aria-label","視角設定，目前"+(cameraMode==="third"?"第三人稱":"第一人稱"));
+      writeChanged(viewCurrent,"目前："+(cameraMode==="third"?"第三人稱":"第一人稱"));
+    }
     function setCameraMode(mode) {
       cameraMode = mode;
-      viewToggle.textContent = mode === "third" ? "切換第一人稱" : "切換第三人稱";
+      refreshViewUI();
       showToast(mode === "first" ? "已切換第一人稱視角" : "已切換第三人稱視角");
       if (mode === "first" && !isRiding()) {
         cameraPitch = -0.12;
@@ -2528,6 +2832,7 @@
 
     viewToggle.addEventListener("click", () => {
       setCameraMode(cameraMode === "third" ? "first" : "third");
+      if(activeDockPanel==="view")setDockPanel(null);
     });
 
     interactButton.addEventListener("click", () => {
@@ -2709,6 +3014,7 @@
     const keys = {};
 
     window.addEventListener("keydown", e => {
+      if(e.key==="Escape"){setDockPanel(null);return;}
       keys[e.key.toLowerCase()] = true;
       if(e.key.toLowerCase()==="e" && !e.repeat) {
         if(!interact()) talkToVisitor();
@@ -2735,6 +3041,7 @@
 
     // 不可穿越的圓形障礙物
     const solidCircles = [
+      { x:gardenCenter.x,z:gardenCenter.z,r:gardenCenter.r },
       { x:25.65,z:8.0,r:.15 },
       { x: -28.6, z: -14.05, r: .17 },
       { x: -28.6, z: -9.35, r: .17 },
@@ -2777,7 +3084,15 @@
       const westExpansion=x>=-56&&x<=-24&&z>=-20&&z<=20;
       const northGate=z<=-20&&z>=-24&&x>=-8.65&&x<=-5.35;
       const northExpansion=x>=-20&&x<=20&&z>=-55.0&&z<=-24;
-      if(!originalPark&&!eastGate&&!expansion&&!westGate&&!westExpansion&&!northGate&&!northExpansion)return false;
+      const southGate=x>=-1.38&&x<=1.38&&z>=20&&z<=24;
+      const southExpansion=x>=-20.8&&x<=20.8&&z>=24&&z<=47.0;
+      if(!originalPark&&!eastGate&&!expansion&&!westGate&&!westExpansion&&!northGate&&!northExpansion&&!southGate&&!southExpansion)return false;
+      // 售票建築、廁所、展示車輛與固定植栽不可穿越；空車位及道路仍然可通行。
+      if(z>=24){
+        for(const b of serviceCollisionRects){
+          if(x>b.minX-.26&&x<b.maxX+.26&&z>b.minZ-.26&&z<b.maxZ+.26)return false;
+        }
+      }
       if(x>darkBounds.minX-.25&&x<darkBounds.maxX+.25&&z>darkBounds.minZ-.25&&z<darkBounds.maxZ+.25)return false;
       // 雨林水道與動物區整體封閉，只有東側碼頭可步行靠近。
       if(x>boatBounds.minX-.20&&x<boatBounds.maxX+.20&&z>boatBounds.minZ-.25&&z<boatBounds.maxZ+.25)return false;
@@ -3041,6 +3356,8 @@
         writeRideStatus(touchControls?"天穹之塔｜已抵達登車區，按「搭乘天穹」":"天穹之塔｜已抵達登車區，按 E 搭乘");
       } else if(!isRiding()&&nearSkyfallPlaza()){
         writeRideStatus(touchControls?"天穹之塔｜沿金色箭頭，或按「前往天穹」":"天穹之塔｜沿金色箭頭，或按 E 自動前往");
+      } else if(!isRiding()&&nearParkService()){
+        writeRideStatus(parkServiceText(nearParkService())+"\n"+(touchControls?"按「查看資訊」":"按 E 查看資訊"));
       } else if(!isRiding()&&nearCoasterStation()) {
         writeRideStatus(touchControls?"琥珀礦山｜按互動搭乘":"琥珀礦山｜按 E 搭乘");
       } else if(!isRiding()&&player.position.x>17&&player.position.x<26&&Math.abs(player.position.z-5)<2.4){
@@ -3267,6 +3584,19 @@
     }
 
     // ---------- 天穹之塔搭乘狀態與導引 ----------
+    function nearParkService(){
+      // 先判斷區域，避免觸控初始化時碰撞陣列尚未建立。
+      if(player.position.z<24)return null;
+      let closest=null,best=2.15;
+      for(const service of parkServices){
+        const d=Math.hypot(player.position.x-service.station.x,player.position.z-service.station.z);
+        if(d<best){best=d;closest=service;}
+      }
+      return closest;
+    }
+    function parkServiceText(service){
+      return service.name+"｜Lv."+service.level+" · 容量 "+service.capacity+" "+service.unit;
+    }
     function nearSkyfallStation(){
       const {x,z}=player.position,b=skyfallBoardingBounds;
       return x>=b.minX&&x<=b.maxX&&z>=b.minZ&&z<=b.maxZ&&canMoveTo(x,z);
@@ -3435,6 +3765,11 @@
       if(nearCoasterStation())return boardCoaster();
       if(nearSkyfallStation())return boardSkyfall();
       if(nearSkyfallPlaza())return guideSkyfallEntrance();
+      const service=nearParkService();
+      if(service){
+        showToast(parkServiceText(service)+"｜營運模式開放後可升級。");
+        return true;
+      }
 
       // 尚未搭乘：判斷是否靠近旋轉木馬
       const distance = player.position.distanceTo(
@@ -3668,6 +4003,140 @@
     }
 
 
+    // ---------- 北向上即時園區地圖 ----------
+    // 固定底圖只在第一次展開時畫一次，不新增 WebGL 渲染器。玩家／目的地只更新 DOM 標記。
+    const mapBounds={minX:-59,maxX:54,minZ:-58,maxZ:49.5};
+    const mapCanvas=document.querySelector("#mapCanvas"),mapPlayer=document.querySelector("#mapPlayer"),
+      mapLabels=document.querySelector("#mapLabels"),mapDestination=document.querySelector("#mapDestination"),mapLocation=document.querySelector("#mapLocation");
+    const mapW=680,mapH=646;
+    mapCanvas.width=mapW;mapCanvas.height=mapH;
+    let mapDrawn=false,mapLastUpdate=-Infinity;
+    const mapDirection=new THREE.Vector3();
+    function mapPercent(x,z){
+      return {x:100*(x-mapBounds.minX)/(mapBounds.maxX-mapBounds.minX),
+        y:100*(z-mapBounds.minZ)/(mapBounds.maxZ-mapBounds.minZ)};
+    }
+    function mapPixels(x,z){
+      const p=mapPercent(x,z);return {x:p.x*mapW/100,y:p.y*mapH/100};
+    }
+    const mapScaleX=mapW/(mapBounds.maxX-mapBounds.minX),mapScaleZ=mapH/(mapBounds.maxZ-mapBounds.minZ);
+    function drawMapBase(){
+      if(mapDrawn)return;
+      const ctx=mapCanvas.getContext("2d");
+      if(!ctx)return;
+      ctx.imageSmoothingEnabled=false;
+      ctx.fillStyle="#263f4a";ctx.fillRect(0,0,mapW,mapH);
+      const rect=(x,z,w,d,color,border=null)=>{
+        const p=mapPixels(x-w/2,z-d/2),rw=w*mapScaleX,rh=d*mapScaleZ;
+        ctx.fillStyle=color;ctx.fillRect(p.x,p.y,rw,rh);
+        if(border){ctx.strokeStyle=border;ctx.lineWidth=2;ctx.strokeRect(p.x,p.y,rw,rh);}
+      };
+      const circle=(x,z,r,color,border=null)=>{
+        const p=mapPixels(x,z);ctx.beginPath();ctx.arc(p.x,p.y,r*mapScaleX,0,Math.PI*2);
+        ctx.fillStyle=color;ctx.fill();
+        if(border){ctx.lineWidth=2;ctx.strokeStyle=border;ctx.stroke();}
+      };
+      const route=(points,color,width)=>{
+        ctx.beginPath();points.forEach(([x,z],i)=>{const p=mapPixels(x,z);if(i===0)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y);});
+        ctx.lineWidth=width*mapScaleX;ctx.strokeStyle=color;ctx.lineJoin="round";ctx.lineCap="round";ctx.stroke();
+      };
+      const label=(x,z,name,size=22,color="#fff3d6")=>{
+        const p=mapPercent(x,z),el=document.createElement("span");
+        el.textContent=name;el.style.left=p.x+"%";el.style.top=p.y+"%";el.style.color=color;
+        el.style.fontSize="clamp(8px,"+(size/mapW*100)+"cqw,"+(size/2)+"px)";
+        mapLabels.appendChild(el);
+      };
+      // 各擴建區的座標使用實際 3D 地面尺寸，不是任意示意圖。
+      rect(0,0,46,46,"#78996f","#a6b890");
+      rect(38,0,30,46,"#9a9470","#b4a789");
+      rect(-40.5,0,35,46,"#608367","#a3b489");
+      rect(0,-40,46,34,"#6f8794","#9fadb4");
+      rect(0,36,46,26,"#829a76","#a6b890");
+      const path="#d7c49b";
+      for(const [x,z,w,d] of roads)rect(x,z,w,d,path);
+      for(const [x,z,w,d] of [[24,5,15,4],[-21,-12,17.5,3.8],[-7,-19,3.65,13.4],
+        [0,-26.1,36,5.5],[27.4,11.25,3.45,13],[31.95,17.4,9.1,3.45],
+        [38.65,17.4,9.7,4.94],[0,25.5,3.55,7],[0,29.6,32.6,8.4],[0,34.8,3.8,4.2]])rect(x,z,w,d,path);
+      // 各個設施 footprint 與路線。
+      rect(0,-41.5,36.3,25.3,"#4d5777","#b6acd4");
+      for(const z of [-42])route([[-18,z],[18,z]],"#8493b8",.25);
+      circle(-12,4,4.0,"#c7899e","#f1d59c");
+      circle(-12,4,2.1,"#debc87");
+      rect(0,-16,8,5,"#d5ba99","#7f668b");
+      rect(0,-16.4,3,2.5,"#84688f");
+      rect(14,-5,5.25,12.7,"#69849e","#d0c5a1");
+      circle(13.9,-5,3.0,"#b0b8ad","#f2d294");
+      rect(41.5,-1.5,19.2,29.6,"#ad8a69","#d0b18b");
+      route(coasterCurve.getPoints(36).map(p=>[p.x,p.z]),"#4d4d63",.70);
+      rect(-43.3,0,26.6,38.3,"#557658","#9bb18b");
+      route(boatCurve.getPoints(36).map(p=>[p.x,p.z]),"#8dc7cc",2.0);
+      rect(41,17.4,5.36,4.12,"#546d87","#e1bf89");
+      circle(13,11,5.1,"#68b3c7","#d8ce9e");
+      circle(gardenCenter.x,gardenCenter.z,gardenCenter.r,"#b87f9e","#efdbad");
+      // 花圃上的同一個原創星形。
+      ctx.beginPath();starVertices.forEach((v,i)=>{const p=mapPixels(gardenCenter.x+v.x,gardenCenter.z+v.z);if(i===0)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y);});
+      ctx.closePath();ctx.fillStyle="#ffe18e";ctx.fill();
+      rect(-6.05,27.15,5.9,3.0,"#c88ba1","#f2d4a0");
+      rect(8,28.12,6.1,3.84,"#5e8d8d","#f2d4a0");
+      rect(0,40.1,33.4,13.2,"#606e79","#d6c69d");
+      rect(0,40.1,2.65,12.8,path);
+      for(const slot of parkingSlots)rect(slot.x,slot.z,2.8,4.0,slot.showCar?"#9cb7bb":"#73828d","#d3c7ac");
+      // 北方與主區地標，密集區用短名，長名稱在目前位置列顯示。
+      label(0,-42,"星城異境",25);
+      label(-43.5,-1,"遠古失落世界",24);
+      label(41.3,-2,"琥珀礦山",24);
+      label(42,21.0,"天穹之塔",19);
+      label(0,-20.1,"城堡",21);
+      label(-12,10.5,"木馬",20);
+      label(16.4,-12.8,"摩天輪",19);
+      label(0,0.2,"星願花園",19);
+      label(13,17.0,"湖泊",19);
+      label(-6.2,31.1,"售票",19);
+      label(8.0,33.0,"廁所",19);
+      label(0,41.4,"停車場",23);
+      label(0,21.6,"入口",18);
+      label(-52,-53,"N ↑",25,"#f4dfac");
+      mapDrawn=true;
+    }
+    function currentParkArea(){
+      if(ridingSkyfall)return "天穹之塔・搭乘中";
+      if(ridingDark)return "星城異境・搭乘中";
+      if(ridingBoat)return "遠古失落世界・搭乘中";
+      if(ridingCoaster)return "琥珀礦山・搭乘中";
+      if(ridingFerris)return "星光摩天輪・搭乘中";
+      if(ridingCarousel)return "夢幻旋轉木馬・搭乘中";
+      const service=nearParkService();
+      if(service)return service.name;
+      const {x,z}=player.position;
+      if(z>=33.5&&Math.abs(x)<=23)return "入口停車場";
+      if(z>=24&&Math.abs(x)<=23)return "入口服務廣場";
+      if(z<-20)return "北側星城區";
+      if(x<-20)return "西側遠古世界";
+      if(x>20)return "東側探險區";
+      if(z>=20)return "入口服務廣場";
+      if(Math.hypot(x-gardenCenter.x,z-gardenCenter.z)<6)return "星願花園周邊";
+      return "中央園區";
+    }
+    function refreshMap(force=false,elapsed=0){
+      if(mapPanel.hidden)return;
+      if(!force&&elapsed>=mapLastUpdate&&elapsed-mapLastUpdate<.10)return;
+      mapLastUpdate=elapsed;drawMapBase();
+      const p=mapPercent(player.position.x,player.position.z);
+      const x=THREE.MathUtils.clamp(p.x,1,99),y=THREE.MathUtils.clamp(p.y,1,99);
+      if(cameraMode==="first")camera.getWorldDirection(mapDirection);
+      else player.getWorldDirection(mapDirection);
+      if(Math.hypot(mapDirection.x,mapDirection.z)<.001)player.getWorldDirection(mapDirection);
+      const angle=Math.atan2(mapDirection.x,-mapDirection.z);
+      mapPlayer.style.left=x+"%";mapPlayer.style.top=y+"%";
+      mapPlayer.style.transform="translate(-50%,-50%) rotate("+angle+"rad)";
+      writeChanged(mapLocation,"目前："+currentParkArea());
+      if(autoDestination){
+        const d=mapPercent(autoDestination.x,autoDestination.z);
+        mapDestination.style.left=THREE.MathUtils.clamp(d.x,1,99)+"%";
+        mapDestination.style.top=THREE.MathUtils.clamp(d.y,1,99)+"%";mapDestination.style.display="block";
+      }else mapDestination.style.display="none";
+    }
+
     // ---------- 靜態場景合批 ----------
     // 僅處理這些固定場景父層的直接子方塊；所有車輛、門、角色、恐龍、攝影機碰撞物均不處理。
     // 每 16 單位分區，保留視錐裁切效率。位置、旋轉、材質、陰影與原模型相同。
@@ -3707,7 +4176,8 @@
     // 場景根節點直接方塊是固定圍欄、花草、路燈、地面；不遞迴處理任何角色或設施。
     for(const [parent,name] of [[scene,"central"],[amberLand,"amber-land"],[lostLand,"lost-land"],
       [starLand,"star-land"],[castle,"castle"],[coasterZone,"mine"],[boatZone,"river"],
-      [skyfallStructure,"skyfall-tower"],[skyfallWalkway,"skyfall-walkway"],[skyfallCarriage,"skyfall-carriage"]]){
+      [skyfallStructure,"skyfall-tower"],[skyfallWalkway,"skyfall-walkway"],[skyfallCarriage,"skyfall-carriage"],
+      [wishGarden,"wish-garden"],[southLand,"arrival"],[ticketGroup,"tickets"],[restroomGroup,"restrooms"],[parkingGroup,"parking"]]){
       batchStaticBoxes(parent,name);
     }
     batchReport.reduction=batchReport.source-batchReport.batches;
@@ -3884,6 +4354,7 @@
       }
 
       camera.updateMatrixWorld();
+      refreshMap(false,elapsed);
       if(autoDestination){
         const p=autoDestination.clone().project(camera);
         const visible=p.z>=-1&&p.z<=1&&Math.abs(p.x)<=1&&Math.abs(p.y)<=1;
@@ -3896,6 +4367,7 @@
       samplePerformance(measureTime);
     }
 
+    refreshViewUI();
     animate();
     status.style.display = "none";
 
@@ -3906,6 +4378,7 @@
       resizeRender();
       resetPerf();autoCooldown=4;renderer.shadowMap.needsUpdate=qualityTiers[qualityTier].shadows;
       refreshPerfUI();
+      refreshMap(true);
     });
     } catch (error) {
       status.style.display = 'block';
