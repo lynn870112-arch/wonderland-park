@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Wonderland Park｜奇幻樂園 v0.3.2</title>
+  <title>Wonderland Park｜奇幻樂園 v0.4.0</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -220,12 +220,28 @@
       .touch-controls #toast { bottom: max(14px, calc(env(safe-area-inset-bottom) + 8px)); max-width: calc(100% - 300px); }
       .touch-controls #touchHelp { font-size: 10px; }
     }
+    #rideStatus {
+      display: none; position: fixed; z-index: 5; left: 20px; top: 114px;
+      max-width: min(310px, 62vw); color: #fff1cc;
+      background: #24394aef; border: 2px solid #e2c78f;
+      box-shadow: 3px 3px 0 #17293799; padding: 9px 12px;
+      font-size: 13px; line-height: 1.5; pointer-events: none;
+      font-variant-numeric: tabular-nums;
+    }
+    .touch-controls #rideStatus {
+      left: max(12px, calc(env(safe-area-inset-left) + 8px));
+      top: max(118px, calc(env(safe-area-inset-top) + 106px));
+      max-width: min(300px, 57vw); font-size: 11px; padding: 7px 9px;
+    }
+    @media (orientation: landscape) and (max-height: 520px) {
+      .touch-controls #rideStatus { top: max(100px, calc(env(safe-area-inset-top) + 88px)); }
+    }
   </style>
 </head>
 <body>
   <div id="hud">
     <h1>✦ WONDERLAND PARK</h1>
-    <p>奇幻樂園 · 像素版 0.3.2</p>
+    <p>奇幻樂園 · 像素版 0.4.0</p>
     <p id="touchHelp">左手搖桿移動 · 右手滑動視角<br>雙指縮放（第三人稱）</p>
   </div>
 
@@ -246,6 +262,7 @@
     <div id="joystickKnob" aria-hidden="true"></div>
   </div>
   <div id="destinationMarker"></div>
+  <div id="rideStatus" role="status" aria-live="polite"></div>
 
   <div id="panel">
     <h2>🎠 夢幻旋轉木馬</h2>
@@ -263,7 +280,7 @@
     }
   </script>
 
-  <div id="startupStatus" style="position:fixed;top:125px;left:20px;right:20px;z-index:100;background:#26364b;color:white;padding:16px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere">正在載入遊戲引擎…（像素樂園 v0.3.2）</div>
+  <div id="startupStatus" style="position:fixed;top:125px;left:20px;right:20px;z-index:100;background:#26364b;color:white;padding:16px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere">正在載入遊戲引擎…（像素樂園 v0.4.0）</div>
   <script>
     window.addEventListener('error', function(e) { document.getElementById('startupStatus').style.display='block'; document.getElementById('startupStatus').textContent='遊戲錯誤：'+(e.message || '資源載入失敗')+' '+(e.lineno || ''); });
     window.addEventListener('unhandledrejection', function(e) { document.getElementById('startupStatus').style.display='block'; document.getElementById('startupStatus').textContent='遊戲錯誤：'+String(e.reason); });
@@ -602,6 +619,128 @@
       horses.push(horse);
     }
 
+    // ---------- 星光摩天輪：獨立設施模型 ----------
+    // 保存亂數狀態，避免影響既有的樹木配色與花園。
+    const seedBeforeFerris = seed;
+    const ferrisRadius = 5.5, ferrisHubHeight = 7.7, ferrisPeriod = 40;
+    const ferrisSpeed = Math.PI * 2 / ferrisPeriod;
+    const ferrisCount = 10;
+    const ferris = new THREE.Group();
+    ferris.position.set(14,0,-5);
+    ferris.rotation.y = -Math.PI/2; // 座艙正面朝樂園中央
+    scene.add(ferris);
+    const ferrisStation = new THREE.Vector3(10.6,0,-5);
+    const ferrisBounds = {minX:11.4,maxX:16.65,minZ:-11.35,maxZ:1.35};
+    const steel = mat(0x587c91), steelLight = mat(0xaec6bd);
+    const cream = mat(0xf5dfb5), wheelGold = mat(0xe7b65b);
+    const wheelDark = mat(0x465268), wheelPink = mat(0xa96385);
+    const ferrisTrim = mat(0xb79c72);
+    const cabinColors = [0xc96f89,0x74aab7,0xb69acb,0xe1b96e,0x80b49a];
+    const wheelLight = new THREE.MeshStandardMaterial({
+      color:0xffdca1, emissive:0xe9ac57, emissiveIntensity:.24, roughness:.9, flatShading:true
+    });
+
+    // 入口支路與可行走候車區，原本的道路保留。
+    roads.push([10,-5,4,2.8]);
+    const wheelPathTop = textured(pavingDraw,2,1.4);
+    addBox(10,.045,-5,4, .08,2.8,[ferrisTrim,ferrisTrim,wheelPathTop,ferrisTrim,ferrisTrim,ferrisTrim]);
+    const platformTop = textured(pavingDraw,2.8,2);
+    addBox(0,.105,.48,4.8,.30,5.65,[ferrisTrim,ferrisTrim,platformTop,ferrisTrim,ferrisTrim,ferrisTrim],ferris);
+    addBox(0,.06,3.12,3.0,.12,.65,cream,ferris);
+    addBox(0,.15,2.83,3.0,.12,.55,ferrisTrim,ferris);
+    // 支柱與基座。兩側 A 字架位於轉輪外側。
+    function wheelBeam(parent,a,b,width,depth,material) {
+      const v = new THREE.Vector3().subVectors(b,a), mid = a.clone().add(b).multiplyScalar(.5);
+      const mesh = addBox(mid.x,mid.y,mid.z,width,v.length(),depth,material,parent);
+      mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0), v.normalize());
+      return mesh;
+    }
+    for(const z of [-1.35,1.35]){
+      for(const x of [-2.24,2.24]){
+        addBox(x,.33,z,.95,.48,.9,steelLight,ferris);
+        wheelBeam(ferris,new THREE.Vector3(x,.55,z),new THREE.Vector3(0,ferrisHubHeight,z*.64),.42,.38,steel);
+      }
+      wheelBeam(ferris,new THREE.Vector3(-1.46,3.15,z),new THREE.Vector3(1.46,3.15,z),.20,.22,steelLight);
+    }
+    // 軸心用圓柱連接兩側支架。
+    const axle = addCylinder(0,ferrisHubHeight,0,.34,.34,2.70,steelLight,ferris);
+    axle.rotation.x=Math.PI/2;
+    for(const z of [-1.02,1.02]){
+      const cap = addCylinder(0,ferrisHubHeight,z,.52,.52,.19,wheelGold,ferris);
+      cap.rotation.x=Math.PI/2;
+    }
+
+    const wheelRotor = new THREE.Group();
+    wheelRotor.position.y=ferrisHubHeight;
+    ferris.add(wheelRotor);
+    // 雙層多邊形輪圈與輻條：保留復古像素渲染，避免新增大量光源。
+    for(const z of [-.47,.47]){
+      for(const [radius,thickness,material] of [[ferrisRadius,.105,cream],[ferrisRadius-.42,.065,wheelGold]]){
+        const rim = new THREE.Mesh(new THREE.TorusGeometry(radius,thickness,4,32),material);
+        rim.position.z=z;rim.castShadow=true;rim.receiveShadow=true;wheelRotor.add(rim);
+      }
+      const hub = addCylinder(0,0,z,.48,.48,.25,wheelPink,wheelRotor);
+      hub.rotation.x=Math.PI/2;
+      for(let i=0;i<ferrisCount;i++){
+        const a=-Math.PI/2+i*Math.PI*2/ferrisCount;
+        const x=Math.cos(a)*ferrisRadius, y=Math.sin(a)*ferrisRadius;
+        wheelBeam(wheelRotor,new THREE.Vector3(0,0,z),new THREE.Vector3(x,y,z),.11,.11,steelLight);
+        addBox(x,y,z,.23,.23,.23,wheelLight,wheelRotor);
+      }
+    }
+    const ferrisCabins=[];
+    for(let i=0;i<ferrisCount;i++){
+      const a=-Math.PI/2+i*Math.PI*2/ferrisCount;
+      const x=Math.cos(a)*ferrisRadius, y=Math.sin(a)*ferrisRadius;
+      const cross = addCylinder(x,y,0,.12,.12,1.15,wheelGold,wheelRotor);
+      cross.rotation.x=Math.PI/2;
+      const cabin=new THREE.Group();
+      cabin.position.set(x,y,0);
+      wheelRotor.add(cabin);
+      const color=mat(cabinColors[i%cabinColors.length]);
+      // 開放式觀景座艙：底板、腰牆、四角柱、階梯式屋頂與座椅。
+      addBox(0,-1.99,0,1.58,.16,1.75,wheelDark,cabin);
+      addBox(0,-1.85,0,1.62,.15,1.78,wheelGold,cabin);
+      for(const z of [-.82,.82]){
+        addBox(0,-1.49,z,1.58,.57,.12,color,cabin);
+        addBox(0,-1.18,z,1.66,.11,.14,cream,cabin);
+      }
+      for(const x of [-.75,.75]){
+        addBox(x,-1.49,0,.12,.57,1.65,color,cabin);
+        addBox(x,-1.18,0,.14,.11,1.74,cream,cabin);
+        for(const z of [-.77,.77]){
+          addBox(x,-.73,z,.11,.88,.11,cream,cabin);
+        }
+      }
+      addBox(0,-.25,0,1.76,.18,1.90,color,cabin);
+      addBox(0,-.13,0,1.30,.12,1.45,cream,cabin);
+      addBox(0,-.04,0,.42,.10,.42,wheelGold,cabin);
+      addBox(0,-1.50,-.45,1.31,.15,.42,wheelDark,cabin);
+      addBox(0,-1.27,-.68,1.31,.36,.12,color,cabin);
+      ferrisCabins.push({group:cabin,phase:a,index:i});
+    }
+    // 候車入口牌，以原創點陣字型製作，無外部圖檔。
+    const letters={
+      S:["111","100","111","001","111"],K:["101","101","110","101","101"],
+      Y:["101","101","010","010","010"],W:["101","101","101","111","101"],
+      H:["101","101","111","101","101"],E:["111","100","110","100","111"],
+      L:["100","100","100","100","111"]," ":["000","000","000","000","000"]
+    };
+    const stationSign= new THREE.MeshStandardMaterial({map:pixelTexture((c,n)=>{
+      c.fillStyle="#32495c";c.fillRect(0,0,n,n);
+      c.fillStyle="#d9b877";c.fillRect(3,6,n-6,4);c.fillRect(3,n-10,n-6,4);
+      c.fillStyle="#fff0c4";
+      [..."SKY WHEEL"].forEach((ch,k)=>letters[ch].forEach((line,row)=>[...line].forEach((p,col)=>{
+        if(p==="1")c.fillRect(11+k*12+col*3,37+row*10,3,10);
+      })));
+    },1,1,128),roughness:1});
+    for(const x of [-1.36,1.36]){
+      addBox(x,1.10,2.72,.20,2.20,.20,steel,ferris);
+      addBox(x,2.22,2.72,.34,.17,.34,wheelLight,ferris);
+    }
+    addBox(0,2.12,2.72,3.05,.58,.17,[wheelGold,wheelGold,wheelGold,wheelGold,stationSign,stationSign],ferris);
+    seed=seedBeforeFerris;
+
     // ---------- 樹木 ----------
     function makeTree(x, z, scale = 1) {
       const tree = new THREE.Group();
@@ -629,6 +768,7 @@
       const x=(rnd()-.5)*39,z=(rnd()-.5)*39;
       if(roads.some(([rx,rz,w,d])=>Math.abs(x-rx)<w/2+.2&&Math.abs(z-rz)<d/2+.2))continue;
       if(Math.hypot(x-13,z-11)<5.6||Math.hypot(x+12,z-4)<4.7||(Math.abs(x)<5&&z<-12))continue;
+      if(x>ferrisBounds.minX-.6&&x<ferrisBounds.maxX+.6&&z>ferrisBounds.minZ-.6&&z<ferrisBounds.maxZ+.6)continue;
       const flower=mat(flowerColors[i%4]);
       addBox(x,.10,z,.055,.20,.055,mat(0x39784e));
       addBox(x,.24,z,.19,.11,.19,flower);
@@ -653,6 +793,12 @@
         // 旋轉木馬搭乘狀態
     let ridingCarousel = false;
     let currentRideHorse = null;
+    let ridingFerris = false;
+    let ferrisWaiting = false;
+    let ferrisExitRequested = false;
+    let currentFerrisCabin = null;
+    let ferrisAngle = 0;
+    function isRiding() { return ridingCarousel || ridingFerris; }
     scene.add(player);
     player.position.set(0, 0, 8);
 
@@ -690,6 +836,13 @@
     let rideLookPitch = -0.04;
     let rideOrbitYaw = 0;
     let rideOrbitDistance = 7.5;
+    let ferrisLookYaw = 0, ferrisLookPitch = -.12;
+    let ferrisOrbitYaw = 0, ferrisOrbitDistance = 9.5;
+    function ferrisHeading() {
+      // 座艙水平且朝園區中央，視線不隨輪圈翻轉。
+      const facing = new THREE.Vector3(0,0,1).applyQuaternion(ferris.getWorldQuaternion(new THREE.Quaternion()));
+      return Math.atan2(facing.x,facing.z);
+    }
 
     function rideHeading() {
       if (!currentRideHorse) return cameraAngle;
@@ -708,6 +861,7 @@
     const viewToggle = document.querySelector("#viewToggle");
     const interactButton = document.querySelector("#interactButton");
     const destinationMarker = document.querySelector("#destinationMarker");
+    const rideStatus = document.querySelector("#rideStatus");
     const joystick = document.querySelector("#joystick");
     const joystickKnob = document.querySelector("#joystickKnob");
     const touchMedia = window.matchMedia?.("(pointer: coarse)");
@@ -719,10 +873,12 @@
     let pinchDistance = 0;
 
     function syncRideControls() {
-      joystick.setAttribute("aria-disabled", String(ridingCarousel));
-      interactButton.textContent = ridingCarousel
-        ? (touchControls ? "下車" : "下車 E")
-        : (touchControls ? "互動" : "互動 E");
+      joystick.setAttribute("aria-disabled", String(isRiding()));
+      let label = "互動";
+      if(ferrisWaiting) label = "取消等候";
+      else if(ridingFerris && ferrisExitRequested) label = "取消下車";
+      else if(isRiding()) label = "下車";
+      interactButton.textContent = touchControls ? label : label+" E";
     }
 
     function enableTouchControls() {
@@ -766,7 +922,7 @@
     }
 
     joystick.addEventListener("pointerdown", e => {
-      if (ridingCarousel || joystickId !== null || (e.pointerType === "mouse" && e.button !== 0)) return;
+      if (isRiding() || joystickId !== null || (e.pointerType === "mouse" && e.button !== 0)) return;
       e.preventDefault();
       joystickId = e.pointerId;
       joystick.setPointerCapture(e.pointerId);
@@ -787,7 +943,7 @@
       cameraMode = mode;
       viewToggle.textContent = mode === "third" ? "切換第一人稱" : "切換第三人稱";
       showToast(mode === "first" ? "已切換第一人稱視角" : "已切換第三人稱視角");
-      if (mode === "first" && !ridingCarousel) {
+      if (mode === "first" && !isRiding()) {
         cameraPitch = -0.12;
         cameraAngle = player.rotation.y;
       }
@@ -798,13 +954,16 @@
     });
 
     interactButton.addEventListener("click", () => {
-      const wasRiding = ridingCarousel;
-      interact();
-      if (!wasRiding && !ridingCarousel) talkToVisitor();
+      if (!interact()) talkToVisitor();
     });
 
     function rotateView(dx, dy) {
-      if (ridingCarousel && cameraMode === "first") {
+      if(ridingFerris && cameraMode==="first"){
+        ferrisLookYaw -= dx*.005;
+        ferrisLookPitch = THREE.MathUtils.clamp(ferrisLookPitch-dy*.004,-.95,.42);
+      } else if(ridingFerris) {
+        ferrisOrbitYaw -= dx*.006;
+      } else if (ridingCarousel && cameraMode === "first") {
         rideLookYaw -= dx * 0.005;
         rideLookPitch = THREE.MathUtils.clamp(rideLookPitch - dy * 0.004, -0.65, 0.30);
       } else if (ridingCarousel) {
@@ -825,7 +984,9 @@
 
     function pinchZoom(ratio) {
       if (cameraMode !== "third" || !Number.isFinite(ratio) || ratio <= 0) return;
-      if (ridingCarousel) {
+      if (ridingFerris) {
+        ferrisOrbitDistance=THREE.MathUtils.clamp(ferrisOrbitDistance/ratio,6,18);
+      } else if (ridingCarousel) {
         rideOrbitDistance = THREE.MathUtils.clamp(rideOrbitDistance / ratio, 5.5, 13);
       } else {
         cameraDistance = THREE.MathUtils.clamp(cameraDistance / ratio, 13, 38);
@@ -907,6 +1068,10 @@
 
     renderer.domElement.addEventListener("wheel", e => {
       if (cameraMode !== "third") return;
+      if (ridingFerris) {
+        ferrisOrbitDistance=THREE.MathUtils.clamp(ferrisOrbitDistance+e.deltaY*.015,6,18);
+        return;
+      }
       if (ridingCarousel) {
         rideOrbitDistance = THREE.MathUtils.clamp(rideOrbitDistance + e.deltaY * 0.015, 5.5, 13);
         return;
@@ -921,16 +1086,9 @@
 
     window.addEventListener("keydown", e => {
       keys[e.key.toLowerCase()] = true;
-         if (e.key.toLowerCase() === "e" && !e.repeat) {
-      const wasRiding = ridingCarousel;
-
-      interact();
-
-      // 只有原本就在步行、而且互動後仍在步行時，才觸發遊客對話
-      if (!wasRiding && !ridingCarousel) {
-        talkToVisitor();
+      if(e.key.toLowerCase()==="e" && !e.repeat) {
+        if(!interact()) talkToVisitor();
       }
-    }
     });
 
     window.addEventListener("keyup", e => {
@@ -998,6 +1156,10 @@
           return false;
         }
       }
+
+      // 摩天輪的支柱、月台及輪圈所在區域不可步行穿越。
+      if (x > ferrisBounds.minX-.35 && x < ferrisBounds.maxX+.35 &&
+          z > ferrisBounds.minZ-.35 && z < ferrisBounds.maxZ+.35) return false;
 
       // 城堡障礙物
       if (
@@ -1073,7 +1235,7 @@
     }
 
     function setMoveDestination(clientX, clientY) {
-      if (ridingCarousel) return;
+      if (isRiding()) return;
       pointerNdc.x = (clientX / window.innerWidth) * 2 - 1;
       pointerNdc.y = -(clientY / window.innerHeight) * 2 + 1;
       raycaster.setFromCamera(pointerNdc, camera);
@@ -1097,7 +1259,7 @@
 
     // 玩家移動：鍵盤優先，搖桿其次，桌機點地尋路最後。
     function updatePlayer(frameScale = 1) {
-      if (ridingCarousel || frameScale <= 0) return;
+      if (isRiding() || frameScale <= 0) return;
       let dx = 0, dz = 0;
       let strength = 1;
       let followingPath = false;
@@ -1184,11 +1346,104 @@
     }
 
     
+    function nearFerrisStation() {
+      return Math.hypot(player.position.x-ferrisStation.x,player.position.z-ferrisStation.z)<2.25;
+    }
+    function angleWrap(a) { return ((a % (Math.PI*2)) + Math.PI*2) % (Math.PI*2); }
+    // 月台在圓輪最低點。只允許低點附近上下車。
+    const stationTolerance = .105;
+    function atFerrisStation(cabin) {
+      const offset=angleWrap(cabin.phase+ferrisAngle+Math.PI/2);
+      return Math.min(offset,Math.PI*2-offset)<=stationTolerance;
+    }
+    function cabinArrival(cabin) {
+      if(atFerrisStation(cabin)) return 0;
+      return angleWrap(-Math.PI/2-cabin.phase-ferrisAngle)/ferrisSpeed;
+    }
+    function nextCabin() {
+      return ferrisCabins.reduce((best,c)=>cabinArrival(c)<cabinArrival(best)?c:best,ferrisCabins[0]);
+    }
+    function writeRideStatus(text) {
+      if(rideStatus.textContent!==text) rideStatus.textContent=text;
+      rideStatus.style.display=text?"block":"none";
+    }
+    function updateFerrisStatus() {
+      if(ridingFerris && currentFerrisCabin){
+        const secs=Math.ceil(cabinArrival(currentFerrisCabin));
+        const progress=secs===0?"座艙位於月台":("回到月台約 "+secs+" 秒");
+        writeRideStatus("星光摩天輪｜"+(ferrisExitRequested?"已預約下車 · "+progress:"乘坐中 · "+progress));
+      } else if(ferrisWaiting) {
+        writeRideStatus("星光摩天輪｜等候座艙 · 約 "+Math.ceil(cabinArrival(nextCabin()))+" 秒");
+      } else if(!ridingCarousel && nearFerrisStation()) {
+        writeRideStatus(touchControls?"星光摩天輪｜按互動搭乘":"星光摩天輪｜按 E 搭乘");
+      } else writeRideStatus("");
+    }
+    function stopRideMovement() {
+      autoPath=[];autoDestination=null;destinationMarker.style.display="none";
+      Object.keys(keys).forEach(k=>keys[k]=false);
+      stopJoystick();
+    }
+    function boardFerris(cabin) {
+      if(!ferrisWaiting || isRiding() || !atFerrisStation(cabin) || !nearFerrisStation()) return false;
+      ferrisWaiting=false;ridingFerris=true;currentFerrisCabin=cabin;ferrisExitRequested=false;
+      ferrisLookYaw=0;ferrisLookPitch=-.12;ferrisOrbitYaw=0;ferrisOrbitDistance=9.5;
+      stopRideMovement();syncRideControls();
+      showToast("已登上星光摩天輪！拖曳觀看四周。");
+      updateFerrisStatus();
+      return true;
+    }
+    function leaveFerris() {
+      if(!ridingFerris || !currentFerrisCabin || !atFerrisStation(currentFerrisCabin))return false;
+      // 固定月台出口位於行走障礙物外，禁止在高空離開。
+      player.position.copy(ferrisStation);
+      player.rotation.set(0,cameraMode==="first"?cameraAngle:0,0);
+      playerLegs.forEach(leg=>leg.rotation.x=0);
+      ridingFerris=false;currentFerrisCabin=null;ferrisExitRequested=false;ferrisWaiting=false;
+      stopRideMovement();syncRideControls();updateFerrisStatus();
+      showToast("已回到摩天輪月台，繼續探索吧！");
+      return true;
+    }
+    function updateFerris(dt) {
+      // 以可見遊戲時間推進，分頁切回時不會突然跳過上下車月台。
+      ferrisAngle=angleWrap(ferrisAngle+Math.max(0,Math.min(.15,dt))*ferrisSpeed);
+      wheelRotor.rotation.z=ferrisAngle;
+      // 座艙反向旋轉抵銷輪圈旋轉，因此世界座標的座艙始終水平。
+      ferrisCabins.forEach(c=>{c.group.rotation.z=-ferrisAngle;});
+      if(ferrisWaiting) {
+        if(!nearFerrisStation() || isRiding()){
+          ferrisWaiting=false;syncRideControls();
+          if(!isRiding())showToast("已離開候車區，取消等候。");
+        } else {
+          const available=ferrisCabins.find(c=>atFerrisStation(c));
+          if(available)boardFerris(available);
+        }
+      }
+      if(ridingFerris && ferrisExitRequested && currentFerrisCabin && atFerrisStation(currentFerrisCabin))leaveFerris();
+      updateFerrisStatus();
+    }
+
     function interact() {
       autoPath = [];
       autoDestination = null;
       destinationMarker.style.display = "none";
 
+      // 摩天輪：高空只能預約下車，到站才離開；再次按可取消預約。
+      if(ridingFerris){
+        if(ferrisExitRequested){
+          ferrisExitRequested=false;
+          showToast("已取消下車，繼續欣賞風景。");
+        } else if(currentFerrisCabin && atFerrisStation(currentFerrisCabin)){
+          leaveFerris();return true;
+        } else {
+          ferrisExitRequested=true;
+          showToast("已預約下車，抵達月台後自動離開。");
+        }
+        syncRideControls();updateFerrisStatus();return true;
+      }
+      if(ferrisWaiting){
+        ferrisWaiting=false;syncRideControls();updateFerrisStatus();
+        showToast("已取消等候摩天輪。");return true;
+      }
       // 如果已經在搭乘，就離開旋轉木馬
       if (ridingCarousel) {
         const ridePosition = new THREE.Vector3();
@@ -1220,7 +1475,15 @@
         syncRideControls();
 
         showToast("已離開旋轉木馬，繼續探索樂園吧！");
-        return;
+        return true;
+      }
+
+      if(nearFerrisStation()){
+        ferrisWaiting=true;syncRideControls();
+        const available=ferrisCabins.find(c=>atFerrisStation(c));
+        if(available)boardFerris(available);
+        else showToast("請在月台旁等候下一個座艙。");
+        updateFerrisStatus();return true;
       }
 
       // 尚未搭乘：判斷是否靠近旋轉木馬
@@ -1241,9 +1504,10 @@
         syncRideControls();
 
         showToast(touchControls ? "🎠 拖曳可觀看四周，按下車離開。" : "🎠 搭乘旋轉木馬！拖曳可觀看四周，再按 E 下車。");
-      } else {
-        showToast("再靠近一點，才能搭乘旋轉木馬！");
+        return true;
       }
+      showToast("靠近旋轉木馬或摩天輪的月台再互動。");
+      return false;
     }
 
 
@@ -1443,7 +1707,7 @@
           "這裡真的好漂亮，我想再多待一會兒！",
           "我最喜歡這座旋轉木馬了！",
           "今天的天氣真適合來遊樂園。",
-          "聽說城堡晚上會有很棒的燈光秀！",
+          "從星光摩天輪上能看到整座城堡和湖泊喔！",
           "希望時間可以過得慢一點。",
           "下次我還想帶朋友一起來！"
         ];
@@ -1460,12 +1724,14 @@
     function animate() {
       requestAnimationFrame(animate);
       const elapsed = clock.getElapsedTime();
-      const frameScale = lastFrameTime === null ? 1 : THREE.MathUtils.clamp((elapsed - lastFrameTime) * 60, 0, 2);
+      const dt = lastFrameTime === null ? 1/60 : Math.max(0,elapsed-lastFrameTime);
+      const frameScale = THREE.MathUtils.clamp(dt*60,0,2);
       lastFrameTime = elapsed;
 
       const previousX=player.position.x, previousZ=player.position.z;
       updatePlayer(frameScale);
-      const walking=!ridingCarousel && Math.hypot(player.position.x-previousX,player.position.z-previousZ)>.001;
+      updateFerris(dt);
+      const walking=!isRiding() && Math.hypot(player.position.x-previousX,player.position.z-previousZ)>.001;
       playerLegs.forEach((leg,i)=>{leg.rotation.x=walking?Math.sin(elapsed*12+i*Math.PI)*.48:0;});
       updateVisitors(elapsed);
 
@@ -1478,11 +1744,21 @@
         player.position.copy(seat);
         player.rotation.set(0, rideHeading(), 0);
         playerLegs.forEach(leg => { leg.rotation.x = -1.35; });
+      } else if(ridingFerris && currentFerrisCabin) {
+        const seat=currentFerrisCabin.group.localToWorld(new THREE.Vector3(0,-1.95,-.45));
+        player.position.copy(seat);
+        player.rotation.set(0,ferrisHeading(),0);
+        playerLegs.forEach(leg=>{leg.rotation.x=-1.35;});
       }
       if (cameraMode === "first") {
         player.visible = false;
         let eye, yaw, pitch;
-        if (ridingCarousel && currentRideHorse) {
+        if(ridingFerris && currentFerrisCabin) {
+          // 置於座艙窗內、腰牆上方；面向園區中央的高空景觀。
+          eye=currentFerrisCabin.group.localToWorld(new THREE.Vector3(0,-.55,-.18));
+          yaw=ferrisHeading()+ferrisLookYaw;
+          pitch=ferrisLookPitch;
+        } else if (ridingCarousel && currentRideHorse) {
           // 直接綁定木馬上的眼睛位置，降低約 0.8 個單位至棚頂下方。
           // +X 的少量偏移讓鏡頭處於扶桿前側，而非穿進柱子裡。
           eye = currentRideHorse.localToWorld(new THREE.Vector3(.14, 1.25, 0));
@@ -1503,7 +1779,12 @@
         camera.lookAt(eye.clone().add(lookDirection));
       } else {
         player.visible = true;
-        if (ridingCarousel && currentRideHorse) {
+        if(ridingFerris && currentFerrisCabin) {
+          const target=player.position.clone().add(new THREE.Vector3(0,1,0));
+          const yaw=ferrisHeading()+ferrisOrbitYaw;
+          const offset=new THREE.Vector3(Math.sin(yaw)*ferrisOrbitDistance,3.1,Math.cos(yaw)*ferrisOrbitDistance);
+          camera.position.copy(target).add(offset);camera.lookAt(target);
+        } else if (ridingCarousel && currentRideHorse) {
           // 外側跟拍：鏡頭隨著乘客旋轉，比原本俯視鏡頭更接近設施。
           const horsePosition = currentRideHorse.getWorldPosition(new THREE.Vector3());
           const radial = horsePosition.clone().sub(carousel.position).setY(0);
