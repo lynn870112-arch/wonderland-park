@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Wonderland Park｜奇幻樂園 v0.8.0</title>
+  <title>Wonderland Park｜奇幻樂園 v0.8.1</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -263,12 +263,19 @@
       position: fixed; inset: 0; pointer-events: none; z-index: 2; opacity: 0;
       background: radial-gradient(ellipse at center, #a4ccff77, #b6a2ff55 58%, #7256aa55);
     }
+    /* 星城入口提供清晰的專用互動狀態，手機及桌機共用。 */
+    #interactButton[data-action="board-dark"] {
+      background:#a4e0d6;color:#213d47;border-color:#e2fff0;
+    }
+    #interactButton[data-action="guide-dark"] {
+      background:#d5e9e4;color:#294653;border-color:#e2fff0;
+    }
   </style>
 </head>
 <body>
   <div id="hud">
     <h1>✦ WONDERLAND PARK</h1>
-    <p>奇幻樂園 · 像素版 0.8.0</p>
+    <p>奇幻樂園 · 像素版 0.8.1</p>
     <p id="touchHelp">左手搖桿移動 · 右手滑動視角<br>雙指縮放（第三人稱）</p>
   </div>
 
@@ -309,7 +316,7 @@
     }
   </script>
 
-  <div id="startupStatus" style="position:fixed;top:125px;left:20px;right:20px;z-index:100;background:#26364b;color:white;padding:16px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere">正在載入遊戲引擎…（像素樂園 v0.8.0）</div>
+  <div id="startupStatus" style="position:fixed;top:125px;left:20px;right:20px;z-index:100;background:#26364b;color:white;padding:16px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere">正在載入遊戲引擎…（像素樂園 v0.8.1）</div>
   <script>
     window.addEventListener('error', function(e) { document.getElementById('startupStatus').style.display='block'; document.getElementById('startupStatus').textContent='遊戲錯誤：'+(e.message || '資源載入失敗')+' '+(e.lineno || ''); });
     window.addEventListener('unhandledrejection', function(e) { document.getElementById('startupStatus').style.display='block'; document.getElementById('startupStatus').textContent='遊戲錯誤：'+String(e.reason); });
@@ -1426,6 +1433,8 @@
 
     // ---------- 星城異境：原創室內無軌道場景劇場 ----------
     const darkStation=new THREE.Vector3(-12,0,-26.0);
+    // 整個門廊與地面登車區均可互動；退場仍使用原本安全站位。
+    const darkBoardingBounds={minX:-16.35,maxX:-7.65,minZ:-28.47,maxZ:-24.02};
     const darkBounds={minX:-18.30,maxX:18.30,minZ:-54.30,maxZ:-28.72};
     const darkShell=new THREE.Group();scene.add(darkShell);
     const darkInterior=new THREE.Group();scene.add(darkInterior);
@@ -1483,6 +1492,40 @@
       darkBox(darkShell,x,3.25,-28.46,.09,2.44,.08,outerTrim);
     }
     darkBox(darkShell,0,5.86,-28.60,36.3,.27,.32,outerTrim);
+
+    // 清楚標示可登車地面，範圍與互動判定一致，不必鑽進實心門面。
+    const boardingMin=darkBoardingBounds;
+    const boardingWidth=boardingMin.maxX-boardingMin.minX;
+    const boardingDepth=boardingMin.maxZ-boardingMin.minZ;
+    const boardingZ=(boardingMin.minZ+boardingMin.maxZ)/2;
+    const boardingSurface=mat(0x446678);
+    const boardingEdge=new THREE.MeshBasicMaterial({color:0x9ce2d4});
+    darkBox(darkShell,darkStation.x,.100,boardingZ,boardingWidth,.041,boardingDepth,boardingSurface);
+    for(const x of [boardingMin.minX+.09,boardingMin.maxX-.09]){
+      darkBox(darkShell,x,.128,boardingZ,.15,.024,boardingDepth,boardingEdge);
+    }
+    for(const z of [boardingMin.minZ+.08,boardingMin.maxZ-.08]){
+      darkBox(darkShell,darkStation.x,.128,z,boardingWidth,.024,.15,boardingEdge);
+    }
+    const boardingSignTexture=pixelTexture((c,n)=>{
+      c.fillStyle="#264758";c.fillRect(0,0,n,n);
+      c.fillStyle="#9ce2d4";c.fillRect(2,4,n-4,3);c.fillRect(2,n-7,n-4,3);
+      c.textAlign="center";c.textBaseline="middle";c.fillStyle="#edfff2";c.font="bold 21px monospace";
+      c.fillText?.("BOARD",n/2,n*.32);c.fillText?.("HERE",n/2,n*.68);
+    },1,1,128);
+    const boardingSignMat=new THREE.MeshBasicMaterial({map:boardingSignTexture});
+    // 門面與俯視角都能看到登車標記。
+    darkBox(darkShell,-12,1.59,-28.31,2.30,.82,.055,[starFacade,starFacade,starFacade,starFacade,boardingSignMat,boardingSignMat]);
+    const groundSign=new THREE.Mesh(new THREE.PlaneGeometry(3.0,1.5),boardingSignMat);
+    groundSign.rotation.x=-Math.PI/2;groundSign.position.set(-12,.137,boardingZ+.18);darkShell.add(groundSign);
+    // 從北側路口往左的導引箭頭，全為平面裝飾，不增加碰撞物。
+    for(const x of [-6.10,-7.1]){
+      darkBox(darkShell,x,.104,-25.05,.72,.018,.12,boardingEdge);
+      const a=darkBox(darkShell,x-.31,.107,-25.05-.16,.43,.018,.12,boardingEdge);
+      a.rotation.y=.77;
+      const b=darkBox(darkShell,x-.31,.107,-25.05+.16,.43,.018,.12,boardingEdge);
+      b.rotation.y=-.77;
+    }
 
     // 兩排三室，以寬門洞連接。地面無可見軌道。
     const floorTexture=pixelTexture((c,n)=>{
@@ -2051,14 +2094,24 @@
 
     function syncRideControls() {
       joystick.setAttribute("aria-disabled", String(isRiding()));
-      let label = "互動";
+      refreshInteractLabel();
+    }
+    function refreshInteractLabel(){
+      let label = "互動", action="";
+
       if(ridingDark) label=darkDispatch>0?"取消搭乘":"乘坐中";
       else if(ridingBoat) label=boatDispatch>0?"取消搭乘":"乘坐中";
       else if(ridingCoaster) label=coasterDispatch>0?"取消搭乘":"乘坐中";
       else if(ferrisWaiting) label = "取消等候";
       else if(ridingFerris && ferrisExitRequested) label = "取消下車";
       else if(isRiding()) label = "下車";
-      interactButton.textContent = touchControls ? label : label+" E";
+      else if(nearDarkStation()){label="搭乘星城";action="board-dark";}
+      else if(nearDarkPlaza()){label="前往入口";action="guide-dark";}
+      const text=touchControls?label:label+" E";
+      if(interactButton.textContent!==text){
+        interactButton.textContent=text;
+        interactButton.setAttribute("data-action",action);
+      }
     }
 
     function enableTouchControls() {
@@ -2594,6 +2647,7 @@
       rideStatus.style.display=text?"block":"none";
     }
     function updateFerrisStatus() {
+      refreshInteractLabel();
       if(ridingDark){
         const active=darkPoseAt(darkTime).segment;
         writeRideStatus("星城異境｜"+(darkDispatch>0?"即將出發 · "+Math.ceil(darkDispatch)+" 秒":active.label+" · "+Math.floor(darkTime/darkDuration*100)+"%\n"+active.line));
@@ -2610,7 +2664,9 @@
       } else if(!ridingCarousel && nearFerrisStation()) {
         writeRideStatus(touchControls?"星光摩天輪｜按互動搭乘":"星光摩天輪｜按 E 搭乘");
       } else if(!isRiding()&&nearDarkStation()){
-        writeRideStatus(touchControls?"星城異境｜按互動搭乘":"星城異境｜按 E 搭乘");
+        writeRideStatus(touchControls?"星城異境｜已抵達登車區，按「搭乘星城」":"星城異境｜已抵達登車區，按 E 搭乘");
+      } else if(!isRiding()&&nearDarkPlaza()){
+        writeRideStatus(touchControls?"星城異境｜沿青色標記到左側入口，或按「前往入口」":"星城異境｜沿青色標記到入口，或按 E 自動前往");
       } else if(!isRiding()&&player.position.z<-18&&player.position.z>-25.5&&Math.abs(player.position.x+7)<2.3){
         writeRideStatus("星城異境｜沿北側入口前進");
       } else if(!isRiding()&&nearBoatStation()){
@@ -2788,14 +2844,35 @@
 
     // ---------- 室內無軌道乘車狀態：固定劇情時間軸、車身獨立旋轉 ----------
     function nearDarkStation(){
-      return Math.hypot(player.position.x-darkStation.x,player.position.z-darkStation.z)<2.2;
+      const {x,z}=player.position,b=darkBoardingBounds;
+      return x>=b.minX&&x<=b.maxX&&z>=b.minZ-.002&&z<=b.maxZ&&canMoveTo(x,z);
+    }
+    function nearDarkPlaza(){
+      const {x,z}=player.position;
+      const plaza=x>=-20&&x<=20&&z>=-28.47&&z<=-24;
+      const entry=x>=-8.65&&x<=-5.35&&z>=-24&&z<=-20;
+      return (plaza||entry)&&canMoveTo(x,z);
+    }
+    function guideDarkEntrance(){
+      if(isRiding()||!nearDarkPlaza())return false;
+      if(nearDarkStation())return boardDark();
+      const path=findPath(player.position.x,player.position.z,darkStation.x,darkStation.z);
+      if(!path.length){
+        showToast("請往左走到青色登車區，再按搭乘星城。");return true;
+      }
+      autoPath=path;autoDestination=darkStation.clone();autoDestination.y=.05;
+      destinationMarker.style.display="block";
+      showToast(touchControls?"前往青色登車區，到達後按「搭乘星城」。":"正在前往青色登車區，到達後按 E 搭乘。");
+      return true;
     }
     function boardDark(){
       if(isRiding()||ferrisWaiting||!nearDarkStation())return false;
       ridingDark=true;darkTime=0;darkDispatch=2.5;darkPriorMode=cameraMode;
       darkLookYaw=0;darkLookPitch=-.06;darkOrbitYaw=0;darkOrbitDistance=4.2;
       darkAlert=0;darkRestored=0;darkInterior.visible=true;darkCar.visible=true;
-      poseDarkCar(0);updateDarkDoors(0,true);stopRideMovement();setCameraMode("first");syncRideControls();
+      poseDarkCar(0);updateDarkDoors(0,true);stopRideMovement();setCameraMode("first");
+      player.position.copy(darkCar.localToWorld(new THREE.Vector3(0,.43,-.16)));
+      player.quaternion.copy(darkCar.quaternion);syncRideControls();
       showToast("星城異境即將出發！請準備進入星城。");updateFerrisStatus();return true;
     }
     function leaveDark(){
@@ -2901,6 +2978,7 @@
       }
 
       if(nearDarkStation())return boardDark();
+      if(nearDarkPlaza())return guideDarkEntrance();
       if(nearBoatStation())return boardBoat();
       if(nearCoasterStation())return boardCoaster();
 
