@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Wonderland Park｜奇幻樂園 v0.15.2</title>
+  <title>Wonderland Park｜奇幻樂園 v0.16.1</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -449,7 +449,7 @@
     @media (orientation:landscape) and (max-height:520px){
       #rideExitPanel{right:calc(var(--dock-right) + 88px);bottom:max(14px,calc(env(safe-area-inset-bottom,0px) + 10px));}
     }
-    /* v0.15.2: shared career / experience and independent demo. */
+    /* v0.16.1: shared career / experience and independent demo. */
     [hidden]{display:none!important}
     .wp-button{font-size:13px;font-weight:700;line-height:1.35;font-family:inherit;color:#fff0c4;background:#354c5c;border:1px solid #d4ba83;border-radius:2px;min-height:40px;padding:8px 10px;cursor:pointer;touch-action:manipulation;box-shadow:2px 2px 0 #17293799}
     .wp-button:disabled{opacity:.42;cursor:not-allowed;box-shadow:none}
@@ -493,7 +493,7 @@
     .time-options .career-hidden[hidden]{display:none!important}
     @media(max-width:560px){.wp-start-card{padding:16px}.wp-menu-actions button{min-height:48px;padding:7px 10px}.wp-start-card .menu-sub{margin-bottom:12px}#sessionControls{gap:3px;margin-top:5px}#sessionControls .wp-button{min-height:34px;padding:4px 6px;font-size:10px}#careerStats{font-size:10px}#careerGoalPanel{width:min(240px,calc(100vw - 24px));top:50%;max-height:calc(100dvh - 40px)}}
     @media(orientation:landscape) and (max-height:520px){#mainMenu{place-items:start center;padding:10px}.wp-start-card{margin:0 auto;width:min(470px,100%);padding:13px}.wp-start-card .menu-sub{margin:4px 0 9px}.wp-menu-actions{grid-template-columns:1fr 1fr}.wp-menu-actions button{font-size:14px;min-height:45px;padding:7px}.wp-start-card h1{font-size:22px}#careerGoalPanel{width:220px;max-height:calc(100dvh - 24px)}}
-    /* v0.15.2: compact session header, three separate stats and vertical icon rail. */
+    /* v0.16.1: compact session header, three separate stats and vertical icon rail. */
     :root{
       --hud-left:max(14px,calc(env(safe-area-inset-left,0px) + 8px));
       --hud-width: min(310px,calc(100vw - var(--hud-left) - var(--dock-right) - var(--dock-width) - 10px));
@@ -608,7 +608,7 @@
       .touch-controls #joystick{left:calc(var(--hud-left) + var(--hud-icon) + 12px);width:96px;height:96px}
       .touch-controls #joystickKnob{width:38px;height:38px}
     }
-    /* v0.15.2 - aligned interaction notice, destination-aware mode icon, icon-only controls. */
+    /* v0.16.1 - aligned interaction notice, destination-aware mode icon, icon-only controls. */
     #sessionMode[data-target-mode="experience"] .mode-management,
     #sessionMode[data-target-mode="management"] .mode-experience,
     #careerPause[data-action="play"] .career-pause,
@@ -641,6 +641,192 @@
         left:calc(var(--hud-left) + var(--hud-icon) + 12px);
       }
     }
+    /* v0.16.1: balanced park header and on-demand financial panel. */
+    .wp-start-card h1,#hud #careerNameLine,.touch-controls #hud #careerNameLine{
+      font-family:"Arial Black","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;font-weight:900;
+    }
+    #hud #careerNameLine,.touch-controls #hud #careerNameLine{
+      font-size:19px;line-height:1.15;letter-spacing:.35px;text-align:center;
+      white-space:normal;-webkit-line-clamp:2;overflow-wrap:anywhere;
+    }
+    #careerHeader{padding:8px 10px;gap:10px}
+    #careerModeBadge{font-size:11px;padding:5px 7px}
+    #careerFinancePanel{
+      position:fixed;z-index:15;left:calc(var(--hud-left) + var(--hud-icon) + 9px);top:var(--hud-rail-top);
+      width:min(288px,calc(100vw - var(--hud-left) - var(--hud-icon) - 24px - env(safe-area-inset-right,0px)));
+      max-height:calc(100dvh - var(--hud-rail-top) - max(16px,env(safe-area-inset-bottom,0px)));
+      overflow:auto;overscroll-behavior:contain;touch-action:pan-y;background:#24394af7;color:#fff2d1;
+      font-size:12px;padding:12px;border:2px solid #e2c78f;box-shadow:4px 4px 0 #17293799;
+      font-variant-numeric:tabular-nums;
+    }
+    body.wp-menu #careerFinancePanel,body:not(.wp-management) #careerFinancePanel{display:none!important}
+    #careerFinancePanel .finance-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+    #careerFinancePanel h2{margin:0;font-size:17px}
+    #careerFinancePanel h3{margin:12px 0 4px;font-size:13px;color:#e2d7b9}
+    #careerFinancePanel .finance-head button{min-height:34px;padding:5px 9px}
+    .finance-ticket{border:1px solid #a9a07d6e;background:#172e3b9c;padding:9px;display:grid;gap:6px}
+    .ticket-stepper{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:6px;text-align:center}
+    .ticket-stepper .wp-button{height:44px;min-height:44px;padding:0;font-size:23px;line-height:1}
+    .ticket-stepper strong{font-size:23px;color:#ffe8ac;overflow-wrap:anywhere}
+    .finance-recommend{display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:10px}
+    .finance-recommend button{min-height:38px;font-size:11px;padding:5px 6px;white-space:nowrap}
+    #ticketImpact{margin:0;line-height:1.5;color:#c1dfd5;font-size:11px}
+    #ticketImpact[data-price="high"]{color:#f2bb8d}
+    .finance-ledger{margin:0;display:grid;gap:0}
+    .finance-ledger>div{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #e2c78f22}
+    .finance-ledger dd{margin:0;font-weight:800;text-align:right;overflow-wrap:anywhere}
+    .finance-ledger .finance-net{font-size:13px;color:#c4e7bd;border-top:1px solid #e2c78f77}
+    #financeNet[data-negative="true"],#financeDebtRow{color:#ffbaaa}
+    .finance-note,.finance-yesterday{font-size:10px;line-height:1.5;margin:8px 0 0;color:#bccfce;overflow-wrap:anywhere}
+    .finance-yesterday{background:#3657519e;padding:7px;color:#e5eed8;border-left:2px solid #a6c8a2}
+    @media(max-width:560px){
+      #hud #careerNameLine,.touch-controls #hud #careerNameLine{font-size:16px;letter-spacing:.25px}
+      #careerHeader{padding:5px 6px;gap:5px}
+      #careerModeBadge{font-size:10px;padding:4px}
+    }
+    @media(max-width:420px) and (orientation:portrait){
+      #careerHeader{flex-direction:column;flex-wrap:nowrap;justify-content:center;align-items:center;gap:3px;padding:4px 6px}
+      #hud #careerNameLine,.touch-controls #hud #careerNameLine{flex:0 1 auto;width:100%;font-size:15px;line-height:1.05;white-space:normal;-webkit-line-clamp:2}
+      #careerModeBadge{margin:0;padding:3px 5px;font-size:10px}
+      #careerFinancePanel{left:max(10px,calc(env(safe-area-inset-left,0px) + 8px));top:50%;transform:translateY(-50%);width:min(288px,calc(100vw - 24px));max-height:calc(100dvh - max(32px,calc(env(safe-area-inset-top,0px) + env(safe-area-inset-bottom,0px) + 20px)))}
+    }
+    @media(max-width:360px) and (orientation:portrait){
+      #hud #careerNameLine,.touch-controls #hud #careerNameLine{font-size:13px;letter-spacing:.1px}
+    }
+    @media(orientation:landscape) and (max-height:520px){
+      #hud #careerNameLine,.touch-controls #hud #careerNameLine{font-size:17px}
+      #careerHeader{padding:4px 8px;gap:7px}
+      #careerFinancePanel{top:var(--hud-rail-top);left:calc(var(--hud-left) + var(--hud-icon) + 9px);max-height:calc(100dvh - var(--hud-rail-top) - max(14px,env(safe-area-inset-bottom,0px)))}
+    }
+    /* v0.16.1 — passive overview, upper gameplay controls, lower business actions. */
+    :root{
+      --hud-stats-h:48px;
+      --top-dock-stack:140px;
+      --op-bottom:max(13px,calc(env(safe-area-inset-bottom,0px) + 8px));
+      --op-button:56px;
+      --op-gap:5px;
+      --op-height:var(--op-button);
+      --op-width:calc(5 * var(--op-button) + 4 * var(--op-gap));
+      --op-panel-bottom:calc(var(--op-bottom) + var(--op-height) + 9px);
+      --op-panel-max:calc(100dvh - var(--dock-top) - var(--top-dock-stack) - var(--op-panel-bottom) - 10px);
+    }
+    body.wp-management{--top-dock-stack:189px;--op-panel-max:calc(100dvh - var(--dock-top) - var(--top-dock-stack) - var(--op-panel-bottom) - 10px);}
+    #hud,#hud *{pointer-events:none}
+    #careerHeader{
+      background:linear-gradient(135deg,#2d4352f5,#213646f7);
+      border:2px solid #ddc596;box-shadow:3px 3px 0 #17293799,inset 0 0 0 1px #e2c78f20;
+    }
+    #careerModeBadge{border-color:#a9bea8;background:#405e53;color:#edf2d7}
+    #careerModeBadge[data-mode="experience"]{background:#3b546e;border-color:#9bb5ce;color:#dceaff}
+    #careerModeBadge[data-mode="demo"]{background:#65573e;border-color:#b8a57a;color:#f5e4b7}
+    #hud #careerStats{gap:4px;grid-template-columns:minmax(0,1.95fr) minmax(0,1fr) minmax(0,1fr)}
+    #careerStats .career-stat{
+      display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;
+      padding:3px 3px 4px;border:1px solid #d8c093;box-shadow:2px 2px 0 #17293788;
+      font-variant-numeric:tabular-nums;cursor:default;
+    }
+    #careerStats .career-stat.cash{background:linear-gradient(160deg,#3a6659f5,#294e43f5);color:#eff7d8}
+    #careerStats .career-stat.level{background:linear-gradient(160deg,#4d6280f5,#364963f5);color:#e5e9fa}
+    #careerStats .career-stat.rating{background:linear-gradient(160deg,#756042f5,#5a4a34f5);color:#fff0c9}
+    #careerStats .stat-label{font-size:10px;font-weight:600;letter-spacing:.55px;line-height:1.1;opacity:.84}
+    #careerStats strong{max-width:100%;font-size:15px;line-height:1.12;font-weight:800;text-align:center}
+    #careerStats .cash strong{font-size:16px}
+    /* Right upper dock: clock, transport controls, shared camera/settings/map and navigation. */
+    #uiDock #careerManagementBar{
+      position:static;inset:auto;width:100%;max-width:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;align-items:center;
+    }
+    #uiDock #careerManagementBar .wp-button,#uiDock #sessionControls .wp-button{
+      display:flex;justify-content:center;align-items:center;width:100%;height:44px;min-width:0;min-height:44px;
+      padding:0;background:var(--dock-surface);border:2px solid var(--dock-border);color:#fff0c4;
+      box-shadow:2px 2px 0 #17293799;border-radius:2px;touch-action:manipulation;
+    }
+    #uiDock #careerManagementBar .wp-button svg,#uiDock #sessionControls .wp-button svg{width:23px;height:23px;pointer-events:none}
+    #uiDock #sessionControls{
+      margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;background:none;pointer-events:auto;
+    }
+    body[data-wp-mode="demo"] #sessionMenu{grid-column:2}
+    #uiDock #careerManagementBar .wp-button:active,#uiDock #sessionControls .wp-button:active{transform:translate(1px,1px);box-shadow:none}
+    /* Right lower dock: labelled business controls, kept apart from movement joystick. */
+    #careerTools{
+      position:fixed;z-index:12;right:var(--dock-right);bottom:var(--op-bottom);
+      width:var(--op-width);display:flex;flex-wrap:wrap;justify-content:flex-end;gap:var(--op-gap);
+      align-items:center;pointer-events:auto;
+    }
+    body.wp-menu #careerTools,body:not(.wp-management) #careerTools{display:none!important}
+    #careerTools .career-tool{
+      flex:0 0 var(--op-button);width:var(--op-button);height:var(--op-button);min-width:0;min-height:0;
+      display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;padding:3px 0;
+      border:2px solid #e2c78f;border-radius:2px;background:#24394af5;color:#fff0c4;
+      box-shadow:2px 2px 0 #17293799;line-height:1;
+    }
+    #careerTools .career-tool svg{width:23px;height:23px;flex:none;pointer-events:none}
+    #careerTools .tool-label{font-size:11px;font-weight:800;white-space:nowrap;letter-spacing:.15px}
+    #careerTools .career-tool[aria-expanded="true"]{background:#e2c78f;color:#24394a}
+    #careerTools .career-tool:active:not(:disabled){transform:translate(1px,1px);box-shadow:none}
+    #careerTools .future-tool:disabled{background:#384a4dee;color:#bfc9bc;border-color:#a7ab8c;opacity:.88;cursor:not-allowed;gap:2px;box-shadow:2px 2px 0 #17293777}
+    #careerTools .future-tool svg{width:18px;height:18px;opacity:.8}
+    #careerTools .tool-lock{font-size:8px;color:#cdd5ba;line-height:9px;font-weight:600}
+    /* Open lower panels above the tool buttons, and upper panels below the expanded upper dock. */
+    #careerFinancePanel,#careerGoalPanel{
+      left:auto;right:var(--dock-right);top:auto;bottom:var(--op-panel-bottom);transform:none;
+      width:min(288px,calc(100vw - var(--dock-right) - max(10px,env(safe-area-inset-left,0px))));
+      max-height:max(90px,var(--op-panel-max));overflow:auto;overscroll-behavior:contain;touch-action:pan-y;
+      z-index:15;
+    }
+    #careerGoalPanel{width:min(270px,calc(100vw - var(--dock-right) - max(10px,env(safe-area-inset-left,0px))))}
+    #careerGoalPanel .goal-head h2{margin:0}
+    #careerFinancePanel #financeDay{margin:0 0 6px}
+    #uiPanels,#uiPanels[data-open="map"]{top:calc(var(--dock-top) + var(--top-dock-stack) + 7px)}
+    #uiPanels .dock-panel,#uiPanels #mapPanel{
+      max-height:max(90px,calc(100dvh - var(--dock-top) - var(--top-dock-stack) - 25px - env(safe-area-inset-bottom,0px)));
+    }
+    body.wp-management #uiPanels .dock-panel,body.wp-management #uiPanels #mapPanel{
+      max-height:max(90px,calc(100dvh - var(--dock-top) - var(--top-dock-stack) - var(--op-panel-bottom) - 5px))
+    }
+    /* The interaction hint now sits directly below the passive overview, not beside a moved icon. */
+    #rideStatus,.touch-controls #rideStatus{
+      top:var(--hud-rail-top);left:var(--hud-left);max-width:var(--hud-width);
+      min-height:var(--hud-icon);width:max-content;
+    }
+    /* No left icon rail remains; restore the original thumb-friendly joystick position. */
+    .touch-controls #joystick,body.wp-management.touch-controls #joystick{
+      left:max(17px,calc(env(safe-area-inset-left,0px) + 13px))
+    }
+    @media(max-width:560px){
+      :root{--hud-stats-h:45px;--op-button:52px;--op-height:calc(2 * var(--op-button) + var(--op-gap));--op-width:calc(3 * var(--op-button) + 2 * var(--op-gap))}
+      #careerStats .stat-label{font-size:9px}
+      #careerStats strong,#careerStats .cash strong{font-size:12px}
+      #careerTools .tool-label{font-size:10px}
+    }
+    @media(max-width:360px) and (orientation:portrait){
+      :root{--hud-stats-h:78px}
+      #hud #careerStats{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
+      #careerStats .career-stat.cash{grid-column:1/-1;flex-direction:row;gap:6px}
+      #careerStats .cash strong{font-size:14px}
+      #careerStats .stat-label{font-size:9px}
+    }
+    @media(max-width:300px) and (orientation:portrait){
+      :root{--op-height:calc(3 * var(--op-button) + 2 * var(--op-gap));--op-width:calc(2 * var(--op-button) + var(--op-gap))}
+    }
+    @media(orientation:landscape) and (max-height:520px){
+      :root{--hud-stats-h:42px;--op-button:52px;--op-height:var(--op-button);--op-width:calc(5 * var(--op-button) + 4 * var(--op-gap))}
+      #careerStats .stat-label{font-size:9px}
+      #careerStats strong,#careerStats .cash strong{font-size:13px}
+      #careerFinancePanel,#careerGoalPanel,#uiPanels,#uiPanels[data-open="map"]{
+        right:calc(var(--dock-right) + var(--dock-width) + 10px);
+      }
+      #careerFinancePanel,#careerGoalPanel{
+        width:min(288px,calc(100vw - var(--dock-right) - var(--dock-width) - 24px - env(safe-area-inset-left,0px)));
+        max-height:calc(100dvh - var(--dock-top) - var(--op-panel-bottom));
+      }
+      #uiPanels,#uiPanels[data-open="map"]{top:var(--dock-top)}
+      #uiPanels .dock-panel,#uiPanels #mapPanel{
+        max-height:calc(100dvh - var(--dock-top) - max(12px,env(safe-area-inset-bottom,0px)));
+      }
+      body.wp-management #uiPanels .dock-panel,body.wp-management #uiPanels #mapPanel{
+        max-height:calc(100dvh - var(--dock-top) - var(--op-panel-bottom));
+      }
+    }
   </style>
 </head>
 <body class="wp-menu">
@@ -651,19 +837,11 @@
     </div>
     <div id="careerStats" role="group" aria-label="營運資訊" hidden>
       <div class="career-stat cash"><span class="stat-label">資金</span><strong id="careerCash">$12,000</strong></div>
-      <div class="career-stat level"><strong id="careerLevel" aria-label="樂園等級 1">Lv.1</strong></div>
-      <div class="career-stat rating"><strong id="careerRating" aria-label="樂園評分 70">70分</strong></div>
+      <div class="career-stat level"><span class="stat-label">等級</span><strong id="careerLevel" aria-label="樂園等級 1">Lv.1</strong></div>
+      <div class="career-stat rating"><span class="stat-label">評分</span><strong id="careerRating" aria-label="樂園評分 70">70分</strong></div>
     </div>
-    <nav id="sessionControls" aria-label="樂園模式工具列">
-      <button id="sessionMenu" class="wp-button" type="button" aria-label="主選單" title="主選單"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10.5 12 3l9 7.5M5.5 9v12h13V9M10 21v-6h4v6"/></svg></button>
-      <button id="sessionMode" class="wp-button" type="button" title="切換營運模式" aria-label="切換營運模式" data-target-mode="management" hidden>
-        <svg class="mode-experience" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="13" cy="4" r="2"/><path d="m7 9 4-2 4 3 4 1M11 7l-1 7 4 2 2 5M10 14l-3 4-3 2"/></svg>
-        <svg class="mode-management" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="4.5" width="14" height="17" rx="1"/><rect x="9" y="2.5" width="6" height="4" rx="1" fill="#24394a"/><path d="M8 17h8M9 14v3m3-6v6m3-9v9"/></svg>
-      </button>
-      <button id="goalToggle" class="wp-button" type="button" title="樂園發展目標" aria-label="樂園發展目標" aria-controls="careerGoalPanel" aria-expanded="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 21V3m0 1c4-3 7 2 11 0l4-1v12l-4 1c-4 2-7-3-11 0"/></svg></button>
-    </nav>
   </header>
-  <div id="gameSignature" aria-label="Wonderland Park 版本 0.15.2">✦ WONDERLAND PARK · v0.15.2</div>
+  <div id="gameSignature" aria-label="Wonderland Park 版本 0.16.1">✦ WONDERLAND PARK · v0.16.1</div>
 
   <div id="help">
     移動：WASD 或方向鍵／點擊地面<br>
@@ -676,10 +854,25 @@
       <button id="timeToggle" type="button" title="園區時間與營業設定" aria-label="園區時間，點擊開啟設定" aria-controls="timePanel" aria-expanded="false"><span id="timeReadout">08:00</span><span id="timeModeLabel">自動</span></button>
       <span id="timeState" role="status" data-phase="open">營業中</span>
     </div>
+  <div id="careerManagementBar" role="group" aria-label="遊戲運行控制" hidden>
+    <button id="careerPause" class="wp-button" type="button" data-action="play" aria-label="開始營業" title="開始營業">
+      <svg class="career-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.5v15l13-7.5z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+      <svg class="career-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5.5" y="4.5" width="5" height="15" rx=".7" fill="currentColor"/><rect x="13.5" y="4.5" width="5" height="15" rx=".7" fill="currentColor"/></svg>
+    </button>
+    <button id="careerSpeed" class="wp-button" type="button" aria-label="營運速度 1 倍，點擊切換" title="營運速度 1 倍，點擊切換">1×</button>
+    <button id="careerSave" class="wp-button" type="button" aria-label="本機存檔" title="本機存檔"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 3.5h13.5L21 7v13.5H4z"/><path d="M8 3.5V10h8V3.5M8 20.5v-7h9v7M13 6v2"/></svg></button>
+  </div>
     <div class="dock-buttons">
       <button id="viewToggle" type="button" data-view="third" aria-label="目前第三人稱，點擊切換第一人稱" title="切換第一人稱"><svg class="view-person" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="6" r="3.2" fill="currentColor"/><path d="M5 21v-3a7 7 0 0 1 14 0v3z" fill="currentColor"/></svg><svg class="view-camera" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="6" width="13.5" height="12" rx="1.4" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 10 5-3v10l-5-3z" fill="currentColor"/></svg></button>
       <button id="perfToggle" type="button" aria-label="畫質與效能設定" aria-controls="perfPanel" aria-expanded="false" title="畫質與效能設定"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3h4l.6 2.5 1.5.9 2.5-.8 2 3.4-1.9 1.8v2.4l1.9 1.8-2 3.4-2.5-.8-1.5.9L14 21h-4l-.6-2.5-1.5-.9-2.5.8-2-3.4 1.9-1.8v-2.4L3.4 9l2-3.4 2.5.8 1.5-.9z"/><circle cx="12" cy="12" r="3.3"/></svg></button>
       <button id="mapToggle" type="button" aria-label="園區小地圖" aria-controls="mapPanel" aria-expanded="false" title="園區小地圖"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5 9 3l6 2.5L21 3v15.5L15 21l-6-2.5L3 21zM9 3v15.5M15 5.5V21"/></svg></button>
+    </div>
+    <div id="sessionControls" role="group" aria-label="樂園模式工具列">
+      <button id="sessionMenu" class="wp-button" type="button" aria-label="主選單" title="主選單"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10.5 12 3l9 7.5M5.5 9v12h13V9M10 21v-6h4v6"/></svg></button>
+      <button id="sessionMode" class="wp-button" type="button" title="切換營運模式" aria-label="切換營運模式" data-target-mode="management" hidden>
+        <svg class="mode-experience" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="13" cy="4" r="2"/><path d="m7 9 4-2 4 3 4 1M11 7l-1 7 4 2 2 5M10 14l-3 4-3 2"/></svg>
+        <svg class="mode-management" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="4.5" width="14" height="17" rx="1"/><rect x="9" y="2.5" width="6" height="4" rx="1" fill="#24394a"/><path d="M8 17h8M9 14v3m3-6v6m3-9v9"/></svg>
+      </button>
     </div>
   </nav>
   <div id="uiPanels" data-open="none">
@@ -754,7 +947,7 @@
   <canvas id="game"></canvas>
   <div id="mainMenu" role="dialog" aria-modal="true" aria-label="Wonderland Park 主選單">
     <div class="wp-start-card">
-      <h1>✦ WONDERLAND PARK</h1><p class="menu-sub">奇幻樂園 · 像素版 0.15.2</p>
+      <h1>✦ WONDERLAND PARK</h1><p class="menu-sub">奇幻樂園 · 像素版 0.16.1</p>
       <section id="menuHome">
         <div class="wp-menu-actions">
           <button id="menuManage" class="wp-button primary" type="button">營運模式<small id="menuManageDesc">建立自己的夢想樂園</small></button>
@@ -767,8 +960,8 @@
       <section id="menuNew" hidden>
         <h2>建立新樂園</h2>
         <label for="careerName">樂園名稱</label>
-        <input id="careerName" type="text" maxlength="24" value="Wonderland Park" autocomplete="off">
-        <p>創業資金 $35,000 · 選擇 1–2 座，至少保留 $6,000。</p>
+        <input id="careerName" type="text" maxlength="18" value="Wonderland Park" autocomplete="off">
+        <p>創業資金 $35,000 · 選擇 1–2 座，至少保留 $6,000。樂園名稱最多 18 字。</p>
         <div class="starter-list" role="group" aria-label="初始設施">
           <button id="starterCarousel" class="wp-button starter-choice" type="button" aria-pressed="true"><span>旋轉木馬</span><span>$9,000</span></button>
           <button id="starterFerris" class="wp-button starter-choice" type="button" aria-pressed="true"><span>摩天輪</span><span>$14,000</span></button>
@@ -790,22 +983,49 @@
       </section>
     </div>
   </div>
+  <nav id="careerTools" aria-label="營運工具列" hidden>
+    <button id="buildToggle" class="wp-button career-tool future-tool" type="button" title="建造（下一階段開放）" aria-label="建造（下一階段開放）" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21h18M5 21v-9l7-6 7 6v9M9 21v-5h6v5M18 3v6M15 6h6"/></svg><span class="tool-label">建造</span><span class="tool-lock" aria-hidden="true">未開放</span></button>
+    <button id="upgradeToggle" class="wp-button career-tool future-tool" type="button" title="升級（後續版本開放）" aria-label="升級（後續版本開放）" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20h16M6 16l6-6 6 6M12 10v10M6 9l6-6 6 6"/></svg><span class="tool-label">升級</span><span class="tool-lock" aria-hidden="true">未開放</span></button>
+    <button id="ticketToggle" class="wp-button career-tool" type="button" title="調整門票" aria-label="調整門票" aria-controls="careerFinancePanel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 5h18v4a3 3 0 0 0 0 6v4H3v-4a3 3 0 0 0 0-6zM14 5v2m0 3v2m0 3v2m0 2v1"/></svg><span class="tool-label">門票</span></button>
+    <button id="reportToggle" class="wp-button career-tool" type="button" title="營運報表" aria-label="營運報表" aria-controls="careerFinancePanel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 17h8M8 14v-3m4 3V7m4 7v-5"/></svg><span class="tool-label">報表</span></button>
+      <button id="goalToggle" class="wp-button career-tool" type="button" title="樂園發展目標" aria-label="樂園發展目標" aria-controls="careerGoalPanel" aria-expanded="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8.6 16c0-2.2-3.1-3.2-3.1-7A6.5 6.5 0 0 1 12 2.5 6.5 6.5 0 0 1 18.5 9c0 3.8-3.1 4.8-3.1 7zM9 19h6m-5 3h4"/><path d="M3 3.5 1.8 2.3M21 3.5l1.2-1.2M2 10H.8M22 10h1.2"/></svg><span class="tool-label">目標</span></button>
+  </nav>
   <section id="careerGoalPanel" aria-label="樂園發展目標" hidden>
     <div class="goal-head"><h2>樂園發展指引</h2><button id="goalClose" class="wp-button" type="button">收合</button></div>
     <p id="goalTitle">下一階段：Lv.2 小型樂園</p>
     <p id="goalVisitors"></p><progress id="goalVisitorProgress" max="400" value="0"></progress>
     <p id="goalRating"></p><progress id="goalRatingProgress" max="72" value="0"></progress>
     <p id="goalRides"></p><progress id="goalRideProgress" max="2" value="0"></progress>
-    <div class="goal-items"><p>解鎖：天穹之塔、第一次園區擴地</p><p id="goalTip"></p></div>
+    <div class="goal-items"><p id="goalUnlock">達到 Lv.2 後可於後續版本解鎖新設施及擴地。</p><p id="goalTip"></p></div>
   </section>
-  <div id="careerManagementBar" hidden>
-    <button id="careerPause" class="wp-button" type="button" data-action="play" aria-label="開始營業" title="開始營業">
-      <svg class="career-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.5v15l13-7.5z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
-      <svg class="career-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5.5" y="4.5" width="5" height="15" rx=".7" fill="currentColor"/><rect x="13.5" y="4.5" width="5" height="15" rx=".7" fill="currentColor"/></svg>
-    </button>
-    <button id="careerSpeed" class="wp-button" type="button">1×</button>
-    <button id="careerSave" class="wp-button" type="button" aria-label="本機存檔" title="本機存檔"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 3.5h13.5L21 7v13.5H4z"/><path d="M8 3.5V10h8V3.5M8 20.5v-7h9v7M13 6v2"/></svg></button>
-  </div>
+  <section id="careerFinancePanel" aria-label="營運財務與票價" hidden>
+    <div class="finance-head"><h2 id="financeTitle">門票設定</h2><button id="financeClose" class="wp-button" type="button">收合</button></div>
+    <div id="financeTicketSection">
+    <div class="finance-ticket">
+      <span>全園通行門票</span>
+      <div class="ticket-stepper">
+        <button id="ticketDecrease" class="wp-button" type="button" aria-label="門票降低 5 元">−</button>
+        <strong id="ticketAmount">$60</strong>
+        <button id="ticketIncrease" class="wp-button" type="button" aria-label="門票提高 5 元">+</button>
+      </div>
+      <div class="finance-recommend"><span id="ticketAdvice"></span><button id="ticketRecommended" class="wp-button" type="button">建議票價</button></div>
+      <p id="ticketImpact"></p>
+    </div>
+    <p class="finance-note">票價每次調整 $5，僅影響之後入園的遊客。</p>
+    </div>
+    <div id="financeReportSection" hidden>
+    <h3 id="financeDay">第 1 天</h3>
+    <dl class="finance-ledger">
+      <div><dt>今日入園</dt><dd id="financeGuests">0 人</dd></div>
+      <div><dt>門票收入</dt><dd id="financeIncome">$0</dd></div>
+      <div><dt>營運成本</dt><dd id="financeCosts">$0</dd></div>
+      <div class="finance-net"><dt>今日淨收支</dt><dd id="financeNet">$0</dd></div>
+      <div id="financeDebtRow" hidden><dt>待支付費用</dt><dd id="financeDebt">$0</dd></div>
+    </dl>
+    <p id="financeYesterday" class="finance-yesterday" hidden></p>
+    <p class="finance-note">遊客人數採數值模擬；畫面角色只是示意。</p>
+    </div>
+  </section>
 
 
   <script type="importmap">
@@ -816,7 +1036,7 @@
     }
   </script>
 
-  <div id="startupStatus" style="position:fixed;top:125px;left:20px;right:20px;z-index:100;background:#26364b;color:white;padding:16px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere">正在載入遊戲引擎…（像素樂園 v0.15.2）</div>
+  <div id="startupStatus" style="position:fixed;top:125px;left:20px;right:20px;z-index:100;background:#26364b;color:white;padding:16px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere">正在載入遊戲引擎…（像素樂園 v0.16.1）</div>
   <script>
     window.addEventListener('error', function(e) { document.getElementById('startupStatus').style.display='block'; document.getElementById('startupStatus').textContent='遊戲錯誤：'+(e.message || '資源載入失敗')+' '+(e.lineno || ''); });
     window.addEventListener('unhandledrejection', function(e) { document.getElementById('startupStatus').style.display='block'; document.getElementById('startupStatus').textContent='遊戲錯誤：'+String(e.reason); });
@@ -826,7 +1046,7 @@
     try {
     const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
     status.textContent = '引擎載入成功，正在建立樂園…';
-    // v0.15.2: data model is separate from the existing render/ride simulation.
+    // v0.16.1: data model is separate from the existing render/ride simulation.
     const CAREER_KEY="wonderland-park.career.v1";
     const RIDE_CATALOG=Object.freeze({
       carousel:{name:"夢幻旋轉木馬",cost:9000,value:18},ferris:{name:"星光摩天輪",cost:14000,value:24},
@@ -835,7 +1055,7 @@
     });
     const STARTERS=["carousel","ferris","pirate"];
     let menuNeedsRender=true,sessionKind="demo",gameScreen="menu",careerState=null,careerPaused=true,careerClockRate=1;
-    let careerSaveError="",careerHasStoredData=false,careerAutosave=0,goalOpen=false;
+    let careerSaveError="",careerHasStoredData=false,careerAutosave=0,goalOpen=false,financeOpen=false,financeView="ticket";
     const managerAnchor=new THREE.Vector3(0,0,5);
     let managerYaw=Math.PI/4,managerZoom=42;
     function isCareer(){return sessionKind==="career"&&careerState!==null;}
@@ -845,17 +1065,17 @@
     function validStarters(choices){return Array.isArray(choices)&&choices.length>=1&&choices.length<=2&&new Set(choices).size===choices.length&&choices.every(id=>STARTERS.includes(id))&&35000-choiceCost(choices)>=6000;}
     function createCareer(name,choices){
       if(!validStarters(choices))throw Error("請選擇 1–2 座設施並保留至少 $6,000。");
-      const clean=String(name??"").trim().slice(0,24)||"Wonderland Park";
+      const clean=Array.from(String(name??"").trim()).slice(0,18).join("")||"Wonderland Park";
       const fair=30+choices.reduce((s,id)=>s+RIDE_CATALOG[id].value,0);
       return {schema:1,name:clean,cash:35000-choiceCost(choices),ticket:Math.floor(fair*.85/5)*5,rating:70,level:1,
-        lifetimeGuests:0,day:1,hour:8,closedSpeed:2,clockRate:1,started:false,paused:true,landLevel:1,
+        lifetimeGuests:0,economy:newEconomyLedger(1),day:1,hour:8,closedSpeed:2,clockRate:1,started:false,paused:true,landLevel:1,
         rides:choices.map(id=>({id,capacity:1,thrill:1,theme:1})),
         services:{tickets:1,parking:1,restroom:1},shows:{parade:false,fountain:false,fireworks:false},
         experience:{x:0,z:8,angle:Math.PI/4,distance:24,pitch:-.12,view:"third"},lastMode:"management"};
     }
     function normalizeCareer(raw){
       const num=(v,min,max,integer=false)=>typeof v==="number"&&Number.isFinite(v)&&v>=min&&v<=max&&(!integer||Number.isInteger(v));
-      if(!raw||raw.schema!==1||typeof raw.name!=="string"||!raw.name.trim()||raw.name.length>24||
+      if(!raw||raw.schema!==1||typeof raw.name!=="string"||!raw.name.trim()||Array.from(raw.name).length>24||
         !num(raw.cash,0,1e12)||!num(raw.ticket,0,1e6,true)||!num(raw.rating,0,100)||!num(raw.level,1,6,true)||
         !num(raw.lifetimeGuests,0,1e12,true)||!num(raw.day,1,1e9,true)||!num(raw.hour,0,24)||raw.hour===24||
         ![1,2].includes(raw.closedSpeed)||![1,2].includes(raw.clockRate)||typeof raw.started!=="boolean"||typeof raw.paused!=="boolean"||
@@ -872,7 +1092,68 @@
       if(!e||!num(e.x,-60,60)||!num(e.z,-59,50)||!num(e.angle,-1e9,1e9)||!num(e.distance,13,38)||!num(e.pitch,-.75,.35)||!["first","third"].includes(e.view))throw Error("角色位置或視角資料不正確。");
       return {schema:1,name:raw.name.trim(),cash:raw.cash,ticket:raw.ticket,rating:raw.rating,level:raw.level,lifetimeGuests:raw.lifetimeGuests,
         day:raw.day,hour:raw.hour,closedSpeed:raw.closedSpeed,clockRate:raw.clockRate,started:raw.started,paused:raw.paused,landLevel:raw.landLevel,
-        rides,services,shows,experience:{x:e.x,z:e.z,angle:e.angle,distance:e.distance,pitch:e.pitch,view:e.view},lastMode:raw.lastMode};
+        rides,services,shows,experience:{x:e.x,z:e.z,angle:e.angle,distance:e.distance,pitch:e.pitch,view:e.view},lastMode:raw.lastMode,economy:normalizeEconomy(raw.economy,raw.day)};
+    }
+    // v0.16: one aggregate ledger per simulated day, with fractional admission/cost carry.
+    // No per-guest objects or timers are created by the economy.
+    function newEconomyLedger(day){
+      return {day,guests:0,income:0,costs:0,guestCarry:0,costCarry:0,owed:0,yesterday:null};
+    }
+    function normalizeEconomy(raw,day){
+      if(raw===undefined)return newEconomyLedger(day); // migrate v0.15.x without retroactive earnings
+      const integer=(v,max=1e15)=>Number.isSafeInteger(v)&&v>=0&&v<=max;
+      const decimal=(v,max)=>typeof v==="number"&&Number.isFinite(v)&&v>=0&&v<=max;
+      const totals=e=>e&&integer(e.day,1e9)&&e.day>=1&&integer(e.guests,1e12)&&integer(e.income)&&integer(e.costs);
+      if(!totals(raw)||raw.day!==day||!decimal(raw.guestCarry,1)||raw.guestCarry>=1||!decimal(raw.costCarry,1)||raw.costCarry>=1||!decimal(raw.owed,1e15)||
+        !(raw.yesterday===null||(totals(raw.yesterday)&&raw.yesterday.day===day-1)))throw Error("營運收支存檔內容不正確。");
+      const y=raw.yesterday;
+      return {day,guests:raw.guests,income:raw.income,costs:raw.costs,guestCarry:raw.guestCarry,costCarry:raw.costCarry,owed:raw.owed,
+        yesterday:y?{day:y.day,guests:y.guests,income:y.income,costs:y.costs}:null};
+    }
+    function rotateEconomyDay(r,day){
+      const e=r.economy;
+      if(e.day===day)return false;
+      const previous=day===e.day+1?{day:e.day,guests:e.guests,income:e.income,costs:e.costs}:null;
+      r.economy={...newEconomyLedger(day),owed:e.owed,yesterday:previous};return true;
+    }
+    function careerFairTicket(r){return 30+r.rides.reduce((n,ride)=>n+RIDE_CATALOG[ride.id].value,0);}
+    function careerSuggestedTicket(r){return Math.floor(careerFairTicket(r)*.85/5)*5;}
+    function careerMaxTicket(r){return Math.ceil(careerFairTicket(r)*2/5)*5;}
+    function careerPriceFactor(r){
+      const ratio=r.ticket/careerFairTicket(r);
+      return ratio<=1?1+Math.min(.35,(1-ratio)*.7):Math.max(.08,1-(ratio-1)*1.05);
+    }
+    function careerGuestRate(r,h){
+      // Late departures stop selling tickets at 20:15 but maintenance runs until 22:00.
+      const traffic=h<8||h>=20.25?0:h<10?.72:h<12?1.05:h<16?1.15:h<19?1:.55;
+      const base=14+(careerFairTicket(r)-30)*.42;
+      return Math.min(80,base*(.8+r.rating/350)*careerPriceFactor(r)*traffic);
+    }
+    function careerCostRate(r){return 150+r.rides.reduce((n,ride)=>n+RIDE_CATALOG[ride.id].cost*.018,0);}
+    function careerRatingTarget(r){
+      const ratio=r.ticket/careerFairTicket(r),priceScore=ratio<=1?2+5*(1-ratio):-30*(ratio-1);
+      return Math.max(0,Math.min(100,70+(r.rides.length-1)*4+priceScore));
+    }
+    function careerDailyEstimate(r){return Math.round(careerGuestRate(r,9)*2+careerGuestRate(r,11)*2+careerGuestRate(r,13)*4+careerGuestRate(r,17)*3+careerGuestRate(r,19.5)*1.25);}
+    function careerLv2Ready(r){return r.lifetimeGuests>=400&&Math.round(r.rating)>=72&&r.rides.length>=2;}
+    function accountCareerMinutes(r,start,end){
+      const from=Math.max(480,Math.floor(start*60+1e-7)),to=Math.min(1320,Math.floor(end*60+1e-7));
+      if(to<=from)return false;
+      const e=r.economy;
+      for(let minute=from;minute<to;minute++){
+        e.guestCarry+=careerGuestRate(r,minute/60)/60;
+        const guests=Math.floor(e.guestCarry);e.guestCarry-=guests;
+        const income=guests*r.ticket;
+        e.costCarry+=careerCostRate(r)/60;
+        const costs=Math.floor(e.costCarry)+guests*(6+2*r.rides.length);e.costCarry-=Math.floor(e.costCarry);
+        const available=r.cash+income,due=e.owed+costs;
+        r.cash=Math.max(0,available-due);e.owed=Math.max(0,due-available);
+        e.guests+=guests;e.income+=income;e.costs+=costs;r.lifetimeGuests+=guests;
+        // Rating reacts only to newly simulated visits; no overnight or paused drift.
+        if(guests)r.rating+=(careerRatingTarget(r)-r.rating)*(1-Math.pow(.994,guests));
+        if(r.level===1&&careerLv2Ready(r)){r.level=2;}
+      }
+      return true;
     }
     function readSavedCareer(){
       try{
@@ -940,6 +1221,7 @@
     // 只打開一個詳細面板；地圖可持續開啟並正常移動。工具列點擊不進入 3D 畫布。
     function setDockPanel(name){
       if(name&&goalOpen){goalOpen=false;refreshGoalPanel();}
+      if(name&&financeOpen){financeOpen=false;refreshFinancePanel();}
       activeDockPanel=name;
       uiPanels.setAttribute("data-open",name??"none");
       for(const [key,[button,panel]] of Object.entries(dockPanels)){
@@ -3579,17 +3861,23 @@
     function advanceParkClock(seconds){
       let remaining=Math.max(0,seconds);
       const base=24/parkDaySeconds;
+      const economic=isCareer()&&careerState.started;
+      let economyChanged=false;
+      if(economic)economyChanged=rotateEconomyDay(careerState,parkDayNumber);
       while(remaining>1e-10){
         parkHour=normalizedParkHour(parkHour);
         const next=parkHour<parkOpenHour?parkOpenHour:parkHour<parkCloseHour?parkCloseHour:24;
         const speed=base*(isParkOpenAt()?(isManagement()?careerClockRate:1):closedClockSpeed);
         const toBoundary=(next-parkHour)/speed;
-        if(remaining+1e-9<toBoundary){parkHour+=remaining*speed;remaining=0;}
+        const end=remaining+1e-9<toBoundary?parkHour+remaining*speed:next;
+        if(economic&&accountCareerMinutes(careerState,parkHour,end))economyChanged=true;
+        if(remaining+1e-9<toBoundary){parkHour=end;remaining=0;}
         else{
           remaining=Math.max(0,remaining-toBoundary);
-          if(next===24){parkHour=0;parkDayNumber++;}else parkHour=next;
+          if(next===24){parkHour=0;parkDayNumber++;if(economic){rotateEconomyDay(careerState,parkDayNumber);economyChanged=true;}}else parkHour=next;
         }
       }
+      if(economyChanged)refreshEconomyHUD();
     }
     const phase=(h,horizon,zenith,sky,ground,key,ambient,directional,night)=>({
       h,horizon:new THREE.Color(horizon),zenith:new THREE.Color(zenith),
@@ -3680,10 +3968,10 @@
     function refreshTimePanel(){
       if(timePanel.hidden)return;
       const phase=getOperatingPhase();
-      const key=[parkDayNumber,phase,countParkVisitors(),timeModeIndex,closedClockSpeed,isCareer()?careerState.started:"demo"].join("|");
+      const key=[parkDayNumber,phase,isCareer()?careerState.economy.guests:countParkVisitors(),timeModeIndex,closedClockSpeed,isCareer()?careerState.started:"demo"].join("|");
       if(lastTimePanelKey===key)return;lastTimePanelKey=key;
       const phaseLabel=isCareer()&&!careerState.started?"準備中":phase==="closed"?"打烊中":phase==="departing"?"遊客離場中":"營業中";
-      writeChanged(timeSummary,"第 "+parkDayNumber+" 天｜"+phaseLabel+" · "+countParkVisitors()+" 位遊客");
+      writeChanged(timeSummary,"第 "+parkDayNumber+" 天｜"+phaseLabel+(isCareer()?" · 今日入園 "+careerState.economy.guests.toLocaleString("zh-TW")+" 人":" · "+countParkVisitors()+" 位遊客"));
       timeModeButtons.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===timeModeIndex)));
       closedSpeed1.setAttribute("aria-pressed",String(closedClockSpeed===1));
       closedSpeed2.setAttribute("aria-pressed",String(closedClockSpeed===2));
@@ -4189,7 +4477,7 @@
 
     window.addEventListener("keydown", e => {
       if(gameScreen!=="play"||e.target?.tagName==="INPUT")return;
-      if(e.key==="Escape"){if(!rideExitPanel.hidden)setRideExitPanel(false);else setDockPanel(null);return;}
+      if(e.key==="Escape"){if(financeOpen){financeOpen=false;refreshFinancePanel();}else if(goalOpen){goalOpen=false;refreshGoalPanel();}else if(!rideExitPanel.hidden)setRideExitPanel(false);else setDockPanel(null);return;}
       keys[e.key.toLowerCase()] = true;
       if(e.key.toLowerCase()==="e" && !e.repeat) {
         if(!interact()) talkToVisitor();
@@ -5849,7 +6137,7 @@
     function refreshStarterSelection(){
       for(const [id,b] of Object.entries(starterButtons))b.setAttribute("aria-pressed",String(newChoices.includes(id)));
       const cost=choiceCost(newChoices),remaining=35000-cost,valid=validStarters(newChoices),ticket=Math.floor((30+newChoices.reduce((sum,id)=>sum+RIDE_CATALOG[id].value,0))*.85/5)*5;
-      wp("starterSummary").textContent="建造支出 $"+cost.toLocaleString("zh-TW")+"\n剩餘資金 $"+remaining.toLocaleString("zh-TW")+(valid?"\n預設門票 $"+ticket+"（經濟系統待下版啟用）":"\n請保留至少 $6,000 並選擇 1–2 座。");
+      wp("starterSummary").textContent="建造支出 $"+cost.toLocaleString("zh-TW")+"\n剩餘資金 $"+remaining.toLocaleString("zh-TW")+(valid?"\n預設門票 $"+ticket+"（開始營業後可調整）":"\n請保留至少 $6,000 並選擇 1–2 座。");
       wp("newConfirm").disabled=!valid;
     }
     function openNewMenu(mode="management"){
@@ -5867,15 +6155,65 @@
       wp("goalToggle").setAttribute("aria-expanded",String(show));
       if(!show)return;
       const r=careerState;
-      wp("goalTitle").textContent="下一階段：Lv.2 小型樂園";
-      wp("goalVisitors").textContent="累積入園人數 "+r.lifetimeGuests.toLocaleString("zh-TW")+" / 400";
+      const rating=Math.round(r.rating);
+      writeChanged(wp("goalTitle"),r.level>=2?"已達成 Lv."+r.level+" 小型樂園":"下一階段：Lv.2 小型樂園");
+      writeChanged(wp("goalVisitors"),"累積入園人數 "+r.lifetimeGuests.toLocaleString("zh-TW")+" / 400");
       wp("goalVisitorProgress").value=Math.min(r.lifetimeGuests,400);
-      wp("goalRating").textContent="樂園評價 "+r.rating+" / 72";
-      wp("goalRatingProgress").value=Math.min(r.rating,72);
-      wp("goalRides").textContent="不同遊樂設施 "+r.rides.length+" / 2";
+      writeChanged(wp("goalRating"),"樂園評價 "+rating+" / 72");
+      wp("goalRatingProgress").value=Math.min(rating,72);
+      writeChanged(wp("goalRides"),"不同遊樂設施 "+r.rides.length+" / 2");
       wp("goalRideProgress").value=Math.min(r.rides.length,2);
-      wp("goalTip").textContent=!r.started?"先按「開始營業」，或切到體驗模式試乘。":
-        "目前為營運架構測試版。累積遊客、評價與解鎖條件將於 v0.16–0.17 實際啟用。";
+      writeChanged(wp("goalUnlock"),r.level>=2?"Lv.2 已達成；天穹之塔與擴地將於建造系統開放後解鎖。":"Lv.2 目標：累積 400 人、評價 72 分、至少兩座設施。");
+      writeChanged(wp("goalTip"),!r.started?"先按右上播放圖示開始營業，再點右下報表查看收支。":
+        r.level>=2?"恭喜！先累積資金，準備下一階段的建造與升級。":
+        r.ticket>careerFairTicket(r)?"票價偏高，試著降到建議票價以提升入園與評價。":
+        r.rides.length<2?"先累積資金；第二座設施將可在下一階段的建造系統購買。":
+        rating<72?"維持合理票價，讓遊客評價逐步改善。":
+        "持續營業增加累積遊客；點右下報表觀察每日收支。");
+    }
+    function economyMoney(value){return (value<0?"−":"")+"$"+Math.abs(Math.round(value)).toLocaleString("zh-TW");}
+    function refreshFinancePanel(){
+      const show=isManagement()&&gameScreen==="play"&&financeOpen;
+      const ticketView=financeView==="ticket";
+      wp("careerFinancePanel").hidden=!show;
+      wp("ticketToggle").setAttribute("aria-expanded",String(show&&ticketView));
+      wp("reportToggle").setAttribute("aria-expanded",String(show&&!ticketView));
+      wp("financeTicketSection").hidden=!ticketView;
+      wp("financeReportSection").hidden=ticketView;
+      writeChanged(wp("financeTitle"),ticketView?"門票設定":"營運報表");
+      if(!show)return;
+      const r=careerState,e=r.economy,suggested=careerSuggestedTicket(r),fair=careerFairTicket(r);
+      writeChanged(wp("ticketAmount"),economyMoney(r.ticket));
+      writeChanged(wp("ticketAdvice"),"建議 "+economyMoney(suggested)+" · 合理上限 "+economyMoney(fair));
+      wp("ticketDecrease").disabled=r.ticket<=0;wp("ticketIncrease").disabled=r.ticket>=careerMaxTicket(r);
+      wp("ticketRecommended").disabled=r.ticket===suggested;
+      const high=r.ticket>fair;
+      writeChanged(wp("ticketImpact"),(high?"偏高，入園意願與評價降低":r.ticket<suggested?"優惠票價，入園意願提高":"定價合理")+" · 預估每日 "+careerDailyEstimate(r).toLocaleString("zh-TW")+" 人");
+      wp("ticketImpact").setAttribute("data-price",high?"high":"normal");
+      writeChanged(wp("financeDay"),"第 "+e.day+" 天"+(!r.started?" · 尚未營業":parkHour>=22?" · 今日已結算":""));
+      writeChanged(wp("financeGuests"),e.guests.toLocaleString("zh-TW")+" 人");
+      writeChanged(wp("financeIncome"),economyMoney(e.income));
+      writeChanged(wp("financeCosts"),economyMoney(e.costs));
+      writeChanged(wp("financeNet"),economyMoney(e.income-e.costs));
+      wp("financeNet").setAttribute("data-negative",String(e.income<e.costs));
+      wp("financeDebtRow").hidden=e.owed<=0;
+      writeChanged(wp("financeDebt"),economyMoney(e.owed));
+      wp("financeYesterday").hidden=!e.yesterday;
+      if(e.yesterday){const y=e.yesterday;writeChanged(wp("financeYesterday"),"第 "+y.day+" 天結算："+y.guests.toLocaleString("zh-TW")+" 人 · 淨收支 "+economyMoney(y.income-y.costs));}
+    }
+    function refreshEconomyHUD(){
+      if(!isCareer())return;
+      const money=economyMoney(careerState.cash),rating=Math.round(careerState.rating),level=careerState.level;
+      if(wp("careerCash").textContent!==money){writeChanged(wp("careerCash"),money);wp("careerCash").setAttribute("title",money);}
+      if(wp("careerLevel").textContent!=="Lv."+level){writeChanged(wp("careerLevel"),"Lv."+level);wp("careerLevel").setAttribute("aria-label","樂園等級 "+level);}
+      if(wp("careerRating").textContent!==rating+"分"){writeChanged(wp("careerRating"),rating+"分");wp("careerRating").setAttribute("aria-label","樂園評分 "+rating);}
+      if(goalOpen)refreshGoalPanel();
+      if(financeOpen)refreshFinancePanel();
+    }
+    function setCareerTicket(amount){
+      if(!isManagement()||!Number.isFinite(amount))return false;
+      careerState.ticket=Math.max(0,Math.min(careerMaxTicket(careerState),Math.round(amount/5)*5));
+      refreshFinancePanel();if(goalOpen)refreshGoalPanel();saveCareer();return true;
     }
     function refreshSessionUI(){
       const career=isCareer(),management=isManagement(),playing=gameScreen==="play";
@@ -5886,7 +6224,7 @@
       const modeLabel=management?"切換體驗模式":"切換營運模式";
       wp("sessionMode").setAttribute("aria-label",modeLabel);wp("sessionMode").setAttribute("title",modeLabel);wp("sessionMode").setAttribute("data-target-mode",management?"experience":"management");
       wp("mapPlayerLegend").textContent=management?"▲ 鳥瞰中心":"▲ 玩家";
-      wp("goalToggle").hidden=!management;wp("careerManagementBar").hidden=!management||!playing;
+      wp("goalToggle").hidden=!management;wp("careerManagementBar").hidden=!management||!playing;wp("careerTools").hidden=!management||!playing;
       const parkName=career?careerState.name:"Wonderland Park";
       wp("careerNameLine").textContent=parkName;wp("careerNameLine").setAttribute("title",parkName);
       wp("careerModeBadge").textContent=management?"營運模式":career?"體驗模式":"示範園區";
@@ -5899,13 +6237,10 @@
         const playbackAction=!careerState.started?"開始營業":careerPaused?"繼續營業":"暫停時間";
         wp("careerPause").setAttribute("aria-label",playbackAction);wp("careerPause").setAttribute("title",playbackAction);
         wp("careerPause").setAttribute("data-action",!careerState.started||careerPaused?"play":"pause");
-        wp("careerSpeed").textContent=careerClockRate+"×";
-        const money="$"+careerState.cash.toLocaleString("zh-TW");
-        wp("careerCash").textContent=money;wp("careerCash").setAttribute("title",money);
-        wp("careerLevel").textContent="Lv."+careerState.level;wp("careerLevel").setAttribute("aria-label","樂園等級 "+careerState.level);
-        wp("careerRating").textContent=careerState.rating+"分";wp("careerRating").setAttribute("aria-label","樂園評分 "+careerState.rating);
+        wp("careerSpeed").textContent=careerClockRate+"×";wp("careerSpeed").setAttribute("aria-label","營運速度 "+careerClockRate+" 倍，點擊切換");wp("careerSpeed").setAttribute("title","營運速度 "+careerClockRate+" 倍，點擊切換");
+        refreshEconomyHUD();
       }
-      refreshGoalPanel();lastTimePanelKey="";updateTimeLabel();syncRideControls();
+      refreshGoalPanel();refreshFinancePanel();lastTimePanelKey="";updateTimeLabel();syncRideControls();
     }
     function applyCareerWorld(){
       for(const [id,roots] of Object.entries(careerRoots)){
@@ -5928,7 +6263,7 @@
     }
     function captureCareerState(){
       if(!isCareer()||gameScreen!=="play")return;
-      careerState.day=parkDayNumber;careerState.hour=normalizedParkHour(parkHour);careerState.closedSpeed=closedClockSpeed;
+      rotateEconomyDay(careerState,parkDayNumber);careerState.day=parkDayNumber;careerState.hour=normalizedParkHour(parkHour);careerState.closedSpeed=closedClockSpeed;
       careerState.paused=careerPaused;careerState.clockRate=careerClockRate;careerState.lastMode=parkMode;
       // A save while riding/inside uses the last safe outdoor position, never transient animated coordinates.
       if(!isManagement()&&!isRiding()&&!insideCastle&&canMoveTo(player.position.x,player.position.z)){
@@ -5947,7 +6282,7 @@
       return true;
     }
     function stopSessionInputs(){
-      clearHeldInputs();autoPath=[];autoDestination=null;destinationMarker.style.display="none";setDockPanel(null);setRideExitPanel(false);
+      clearHeldInputs();autoPath=[];autoDestination=null;destinationMarker.style.display="none";financeOpen=false;setDockPanel(null);setRideExitPanel(false);
     }
     function enterCareer(mode="management"){
       if(!careerState||!canChangeSession())return false;
@@ -6033,7 +6368,20 @@
     });
     wp("newConfirm").addEventListener("click",replaceCareerFromStart);
     wp("sessionMenu").addEventListener("click",returnToMainMenu);wp("sessionMode").addEventListener("click",switchCareerMode);
-    wp("goalToggle").addEventListener("click",()=>{goalOpen=!goalOpen;if(goalOpen)setDockPanel(null);refreshGoalPanel();});wp("goalClose").addEventListener("click",()=>{goalOpen=false;refreshGoalPanel();});
+    wp("goalToggle").addEventListener("click",()=>{goalOpen=!goalOpen;if(goalOpen){financeOpen=false;refreshFinancePanel();setDockPanel(null);}refreshGoalPanel();});wp("goalClose").addEventListener("click",()=>{goalOpen=false;refreshGoalPanel();});
+    function toggleFinanceView(view){
+      if(!isManagement()||gameScreen!=="play")return;
+      const alreadyOpen=financeOpen&&financeView===view;
+      financeOpen=!alreadyOpen;financeView=view;
+      if(financeOpen){goalOpen=false;refreshGoalPanel();setDockPanel(null);}
+      refreshFinancePanel();
+    }
+    wp("ticketToggle").addEventListener("click",()=>toggleFinanceView("ticket"));
+    wp("reportToggle").addEventListener("click",()=>toggleFinanceView("report"));
+    wp("financeClose").addEventListener("click",()=>{financeOpen=false;refreshFinancePanel();});
+    wp("ticketDecrease").addEventListener("click",()=>{if(isManagement())setCareerTicket(careerState.ticket-5);});
+    wp("ticketIncrease").addEventListener("click",()=>{if(isManagement())setCareerTicket(careerState.ticket+5);});
+    wp("ticketRecommended").addEventListener("click",()=>{if(isManagement())setCareerTicket(careerSuggestedTicket(careerState));});
     wp("careerPause").addEventListener("click",changeCareerPause);wp("careerSpeed").addEventListener("click",()=>{if(isManagement()){careerClockRate=careerClockRate===1?2:1;refreshSessionUI();saveCareer();}});
     wp("careerSave").addEventListener("click",()=>saveCareer(true));
     for(const [id,mode] of [["menuQualityStandard","standard"],["menuQualitySmooth","smooth"],["menuQualityAuto","auto"]])wp(id).addEventListener("click",()=>{setQualityMode(mode);refreshMenu("options");});
