@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Wonderland Park｜奇幻樂園 v0.11.0</title>
+  <title>Wonderland Park｜奇幻樂園 v0.11.3</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -362,8 +362,8 @@
     #uiPanels .dock-panel h2{font-size:15px;margin:0;color:#fff0c4;}
     #uiPanels .dock-panel button{font-family:inherit;color:#fff1cb;background:#354c5c;border:1px solid #c9b482;border-radius:2px;min-height:42px;cursor:pointer;font-size:12px;padding:5px 8px;touch-action:manipulation;}
     #uiPanels .dock-panel .dock-close{width:auto;min-width:44px;min-height:36px;padding:4px 10px;}
-    #uiPanels #viewToggle,#uiPanels #pixelToggle{position:static;inset:auto;width:100%;min-width:0;min-height:44px;box-shadow:none;font-size:13px;}
-    #viewCurrent,#mapLocation{color:#bde1d7;margin:5px 0 8px;font-weight:bold;}
+    #uiPanels #pixelToggle{position:static;inset:auto;width:100%;min-width:0;min-height:44px;box-shadow:none;font-size:13px;}
+    #mapLocation{color:#bde1d7;margin:5px 0 8px;font-weight:bold;}
     #uiPanels #perfPanel button[aria-pressed="true"]{background:#e2c78f;color:#24394a;font-weight:bold;}
     #uiPanels #perfChoices{margin:7px 0 0;}
     #uiPanels #perfPanel #perfTip{font-size:11px;}
@@ -390,14 +390,38 @@
         width:min(318px,calc(100vw - var(--dock-width) - var(--dock-right) - 24px - env(safe-area-inset-left,0px)));
       }
       #uiPanels .dock-panel{max-height:max(90px,calc(100dvh - var(--dock-top) - 12px - env(safe-area-inset-bottom,0px)));}
-      #uiPanels #mapPanel{width:min(100%,calc((100dvh - var(--dock-top) - 106px - env(safe-area-inset-bottom,0px))*1.05));margin-left:auto;min-width:220px;}
     }
+
+    /* v0.11.3：一鍵視角、純圖示設定與同寬半透明迷你地圖。 */
+    #uiDock #viewToggle,#uiDock #perfToggle,#uiDock #mapToggle{
+      display:flex;align-items:center;justify-content:center;flex-direction:column;
+      position:static;inset:auto;min-width:0;width:100%;height:44px;min-height:44px;
+      padding:3px 0;gap:1px;box-shadow:2px 2px 0 #17293799;
+    }
+    #uiDock #viewToggle svg,#uiDock #perfToggle svg,#uiDock #mapToggle svg{width:23px;height:23px;flex:none;display:block;}
+    #uiDock #viewToggle[data-view="third"] .view-camera,
+    #uiDock #viewToggle[data-view="first"] .view-person{display:none;}
+    #uiPanels[data-open="map"]{
+      right:var(--dock-right);top:calc(var(--dock-top) + 98px);width:var(--dock-width);
+    }
+    #uiPanels #mapPanel{
+      width:100%;min-width:0;padding:4px;opacity:.70;
+      max-height:max(90px,calc(100dvh - var(--dock-top) - 98px - 76px - env(safe-area-inset-bottom,0px)));
+      box-shadow:2px 2px 0 #17293799;
+    }
+    #uiPanels #mapLocation{
+      margin:0 0 4px;font-size:10px;line-height:1.25;text-align:center;overflow-wrap:anywhere;
+      color:#fff1cb;text-shadow:0 1px 2px #182b46;
+    }
+    #uiPanels #mapLegend{font-size:9px;line-height:1.2;margin:4px 0 0;gap:3px;justify-content:center;}
+    #uiPanels #mapPlayer{font-size:13px;}
+    #uiPanels #mapDestination{width:7px;height:7px;border-width:1.5px;}
   </style>
 </head>
 <body>
   <div id="hud">
     <h1>✦ WONDERLAND PARK</h1>
-    <p>奇幻樂園 · 像素版 0.11.0</p>
+    <p>奇幻樂園 · 像素版 0.11.3</p>
     <p id="touchHelp">左手搖桿移動 · 右手滑動視角<br>雙指縮放（第三人稱）</p>
   </div>
 
@@ -410,17 +434,12 @@
   <nav id="uiDock" aria-label="園區工具列">
     <button id="timeToggle" type="button" title="切換時間：自動循環、白天、黃昏、夜晚、清晨" aria-label="園區時間，點擊切換時段">15:30｜自動</button>
     <div class="dock-buttons">
-      <button id="viewMenu" type="button" aria-label="視角設定" aria-controls="viewPanel" aria-expanded="false" title="視角設定">3P</button>
-      <button id="perfToggle" type="button" aria-label="畫質與效能設定" aria-controls="perfPanel" aria-expanded="false" title="畫質與效能設定">設定</button>
-      <button id="mapToggle" type="button" aria-label="園區小地圖" aria-controls="mapPanel" aria-expanded="false" title="園區小地圖">地圖</button>
+      <button id="viewToggle" type="button" data-view="third" aria-label="目前第三人稱，點擊切換第一人稱" title="切換第一人稱"><svg class="view-person" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="6" r="3.2" fill="currentColor"/><path d="M5 21v-3a7 7 0 0 1 14 0v3z" fill="currentColor"/></svg><svg class="view-camera" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="6" width="13.5" height="12" rx="1.4" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 10 5-3v10l-5-3z" fill="currentColor"/></svg></button>
+      <button id="perfToggle" type="button" aria-label="畫質與效能設定" aria-controls="perfPanel" aria-expanded="false" title="畫質與效能設定"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3h4l.6 2.5 1.5.9 2.5-.8 2 3.4-1.9 1.8v2.4l1.9 1.8-2 3.4-2.5-.8-1.5.9L14 21h-4l-.6-2.5-1.5-.9-2.5.8-2-3.4 1.9-1.8v-2.4L3.4 9l2-3.4 2.5.8 1.5-.9z"/><circle cx="12" cy="12" r="3.3"/></svg></button>
+      <button id="mapToggle" type="button" aria-label="園區小地圖" aria-controls="mapPanel" aria-expanded="false" title="園區小地圖"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5 9 3l6 2.5L21 3v15.5L15 21l-6-2.5L3 21zM9 3v15.5M15 5.5V21"/></svg></button>
     </div>
   </nav>
-  <div id="uiPanels">
-    <section id="viewPanel" class="dock-panel" aria-label="視角設定" hidden>
-      <div class="dock-heading"><h2>視角</h2><button id="viewClose" class="dock-close" type="button">關閉</button></div>
-      <p id="viewCurrent">目前：第三人稱</p>
-      <button id="viewToggle" type="button">切換第一人稱</button>
-    </section>
+  <div id="uiPanels" data-open="none">
     <section id="perfPanel" class="dock-panel" aria-label="畫質與效能設定" hidden>
       <div class="dock-heading"><h2>畫質與效能</h2><button id="perfClose" class="dock-close" type="button">關閉</button></div>
       <button id="pixelToggle" type="button" aria-pressed="true">像素畫質：開</button>
@@ -434,7 +453,6 @@
       <p id="perfTip">流暢模式降低渲染解析度並關閉即時陰影；自動依 FPS 調整。</p>
     </section>
     <section id="mapPanel" class="dock-panel" aria-label="園區小地圖" hidden>
-      <div class="dock-heading"><h2>園區地圖</h2><button id="mapClose" class="dock-close" type="button">關閉</button></div>
       <p id="mapLocation">目前：中央園區</p>
       <div id="mapFrame">
         <canvas id="mapCanvas" width="680" height="646" role="img" aria-label="北向上的 Wonderland Park 平面導覽圖，包含六座遊樂設施及入口服務廣場"></canvas>
@@ -442,7 +460,7 @@
         <span id="mapDestination" aria-hidden="true"></span>
         <span id="mapPlayer" aria-hidden="true">▲</span>
       </div>
-      <p id="mapLegend"><span>▲ 玩家朝向</span><span>◇ 尋路目的地</span><span>北 ↑</span></p>
+      <p id="mapLegend"><span>▲ 玩家</span><span>◇ 目的地</span></p>
     </section>
   </div>
   <button id="interactButton" type="button">互動 E</button>
@@ -473,7 +491,7 @@
     }
   </script>
 
-  <div id="startupStatus" style="position:fixed;top:125px;left:20px;right:20px;z-index:100;background:#26364b;color:white;padding:16px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere">正在載入遊戲引擎…（像素樂園 v0.11.0）</div>
+  <div id="startupStatus" style="position:fixed;top:125px;left:20px;right:20px;z-index:100;background:#26364b;color:white;padding:16px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere">正在載入遊戲引擎…（像素樂園 v0.11.3）</div>
   <script>
     window.addEventListener('error', function(e) { document.getElementById('startupStatus').style.display='block'; document.getElementById('startupStatus').textContent='遊戲錯誤：'+(e.message || '資源載入失敗')+' '+(e.lineno || ''); });
     window.addEventListener('unhandledrejection', function(e) { document.getElementById('startupStatus').style.display='block'; document.getElementById('startupStatus').textContent='遊戲錯誤：'+String(e.reason); });
@@ -527,28 +545,24 @@
     renderer.shadowMap.autoUpdate=true;
     const perfToggle=document.querySelector("#perfToggle"), perfPanel=document.querySelector("#perfPanel"),
       perfStats=document.querySelector("#perfStats"),perfActive=document.querySelector("#perfActive");
-    const viewMenu=document.querySelector("#viewMenu"),viewPanel=document.querySelector("#viewPanel"),
-      viewCurrent=document.querySelector("#viewCurrent"),mapToggle=document.querySelector("#mapToggle"),
-      mapPanel=document.querySelector("#mapPanel");
-    const dockPanels={view:[viewMenu,viewPanel],perf:[perfToggle,perfPanel],map:[mapToggle,mapPanel]};
+    const uiPanels=document.querySelector("#uiPanels"),
+      mapToggle=document.querySelector("#mapToggle"),mapPanel=document.querySelector("#mapPanel");
+    const dockPanels={perf:[perfToggle,perfPanel],map:[mapToggle,mapPanel]};
     let activeDockPanel=null;
     // 只打開一個詳細面板；地圖可持續開啟並正常移動。工具列點擊不進入 3D 畫布。
     function setDockPanel(name){
       activeDockPanel=name;
+      uiPanels.setAttribute("data-open",name??"none");
       for(const [key,[button,panel]] of Object.entries(dockPanels)){
         const open=key===name;panel.hidden=!open;button.setAttribute("aria-expanded",String(open));
       }
       if(name==="perf")refreshPerfUI();
-      if(name==="view")refreshViewUI();
       if(name==="map")refreshMap(true);
     }
     for(const [key,[button,panel]] of Object.entries(dockPanels)){
       panel.hidden=true;button.setAttribute("aria-expanded","false");
       button.addEventListener("click",()=>setDockPanel(activeDockPanel===key?null:key));
     }
-    viewMenu.textContent="3P";perfToggle.textContent="設定";mapToggle.textContent="地圖";
-    document.querySelector("#viewClose").addEventListener("click",()=>setDockPanel(null));
-    document.querySelector("#mapClose").addEventListener("click",()=>setDockPanel(null));
     const qualityButtons={
       standard:document.querySelector("#qualityStandard"),
       smooth:document.querySelector("#qualitySmooth"),
@@ -2815,10 +2829,11 @@
     joystick.addEventListener("lostpointercapture", endJoystick);
 
     function refreshViewUI(){
-      viewToggle.textContent=cameraMode==="third"?"切換第一人稱":"切換第三人稱";
-      viewMenu.textContent=cameraMode==="third"?"3P":"1P";
-      viewMenu.setAttribute("aria-label","視角設定，目前"+(cameraMode==="third"?"第三人稱":"第一人稱"));
-      writeChanged(viewCurrent,"目前："+(cameraMode==="third"?"第三人稱":"第一人稱"));
+      const current=cameraMode==="third"?"第三人稱":"第一人稱";
+      const next=cameraMode==="third"?"第一人稱":"第三人稱";
+      viewToggle.setAttribute("data-view",cameraMode);
+      viewToggle.setAttribute("aria-label","目前"+current+"，點擊切換"+next);
+      viewToggle.setAttribute("title","切換"+next);
     }
     function setCameraMode(mode) {
       cameraMode = mode;
@@ -2832,7 +2847,6 @@
 
     viewToggle.addEventListener("click", () => {
       setCameraMode(cameraMode === "third" ? "first" : "third");
-      if(activeDockPanel==="view")setDockPanel(null);
     });
 
     interactButton.addEventListener("click", () => {
@@ -4083,19 +4097,19 @@
       for(const slot of parkingSlots)rect(slot.x,slot.z,2.8,4.0,slot.showCar?"#9cb7bb":"#73828d","#d3c7ac");
       // 北方與主區地標，密集區用短名，長名稱在目前位置列顯示。
       label(0,-42,"星城異境",25);
-      label(-43.5,-1,"遠古失落世界",24);
-      label(41.3,-2,"琥珀礦山",24);
-      label(42,21.0,"天穹之塔",19);
+      label(-41,-1,"遠古世界",24);
+      label(37.5,-2,"琥珀礦山",24);
+      label(38.5,21.0,"天穹之塔",19);
       label(0,-20.1,"城堡",21);
       label(-12,10.5,"木馬",20);
       label(16.4,-12.8,"摩天輪",19);
       label(0,0.2,"星願花園",19);
-      label(13,17.0,"湖泊",19);
-      label(-6.2,31.1,"售票",19);
-      label(8.0,33.0,"廁所",19);
+      label(17,16.0,"湖泊",19);
+      label(-10,31.1,"售票",19);
+      label(11,32.0,"廁所",19);
       label(0,41.4,"停車場",23);
       label(0,21.6,"入口",18);
-      label(-52,-53,"N ↑",25,"#f4dfac");
+      label(-49,-52,"N ↑",25,"#f4dfac");
       mapDrawn=true;
     }
     function currentParkArea(){
