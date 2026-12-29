@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Wonderland Park｜奇幻樂園 v0.14.1</title>
+  <title>Wonderland Park｜奇幻樂園 v0.15.2</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -449,14 +449,221 @@
     @media (orientation:landscape) and (max-height:520px){
       #rideExitPanel{right:calc(var(--dock-right) + 88px);bottom:max(14px,calc(env(safe-area-inset-bottom,0px) + 10px));}
     }
+    /* v0.15.2: shared career / experience and independent demo. */
+    [hidden]{display:none!important}
+    .wp-button{font-size:13px;font-weight:700;line-height:1.35;font-family:inherit;color:#fff0c4;background:#354c5c;border:1px solid #d4ba83;border-radius:2px;min-height:40px;padding:8px 10px;cursor:pointer;touch-action:manipulation;box-shadow:2px 2px 0 #17293799}
+    .wp-button:disabled{opacity:.42;cursor:not-allowed;box-shadow:none}
+    .wp-button:focus-visible,.wp-start-card input:focus-visible{outline:2px solid #a8e2cb;outline-offset:2px}
+    .wp-button.primary{background:#e9bd72;color:#263746;border-color:#f4dca7}
+    #sessionControls{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;pointer-events:auto}
+    #sessionControls .wp-button{min-height:36px;padding:5px 7px;font-size:11px;white-space:nowrap}
+    #careerNameLine{font-weight:bold;color:#ffe0a0;margin-top:5px!important;overflow-wrap:anywhere}
+    #careerStats{margin-top:6px;font-size:12px;color:#e5e1c9;font-variant-numeric:tabular-nums}
+    #careerGoalPanel{position:fixed;z-index:15;left:max(10px,env(safe-area-inset-left,0px));top:50%;transform:translateY(-50%);width:min(260px,calc(100vw - 34px));max-height:calc(100dvh - 28px);overflow:auto;background:#24394af5;border:2px solid #e2c78f;padding:13px;box-shadow:4px 4px 0 #17293799;color:#fff2d1;font-size:12px;touch-action:pan-y}
+    #careerGoalPanel h2{font-size:17px;margin:0 0 10px}
+    #careerGoalPanel p{margin:7px 0;line-height:1.5}
+    #careerGoalPanel .goal-head{display:flex;align-items:center;justify-content:space-between;gap:6px}
+    #careerGoalPanel progress{width:100%;height:10px;accent-color:#e2c78f}
+    #careerGoalPanel .goal-items{border-top:1px solid #c9b48277;padding-top:8px;margin-top:8px}
+    #careerGoalPanel #goalTip{background:#45605c88;padding:8px;border-left:3px solid #95bc9a}
+    #careerGoalPanel button{min-height:32px}
+    #careerManagementBar{position:fixed;z-index:12;bottom:max(13px,calc(env(safe-area-inset-bottom,0px) + 8px));right:var(--dock-right);display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:5px;max-width:calc(100vw - 150px)}
+    #careerManagementBar .wp-button{min-height:40px}
+    body.wp-management #interactButton,body.wp-management #help,body.wp-management #touchHelp,body.wp-management #viewToggle{display:none!important}
+    body.wp-management #uiDock .dock-buttons{grid-template-columns:repeat(2,minmax(0,1fr))}
+    body.wp-menu #hud,body.wp-menu #help,body.wp-menu #uiDock,body.wp-menu #uiPanels,body.wp-menu #joystick,body.wp-menu #interactButton,body.wp-menu #rideStatus,body.wp-menu #toast,body.wp-menu #careerManagementBar,body.wp-menu #careerGoalPanel{display:none!important}
+    #mainMenu{position:fixed;inset:0;z-index:90;display:grid;place-items:center;overflow:auto;overscroll-behavior:contain;padding:max(15px,env(safe-area-inset-top,0px)) max(15px,env(safe-area-inset-right,0px)) max(15px,env(safe-area-inset-bottom,0px)) max(15px,env(safe-area-inset-left,0px));background:linear-gradient(120deg,#172c3fdf,#20384c8c);touch-action:pan-y}
+    .wp-start-card{width:min(430px,100%);margin:auto;background:#24394af5;color:#f6eac8;border:2px solid #e2c78f;padding:22px;box-shadow:7px 7px 0 #142331aa;max-height:none}
+    .wp-start-card h1{font-size:clamp(21px,5vw,30px);letter-spacing:1.5px;margin:0;font-weight:800;text-align:center;color:#ffe8b1}
+    .wp-start-card .menu-sub{text-align:center;color:#b6d4d3;margin:6px 0 20px;font-size:12px;letter-spacing:.5px}
+    .wp-start-card h2{font-size:18px;margin:0 0 10px}
+    .wp-menu-actions{display:grid;gap:8px}
+    .wp-menu-actions button{display:flex;text-align:left;flex-direction:column;justify-content:center;gap:3px;padding:10px 13px;font-size:16px;min-height:55px}
+    .wp-menu-actions small{font-weight:400;color:#d7e3e5;font-size:11px}
+    .wp-menu-actions .primary small{color:#324351}
+    .wp-start-card label{display:block;font-size:13px;margin:10px 0 5px}
+    .wp-start-card input[type=text]{width:100%;min-height:42px;background:#172d3b;border:1px solid #c9b482;color:#fff3ce;font:inherit;padding:8px}
+    .wp-start-card .starter-list{display:grid;gap:6px;margin:8px 0}
+    .starter-choice{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left}
+    .starter-choice[aria-pressed=true]{background:#506b5d;border:2px solid #c5d4a3}
+    .wp-start-card p{font-size:12px;line-height:1.5}
+    .wp-start-card .menu-footer{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;margin-top:12px}
+    #saveNotice{font-size:11px;min-height:16px;color:#badbd4;margin-bottom:0;overflow-wrap:anywhere}
+    #starterSummary{white-space:pre-line;font-variant-numeric:tabular-nums}
+    .time-options .career-hidden[hidden]{display:none!important}
+    @media(max-width:560px){.wp-start-card{padding:16px}.wp-menu-actions button{min-height:48px;padding:7px 10px}.wp-start-card .menu-sub{margin-bottom:12px}#sessionControls{gap:3px;margin-top:5px}#sessionControls .wp-button{min-height:34px;padding:4px 6px;font-size:10px}#careerStats{font-size:10px}#careerGoalPanel{width:min(240px,calc(100vw - 24px));top:50%;max-height:calc(100dvh - 40px)}}
+    @media(orientation:landscape) and (max-height:520px){#mainMenu{place-items:start center;padding:10px}.wp-start-card{margin:0 auto;width:min(470px,100%);padding:13px}.wp-start-card .menu-sub{margin:4px 0 9px}.wp-menu-actions{grid-template-columns:1fr 1fr}.wp-menu-actions button{font-size:14px;min-height:45px;padding:7px}.wp-start-card h1{font-size:22px}#careerGoalPanel{width:220px;max-height:calc(100dvh - 24px)}}
+    /* v0.15.2: compact session header, three separate stats and vertical icon rail. */
+    :root{
+      --hud-left:max(14px,calc(env(safe-area-inset-left,0px) + 8px));
+      --hud-width: min(310px,calc(100vw - var(--hud-left) - var(--dock-right) - var(--dock-width) - 10px));
+      --hud-head-h:72px;--hud-stats-h:40px;--hud-icon:44px;--hud-gap:5px;
+      --hud-rail-top:calc(var(--dock-top) + var(--hud-head-h) + var(--hud-gap));
+      --hud-surface:#24394af2;--hud-edge:#e2c78f;
+    }
+    body.wp-management{--hud-rail-top:calc(var(--dock-top) + var(--hud-head-h) + var(--hud-stats-h) + 2 * var(--hud-gap));}
+    #hud,.touch-controls #hud{
+      position:fixed;top:var(--dock-top);left:var(--hud-left);width:var(--hud-width);max-width:var(--hud-width);
+      background:none;border:0;border-radius:0;box-shadow:none;backdrop-filter:none;padding:0;
+      display:flex;flex-direction:column;align-items:stretch;gap:var(--hud-gap);z-index:8;pointer-events:none;
+    }
+    #careerHeader{
+      display:flex;align-items:center;justify-content:space-between;gap:8px;height:var(--hud-head-h);
+      padding:6px 9px;background:var(--hud-surface);border:2px solid var(--hud-edge);
+      box-shadow:3px 3px 0 #17293799;border-radius:2px;overflow:hidden;min-width:0;
+    }
+    #hud #careerNameLine,.touch-controls #hud #careerNameLine{
+      margin:0!important;min-width:0;flex:1;font-size:15px;font-weight:800;letter-spacing:.2px;
+      line-height:1.22;color:#fff0c4;overflow:hidden;overflow-wrap:anywhere;
+      display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;
+    }
+    #careerModeBadge{
+      flex:none;color:#d8efe0;background:#42645a;border:1px solid #9cbca5;border-radius:2px;
+      padding:5px 7px;font-size:11px;font-weight:700;line-height:1.1;white-space:nowrap;
+    }
+    #careerModeBadge[data-mode="experience"]{color:#dceaff;background:#3b546e;border-color:#9bb5ce}
+    #careerModeBadge[data-mode="demo"]{color:#f5e4b7;background:#65573e;border-color:#b8a57a}
+    #hud #careerStats{
+      display:grid;grid-template-columns:minmax(0,2.05fr) minmax(0,1fr) minmax(0,1fr);
+      gap:4px;margin:0;min-width:0;height:var(--hud-stats-h);color:#fff0d0;
+      font-size:12px;font-variant-numeric:tabular-nums;
+    }
+    .career-stat{
+      min-width:0;height:100%;display:flex;justify-content:center;align-items:center;gap:3px;
+      padding:4px;border:1px solid #d2bd8e;border-radius:2px;box-shadow:2px 2px 0 #17293788;
+      line-height:1.15;white-space:nowrap;text-align:center;overflow:hidden;
+    }
+    .career-stat.cash{background:#365b4fed;color:#e3f2d7}
+    .career-stat.level{background:#435571ef;color:#e5e9fa}
+    .career-stat.rating{background:#66563eef;color:#fff0c9}
+    .career-stat .stat-label{font-size:10px;opacity:.88;flex:none}
+    .career-stat strong{font-size:13px;font-weight:800;min-width:0;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+    #hud #sessionControls{
+      display:flex;flex-direction:column;align-items:flex-start;flex-wrap:nowrap;gap:var(--hud-gap);
+      margin:0;padding:0;width:var(--hud-icon);pointer-events:none;
+    }
+    #hud #sessionControls .wp-button{
+      width:var(--hud-icon);height:var(--hud-icon);min-height:var(--hud-icon);min-width:var(--hud-icon);
+      display:flex;align-items:center;justify-content:center;padding:0;pointer-events:auto;
+      border:2px solid var(--hud-edge);border-radius:2px;background:var(--hud-surface);color:#fff0c4;
+      box-shadow:2px 2px 0 #17293799;touch-action:manipulation;
+    }
+    #sessionControls .wp-button svg{display:block;width:23px;height:23px;pointer-events:none}
+    #hud #sessionControls .wp-button[aria-expanded="true"]{background:#e2c78f;color:#24394a}
+    #hud #sessionControls .wp-button:active{transform:translate(1px,1px);box-shadow:none}
+    #gameSignature{
+      position:fixed;z-index:3;left:var(--hud-left);bottom:max(3px,env(safe-area-inset-bottom,0px));
+      font:600 9px/11px "Microsoft JhengHei",system-ui,sans-serif;letter-spacing:.35px;
+      color:#fff0ccbb;text-shadow:0 1px 2px #142331,1px 0 1px #142331;pointer-events:none;white-space:nowrap;
+    }
+    body.wp-menu #gameSignature{display:none!important}
+    #help{bottom:max(21px,calc(env(safe-area-inset-bottom,0px) + 17px));left:var(--hud-left)}
+    #rideStatus,.touch-controls #rideStatus{
+      left:calc(var(--hud-left) + var(--hud-icon) + 9px);
+      top:var(--hud-rail-top);max-width:min(300px,calc(100vw - var(--hud-left) - var(--hud-icon) - var(--dock-width) - var(--dock-right) - 18px));
+    }
+    #careerGoalPanel{
+      left:calc(var(--hud-left) + var(--hud-icon) + 9px);
+      top:var(--hud-rail-top);transform:none;
+      width:min(260px,calc(100vw - var(--hud-left) - var(--hud-icon) - 23px - env(safe-area-inset-right,0px)));
+      max-height:calc(100dvh - var(--hud-rail-top) - max(16px,env(safe-area-inset-bottom,0px)));
+    }
+    #perfPanel #mobileControlsHelp{display:none;color:#ebd7ab;font-size:11px;line-height:1.5;margin:7px 0}
+    .touch-controls #perfPanel #mobileControlsHelp{display:block}
+    body.wp-management #perfPanel #managementControlsHelp{display:block}
+    body.wp-management.touch-controls #perfPanel #managementControlsHelp{display:none}
+    #perfPanel #managementControlsHelp{display:none;color:#ebd7ab;font-size:11px;line-height:1.5;margin:7px 0}
+    @media(max-width:560px){
+      :root{
+        --hud-left:max(10px,calc(env(safe-area-inset-left,0px) + 8px));
+        --hud-head-h:69px;--hud-stats-h:37px;--hud-icon:44px;--hud-gap:4px;
+      }
+      #careerHeader{padding:5px 6px;gap:5px}
+      #hud #careerNameLine,.touch-controls #hud #careerNameLine{font-size:13px}
+      #careerModeBadge{padding:4px;font-size:10px}
+      #hud #careerStats{gap:3px;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr)}
+      .career-stat{padding:3px;gap:0}.career-stat.cash{flex-direction:column}
+      .career-stat .stat-label{font-size:9px}.career-stat strong{font-size:12px}
+      #gameSignature{font-size:8px;line-height:10px;letter-spacing:.2px}
+      #rideStatus,.touch-controls #rideStatus{padding:5px 6px;font-size:10px;top:max(var(--hud-rail-top),calc(var(--dock-top) + 99px));max-width:min(215px,calc(100vw - var(--hud-left) - var(--hud-icon) - 19px))}
+    }
+    @media(max-width:360px) and (orientation:portrait){
+      :root{--hud-head-h:82.5px;--hud-stats-h:35px}
+      #careerHeader{flex-wrap:wrap;align-content:center;gap:3px}
+      #hud #careerNameLine,.touch-controls #hud #careerNameLine{flex-basis:100%;-webkit-line-clamp:1;white-space:nowrap;font-size:12px}
+      #careerModeBadge{padding:2px 4px;font-size:9px;margin-left:auto}
+      .career-stat strong{font-size:10px}
+    }
+    @media(orientation:landscape) and (max-height:520px){
+      :root{--hud-head-h:60px;--hud-stats-h:34px;--hud-icon:40px;--hud-gap:4px}
+      #careerHeader{padding:4px 7px}
+      #hud #careerNameLine,.touch-controls #hud #careerNameLine{font-size:14px}
+      #sessionControls .wp-button svg{width:21px;height:21px}
+      #careerGoalPanel{width:min(260px,calc(100vw - var(--hud-left) - var(--hud-icon) - 25px));}
+    }
+    @media(orientation:landscape) and (max-height:370px){
+      :root{--hud-head-h:54px;--hud-stats-h:32px;--hud-icon:36px;--hud-gap:3px}
+      #sessionControls .wp-button svg{width:20px;height:20px}
+      /* Keep the vertical rail and left-hand thumb control separate on very short viewports. */
+      .touch-controls #joystick{left:calc(var(--hud-left) + var(--hud-icon) + 12px);width:96px;height:96px}
+      .touch-controls #joystickKnob{width:38px;height:38px}
+    }
+    /* v0.15.2 - aligned interaction notice, destination-aware mode icon, icon-only controls. */
+    #sessionMode[data-target-mode="experience"] .mode-management,
+    #sessionMode[data-target-mode="management"] .mode-experience,
+    #careerPause[data-action="play"] .career-pause,
+    #careerPause[data-action="pause"] .career-play{display:none!important}
+    #careerManagementBar .wp-button{
+      display:flex;align-items:center;justify-content:center;width:44px;height:44px;min-height:44px;
+      min-width:44px;padding:0;background:var(--hud-surface);color:#fff0c4;
+      border:2px solid var(--hud-edge);border-radius:2px;box-shadow:2px 2px 0 #17293799;
+    }
+    #careerManagementBar .wp-button svg{display:block;width:23px;height:23px;pointer-events:none}
+    #careerManagementBar .wp-button:active{transform:translate(1px,1px);box-shadow:none}
+    #careerManagementBar #careerSpeed{font-size:13px;font-weight:800}
+    #rideStatus,.touch-controls #rideStatus{
+      top:var(--hud-rail-top);min-height:var(--hud-icon);box-sizing:border-box;
+      align-items:center;justify-content:flex-start;
+      padding:5px 10px;border-radius:2px;box-shadow:2px 2px 0 #17293799;
+      line-height:1.35;overflow-wrap:anywhere;
+    }
+    @media(max-width:560px){
+      /* Align with the first rail icon rather than using the previous right-dock offset.
+         Keep text clear of the time/settings dock at narrow portrait sizes. */
+      #rideStatus,.touch-controls #rideStatus{
+        top:var(--hud-rail-top);padding:4px 6px;font-size:10px;
+        max-width:min(215px,calc(100vw - var(--hud-left) - var(--hud-icon) - var(--dock-right) - var(--dock-width) - 18px));
+      }
+    }
+    @media(orientation:landscape) and (max-height:410px){
+      /* The taller header must not cover the left-hand movement control. */
+      body.wp-management.touch-controls #joystick{
+        left:calc(var(--hud-left) + var(--hud-icon) + 12px);
+      }
+    }
   </style>
 </head>
-<body>
-  <div id="hud">
-    <h1>✦ WONDERLAND PARK</h1>
-    <p>奇幻樂園 · 像素版 0.14.1</p>
-    <p id="touchHelp">左手搖桿移動 · 右手滑動視角<br>雙指縮放（第三人稱）</p>
-  </div>
+<body class="wp-menu">
+  <header id="hud" aria-label="樂園資訊">
+    <div id="careerHeader">
+      <h1 id="careerNameLine">Wonderland Park</h1>
+      <span id="careerModeBadge" data-mode="demo">示範園區</span>
+    </div>
+    <div id="careerStats" role="group" aria-label="營運資訊" hidden>
+      <div class="career-stat cash"><span class="stat-label">資金</span><strong id="careerCash">$12,000</strong></div>
+      <div class="career-stat level"><strong id="careerLevel" aria-label="樂園等級 1">Lv.1</strong></div>
+      <div class="career-stat rating"><strong id="careerRating" aria-label="樂園評分 70">70分</strong></div>
+    </div>
+    <nav id="sessionControls" aria-label="樂園模式工具列">
+      <button id="sessionMenu" class="wp-button" type="button" aria-label="主選單" title="主選單"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10.5 12 3l9 7.5M5.5 9v12h13V9M10 21v-6h4v6"/></svg></button>
+      <button id="sessionMode" class="wp-button" type="button" title="切換營運模式" aria-label="切換營運模式" data-target-mode="management" hidden>
+        <svg class="mode-experience" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="13" cy="4" r="2"/><path d="m7 9 4-2 4 3 4 1M11 7l-1 7 4 2 2 5M10 14l-3 4-3 2"/></svg>
+        <svg class="mode-management" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="4.5" width="14" height="17" rx="1"/><rect x="9" y="2.5" width="6" height="4" rx="1" fill="#24394a"/><path d="M8 17h8M9 14v3m3-6v6m3-9v9"/></svg>
+      </button>
+      <button id="goalToggle" class="wp-button" type="button" title="樂園發展目標" aria-label="樂園發展目標" aria-controls="careerGoalPanel" aria-expanded="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 21V3m0 1c4-3 7 2 11 0l4-1v12l-4 1c-4 2-7-3-11 0"/></svg></button>
+    </nav>
+  </header>
+  <div id="gameSignature" aria-label="Wonderland Park 版本 0.15.2">✦ WONDERLAND PARK · v0.15.2</div>
 
   <div id="help">
     移動：WASD 或方向鍵／點擊地面<br>
@@ -492,8 +699,8 @@
         <button id="closedSpeed1" type="button" aria-pressed="false">1×</button>
         <button id="closedSpeed2" type="button" aria-pressed="true">2×</button>
       </div>
-      <p class="time-note">12:00 花車遊行 · 19:00 湖光水舞 · 20:00 城堡煙火</p>
-      <p class="time-note">固定 12:00／20:00 可重播表演。體驗模式閉園仍可搭乘。</p>
+      <p class="time-note"><span id="showScheduleText">12:00 花車遊行 · 19:00 湖光水舞 · 20:00 城堡煙火</span></p>
+      <p class="time-note" id="careerTimeNote">固定 12:00／20:00 可重播表演。體驗模式閉園仍可搭乘。</p>
     </section>
     <section id="perfPanel" class="dock-panel" aria-label="畫質與效能設定" hidden>
       <div class="dock-heading"><h2>畫質與效能</h2><button id="perfClose" class="dock-close" type="button">關閉</button></div>
@@ -506,6 +713,8 @@
       <p id="perfActive">目前：標準畫質</p>
       <p id="perfStats">正在測量畫面更新率…</p>
       <p id="perfTip">流暢模式降低渲染解析度並關閉即時陰影；自動依 FPS 調整。</p>
+      <p id="mobileControlsHelp">手機：左手搖桿移動／平移 · 右手滑動旋轉 · 雙指縮放</p>
+      <p id="managementControlsHelp">營運鳥瞰：WASD／方向鍵平移，拖曳旋轉，滾輪縮放。</p>
     </section>
     <section id="mapPanel" class="dock-panel" aria-label="園區小地圖" hidden>
       <p id="mapLocation">目前：中央園區</p>
@@ -515,7 +724,7 @@
         <span id="mapDestination" aria-hidden="true"></span>
         <span id="mapPlayer" aria-hidden="true">▲</span>
       </div>
-      <p id="mapLegend"><span>▲ 玩家</span><span>◇ 目的地</span></p>
+      <p id="mapLegend"><span id="mapPlayerLegend">▲ 玩家</span><span>◇ 目的地</span></p>
     </section>
   </div>
   <button id="interactButton" type="button" aria-controls="rideExitPanel" aria-expanded="false">互動 E</button>
@@ -543,6 +752,61 @@
   </div>
   <div id="toast"></div>
   <canvas id="game"></canvas>
+  <div id="mainMenu" role="dialog" aria-modal="true" aria-label="Wonderland Park 主選單">
+    <div class="wp-start-card">
+      <h1>✦ WONDERLAND PARK</h1><p class="menu-sub">奇幻樂園 · 像素版 0.15.2</p>
+      <section id="menuHome">
+        <div class="wp-menu-actions">
+          <button id="menuManage" class="wp-button primary" type="button">營運模式<small id="menuManageDesc">建立自己的夢想樂園</small></button>
+          <button id="menuExperience" class="wp-button" type="button">體驗模式<small id="menuExperienceDesc">探索自己的樂園</small></button>
+          <button id="menuDemo" class="wp-button" type="button">示範園區<small>完整七座設施 · 自由切換時段</small></button>
+          <button id="menuSettings" class="wp-button" type="button">遊戲設定<small>畫質及存檔管理</small></button>
+        </div>
+        <p id="saveNotice" role="status" aria-live="polite">正在載入…</p>
+      </section>
+      <section id="menuNew" hidden>
+        <h2>建立新樂園</h2>
+        <label for="careerName">樂園名稱</label>
+        <input id="careerName" type="text" maxlength="24" value="Wonderland Park" autocomplete="off">
+        <p>創業資金 $35,000 · 選擇 1–2 座，至少保留 $6,000。</p>
+        <div class="starter-list" role="group" aria-label="初始設施">
+          <button id="starterCarousel" class="wp-button starter-choice" type="button" aria-pressed="true"><span>旋轉木馬</span><span>$9,000</span></button>
+          <button id="starterFerris" class="wp-button starter-choice" type="button" aria-pressed="true"><span>摩天輪</span><span>$14,000</span></button>
+          <button id="starterPirate" class="wp-button starter-choice" type="button" aria-pressed="false"><span>海盜船</span><span>$18,000</span></button>
+        </div>
+        <p id="starterSummary" role="status"></p>
+        <div class="menu-footer"><button id="newCancel" class="wp-button" type="button">返回</button><button id="newConfirm" class="wp-button primary" type="button">建立樂園</button></div>
+      </section>
+      <section id="menuOptions" hidden>
+        <h2>遊戲設定</h2>
+        <p>畫質</p>
+        <div class="menu-footer"><button id="menuQualityStandard" class="wp-button" type="button">標準</button><button id="menuQualitySmooth" class="wp-button" type="button">流暢</button><button id="menuQualityAuto" class="wp-button" type="button">自動</button></div>
+        <p id="menuQualityStatus"></p>
+        <p>存檔管理</p>
+        <p>進度自動儲存在本機瀏覽器，不需要下載檔案。JSON 用於備份及跨裝置還原。</p>
+        <div class="menu-footer"><button id="saveExport" class="wp-button" type="button">匯出 JSON 備份</button><button id="saveImport" class="wp-button" type="button">匯入 JSON 備份</button><input id="saveImportFile" type="file" accept=".json,application/json" hidden></div>
+        <p id="saveOptionsNotice" role="status" aria-live="polite"></p>
+        <div class="menu-footer"><button id="menuBack" class="wp-button" type="button">返回</button><button id="menuNewGame" class="wp-button" type="button">建立新存檔</button></div>
+      </section>
+    </div>
+  </div>
+  <section id="careerGoalPanel" aria-label="樂園發展目標" hidden>
+    <div class="goal-head"><h2>樂園發展指引</h2><button id="goalClose" class="wp-button" type="button">收合</button></div>
+    <p id="goalTitle">下一階段：Lv.2 小型樂園</p>
+    <p id="goalVisitors"></p><progress id="goalVisitorProgress" max="400" value="0"></progress>
+    <p id="goalRating"></p><progress id="goalRatingProgress" max="72" value="0"></progress>
+    <p id="goalRides"></p><progress id="goalRideProgress" max="2" value="0"></progress>
+    <div class="goal-items"><p>解鎖：天穹之塔、第一次園區擴地</p><p id="goalTip"></p></div>
+  </section>
+  <div id="careerManagementBar" hidden>
+    <button id="careerPause" class="wp-button" type="button" data-action="play" aria-label="開始營業" title="開始營業">
+      <svg class="career-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.5v15l13-7.5z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+      <svg class="career-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5.5" y="4.5" width="5" height="15" rx=".7" fill="currentColor"/><rect x="13.5" y="4.5" width="5" height="15" rx=".7" fill="currentColor"/></svg>
+    </button>
+    <button id="careerSpeed" class="wp-button" type="button">1×</button>
+    <button id="careerSave" class="wp-button" type="button" aria-label="本機存檔" title="本機存檔"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 3.5h13.5L21 7v13.5H4z"/><path d="M8 3.5V10h8V3.5M8 20.5v-7h9v7M13 6v2"/></svg></button>
+  </div>
+
 
   <script type="importmap">
     {
@@ -552,7 +816,7 @@
     }
   </script>
 
-  <div id="startupStatus" style="position:fixed;top:125px;left:20px;right:20px;z-index:100;background:#26364b;color:white;padding:16px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere">正在載入遊戲引擎…（像素樂園 v0.14.1）</div>
+  <div id="startupStatus" style="position:fixed;top:125px;left:20px;right:20px;z-index:100;background:#26364b;color:white;padding:16px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere">正在載入遊戲引擎…（像素樂園 v0.15.2）</div>
   <script>
     window.addEventListener('error', function(e) { document.getElementById('startupStatus').style.display='block'; document.getElementById('startupStatus').textContent='遊戲錯誤：'+(e.message || '資源載入失敗')+' '+(e.lineno || ''); });
     window.addEventListener('unhandledrejection', function(e) { document.getElementById('startupStatus').style.display='block'; document.getElementById('startupStatus').textContent='遊戲錯誤：'+String(e.reason); });
@@ -562,6 +826,67 @@
     try {
     const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
     status.textContent = '引擎載入成功，正在建立樂園…';
+    // v0.15.2: data model is separate from the existing render/ride simulation.
+    const CAREER_KEY="wonderland-park.career.v1";
+    const RIDE_CATALOG=Object.freeze({
+      carousel:{name:"夢幻旋轉木馬",cost:9000,value:18},ferris:{name:"星光摩天輪",cost:14000,value:24},
+      pirate:{name:"風暴海盜船",cost:18000,value:28},skyfall:{name:"天穹之塔",cost:32000,value:38},
+      coaster:{name:"琥珀礦山探險",cost:48000,value:50},boat:{name:"遠古失落世界",cost:60000,value:55},dark:{name:"極光奇航",cost:75000,value:65}
+    });
+    const STARTERS=["carousel","ferris","pirate"];
+    let menuNeedsRender=true,sessionKind="demo",gameScreen="menu",careerState=null,careerPaused=true,careerClockRate=1;
+    let careerSaveError="",careerHasStoredData=false,careerAutosave=0,goalOpen=false;
+    const managerAnchor=new THREE.Vector3(0,0,5);
+    let managerYaw=Math.PI/4,managerZoom=42;
+    function isCareer(){return sessionKind==="career"&&careerState!==null;}
+    function isManagement(){return isCareer()&&parkMode==="management";}
+    function rideEnabled(id){return !isCareer()||careerState.rides.some(ride=>ride.id===id);}
+    function choiceCost(choices){return choices.reduce((s,id)=>s+(RIDE_CATALOG[id]?.cost??Infinity),0);}
+    function validStarters(choices){return Array.isArray(choices)&&choices.length>=1&&choices.length<=2&&new Set(choices).size===choices.length&&choices.every(id=>STARTERS.includes(id))&&35000-choiceCost(choices)>=6000;}
+    function createCareer(name,choices){
+      if(!validStarters(choices))throw Error("請選擇 1–2 座設施並保留至少 $6,000。");
+      const clean=String(name??"").trim().slice(0,24)||"Wonderland Park";
+      const fair=30+choices.reduce((s,id)=>s+RIDE_CATALOG[id].value,0);
+      return {schema:1,name:clean,cash:35000-choiceCost(choices),ticket:Math.floor(fair*.85/5)*5,rating:70,level:1,
+        lifetimeGuests:0,day:1,hour:8,closedSpeed:2,clockRate:1,started:false,paused:true,landLevel:1,
+        rides:choices.map(id=>({id,capacity:1,thrill:1,theme:1})),
+        services:{tickets:1,parking:1,restroom:1},shows:{parade:false,fountain:false,fireworks:false},
+        experience:{x:0,z:8,angle:Math.PI/4,distance:24,pitch:-.12,view:"third"},lastMode:"management"};
+    }
+    function normalizeCareer(raw){
+      const num=(v,min,max,integer=false)=>typeof v==="number"&&Number.isFinite(v)&&v>=min&&v<=max&&(!integer||Number.isInteger(v));
+      if(!raw||raw.schema!==1||typeof raw.name!=="string"||!raw.name.trim()||raw.name.length>24||
+        !num(raw.cash,0,1e12)||!num(raw.ticket,0,1e6,true)||!num(raw.rating,0,100)||!num(raw.level,1,6,true)||
+        !num(raw.lifetimeGuests,0,1e12,true)||!num(raw.day,1,1e9,true)||!num(raw.hour,0,24)||raw.hour===24||
+        ![1,2].includes(raw.closedSpeed)||![1,2].includes(raw.clockRate)||typeof raw.started!=="boolean"||typeof raw.paused!=="boolean"||
+        !num(raw.landLevel,1,5,true)||!Array.isArray(raw.rides)||raw.rides.length<1||raw.rides.length>7||
+        !["management","experience"].includes(raw.lastMode))throw Error("存檔格式或版本不符。");
+      const ids=new Set();
+      const rides=raw.rides.map(r=>{
+        if(!r||!Object.hasOwn(RIDE_CATALOG,r.id)||ids.has(r.id)||!["capacity","thrill","theme"].every(k=>num(r[k],1,5,true)))throw Error("設施存檔內容不正確。");
+        ids.add(r.id);return {id:r.id,capacity:r.capacity,thrill:r.thrill,theme:r.theme};
+      });
+      const services={},shows={};for(const k of ["tickets","parking","restroom"]){if(!num(raw.services?.[k],1,5,true))throw Error("公共設施資料不正確。");services[k]=raw.services[k];}
+      for(const k of ["parade","fountain","fireworks"]){if(typeof raw.shows?.[k]!=="boolean")throw Error("演出資料不正確。");shows[k]=raw.shows[k];}
+      const e=raw.experience;
+      if(!e||!num(e.x,-60,60)||!num(e.z,-59,50)||!num(e.angle,-1e9,1e9)||!num(e.distance,13,38)||!num(e.pitch,-.75,.35)||!["first","third"].includes(e.view))throw Error("角色位置或視角資料不正確。");
+      return {schema:1,name:raw.name.trim(),cash:raw.cash,ticket:raw.ticket,rating:raw.rating,level:raw.level,lifetimeGuests:raw.lifetimeGuests,
+        day:raw.day,hour:raw.hour,closedSpeed:raw.closedSpeed,clockRate:raw.clockRate,started:raw.started,paused:raw.paused,landLevel:raw.landLevel,
+        rides,services,shows,experience:{x:e.x,z:e.z,angle:e.angle,distance:e.distance,pitch:e.pitch,view:e.view},lastMode:raw.lastMode};
+    }
+    function readSavedCareer(){
+      try{
+        const raw=localStorage.getItem(CAREER_KEY);careerHasStoredData=raw!==null;
+        if(raw===null)return null;
+        return normalizeCareer(JSON.parse(raw));
+      }catch(e){careerSaveError="無法讀取存檔："+e.message;return null;}
+    }
+    function writeCareerState(){
+      if(!careerState)return false;
+      try{localStorage.setItem(CAREER_KEY,JSON.stringify(careerState));careerHasStoredData=true;careerSaveError="";return true;}
+      catch(e){careerSaveError="本機儲存失敗，請匯出 JSON 備份。";return false;}
+    }
+
 
     // ---------- 基本場景 ----------
     const scene = new THREE.Scene();
@@ -582,6 +907,7 @@
     ];
     let qualityMode="standard", qualityTier=2, shadowElapsed=0;
     function resizeRender() {
+      menuNeedsRender=true;
       const w=Math.max(1,window.innerWidth), h=Math.max(1,window.innerHeight);
       const q=qualityTiers[qualityTier];
       const scale=pixelMode?Math.min(1,q.short/Math.min(w,h),q.long/Math.max(w,h)):
@@ -613,6 +939,7 @@
     let activeDockPanel=null;
     // 只打開一個詳細面板；地圖可持續開啟並正常移動。工具列點擊不進入 3D 畫布。
     function setDockPanel(name){
+      if(name&&goalOpen){goalOpen=false;refreshGoalPanel();}
       activeDockPanel=name;
       uiPanels.setAttribute("data-open",name??"none");
       for(const [key,[button,panel]] of Object.entries(dockPanels)){
@@ -940,6 +1267,7 @@
     const amberPaver=textured(pavingDraw,8,2);
     addBox(24,.045,5,15,.07,4,[goldMat,goldMat,amberPaver,goldMat,goldMat,goldMat],amberLand);
     seed=amberSeedBefore;
+    const amberEntrance=new THREE.Group();amberLand.add(amberEntrance);
     // 開放式主題區入口牌，不佔用中央行走通道。
     const amberWood=mat(0x79513f), amberRust=mat(0xab7652), amberSand=mat(0xbc9869);
     const amberSignMat=new THREE.MeshStandardMaterial({map:pixelTexture((c,n)=>{
@@ -949,11 +1277,11 @@
       c.fillText?.("AMBER",n/2,44);c.fillText?.("MINE",n/2,83);
     },1,1,128),roughness:.9});
     for(const z of [2.7,7.3]){
-      addBox(22,1.65,z,.48,3.3,.48,amberWood,amberLand);
-      addBox(22,3.37,z,.7,.18,.7,goldMat,amberLand);
+      addBox(22,1.65,z,.48,3.3,.48,amberWood,amberEntrance);
+      addBox(22,3.37,z,.7,.18,.7,goldMat,amberEntrance);
     }
-    addBox(22,3.45,5,.48,.22,5.1,amberWood,amberLand);
-    addBox(22,3.65,5,.32,.9,2.25,[amberSignMat,amberSignMat,amberWood,amberWood,amberWood,amberWood],amberLand);
+    addBox(22,3.45,5,.48,.22,5.1,amberWood,amberEntrance);
+    addBox(22,3.65,5,.32,.9,2.25,[amberSignMat,amberSignMat,amberWood,amberWood,amberWood,amberWood],amberEntrance);
     sun.shadow.camera.left=-53;sun.shadow.camera.right=53;
     sun.shadow.camera.top=53;sun.shadow.camera.bottom=-53;
     sun.shadow.camera.updateProjectionMatrix();
@@ -975,6 +1303,7 @@
     const westPaver=textured(pavingDraw,9,2);
     addBox(-21,.045,-12,17.5,.07,3.8,[goldMat,goldMat,westPaver,goldMat,goldMat,goldMat],lostLand);
     seed=westSeed;
+    const lostEntrance=new THREE.Group();lostLand.add(lostEntrance);
     const jungleWood=mat(0x624b3c), jungleTrim=mat(0xac8d62), jungleRoof=mat(0x4f795b);
     const lostSignMat=new THREE.MeshStandardMaterial({map:pixelTexture((c,n)=>{
       c.fillStyle="#253f39";c.fillRect(0,0,n,n);
@@ -983,11 +1312,11 @@
       c.fillText?.("LOST",n/2,43);c.fillText?.("WORLD",n/2,83);
     },1,1,128),roughness:.9});
     for(const z of [-14.35,-9.65]){
-      addBox(-22,1.71,z,.5,3.42,.5,jungleWood,lostLand);
-      addBox(-22,3.49,z,.72,.18,.72,jungleTrim,lostLand);
+      addBox(-22,1.71,z,.5,3.42,.5,jungleWood,lostEntrance);
+      addBox(-22,3.49,z,.72,.18,.72,jungleTrim,lostEntrance);
     }
-    addBox(-22,3.55,-12,.53,.24,5.1,jungleWood,lostLand);
-    addBox(-22,3.84,-12,.32,1.03,2.50,[lostSignMat,lostSignMat,jungleWood,jungleWood,jungleWood,jungleWood],lostLand);
+    addBox(-22,3.55,-12,.53,.24,5.1,jungleWood,lostEntrance);
+    addBox(-22,3.84,-12,.32,1.03,2.50,[lostSignMat,lostSignMat,jungleWood,jungleWood,jungleWood,jungleWood],lostEntrance);
     // 擴建後的陽光陰影範圍。維持單一投影光源。
     sun.shadow.camera.left=-68;sun.shadow.camera.right=68;
     sun.shadow.camera.top=68;sun.shadow.camera.bottom=-68;
@@ -1009,6 +1338,7 @@
     const plazaPaving=textured(pavingDraw,18,3);
     addBox(0,.044,-26.1,36,.07,5.5,[goldMat,goldMat,plazaPaving,goldMat,goldMat,goldMat],starLand);
     seed=starSeed;
+    const starEntrance=new THREE.Group();starLand.add(starEntrance);
     const starExterior=mat(0x596c9b),starCopper=mat(0xf3cc86),starFacade=mat(0x91bace),starGlass=mat(0x8cd9d1);
     const starSignMat=new THREE.MeshStandardMaterial({map:pixelTexture((c,n)=>{
       c.fillStyle="#1b2943";c.fillRect(0,0,n,n);
@@ -1017,11 +1347,11 @@
       c.fillText?.("AURORA",n/2,42);c.fillText?.("VOYAGE",n/2,82);
     },1,1,128),roughness:.9,emissive:0x99c4ef,emissiveIntensity:.10});
     for(const x of [-9.38,-4.62]){
-      addBox(x,1.62,-22,.47,3.24,.50,starExterior,starLand);
-      addBox(x,3.3,-22,.67,.20,.70,starCopper,starLand);
+      addBox(x,1.62,-22,.47,3.24,.50,starExterior,starEntrance);
+      addBox(x,3.3,-22,.67,.20,.70,starCopper,starEntrance);
     }
-    addBox(-7,3.33,-22,5.2,.24,.52,starCopper,starLand);
-    addBox(-7,3.63,-22,2.5,.94,.32,[starExterior,starExterior,starExterior,starExterior,starSignMat,starSignMat],starLand);
+    addBox(-7,3.33,-22,5.2,.24,.52,starCopper,starEntrance);
+    addBox(-7,3.63,-22,2.5,.94,.32,[starExterior,starExterior,starExterior,starExterior,starSignMat,starSignMat],starEntrance);
     sun.shadow.camera.left=-76;sun.shadow.camera.right=76;
     sun.shadow.camera.top=76;sun.shadow.camera.bottom=-76;
     sun.shadow.camera.updateProjectionMatrix();sun.target.position.set(-2,0,-12);
@@ -2930,7 +3260,7 @@
     }
     function updateNightShows(elapsed,dt){
       if(timeModeIndex!==0&&parkHour===20)manualNightShowAge+=Math.min(.15,Math.max(0,dt));
-      const st=nightShowState(),key=[st.fountain,st.fire,timeModeIndex,qualityTier].join("|");
+      const st=nightShowState();if(isCareer()){st.fountain=st.fountain&&careerState.shows.fountain;st.fire=st.fire&&careerState.shows.fireworks;}const key=[st.fountain,st.fire,timeModeIndex,qualityTier].join("|");
       const changed=key!==nightShowKey;nightShowKey=key;
       fountainShow.visible=st.fountain;fireworks.visible=st.fire;castleFestiveLights.visible=st.fire;
       if(!st.fountain&&!st.fire){nightShowLast=-Infinity;return;}
@@ -3197,7 +3527,7 @@
     }
     function updateParade(elapsed,dt){
       if(timeModeIndex!==0&&parkHour===12)manualParadeAge+=Math.min(.15,Math.max(0,dt));
-      const st=paradeState();paradeRoot.visible=st.active;
+      const st=paradeState();if(isCareer())st.active=st.active&&careerState.shows.parade;paradeRoot.visible=st.active;
       for(let i=0;i<paradeFloats.length;i++){
         const f=paradeFloats[i],d=st.t*paradeSpeed-i*paradeSpacing;
         f.root.visible=st.active&&d>=0&&d<=paradeLength;
@@ -3236,7 +3566,7 @@
     const timeModeButtons=timeModes.map((_,i)=>document.querySelector("#timeMode"+i));
     function normalizedParkHour(h){return ((h%24)+24)%24;}
     function isParkOpenAt(h=parkHour){h=normalizedParkHour(h);return h>=parkOpenHour&&h<parkCloseHour;}
-    function allowRideBoarding(){return parkMode==="experience"||isParkOpenAt();}
+    function allowRideBoarding(){return !isManagement()&&(parkMode==="experience"||isParkOpenAt());}
     function getOperatingPhase(h=parkHour){
       h=normalizedParkHour(h);
       return !isParkOpenAt(h)?"closed":h>=parkDepartureHour?"departing":"open";
@@ -3252,7 +3582,7 @@
       while(remaining>1e-10){
         parkHour=normalizedParkHour(parkHour);
         const next=parkHour<parkOpenHour?parkOpenHour:parkHour<parkCloseHour?parkCloseHour:24;
-        const speed=base*(isParkOpenAt()?1:closedClockSpeed);
+        const speed=base*(isParkOpenAt()?(isManagement()?careerClockRate:1):closedClockSpeed);
         const toBoundary=(next-parkHour)/speed;
         if(remaining+1e-9<toBoundary){parkHour+=remaining*speed;remaining=0;}
         else{
@@ -3325,13 +3655,13 @@
       rimBulbMaterials.forEach(m=>m.emissiveIntensity=parkNight*1.45);
       cabinLampMaterial.emissiveIntensity=parkNight*.95;
       pathLights.forEach(light=>light.intensity=.6+parkNight*22);
-      attractionLights.forEach(({light,power})=>light.intensity=power*parkNight);
-      stationLight.intensity=.7+parkNight*15;
-      dockLight.intensity=.65+parkNight*14;lostLampMat.emissiveIntensity=.45+parkNight*1.05;
+      attractionLights.forEach(({light,power},i)=>{light.visible=i===2||rideEnabled(i===0?"carousel":"ferris");light.intensity=light.visible?power*parkNight:0;});
+      stationLight.visible=rideEnabled("coaster");caveLight.visible=rideEnabled("coaster");stationLight.intensity=stationLight.visible?.7+parkNight*15:0;
+      dockLight.visible=rideEnabled("boat");dockLight.intensity=dockLight.visible?.65+parkNight*14:0;lostLampMat.emissiveIntensity=.45+parkNight*1.05;
       starDoorGlow.emissiveIntensity=.5+parkNight*1.0;starSignMat.emissiveIntensity=.10+parkNight*.55;
       torchOrange.emissiveIntensity=.16+parkNight*1.65;torchYellow.emissiveIntensity=.24+parkNight*1.9;
-      torchLightPool.forEach(light=>{light.intensity=parkNight*95;light.visible=parkNight>.025;});
-      facadeSpotlights.forEach(light=>{light.intensity=parkNight*180;light.visible=parkNight>.025;});
+      torchLightPool.forEach(light=>{light.visible=rideEnabled("boat")&&parkNight>.025;light.intensity=light.visible?parkNight*95:0;});
+      facadeSpotlights.forEach(light=>{light.visible=rideEnabled("dark")&&parkNight>.025;light.intensity=light.visible?parkNight*180:0;});
       beamMaterial.opacity=parkNight*.075;facadeBeams.forEach(b=>b.visible=parkNight>.025);
       facadeLens.emissiveIntensity=.10+parkNight*1.5;
       skyfallGlow.emissiveIntensity=.48+parkNight*1.18;
@@ -3341,7 +3671,7 @@
       gardenGlow.emissiveIntensity=.20+parkNight*1.1;
       pirateLight.emissiveIntensity=.16+parkNight*1.95;pirateSignMat.emissiveIntensity=.10+parkNight*.85;
       pirateAccentGlow.emissiveIntensity=.08+parkNight*1.7;
-      pirateStationLight.intensity=parkNight*42;pirateStationLight.visible=parkNight>.025;
+      pirateStationLight.visible=rideEnabled("pirate")&&parkNight>.025;pirateStationLight.intensity=pirateStationLight.visible?parkNight*42:0;
       serviceSignGlow.emissiveIntensity=.24+parkNight*.85;
       for(const sign of [ticketsSign,wcSign,parkSign])sign.emissiveIntensity=.10+parkNight*.60;
     }
@@ -3350,17 +3680,17 @@
     function refreshTimePanel(){
       if(timePanel.hidden)return;
       const phase=getOperatingPhase();
-      const key=[parkDayNumber,phase,countParkVisitors(),timeModeIndex,closedClockSpeed].join("|");
+      const key=[parkDayNumber,phase,countParkVisitors(),timeModeIndex,closedClockSpeed,isCareer()?careerState.started:"demo"].join("|");
       if(lastTimePanelKey===key)return;lastTimePanelKey=key;
-      const phaseLabel=phase==="closed"?"打烊中":phase==="departing"?"遊客離場中":"營業中";
+      const phaseLabel=isCareer()&&!careerState.started?"準備中":phase==="closed"?"打烊中":phase==="departing"?"遊客離場中":"營業中";
       writeChanged(timeSummary,"第 "+parkDayNumber+" 天｜"+phaseLabel+" · "+countParkVisitors()+" 位遊客");
       timeModeButtons.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===timeModeIndex)));
       closedSpeed1.setAttribute("aria-pressed",String(closedClockSpeed===1));
       closedSpeed2.setAttribute("aria-pressed",String(closedClockSpeed===2));
     }
     function updateTimeLabel(){
-      const phase=getOperatingPhase(),text=formatParkTime(parkHour),mode=timeModes[timeModeIndex].label;
-      const status=phase==="closed"?"打烊中":phase==="departing"?"離場中":"營業中";
+      const phase=getOperatingPhase(),text=formatParkTime(parkHour),mode=isCareer()?(!careerState.started?"未開園":isManagement()&&careerPaused?"暫停":isManagement()?careerClockRate+"×":"自動"):timeModes[timeModeIndex].label;
+      const status=isCareer()&&!careerState.started?"準備中":phase==="closed"?"打烊中":phase==="departing"?"離場中":"營業中";
       if(timeState.textContent!==status){
         writeChanged(timeState,status);timeState.setAttribute("data-phase",phase);
       }
@@ -3373,14 +3703,14 @@
     let lightingElapsed=0;
     function updateParkTime(dt,optimized=false){
       const step=Math.min(.15,Math.max(0,dt));
-      if(timeModeIndex===0)advanceParkClock(step);
+      if(timeModeIndex===0&&(!isCareer()||(careerState.started&&!(isManagement()&&careerPaused))))advanceParkClock(step);
       lightingElapsed+=step;
       if(!optimized||(timeModeIndex===0&&lightingElapsed>=.10)){setParkLighting(parkHour);lightingElapsed=0;}
       if(scheduleReady)syncParkOperations();
       updateTimeLabel();
     }
     function setTimeMode(index){
-      if(!Number.isInteger(index)||index<0||index>=timeModes.length)return;
+      if(!Number.isInteger(index)||index<0||index>=timeModes.length||(isCareer()&&index!==0))return;
       const selected=timeModes[index];
       timeModeIndex=index;manualNightShowAge=0;manualParadeAge=0;nightShowKey="";
       if(selected.hour!==null){
@@ -3564,7 +3894,7 @@
       refreshInteractLabel();
     }
     function nearRideAccess(){
-      return nearPirateStation()||nearFerrisStation()||nearDarkStation()||nearBoatStation()||nearCoasterStation()||nearSkyfallStation()||player.position.distanceTo(carousel.position)<6;
+      return nearPirateStation()||nearFerrisStation()||nearDarkStation()||nearBoatStation()||nearCoasterStation()||nearSkyfallStation()||(rideEnabled("carousel")&&player.position.distanceTo(carousel.position)<6);
     }
     function refreshInteractLabel(){
       let label = "互動", action="";
@@ -3629,7 +3959,7 @@
     }
 
     joystick.addEventListener("pointerdown", e => {
-      if (isRiding() || joystickId !== null || (e.pointerType === "mouse" && e.button !== 0)) return;
+      if (gameScreen!=="play"||isRiding() || joystickId !== null || (e.pointerType === "mouse" && e.button !== 0)) return;
       e.preventDefault();
       joystickId = e.pointerId;
       joystick.setPointerCapture(e.pointerId);
@@ -3664,6 +3994,7 @@
     }
 
     viewToggle.addEventListener("click", () => {
+      if(gameScreen!=="play"||isManagement())return;
       setCameraMode(cameraMode === "third" ? "first" : "third");
     });
 
@@ -3724,6 +4055,7 @@
 
     function pinchZoom(ratio) {
       if (cameraMode !== "third" || !Number.isFinite(ratio) || ratio <= 0) return;
+      if(isManagement()){cameraDistance=THREE.MathUtils.clamp(cameraDistance/ratio,20,75);return;}
       if(ridingPirate){pirateOrbitDistance=THREE.MathUtils.clamp(pirateOrbitDistance/ratio,6,15);}
       else if(insideCastle){cameraDistance=THREE.MathUtils.clamp(cameraDistance/ratio,6,12);}
       else if(ridingSkyfall){
@@ -3755,6 +4087,7 @@
     }
 
     renderer.domElement.addEventListener("pointerdown", e => {
+      if(gameScreen!=="play")return;
       if (e.pointerType === "touch") {
         // 每個手指各有 pointerId；左手被搖桿捕捉，右手被畫布捕捉。
         enableTouchControls();
@@ -3809,7 +4142,7 @@
       dragging = false;
       mousePointerId = null;
       const distance = Math.hypot(e.clientX - pointerStartX, e.clientY - pointerStartY);
-      if (allowClick && !pointerMoved && distance < 10) setMoveDestination(e.clientX,e.clientY);
+      if (gameScreen==="play"&&!isManagement()&&allowClick && !pointerMoved && distance < 10) setMoveDestination(e.clientX,e.clientY);
       releaseCapture(renderer.domElement,e.pointerId);
     }
     renderer.domElement.addEventListener("pointerup", e => endCanvasPointer(e,true));
@@ -3817,6 +4150,8 @@
     renderer.domElement.addEventListener("lostpointercapture", e => endCanvasPointer(e,false));
 
     renderer.domElement.addEventListener("wheel", e => {
+      if(gameScreen!=="play")return;
+      if(isManagement()){cameraDistance=THREE.MathUtils.clamp(cameraDistance+e.deltaY*.025,20,75);return;}
       if (cameraMode !== "third") return;
       if(ridingPirate){pirateOrbitDistance=THREE.MathUtils.clamp(pirateOrbitDistance+e.deltaY*.015,6,15);return;}
       if(insideCastle){cameraDistance=THREE.MathUtils.clamp(cameraDistance+e.deltaY*.015,6,12);return;}
@@ -3853,6 +4188,7 @@
     const keys = {};
 
     window.addEventListener("keydown", e => {
+      if(gameScreen!=="play"||e.target?.tagName==="INPUT")return;
       if(e.key==="Escape"){if(!rideExitPanel.hidden)setRideExitPanel(false);else setDockPanel(null);return;}
       keys[e.key.toLowerCase()] = true;
       if(e.key.toLowerCase()==="e" && !e.repeat) {
@@ -3880,16 +4216,16 @@
 
     // 不可穿越的圓形障礙物
     const solidCircles = [
-      {x:-17.4,z:-25.6,r:.43},{x:17.4,z:-25.6,r:.43},
+      {x:-17.4,z:-25.6,r:.43,ride:"dark"},{x:17.4,z:-25.6,r:.43,ride:"dark"},
       { x:gardenCenter.x,z:gardenCenter.z,r:gardenCenter.r },
-      { x:25.65,z:8.0,r:.15 },
-      { x: -28.6, z: -14.05, r: .17 },
-      { x: -28.6, z: -9.35, r: .17 },
+      { x:25.65,z:8.0,r:.15,ride:"skyfall" },
+      { x: -28.6, z: -14.05, r: .17,ride:"boat" },
+      { x: -28.6, z: -9.35, r: .17,ride:"boat" },
       // 湖泊
       { x: 13, z: 11, r: 5.1 },
 
       // 旋轉木馬
-      { x: -12, z: 4, r: 4.25 },
+      { x: -12, z: 4, r: 4.25, ride:"carousel" },
 
       // 樹木
       { x: -19, z: -16, r: 0.8 },
@@ -3917,7 +4253,7 @@
     // 判斷玩家能不能走到指定位置
     function canMoveTo(x, z) {
       if(z>castleIndoorZ-12&&z<castleIndoorZ+12)return insideCastle&&canWalkCastle(x,z);
-      if(x>pirateBounds.minX-.22&&x<pirateBounds.maxX+.22&&z>pirateBounds.minZ-.22&&z<pirateBounds.maxZ+.22)return false;
+      if(rideEnabled("pirate")&&x>pirateBounds.minX-.22&&x<pirateBounds.maxX+.22&&z>pirateBounds.minZ-.22&&z<pirateBounds.maxZ+.22)return false;
       // 園區邊界
       const originalPark=x>=-20&&x<=20&&z>=-20&&z<=20;
       const eastGate=x>=20&&x<=24&&z>=3.35&&z<=6.65;
@@ -3935,14 +4271,15 @@
           if(x>b.minX-.26&&x<b.maxX+.26&&z>b.minZ-.26&&z<b.maxZ+.26)return false;
         }
       }
-      if(x>darkBounds.minX-.25&&x<darkBounds.maxX+.25&&z>darkBounds.minZ-.25&&z<darkBounds.maxZ+.25)return false;
+      if(rideEnabled("dark")&&x>darkBounds.minX-.25&&x<darkBounds.maxX+.25&&z>darkBounds.minZ-.25&&z<darkBounds.maxZ+.25)return false;
       // 雨林水道與動物區整體封閉，只有東側碼頭可步行靠近。
-      if(x>boatBounds.minX-.20&&x<boatBounds.maxX+.20&&z>boatBounds.minZ-.25&&z<boatBounds.maxZ+.25)return false;
-      if(x>coasterBounds.minX-.25&&x<coasterBounds.maxX+.25&&z>coasterBounds.minZ-.25&&z<coasterBounds.maxZ+.25)return false;
-      if(x>skyfallBounds.minX-.22&&x<skyfallBounds.maxX+.22&&z>skyfallBounds.minZ-.22&&z<skyfallBounds.maxZ+.22)return false;
+      if(rideEnabled("boat")&&x>boatBounds.minX-.20&&x<boatBounds.maxX+.20&&z>boatBounds.minZ-.25&&z<boatBounds.maxZ+.25)return false;
+      if(rideEnabled("coaster")&&x>coasterBounds.minX-.25&&x<coasterBounds.maxX+.25&&z>coasterBounds.minZ-.25&&z<coasterBounds.maxZ+.25)return false;
+      if(rideEnabled("skyfall")&&x>skyfallBounds.minX-.22&&x<skyfallBounds.maxX+.22&&z>skyfallBounds.minZ-.22&&z<skyfallBounds.maxZ+.22)return false;
 
       // 圓形障礙物
       for (const obstacle of solidCircles) {
+        if(obstacle.ride&&!rideEnabled(obstacle.ride))continue;
         const distance = Math.hypot(
           x - obstacle.x,
           z - obstacle.z
@@ -3954,7 +4291,7 @@
       }
 
       // 摩天輪的支柱、月台及輪圈所在區域不可步行穿越。
-      if (x > ferrisBounds.minX-.35 && x < ferrisBounds.maxX+.35 &&
+      if (rideEnabled("ferris")&&x > ferrisBounds.minX-.35 && x < ferrisBounds.maxX+.35 &&
           z > ferrisBounds.minZ-.35 && z < ferrisBounds.maxZ+.35) return false;
 
       // 城堡障礙物
@@ -4147,6 +4484,7 @@
 
     
     function nearFerrisStation() {
+      if(!rideEnabled("ferris"))return false;
       return Math.hypot(player.position.x-ferrisStation.x,player.position.z-ferrisStation.z)<2.25;
     }
     function angleWrap(a) { return ((a % (Math.PI*2)) + Math.PI*2) % (Math.PI*2); }
@@ -4166,7 +4504,7 @@
     function writeRideStatus(text) {
       if(rideExitReserved&&isRiding()&&!ridingFerris&&!text.includes("已預約下車"))text+=(text?"\n":"")+"已預約下車";
       if(rideStatus.textContent!==text) rideStatus.textContent=text;
-      const display=text?"block":"none";
+      const display=text?"flex":"none";
       if(rideStatus.style.display!==display)rideStatus.style.display=display;
     }
     function updateFerrisStatus() {
@@ -4357,6 +4695,7 @@
       return "減速返站";
     }
     function nearCoasterStation(){
+      if(!rideEnabled("coaster"))return false;
       return Math.hypot(player.position.x-coasterStation.x,player.position.z-coasterStation.z)<2.2;
     }
     function boardCoaster(){
@@ -4425,6 +4764,7 @@
       return "平靜返航";
     }
     function nearBoatStation(){
+      if(!rideEnabled("boat"))return false;
       return Math.hypot(player.position.x-boatStation.x,player.position.z-boatStation.z)<2.2;
     }
     function boardBoat(){
@@ -4463,10 +4803,12 @@
 
     // ---------- 室內無軌道乘車狀態：固定劇情時間軸、車身獨立旋轉 ----------
     function nearDarkStation(){
+      if(!rideEnabled("dark"))return false;
       const {x,z}=player.position,b=darkBoardingBounds;
       return x>=b.minX&&x<=b.maxX&&z>=b.minZ-.002&&z<=b.maxZ&&canMoveTo(x,z);
     }
     function nearDarkPlaza(){
+      if(!rideEnabled("dark"))return false;
       const {x,z}=player.position;
       const plaza=x>=-20&&x<=20&&z>=-28.47&&z<=-24;
       const entry=x>=-8.65&&x<=-5.35&&z>=-24&&z<=-20;
@@ -4534,10 +4876,12 @@
       return service.name+"｜Lv."+service.level+" · 容量 "+service.capacity+" "+service.unit;
     }
     function nearSkyfallStation(){
+      if(!rideEnabled("skyfall"))return false;
       const {x,z}=player.position,b=skyfallBoardingBounds;
       return x>=b.minX&&x<=b.maxX&&z>=b.minZ&&z<=b.maxZ&&canMoveTo(x,z);
     }
     function nearSkyfallPlaza(){
+      if(!rideEnabled("skyfall"))return false;
       const {x,z}=player.position;
       const inPlaza=(x>=24.8&&x<=31.5&&z>=7.2&&z<=19.9)||(x>31.5&&x<37.45&&z>=14.5&&z<=19.9);
       // 玩家初始化於中央園區，先檢查座標，避免觸控初始化時存取尚未建立的碰撞資料。
@@ -4628,7 +4972,7 @@
       stopRideMovement();cameraDistance=castlePriorDistance;setCameraMode(castlePriorMode);syncRideControls();updateFerrisStatus();
       showToast("已回到城堡廣場。");return true;
     }
-    function nearPirateStation(){return !insideCastle&&Math.hypot(player.position.x-pirateStation.x,player.position.z-pirateStation.z)<2.0;}
+    function nearPirateStation(){return rideEnabled("pirate")&&!insideCastle&&Math.hypot(player.position.x-pirateStation.x,player.position.z-pirateStation.z)<2.0;}
     function boardPirate(){
       if(!allowRideBoarding()||isRiding()||ferrisWaiting||!nearPirateStation())return false;
       ridingPirate=true;pirateTime=0;pirateDispatch=2.4;piratePriorMode=cameraMode;
@@ -4651,6 +4995,8 @@
     }
 
     function interact() {
+      if(gameScreen!=="play"||isManagement())return true;
+      if(isCareer()&&!isRiding()&&!insideCastle)captureCareerState();
       autoPath = [];
       autoDestination = null;
       destinationMarker.style.display = "none";
@@ -4696,7 +5042,7 @@
         carousel.position
       );
 
-      if (distance < 6) {
+      if (rideEnabled("carousel")&&distance < 6) {
         carouselPriorMode=cameraMode;
         ridingCarousel = true;
 
@@ -4871,7 +5217,7 @@
       updateTimeLabel();
     }
     function scheduleVisitors(frameScale){
-      if(!isParkOpenAt()){
+      if((isCareer()&&!careerState.started)||!isParkOpenAt()){
         for(const v of visitors){if(v.phaseState!=="outside"||v.group.visible)hideVisitor(v);}
         return;
       }
@@ -4922,7 +5268,7 @@
     }
     // 只在時間狀態或模式真的轉換時執行操作；營業提示僅顯示於時鐘旁。
     function syncParkOperations(){
-      const open=isParkOpenAt(),rideAccess=allowRideBoarding();
+      const open=(!isCareer()||careerState.started)&&isParkOpenAt(),rideAccess=allowRideBoarding();
       if(!open)for(const v of visitors){if(v.group.visible||v.phaseState!=="outside")hideVisitor(v);}
       const changed=lastOperatingOpen!==open||lastRideAccess!==rideAccess;
       if(!changed)return;
@@ -5114,23 +5460,37 @@
         [0,-26.1,36,5.5],[27.4,11.25,3.45,13],[31.95,17.4,9.1,3.45],
         [38.65,17.4,9.7,4.94],[0,25.5,3.55,7],[0,29.6,32.6,8.4],[0,34.8,3.8,4.2]])rect(x,z,w,d,path);
       // 各個設施 footprint 與路線。
+      if(rideEnabled("dark")){
       rect(0,-41.5,36.3,25.3,"#4d5777","#b6acd4");
       for(const z of [-42])route([[-18,z],[18,z]],"#8493b8",.25);
+      }
+      if(rideEnabled("carousel")){
       circle(-12,4,4.0,"#c7899e","#f1d59c");
       circle(-12,4,2.1,"#debc87");
+      }
       rect(0,-16,8,5,"#d5ba99","#7f668b");
       rect(0,-16.4,3,2.5,"#84688f");
+      if(rideEnabled("ferris")){
       rect(14,-5,5.25,12.7,"#69849e","#d0c5a1");
       circle(13.9,-5,3.0,"#b0b8ad","#f2d294");
+      }
+      if(rideEnabled("coaster")){
       rect(41.5,-1.5,19.2,29.6,"#ad8a69","#d0b18b");
       route(coasterCurve.getPoints(36).map(p=>[p.x,p.z]),"#4d4d63",.70);
+      }
+      if(rideEnabled("boat")){
       rect(-43.3,0,26.6,38.3,"#557658","#9bb18b");
       route(boatCurve.getPoints(36).map(p=>[p.x,p.z]),"#8dc7cc",2.0);
+      }
+      if(rideEnabled("skyfall")){
       rect(41,17.4,5.36,4.12,"#546d87","#e1bf89");
+      }
       circle(13,11,5.1,"#68b3c7","#d8ce9e");
       rect(-2.98,14,5.65,2.65,path);
+      if(rideEnabled("pirate")){
       rect(pirateCenter.x,pirateCenter.z,10.4,7.95,"#ad987e","#e4c58c");
       rect(pirateCenter.x,pirateCenter.z,5.8,1.8,"#477b88","#ffe0a3");
+      }
       circle(gardenCenter.x,gardenCenter.z,gardenCenter.r,"#b87f9e","#efdbad");
       // 花圃上的同一個原創星形。
       ctx.beginPath();starVertices.forEach((v,i)=>{const p=mapPixels(gardenCenter.x+v.x,gardenCenter.z+v.z);if(i===0)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y);});
@@ -5141,14 +5501,14 @@
       rect(0,40.1,2.65,12.8,path);
       for(const slot of parkingSlots)rect(slot.x,slot.z,2.8,4.0,slot.showCar?"#9cb7bb":"#73828d","#d3c7ac");
       // 北方與主區地標，密集區用短名，長名稱在目前位置列顯示。
-      label(0,-42,"極光奇航",25);
-      label(-41,-1,"遠古世界",24);
-      label(37.5,-2,"琥珀礦山",24);
-      label(38.5,21.0,"天穹之塔",19);
+      if(rideEnabled("dark"))label(0,-42,"極光奇航",25);
+      if(rideEnabled("boat"))label(-41,-1,"遠古世界",24);
+      if(rideEnabled("coaster"))label(37.5,-2,"琥珀礦山",24);
+      if(rideEnabled("skyfall"))label(38.5,21.0,"天穹之塔",19);
       label(0,-20.1,"城堡",21);
-      label(-12,8.2,"木馬",20);
-      label(-10.75,18.4,"海盜船",19);
-      label(16.4,-12.8,"摩天輪",19);
+      if(rideEnabled("carousel"))label(-12,8.2,"木馬",20);
+      if(rideEnabled("pirate"))label(-10.75,18.4,"海盜船",19);
+      if(rideEnabled("ferris"))label(16.4,-12.8,"摩天輪",19);
       label(0,0.2,"星願花園",19);
       label(17,16.0,"湖泊",19);
       label(-10,31.1,"售票",19);
@@ -5174,9 +5534,9 @@
       const {x,z}=player.position;
       if(z>=33.5&&Math.abs(x)<=23)return "入口停車場";
       if(z>=24&&Math.abs(x)<=23)return "入口服務廣場";
-      if(z<-20)return "北側極光區";
-      if(x<-20)return "西側遠古世界";
-      if(x>20)return "東側探險區";
+      if(z<-20)return rideEnabled("dark")?"北側極光區":"北側預留區";
+      if(x<-20)return rideEnabled("boat")?"西側遠古世界":"西側預留區";
+      if(x>20)return rideEnabled("coaster")||rideEnabled("skyfall")?"東側探險區":"東側預留區";
       if(z>=20)return "入口服務廣場";
       if(Math.hypot(x-gardenCenter.x,z-gardenCenter.z)<6)return "星願花園周邊";
       return "中央園區";
@@ -5185,15 +5545,15 @@
       if(mapPanel.hidden)return;
       if(!force&&elapsed>=mapLastUpdate&&elapsed-mapLastUpdate<.10)return;
       mapLastUpdate=elapsed;drawMapBase();
-      const p=insideCastle?mapPercent(0,-16):mapPercent(player.position.x,player.position.z);
+      const p=isManagement()?mapPercent(managerAnchor.x,managerAnchor.z):insideCastle?mapPercent(0,-16):mapPercent(player.position.x,player.position.z);
       const x=THREE.MathUtils.clamp(p.x,1,99),y=THREE.MathUtils.clamp(p.y,1,99);
-      if(cameraMode==="first")camera.getWorldDirection(mapDirection);
+      if(isManagement())mapDirection.set(-Math.sin(cameraAngle),0,-Math.cos(cameraAngle));else if(cameraMode==="first")camera.getWorldDirection(mapDirection);
       else player.getWorldDirection(mapDirection);
       if(Math.hypot(mapDirection.x,mapDirection.z)<.001)player.getWorldDirection(mapDirection);
       const angle=Math.atan2(mapDirection.x,-mapDirection.z);
       mapPlayer.style.left=x+"%";mapPlayer.style.top=y+"%";
       mapPlayer.style.transform="translate(-50%,-50%) rotate("+angle+"rad)";
-      writeChanged(mapLocation,"目前："+currentParkArea());
+      writeChanged(mapLocation,isManagement()?"目前：營運鳥瞰位置":"目前："+currentParkArea());
       if(autoDestination&&!insideCastle){
         const d=mapPercent(autoDestination.x,autoDestination.z);
         mapDestination.style.left=THREE.MathUtils.clamp(d.x,1,99)+"%";
@@ -5257,7 +5617,7 @@
     function updateAmbientDecorations(elapsed,dt){
       const near=ridingBoat||Math.hypot(player.position.x+42,player.position.z)<42||
         Math.hypot(camera.position.x+42,camera.position.z)<42;
-      if(near||lostWorldLast===null||elapsed-lostWorldLast>=.20){
+      if(rideEnabled("boat")&&(near||lostWorldLast===null||elapsed-lostWorldLast>=.20)){
         const step=lostWorldLast===null?dt:Math.max(0,elapsed-lostWorldLast);
         updateLostWorld(elapsed,Math.min(.15,step));updateTorchLights(elapsed);lostWorldLast=elapsed;
       }
@@ -5280,12 +5640,17 @@
       const dt = lastFrameTime === null ? 1/60 : Math.max(0,elapsed-lastFrameTime);
       const frameScale = THREE.MathUtils.clamp(dt*60,0,2);
       lastFrameTime = elapsed;
+      if(gameScreen!=="play"){
+        // The background is a frozen scene; no economic, visitor, or ride time elapses.
+        if(menuNeedsRender){camera.position.set(26,38,36);camera.lookAt(0,0,0);renderer.render(scene,camera);menuNeedsRender=false;}return;
+      }
       updateParkTime(dt,true);
+      updateCareerAutosave(dt);
       updateParade(elapsed,dt);
       castleInteriorCeiling.visible=insideCastle&&cameraMode==="first";
 
       const previousX=player.position.x, previousZ=player.position.z;
-      updatePlayer(frameScale);
+      if(isManagement())updateManagerCamera(frameScale);else updatePlayer(frameScale);
       updateCoaster(dt);
       updateBoat(dt);
       updateAmbientDecorations(elapsed,dt);
@@ -5294,8 +5659,8 @@
       updateDarkShow(elapsed,dt);
       updateSkyfall(dt);
       updatePirate(dt);
-      updateSkyfallEffects(elapsed);
-      updateFerris(dt);
+      if(rideEnabled("skyfall"))updateSkyfallEffects(elapsed);
+      if(rideEnabled("ferris"))updateFerris(dt);
       const walking=!isRiding() && Math.hypot(player.position.x-previousX,player.position.z-previousZ)>.001;
       playerLegs.forEach((leg,i)=>{leg.rotation.x=walking?Math.sin(elapsed*12+i*Math.PI)*.48:0;});
       updateVisitors(elapsed,frameScale);
@@ -5333,7 +5698,8 @@
         playerLegs.forEach(leg=>{leg.rotation.x=-1.35;});
       }
       syncRideFov();
-      if (cameraMode === "first") {
+      if(isManagement()){applyManagerView();}
+      else if (cameraMode === "first") {
         player.visible = false;
         let eye, yaw, pitch;
         if(ridingPirate){
@@ -5461,6 +5827,228 @@
     }
 
     refreshViewUI();
+    // ---------- Mode orchestration (once, after every scene component exists) ----------
+    const wp=id=>document.getElementById(id);
+    const menu=wp("mainMenu"),menuHome=wp("menuHome"),menuNew=wp("menuNew"),menuOptions=wp("menuOptions");
+    const starterButtons={carousel:wp("starterCarousel"),ferris:wp("starterFerris"),pirate:wp("starterPirate")};
+    let newChoices=["carousel","ferris"],newMode="management",lastCareerDay=1,careerUIKey="";
+    const careerRoots={
+      carousel:[carousel],ferris:[ferris],pirate:[pirateZone],coaster:[amberEntrance,coasterZone,mineTrain,mineRear,caveLight,stationLight],
+      boat:[lostEntrance,boatZone,lostBoat,dockLight,...torchLightPool],dark:[starEntrance,darkShell,...facadeSpotlights],skyfall:[skyfallStructure,skyfallWalkway,skyfallCarriage]
+    };
+    const allCareerModeElements=[wp("careerStats"),wp("sessionMode")];
+    function refreshMenu(page="home"){
+      menuHome.hidden=page!=="home";menuNew.hidden=page!=="new";menuOptions.hidden=page!=="options";
+      wp("menuManageDesc").textContent=careerState?"繼續 "+careerState.name+" · 第 "+careerState.day+" 天":"建立自己的夢想樂園";
+      wp("menuExperienceDesc").textContent=careerState?"探索 "+careerState.name:"先建立自己的樂園";
+      wp("saveNotice").textContent=careerSaveError|| (careerState?"本機存檔："+careerState.name:"尚未建立營運存檔");
+      wp("saveOptionsNotice").textContent=careerSaveError||(careerState?"存檔："+careerState.name+" · 第 "+careerState.day+" 天":"尚未建立營運存檔");
+      wp("saveExport").disabled=!careerState;
+      wp("menuQualityStatus").textContent="目前："+(qualityMode==="auto"?"自動":qualityTiers[qualityTier].name);
+    }
+    function refreshStarterSelection(){
+      for(const [id,b] of Object.entries(starterButtons))b.setAttribute("aria-pressed",String(newChoices.includes(id)));
+      const cost=choiceCost(newChoices),remaining=35000-cost,valid=validStarters(newChoices),ticket=Math.floor((30+newChoices.reduce((sum,id)=>sum+RIDE_CATALOG[id].value,0))*.85/5)*5;
+      wp("starterSummary").textContent="建造支出 $"+cost.toLocaleString("zh-TW")+"\n剩餘資金 $"+remaining.toLocaleString("zh-TW")+(valid?"\n預設門票 $"+ticket+"（經濟系統待下版啟用）":"\n請保留至少 $6,000 並選擇 1–2 座。");
+      wp("newConfirm").disabled=!valid;
+    }
+    function openNewMenu(mode="management"){
+      newMode=mode;newChoices=["carousel","ferris"];wp("careerName").value="Wonderland Park";refreshStarterSelection();refreshMenu("new");
+    }
+    function replaceCareerFromStart(){
+      if(!validStarters(newChoices))return false;
+      if((careerState||careerHasStoredData)&&!window.confirm("建立新樂園會覆蓋原本的營運存檔，建議先匯出備份。確定建立？"))return false;
+      careerState=createCareer(wp("careerName").value,newChoices);
+      writeCareerState();enterCareer(newMode);return true;
+    }
+    function refreshGoalPanel(){
+      const show=isManagement()&&gameScreen==="play"&&goalOpen;
+      wp("careerGoalPanel").hidden=!show;
+      wp("goalToggle").setAttribute("aria-expanded",String(show));
+      if(!show)return;
+      const r=careerState;
+      wp("goalTitle").textContent="下一階段：Lv.2 小型樂園";
+      wp("goalVisitors").textContent="累積入園人數 "+r.lifetimeGuests.toLocaleString("zh-TW")+" / 400";
+      wp("goalVisitorProgress").value=Math.min(r.lifetimeGuests,400);
+      wp("goalRating").textContent="樂園評價 "+r.rating+" / 72";
+      wp("goalRatingProgress").value=Math.min(r.rating,72);
+      wp("goalRides").textContent="不同遊樂設施 "+r.rides.length+" / 2";
+      wp("goalRideProgress").value=Math.min(r.rides.length,2);
+      wp("goalTip").textContent=!r.started?"先按「開始營業」，或切到體驗模式試乘。":
+        "目前為營運架構測試版。累積遊客、評價與解鎖條件將於 v0.16–0.17 實際啟用。";
+    }
+    function refreshSessionUI(){
+      const career=isCareer(),management=isManagement(),playing=gameScreen==="play";
+      document.body.setAttribute("data-wp-mode",playing?(management?"management":career?"experience":"demo"):"menu");
+      document.body.classList.toggle("wp-menu",!playing);document.body.classList.toggle("wp-management",management&&playing);
+      menu.hidden=playing;
+      for(const el of allCareerModeElements)el.hidden=!career;wp("careerStats").hidden=!management;
+      const modeLabel=management?"切換體驗模式":"切換營運模式";
+      wp("sessionMode").setAttribute("aria-label",modeLabel);wp("sessionMode").setAttribute("title",modeLabel);wp("sessionMode").setAttribute("data-target-mode",management?"experience":"management");
+      wp("mapPlayerLegend").textContent=management?"▲ 鳥瞰中心":"▲ 玩家";
+      wp("goalToggle").hidden=!management;wp("careerManagementBar").hidden=!management||!playing;
+      const parkName=career?careerState.name:"Wonderland Park";
+      wp("careerNameLine").textContent=parkName;wp("careerNameLine").setAttribute("title",parkName);
+      wp("careerModeBadge").textContent=management?"營運模式":career?"體驗模式":"示範園區";
+      wp("careerModeBadge").setAttribute("data-mode",management?"management":career?"experience":"demo");
+      // Manual presets are allowed ONLY in the independent demo.
+      for(let i=1;i<timeModeButtons.length;i++){timeModeButtons[i].hidden=career;timeModeButtons[i].disabled=career;}
+      wp("showScheduleText").textContent=career?"正式演出與營運解鎖將於後續版本啟用。":"12:00 花車遊行 · 19:00 湖光水舞 · 20:00 城堡煙火";
+      wp("careerTimeNote").textContent=career?"與營運模式共用時間；不可直接跳時。閉園體驗試乘仍可使用。":"固定 12:00／20:00 可重播表演。體驗模式閉園仍可搭乘。";
+      if(career){
+        const playbackAction=!careerState.started?"開始營業":careerPaused?"繼續營業":"暫停時間";
+        wp("careerPause").setAttribute("aria-label",playbackAction);wp("careerPause").setAttribute("title",playbackAction);
+        wp("careerPause").setAttribute("data-action",!careerState.started||careerPaused?"play":"pause");
+        wp("careerSpeed").textContent=careerClockRate+"×";
+        const money="$"+careerState.cash.toLocaleString("zh-TW");
+        wp("careerCash").textContent=money;wp("careerCash").setAttribute("title",money);
+        wp("careerLevel").textContent="Lv."+careerState.level;wp("careerLevel").setAttribute("aria-label","樂園等級 "+careerState.level);
+        wp("careerRating").textContent=careerState.rating+"分";wp("careerRating").setAttribute("aria-label","樂園評分 "+careerState.rating);
+      }
+      refreshGoalPanel();lastTimePanelKey="";updateTimeLabel();syncRideControls();
+    }
+    function applyCareerWorld(){
+      for(const [id,roots] of Object.entries(careerRoots)){
+        const visible=rideEnabled(id);
+        for(const root of roots)root.visible=visible;
+      }
+      // These visibility flags are animation/light controlled and must be restored consistently.
+      darkInterior.visible=false;darkCar.visible=false;splashMesh.visible=false;castleInterior.visible=false;
+      setParkLighting(parkHour);
+      // Clear outdated 2D labels when switching between the same scene's two layouts.
+      mapDrawn=false;mapLabels.replaceChildren();mapLastUpdate=-Infinity;
+      if(!mapPanel.hidden)refreshMap(true);
+      renderer.shadowMap.needsUpdate=qualityTiers[qualityTier].shadows;
+    }
+    function recoverExperiencePose(){
+      const e=careerState.experience;
+      const x=canMoveTo(e.x,e.z)?e.x:0,z=canMoveTo(e.x,e.z)?e.z:8;
+      player.position.set(x,0,z);player.rotation.set(0,e.angle,0);
+      cameraMode=e.view;cameraAngle=e.angle;cameraPitch=e.pitch;cameraDistance=e.distance;refreshViewUI();
+    }
+    function captureCareerState(){
+      if(!isCareer()||gameScreen!=="play")return;
+      careerState.day=parkDayNumber;careerState.hour=normalizedParkHour(parkHour);careerState.closedSpeed=closedClockSpeed;
+      careerState.paused=careerPaused;careerState.clockRate=careerClockRate;careerState.lastMode=parkMode;
+      // A save while riding/inside uses the last safe outdoor position, never transient animated coordinates.
+      if(!isManagement()&&!isRiding()&&!insideCastle&&canMoveTo(player.position.x,player.position.z)){
+        careerState.experience={x:player.position.x,z:player.position.z,angle:angleWrap(cameraAngle),pitch:cameraPitch,
+          distance:THREE.MathUtils.clamp(cameraDistance,13,38),view:cameraMode};
+      }
+    }
+    function saveCareer(notify=false){
+      captureCareerState();const ok=writeCareerState();
+      if(notify)showToast(ok?"已儲存至本機瀏覽器。":careerSaveError);
+      return ok;
+    }
+    function canChangeSession(){
+      if(isRiding()||insideCastle){showToast("請先下車或離開城堡，再切換模式。");return false;}
+      if(ferrisWaiting){ferrisWaiting=false;ferrisExitRequested=false;syncRideControls();}
+      return true;
+    }
+    function stopSessionInputs(){
+      clearHeldInputs();autoPath=[];autoDestination=null;destinationMarker.style.display="none";setDockPanel(null);setRideExitPanel(false);
+    }
+    function enterCareer(mode="management"){
+      if(!careerState||!canChangeSession())return false;
+      stopSessionInputs();gameScreen="play";sessionKind="career";parkMode=mode;
+      parkHour=careerState.hour;parkDayNumber=careerState.day;timeModeIndex=0;closedClockSpeed=careerState.closedSpeed;
+      careerPaused=careerState.paused;careerClockRate=careerState.clockRate;lastCareerDay=parkDayNumber;careerAutosave=0;
+      manualNightShowAge=0;manualParadeAge=0;nightShowKey="";insideCastle=false;
+      applyCareerWorld();recoverExperiencePose();
+      managerAnchor.set(0,0,5);managerYaw=Math.PI/4;managerZoom=42;
+      if(isManagement()){cameraMode="third";cameraAngle=managerYaw;cameraDistance=managerZoom;refreshViewUI();}
+      resetVisitorSchedule(careerState.started?parkHour:0);lastOperatingOpen=null;lastRideAccess=null;syncParkOperations();
+      updateParade(0,0);updateNightShows(0,0);goalOpen=false;refreshSessionUI();lastFrameTime=null;resetPerf();
+      saveCareer();return true;
+    }
+    function startDemo(){
+      if(!canChangeSession())return false;
+      if(isCareer())saveCareer();
+      stopSessionInputs();sessionKind="demo";parkMode="experience";gameScreen="play";parkHour=8;parkDayNumber=1;
+      timeModeIndex=0;closedClockSpeed=2;manualNightShowAge=manualParadeAge=0;nightShowKey="";goalOpen=false;
+      insideCastle=false;applyCareerWorld();player.position.set(0,0,8);player.rotation.set(0,0,0);
+      cameraMode="third";cameraAngle=Math.PI/4;cameraDistance=24;cameraPitch=-.12;refreshViewUI();
+      resetVisitorSchedule(parkHour);lastOperatingOpen=null;lastRideAccess=null;syncParkOperations();updateParade(0,0);updateNightShows(0,0);
+      refreshSessionUI();lastFrameTime=null;resetPerf();return true;
+    }
+    function switchCareerMode(){
+      if(!isCareer()||gameScreen!=="play"||!canChangeSession())return false;
+      const wasManagement=isManagement();captureCareerState();stopSessionInputs();goalOpen=false;
+      if(wasManagement){managerYaw=cameraAngle;managerZoom=cameraDistance;parkMode="experience";recoverExperiencePose();}
+      else{parkMode="management";cameraMode="third";cameraAngle=managerYaw;cameraDistance=managerZoom;managerAnchor.copy(player.position);refreshViewUI();}
+      lastOperatingOpen=null;lastRideAccess=null;syncParkOperations();refreshSessionUI();saveCareer();
+      showToast(wasManagement?"已切換體驗模式，與營運使用同一座樂園。":"已切換營運模式。");return true;
+    }
+    function returnToMainMenu(){
+      if(!canChangeSession())return false;
+      if(isCareer())saveCareer();
+      stopSessionInputs();gameScreen="menu";menuNeedsRender=true;goalOpen=false;refreshSessionUI();refreshMenu("home");return true;
+    }
+    function updateManagerCamera(frameScale){
+      // Management panning moves a camera target, never the saved player's body.
+      let forward=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0)+joystickY;
+      let right=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0)+joystickX;
+      const strength=Math.max(1,Math.hypot(forward,right));
+      forward/=strength;right/=strength;
+      const speed=.28*frameScale,sa=Math.sin(cameraAngle),ca=Math.cos(cameraAngle);
+      managerAnchor.x=THREE.MathUtils.clamp(managerAnchor.x+speed*(-sa*forward+ca*right),-58,54);
+      managerAnchor.z=THREE.MathUtils.clamp(managerAnchor.z+speed*(-ca*forward-sa*right),-57,49);
+      managerYaw=cameraAngle;managerZoom=cameraDistance;
+    }
+    function applyManagerView(){
+      player.visible=false;
+      const dist=THREE.MathUtils.clamp(cameraDistance,20,75);
+      camera.position.set(managerAnchor.x+Math.sin(cameraAngle)*dist*.56,dist*.94,managerAnchor.z+Math.cos(cameraAngle)*dist*.56);
+      camera.lookAt(managerAnchor.x,0,managerAnchor.z);
+    }
+    function updateCareerAutosave(dt){
+      if(!isCareer()||gameScreen!=="play")return;
+      careerAutosave+=Math.min(.15,Math.max(0,dt));
+      if(careerAutosave>=5||parkDayNumber!==lastCareerDay){lastCareerDay=parkDayNumber;careerAutosave=0;saveCareer();}
+    }
+    function changeCareerPause(){
+      if(!isManagement())return;
+      if(!careerState.started){careerState.started=true;careerPaused=false;resetVisitorSchedule(parkHour);}
+      else careerPaused=!careerPaused;
+      refreshSessionUI();saveCareer();showToast(careerPaused?"營運時間暫停。":"營業時間開始流逝。");
+    }
+    function acceptCareerImport(raw){
+      const candidate=normalizeCareer(raw);
+      if((careerState||careerHasStoredData)&&!window.confirm("匯入將覆蓋目前營運存檔。確定匯入？"))return false;
+      careerState=candidate;writeCareerState();refreshMenu("options");return true;
+    }
+    function exportCareer(){
+      if(!careerState)return;
+      const url=URL.createObjectURL(new Blob([JSON.stringify(careerState,null,2)],{type:"application/json"}));
+      const a=document.createElement("a");a.href=url;a.download="wonderland-park-save.json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+    }
+    wp("menuManage").addEventListener("click",()=>careerState?enterCareer("management"):openNewMenu("management"));
+    wp("menuExperience").addEventListener("click",()=>careerState?enterCareer("experience"):openNewMenu("experience"));
+    wp("menuDemo").addEventListener("click",startDemo);
+    wp("menuSettings").addEventListener("click",()=>refreshMenu("options"));wp("menuBack").addEventListener("click",()=>refreshMenu());
+    wp("menuNewGame").addEventListener("click",()=>openNewMenu());wp("newCancel").addEventListener("click",()=>refreshMenu());
+    for(const [id,button] of Object.entries(starterButtons))button.addEventListener("click",()=>{
+      if(newChoices.includes(id))newChoices=newChoices.filter(x=>x!==id);else if(newChoices.length<2)newChoices=[...newChoices,id];else{wp("starterSummary").textContent="最多選擇兩座，請先取消其中一座。";return;}refreshStarterSelection();
+    });
+    wp("newConfirm").addEventListener("click",replaceCareerFromStart);
+    wp("sessionMenu").addEventListener("click",returnToMainMenu);wp("sessionMode").addEventListener("click",switchCareerMode);
+    wp("goalToggle").addEventListener("click",()=>{goalOpen=!goalOpen;if(goalOpen)setDockPanel(null);refreshGoalPanel();});wp("goalClose").addEventListener("click",()=>{goalOpen=false;refreshGoalPanel();});
+    wp("careerPause").addEventListener("click",changeCareerPause);wp("careerSpeed").addEventListener("click",()=>{if(isManagement()){careerClockRate=careerClockRate===1?2:1;refreshSessionUI();saveCareer();}});
+    wp("careerSave").addEventListener("click",()=>saveCareer(true));
+    for(const [id,mode] of [["menuQualityStandard","standard"],["menuQualitySmooth","smooth"],["menuQualityAuto","auto"]])wp(id).addEventListener("click",()=>{setQualityMode(mode);refreshMenu("options");});
+    wp("saveExport").addEventListener("click",exportCareer);
+    wp("saveImport").addEventListener("click",()=>wp("saveImportFile").click());
+    wp("saveImportFile").addEventListener("change",async e=>{
+      try{const file=e.target.files?.[0];if(!file)return;if(file.size>65536)throw Error("存檔檔案過大。");
+        acceptCareerImport(JSON.parse(await file.text()));}
+      catch(err){wp("saveOptionsNotice").textContent="匯入失敗："+err.message;}
+      finally{e.target.value="";}
+    });
+    window.addEventListener("pagehide",()=>{if(isCareer()&&gameScreen==="play")saveCareer();});
+    document.addEventListener("visibilitychange",()=>{if(document.hidden&&isCareer()&&gameScreen==="play")saveCareer();});
+    careerState=readSavedCareer();refreshMenu();refreshSessionUI();
+
     animate();
     status.style.display = "none";
 
