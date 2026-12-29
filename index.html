@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Wonderland Park｜奇幻樂園 v0.12.0</title>
+  <title>Wonderland Park｜奇幻樂園 v0.13.0</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -341,18 +341,21 @@
       box-shadow:2px 2px 0 #17293799;cursor:pointer;touch-action:manipulation;font-variant-numeric:tabular-nums;
     }
     #uiDock #perfToggle{position:static;inset:auto;min-width:0;width:100%;min-height:44px;padding:5px 2px;font-size:12px;}
-    #uiDock #timeToggle{display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:14px;padding:3px 2px;gap:1px;height:42px;min-height:42px;}
-    #timeReadout{font-size:14px;line-height:16px;font-weight:700;}
-    #timeState{font-size:10px;line-height:12px;color:#bde1d7;font-weight:600;}
-    #timeToggle[data-phase="departing"] #timeState{color:#ffd59a;}
-    #timeToggle[data-phase="closed"] #timeState{color:#b9c8dd;}
-    #uiDock #timeToggle[aria-expanded="true"] #timeState{color:inherit;}
+    #uiDock .time-row{display:grid;grid-template-columns:minmax(0,1fr) 49px;gap:5px;align-items:stretch;}
+    #uiDock #timeToggle{display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:14px;padding:2px;gap:0;height:42px;min-height:42px;}
+    #timeReadout{font-size:16px;line-height:17px;font-weight:700;}
+    #timeModeLabel{font-size:10px;line-height:11px;font-weight:600;opacity:.83;}
+    #timeState{display:flex;align-items:center;justify-content:center;text-align:center;min-width:0;
+      font-size:10px;line-height:12px;font-weight:600;color:#ecffed;background:#31594fb3;
+      border:1px solid #b1d9bd80;border-radius:2px;pointer-events:none;white-space:nowrap;}
+    #timeState[data-phase="departing"]{color:#fff0ca;background:#74562ab3;border-color:#ffd59a80;}
+    #timeState[data-phase="closed"]{color:#e6efff;background:#34466cb3;border-color:#a7bde080;}
     #timePanel p{margin:6px 0;}
     #timePanel #timeSummary{font-weight:bold;color:#bde1d7;}
     #timePanel .time-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:6px 0 9px;}
     #timePanel .time-options button{padding:5px 3px;}
     #uiPanels #timePanel button[aria-pressed="true"]{background:#e2c78f;color:#24394a;font-weight:bold;}
-    #timePanel #afterHoursToggle{width:100%;}
+    #timePanel #timeMode0{grid-column:1/-1;}
     #timePanel .time-note{font-size:11px;color:#d5e0e8;}
     #rideExitReserve:disabled{opacity:.65;cursor:default;}
     #uiDock button[aria-expanded="true"]{background:#e2c78f;color:#24394a;}
@@ -451,7 +454,7 @@
 <body>
   <div id="hud">
     <h1>✦ WONDERLAND PARK</h1>
-    <p>奇幻樂園 · 像素版 0.12.0</p>
+    <p>奇幻樂園 · 像素版 0.13.0</p>
     <p id="touchHelp">左手搖桿移動 · 右手滑動視角<br>雙指縮放（第三人稱）</p>
   </div>
 
@@ -462,7 +465,10 @@
     互動：靠近設施後按 E／手機按「互動」
   </div>
   <nav id="uiDock" aria-label="園區工具列">
-    <button id="timeToggle" type="button" title="園區時間與營業設定" aria-label="園區時間，點擊開啟設定" aria-controls="timePanel" aria-expanded="false" data-phase="open"><span id="timeReadout">08:00｜自動</span><span id="timeState">營業中 · 0人</span></button>
+    <div class="time-row">
+      <button id="timeToggle" type="button" title="園區時間與營業設定" aria-label="園區時間，點擊開啟設定" aria-controls="timePanel" aria-expanded="false"><span id="timeReadout">08:00</span><span id="timeModeLabel">自動</span></button>
+      <span id="timeState" role="status" data-phase="open">營業中</span>
+    </div>
     <div class="dock-buttons">
       <button id="viewToggle" type="button" data-view="third" aria-label="目前第三人稱，點擊切換第一人稱" title="切換第一人稱"><svg class="view-person" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="6" r="3.2" fill="currentColor"/><path d="M5 21v-3a7 7 0 0 1 14 0v3z" fill="currentColor"/></svg><svg class="view-camera" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="6" width="13.5" height="12" rx="1.4" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 10 5-3v10l-5-3z" fill="currentColor"/></svg></button>
       <button id="perfToggle" type="button" aria-label="畫質與效能設定" aria-controls="perfPanel" aria-expanded="false" title="畫質與效能設定"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3h4l.6 2.5 1.5.9 2.5-.8 2 3.4-1.9 1.8v2.4l1.9 1.8-2 3.4-2.5-.8-1.5.9L14 21h-4l-.6-2.5-1.5-.9-2.5.8-2-3.4 1.9-1.8v-2.4L3.4 9l2-3.4 2.5.8 1.5-.9z"/><circle cx="12" cy="12" r="3.3"/></svg></button>
@@ -476,21 +482,18 @@
       <p>營業時間 08:00–22:00</p>
       <div class="time-options" role="group" aria-label="時段">
         <button id="timeMode0" type="button" aria-pressed="true">自動循環</button>
-        <button id="timeMode1" type="button" aria-pressed="false">白天 12:00</button>
-        <button id="timeMode2" type="button" aria-pressed="false">黃昏 18:00</button>
-        <button id="timeMode3" type="button" aria-pressed="false">夜晚 20:00</button>
-        <button id="timeMode4" type="button" aria-pressed="false">清晨 06:00</button>
-        <button id="timeMode5" type="button" aria-pressed="false">開園 08:00</button>
-        <button id="timeMode6" type="button" aria-pressed="false">離場 21:00</button>
-        <button id="timeMode7" type="button" aria-pressed="false">打烊 22:00</button>
+        <button id="timeMode4" type="button" aria-pressed="false">08:00</button>
+        <button id="timeMode1" type="button" aria-pressed="false">12:00</button>
+        <button id="timeMode2" type="button" aria-pressed="false">16:00</button>
+        <button id="timeMode3" type="button" aria-pressed="false">20:00</button>
       </div>
       <p>打烊時的時鐘速度</p>
       <div class="time-options" role="group" aria-label="閉園時間速度">
-        <button id="closedSpeed1" type="button" aria-pressed="false">1× 正常</button>
-        <button id="closedSpeed15" type="button" aria-pressed="true">1.5× 加快</button>
+        <button id="closedSpeed1" type="button" aria-pressed="false">1×</button>
+        <button id="closedSpeed2" type="button" aria-pressed="true">2×</button>
       </div>
-      <button id="afterHoursToggle" type="button" aria-pressed="false">閉園試乘：關閉</button>
-      <p class="time-note">閉園仍可散步；開啟試乘可單人搭乘設施。固定時段暫停時鐘，遊客仍會活動。</p>
+      <p class="time-note">19:00 湖光水舞 · 20:00 城堡煙火</p>
+      <p class="time-note">固定 20:00 可重播夜間表演。體驗模式閉園仍可搭乘。</p>
     </section>
     <section id="perfPanel" class="dock-panel" aria-label="畫質與效能設定" hidden>
       <div class="dock-heading"><h2>畫質與效能</h2><button id="perfClose" class="dock-close" type="button">關閉</button></div>
@@ -549,7 +552,7 @@
     }
   </script>
 
-  <div id="startupStatus" style="position:fixed;top:125px;left:20px;right:20px;z-index:100;background:#26364b;color:white;padding:16px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere">正在載入遊戲引擎…（像素樂園 v0.12.0）</div>
+  <div id="startupStatus" style="position:fixed;top:125px;left:20px;right:20px;z-index:100;background:#26364b;color:white;padding:16px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere">正在載入遊戲引擎…（像素樂園 v0.13.0）</div>
   <script>
     window.addEventListener('error', function(e) { document.getElementById('startupStatus').style.display='block'; document.getElementById('startupStatus').textContent='遊戲錯誤：'+(e.message || '資源載入失敗')+' '+(e.lineno || ''); });
     window.addEventListener('unhandledrejection', function(e) { document.getElementById('startupStatus').style.display='block'; document.getElementById('startupStatus').textContent='遊戲錯誤：'+String(e.reason); });
@@ -2671,22 +2674,238 @@
       }
     }
 
+    // ---------- 星願湖光秀／星願城堡煙火：全原創、固定大小物件池 ----------
+    // 營運模式亦可沿用這份設定；時段採遊戲時鐘，表演動畫採實際秒數。
+    const nightShowSchedule={fountainStart:19,fountainEnd:21.75,fireworkStart:20,fireworkEnd:21+1/3,previewCycle:25};
+    let manualNightShowAge=0,nightShowLast=-Infinity,nightShowKey="";
+    const showPalette=[0x69e5ff,0xff95c5,0x9f9dff,0x8dffe0,0xffde91].map(c=>new THREE.Color(c));
+    const showWhite=new THREE.Color(0xfff6df),showTempColor=new THREE.Color();
+    const showMatrix=new THREE.Matrix4(),showPos=new THREE.Vector3(),showScale=new THREE.Vector3(),
+      showQuat=new THREE.Quaternion(),showAxis=new THREE.Vector3(),showUp=new THREE.Vector3(0,1,0);
+    const showClamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+    const showEase=v=>{v=showClamp(v);return v*v*(3-2*v);};
+    function showInstance(mesh,index,x,y,z,sx,sy,sz,color,q=showQuat){
+      showPos.set(x,y,z);showScale.set(sx,sy,sz);
+      showMatrix.compose(showPos,q,showScale);mesh.setMatrixAt(index,showMatrix);
+      if(color)mesh.setColorAt(index,color);
+    }
+    function updateShowBatch(mesh,count){
+      mesh.count=count;mesh.instanceMatrix.needsUpdate=true;if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true;
+    }
+    const fountainNozzles=[{x:0,z:0,a:0,ring:0}];
+    for(const [radius,n,ring] of [[1.65,6,1],[3.55,10,2]]){
+      for(let j=0;j<n;j++){const a=j/n*Math.PI*2+(ring===1?.22:0);fountainNozzles.push({x:Math.cos(a)*radius,z:Math.sin(a)*radius,a,ring});}
+    }
+    const fountainBase=new THREE.Group();fountainBase.name="星願湖噴泉";fountainBase.position.set(13,.12,11);scene.add(fountainBase);
+    const fountainBaseMat=new THREE.MeshStandardMaterial({color:0x8b947f,roughness:.88});
+    const fountainBaseBatch=new THREE.InstancedMesh(reusableBox(1,1,1),fountainBaseMat,fountainNozzles.length);
+    showQuat.identity();
+    fountainNozzles.forEach((n,i)=>showInstance(fountainBaseBatch,i,n.x,.025,n.z,.23,.08,.23,null));
+    fountainBaseBatch.instanceMatrix.needsUpdate=true;fountainBaseBatch.computeBoundingSphere();fountainBase.add(fountainBaseBatch);
+
+    const fountainShow=new THREE.Group();fountainShow.name="星願湖光秀";fountainBase.add(fountainShow);fountainShow.visible=false;
+    const fountainMat=new THREE.MeshBasicMaterial({color:0xffffff});
+    const fountainStreams=new THREE.InstancedMesh(reusableBox(1,1,1),fountainMat,fountainNozzles.length*12);
+    const fountainDrops=new THREE.InstancedMesh(reusableBox(1,1,1),fountainMat,fountainNozzles.length*5);
+    const fountainRings=new THREE.InstancedMesh(new THREE.RingGeometry(.87,1,16),
+      new THREE.MeshBasicMaterial({color:0xffffff,side:THREE.DoubleSide,transparent:true,opacity:.58,depthWrite:false}),fountainNozzles.length*2);
+    const fountainReflection=new THREE.InstancedMesh(reusableBox(1,1,1),
+      new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.33,depthWrite:false}),fountainNozzles.length*3);
+    for(const mesh of [fountainStreams,fountainDrops,fountainRings,fountainReflection]){
+      mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);mesh.castShadow=false;mesh.receiveShadow=false;
+      mesh.boundingSphere=new THREE.Sphere(new THREE.Vector3(0,2.5,0),8);
+      fountainShow.add(mesh);mesh.count=0;
+    }
+    const horizontalRingQuat=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),-Math.PI/2);
+    // 三段編舞：波浪、拱門、星冠；色彩交替柔和，不使用全畫面閃光。
+    function fountainJet(n,i,t,u,env){
+      const section=Math.floor(t/5)%3, wave=.5+.5*Math.sin(t*1.76-n.a*2);
+      const amplitude=n.ring===0?(3.8+.95*wave):n.ring===1?(1.55+1.7*wave):(1.2+1.65*(.5+.5*Math.sin(t*1.6+n.a*2.4)));
+      const h=amplitude*env*(section===2?1.12:1);
+      if(n.ring===0)return [n.x+.095*Math.sin(t*1.4)*u,.08+h*u,n.z+.085*Math.cos(t*1.4)*u];
+      const vertical=section===2&&n.ring===1;
+      const radius=vertical?.25:n.ring===2?(1.65+.32*Math.sin(t*.9+n.a)):.8+.6*Math.sin(t*.75+n.a);
+      const direction=n.ring===2?-1:1;
+      const offset=radius*u*env*direction;
+      const angle=n.a+.25*Math.sin(t*.7+n.a);
+      const y=vertical?h*u:4*h*u*(1-u);
+      return [n.x+Math.cos(angle)*offset,.08+y,n.z+Math.sin(angle)*offset];
+    }
+    function updateFountainShow(t,env){
+      const samples=qualityTier===0?8:12,dropCount=qualityTier===0?3:5;
+      let streamIndex=0,dropIndex=0,ringIndex=0,reflectionIndex=0;
+      const stage=Math.floor(t/5)%3;
+      for(let i=0;i<fountainNozzles.length;i++){
+        const n=fountainNozzles[i],colorA=showPalette[(i+stage)%showPalette.length],colorB=showPalette[(i+stage+1)%showPalette.length];
+        const mix=.5+.5*Math.sin(t*.65+n.a);
+        let previous=fountainJet(n,i,t,0,env);
+        for(let j=1;j<=samples;j++){
+          const u=j/samples,point=fountainJet(n,i,t,u,env);
+          showAxis.set(point[0]-previous[0],point[1]-previous[1],point[2]-previous[2]);
+          const length=Math.max(.001,showAxis.length());
+          showQuat.setFromUnitVectors(showUp,showAxis.normalize());
+          showTempColor.copy(colorA).lerp(colorB,mix*.65).lerp(showWhite,.25+(1-u)*.42);
+          const width=(n.ring===0?.15:.105)*(.88+.24*Math.sin(u*15-t*4+i));
+          showInstance(fountainStreams,streamIndex++,(previous[0]+point[0])*.5,(previous[1]+point[1])*.5,(previous[2]+point[2])*.5,
+            width,length*1.09,width,showTempColor);
+          previous=point;
+        }
+        showQuat.identity();
+        for(let j=0;j<dropCount;j++){
+          const u=(t*.88+j/dropCount+i*.157)%1,p=fountainJet(n,i,t,u,env);
+          showTempColor.copy(colorA).lerp(showWhite,.55);
+          const spray=Math.sin(u*Math.PI)*.13;
+          showInstance(fountainDrops,dropIndex++,p[0]+Math.cos(j*2.4+i)*spray,p[1]+.06,p[2]+Math.sin(j*2.4+i)*spray,
+            .085,.14,.085,showTempColor);
+        }
+        for(let j=0;j<2;j++){
+          const u=(t*.58+j*.5+i*.13)%1,r=(.12+.44*u)*env;
+          showTempColor.copy(colorA).multiplyScalar(.30+.55*(1-u));
+          showInstance(fountainRings,ringIndex++,n.x,.011+j*.002,n.z,r,r,r,showTempColor,horizontalRingQuat);
+        }
+        // 水面上的色彩倒影使用少量短方塊，不需額外即時光源或反射渲染。
+        for(let j=0;j<3;j++){
+          const a=n.a+1.3*j+t*.27,r=.1+.17*j;
+          showTempColor.copy(colorA).lerp(colorB,mix).multiplyScalar(.7+.2*Math.sin(t*2+i+j));
+          showInstance(fountainReflection,reflectionIndex++,n.x+Math.cos(a)*r,.009,n.z+Math.sin(a)*r,
+            .24+.08*Math.sin(t*2+j),.012,.07,showTempColor);
+        }
+      }
+      updateShowBatch(fountainStreams,streamIndex);updateShowBatch(fountainDrops,dropIndex);
+      updateShowBatch(fountainRings,ringIndex);updateShowBatch(fountainReflection,reflectionIndex);
+    }
+
+    // 城堡暖色燈帶在煙火時同步轉色；無新增點光源、陰影或額外渲染通道。
+    const castleFestiveLights=new THREE.InstancedMesh(reusableBox(1,1,1),
+      new THREE.MeshBasicMaterial({color:0xffffff}),32);
+    castleFestiveLights.name="城堡節慶燈帶";castleFestiveLights.visible=false;castle.add(castleFestiveLights);
+    const castleFestivePositions=[];
+    for(let i=0;i<19;i++)castleFestivePositions.push({x:-3.78+i*.42,y:4.16,z:2.79,w:.17,h:.12,d:.09});
+    for(const x of [-3,3])for(let i=0;i<5;i++)castleFestivePositions.push({x:x-.51+i*.255,y:7.42,z:1.06,w:.12,h:.12,d:.085});
+    for(const x of [-.68,0,.68])castleFestivePositions.push({x,y:7.47,z:.74,w:.15,h:.14,d:.09});
+    showQuat.identity();
+    castleFestivePositions.forEach((p,i)=>showInstance(castleFestiveLights,i,p.x,p.y,p.z,p.w,p.h,p.d,showWhite));
+    castleFestiveLights.instanceMatrix.needsUpdate=true;castleFestiveLights.computeBoundingSphere();
+    function updateCastleFestive(t){
+      for(let i=0;i<castleFestivePositions.length;i++){
+        const k=(Math.floor(t*.49)+Math.floor(i/4))%showPalette.length;
+        showTempColor.copy(showPalette[k]).lerp(showPalette[(k+1)%showPalette.length],.5+.5*Math.sin(t*.9+i*.23)).lerp(showWhite,.18);
+        castleFestiveLights.setColorAt(i,showTempColor);
+      }
+      castleFestiveLights.instanceColor.needsUpdate=true;
+    }
+
+    // 煙火軌跡皆為原創程序動畫：上升火箭、星環、球形和五角星，最後多點齊放。
+    // 各次爆炸只寫入同一個固定 BufferGeometry；單一 Points draw call。
+    const fireworkCues=[
+      [0.05,-4.8,15.8,1,0],[.82,4.8,16.7,0,1],[2.5,0,19.2,2,2],
+      [4.1,-6.4,17.2,0,3],[4.65,5.6,18.2,1,4],[6.30,0,16.1,0,0],
+      [7.7,-7.2,19.2,2,1],[8.10,7.2,18.3,2,2],[9.70,-3.1,21.2,0,4],
+      [10.35,3.3,20.8,1,3],[12.10,0,18.5,2,0],[13.70,-6.9,17.6,0,1],
+      [14.10,6.9,17.8,0,2],[15.35,-4.5,20.5,1,4],[15.70,4.6,20.8,1,0],[16.15,0,22,2,3],
+      [17.05,-7.8,19.4,0,4],[17.15,7.8,19.4,0,1],[17.30,0,17.7,0,2]
+    ].map(([time,x,y,shape,color],i)=>({time,x,y,z:-19.9-(i%3)*.75,shape,color,flight:.90+(i%3)*.12,burst:1.55+(i%3)*.15,size:3.4+(i%3)*.45}));
+    const maxFireworkPoints=2400;
+    const fireworkPositions=new Float32Array(maxFireworkPoints*3),fireworkColors=new Float32Array(maxFireworkPoints*3);
+    const fireworksGeometry=new THREE.BufferGeometry();
+    fireworksGeometry.setAttribute("position",new THREE.BufferAttribute(fireworkPositions,3).setUsage(THREE.DynamicDrawUsage));
+    fireworksGeometry.setAttribute("color",new THREE.BufferAttribute(fireworkColors,3).setUsage(THREE.DynamicDrawUsage));
+    fireworksGeometry.boundingSphere=new THREE.Sphere(new THREE.Vector3(0,14,-21),20);
+    fireworksGeometry.setDrawRange(0,0);
+    const fireworks=new THREE.Points(fireworksGeometry,new THREE.PointsMaterial({
+      size:.24,sizeAttenuation:true,vertexColors:true,transparent:true,opacity:.97,
+      blending:THREE.AdditiveBlending,depthWrite:false,fog:false
+    }));
+    fireworks.name="星願城堡煙火秀";fireworks.visible=false;scene.add(fireworks);
+    let fireworkCount=0;
+    function writeFireworkPoint(x,y,z,color,brightness){
+      if(fireworkCount>=maxFireworkPoints)return;
+      const k=fireworkCount++*3;fireworkPositions[k]=x;fireworkPositions[k+1]=y;fireworkPositions[k+2]=z;
+      const b=showClamp(brightness);
+      fireworkColors[k]=color.r*b;fireworkColors[k+1]=color.g*b;fireworkColors[k+2]=color.b*b;
+    }
+    function updateFireworks(t){
+      fireworkCount=0;
+      const count=qualityTier===0?42:72,trail=qualityTier===0?2:3;
+      for(const cue of fireworkCues){
+        const age=t-cue.time;if(age<0||age>cue.flight+cue.burst)continue;
+        const color=showPalette[cue.color],launchX=cue.x*.46;
+        if(age<cue.flight){
+          for(let j=0;j<8;j++){
+            const p=showClamp((age-j*.025)/cue.flight);
+            writeFireworkPoint(launchX+(cue.x-launchX)*p,2+(cue.y-2)*p,cue.z, j<2?showWhite:color,1-j/9);
+          }
+          continue;
+        }
+        const burstAge=age-cue.flight;
+        for(let i=0;i<count;i++){
+          // 球形在三維空間向所有方向展開；星形／環形面向城堡前方，但保有厚度。
+          const a=i/count*Math.PI*2,phi=i*2.39996323;
+          let vx,vy,vz,r=1;
+          if(cue.shape===0){
+            vy=1-2*(i+.5)/count;
+            const s=Math.sqrt(Math.max(0,1-vy*vy));vx=s*Math.cos(phi);vz=s*Math.sin(phi);
+          }else{
+            vx=Math.cos(a+Math.PI/2);vy=Math.sin(a+Math.PI/2);vz=.16*Math.sin(phi);
+            if(cue.shape===2)r=.58+.42*(.5+.5*Math.cos(a*5));
+          }
+          for(let j=0;j<trail;j++){
+            const u=(burstAge-j*.057)/cue.burst;if(u<0||u>1)continue;
+            const spread=cue.size*r*(1-Math.exp(-3.15*u))*1.04;
+            const spark=(.82+.18*Math.sin(i*4.17+u*14));
+            const fade=Math.pow(1-u,.80)*(1-j*.22)*spark;
+            showTempColor.copy(color).lerp(showWhite,j===0?.48:.16);
+            writeFireworkPoint(cue.x+vx*spread,cue.y+vy*spread-1.2*u*u,cue.z+vz*spread,showTempColor,fade);
+          }
+        }
+      }
+      fireworksGeometry.setDrawRange(0,fireworkCount);
+      fireworksGeometry.attributes.position.needsUpdate=true;fireworksGeometry.attributes.color.needsUpdate=true;
+    }
+    function nightShowState(hour=parkHour,mode=timeModeIndex,previewAge=manualNightShowAge){
+      hour=normalizedParkHour(hour);
+      const fountain=hour>=nightShowSchedule.fountainStart&&hour<nightShowSchedule.fountainEnd;
+      const fireWindow=hour>=nightShowSchedule.fireworkStart&&hour<nightShowSchedule.fireworkEnd;
+      const preview=mode!==0&&hour===20;
+      const fountainTime=preview?previewAge:(hour-nightShowSchedule.fountainStart)*parkDaySeconds/24;
+      const fireTime=preview?previewAge%nightShowSchedule.previewCycle:(hour-nightShowSchedule.fireworkStart)*parkDaySeconds/24;
+      // 固定 20:00 循環預演；其餘固定時間與自動模式遵循實際營業日表演時段。
+      const fire=fireWindow&&fireTime<(nightShowSchedule.fireworkEnd-nightShowSchedule.fireworkStart)*parkDaySeconds/24;
+      return {fountain,fire,fountainTime,fireTime,preview};
+    }
+    function updateNightShows(elapsed,dt){
+      if(timeModeIndex!==0&&parkHour===20)manualNightShowAge+=Math.min(.15,Math.max(0,dt));
+      const st=nightShowState(),key=[st.fountain,st.fire,timeModeIndex,qualityTier].join("|");
+      const changed=key!==nightShowKey;nightShowKey=key;
+      fountainShow.visible=st.fountain;fireworks.visible=st.fire;castleFestiveLights.visible=st.fire;
+      if(!st.fountain&&!st.fire){nightShowLast=-Infinity;return;}
+      // 流暢模式每秒 24 次，標準／均衡每幀；所有時間均以秒計，不受更新率影響。
+      if(!changed&&qualityTier===0&&elapsed-nightShowLast<1/24)return;
+      nightShowLast=elapsed;
+      if(st.fountain){
+        const remaining=st.preview?10:(nightShowSchedule.fountainEnd-parkHour)*parkDaySeconds/24;
+        const env=showEase(Math.min(st.fountainTime/.8,remaining/.8));
+        updateFountainShow(st.fountainTime,env);
+      }
+      if(st.fire){updateFireworks(st.fireTime);updateCastleFestive(st.fireTime);}
+    }
+
     // ---------- 園區時鐘與可共用的營運日狀態 ----------
     // 所有小時皆為遊戲時間；1x 是原本 360 秒的一日基準。夜間加速只影響時鐘。
     const parkDaySeconds=360,parkOpenHour=8,parkCloseHour=22,parkDepartureHour=20.25;
     const timeModes=[
-      {label:"自動",hour:null},{label:"白天",hour:12},{label:"黃昏",hour:18},{label:"夜晚",hour:20},
-      {label:"清晨",hour:6},{label:"開園",hour:8},{label:"離場",hour:21},{label:"打烊",hour:22}
+      {label:"自動",hour:null},{label:"固定",hour:12},{label:"固定",hour:16},{label:"固定",hour:20},{label:"固定",hour:8}
     ];
-    let parkHour=8,timeModeIndex=0,parkDayNumber=1,closedClockSpeed=1.5,afterHoursRideAccess=false;
+    // 本版只提供體驗模式；日後營運模式可沿用相同時鐘與營業限制。
+    let parkHour=8,timeModeIndex=0,parkDayNumber=1,closedClockSpeed=2,parkMode="experience";
     let scheduleReady=false,lastOperatingOpen=null,lastRideAccess=null,manualVisitorAge=0;
     const timeReadout=document.querySelector("#timeReadout"),timeState=document.querySelector("#timeState"),
-      timeSummary=document.querySelector("#timeSummary"),closedSpeed1=document.querySelector("#closedSpeed1"),
-      closedSpeed15=document.querySelector("#closedSpeed15"),afterHoursToggle=document.querySelector("#afterHoursToggle");
+      timeModeLabel=document.querySelector("#timeModeLabel"),timeSummary=document.querySelector("#timeSummary"),
+      closedSpeed1=document.querySelector("#closedSpeed1"),closedSpeed2=document.querySelector("#closedSpeed2");
     const timeModeButtons=timeModes.map((_,i)=>document.querySelector("#timeMode"+i));
     function normalizedParkHour(h){return ((h%24)+24)%24;}
     function isParkOpenAt(h=parkHour){h=normalizedParkHour(h);return h>=parkOpenHour&&h<parkCloseHour;}
-    function allowRideBoarding(){return isParkOpenAt()||afterHoursRideAccess;}
+    function allowRideBoarding(){return parkMode==="experience"||isParkOpenAt();}
     function getOperatingPhase(h=parkHour){
       h=normalizedParkHour(h);
       return !isParkOpenAt(h)?"closed":h>=parkDepartureHour?"departing":"open";
@@ -2797,25 +3016,23 @@
     function refreshTimePanel(){
       if(timePanel.hidden)return;
       const phase=getOperatingPhase();
-      const key=[parkDayNumber,phase,countParkVisitors(),timeModeIndex,closedClockSpeed,afterHoursRideAccess].join("|");
+      const key=[parkDayNumber,phase,countParkVisitors(),timeModeIndex,closedClockSpeed].join("|");
       if(lastTimePanelKey===key)return;lastTimePanelKey=key;
       const phaseLabel=phase==="closed"?"已打烊":phase==="departing"?"遊客離場中":"營業中";
       writeChanged(timeSummary,"第 "+parkDayNumber+" 天｜"+phaseLabel+" · "+countParkVisitors()+" 位遊客");
       timeModeButtons.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===timeModeIndex)));
       closedSpeed1.setAttribute("aria-pressed",String(closedClockSpeed===1));
-      closedSpeed15.setAttribute("aria-pressed",String(closedClockSpeed===1.5));
-      afterHoursToggle.setAttribute("aria-pressed",String(afterHoursRideAccess));
-      writeChanged(afterHoursToggle,"閉園試乘："+(afterHoursRideAccess?"開啟":"關閉"));
+      closedSpeed2.setAttribute("aria-pressed",String(closedClockSpeed===2));
     }
     function updateTimeLabel(){
-      const phase=getOperatingPhase(),count=countParkVisitors();
-      const text=formatParkTime(parkHour)+"｜"+timeModes[timeModeIndex].label;
-      const status=phase==="closed"?"已打烊 · "+(timeModeIndex===0?closedClockSpeed+"×":"0人"):
-        (phase==="departing"?"陸續離場":"營業中")+" · "+count+"人";
-      if(timeReadout.textContent!==text||timeState.textContent!==status){
-        writeChanged(timeReadout,text);writeChanged(timeState,status);
-        timeToggle.setAttribute("data-phase",phase);
-        timeToggle.setAttribute("aria-label","園區時間 "+text+"，"+status+"，點擊設定時段");
+      const phase=getOperatingPhase(),text=formatParkTime(parkHour),mode=timeModes[timeModeIndex].label;
+      const status=phase==="closed"?"已打烊":phase==="departing"?"離場中":"營業中";
+      if(timeState.textContent!==status){
+        writeChanged(timeState,status);timeState.setAttribute("data-phase",phase);
+      }
+      if(timeReadout.textContent!==text||timeModeLabel.textContent!==mode){
+        writeChanged(timeReadout,text);writeChanged(timeModeLabel,mode);
+        timeToggle.setAttribute("aria-label","園區時間 "+text+"，"+mode+"，點擊設定時段");
       }
       if(!timePanel.hidden)refreshTimePanel();
     }
@@ -2831,7 +3048,7 @@
     function setTimeMode(index){
       if(!Number.isInteger(index)||index<0||index>=timeModes.length)return;
       const selected=timeModes[index];
-      timeModeIndex=index;
+      timeModeIndex=index;manualNightShowAge=0;nightShowKey="";
       if(selected.hour!==null){
         parkHour=selected.hour;
         if(scheduleReady)resetVisitorSchedule(parkHour);
@@ -2839,20 +3056,13 @@
       updateParkTime(0);
     }
     function setClosedClockSpeed(speed){
-      closedClockSpeed=speed===1?1:1.5;
+      closedClockSpeed=speed===1?1:2;
       updateTimeLabel();
-    }
-    function toggleAfterHoursAccess(){
-      afterHoursRideAccess=!afterHoursRideAccess;
-      if(scheduleReady)syncParkOperations();
-      updateTimeLabel();
-      showToast(afterHoursRideAccess?"閉園試乘已開啟，NPC 仍會離場。":"閉園試乘已關閉。");
     }
     // 時間選單與畫質、地圖共用互斥工具列；選定時段立即套用且收合。
     timeModeButtons.forEach((button,index)=>button.addEventListener("click",()=>{setTimeMode(index);setDockPanel(null);}));
     closedSpeed1.addEventListener("click",()=>setClosedClockSpeed(1));
-    closedSpeed15.addEventListener("click",()=>setClosedClockSpeed(1.5));
-    afterHoursToggle.addEventListener("click",toggleAfterHoursAccess);
+    closedSpeed2.addEventListener("click",()=>setClosedClockSpeed(2));
     document.querySelector("#timeClose").addEventListener("click",()=>setDockPanel(null));
     updateParkTime(0);
 
@@ -3979,7 +4189,7 @@
       }
 
       if(!allowRideBoarding()&&nearRideAccess()){
-        showToast("目前已打烊，08:00 開園；可在時間設定開啟閉園試乘。");return true;
+        showToast("目前已打烊，08:00 開園。");return true;
       }
       if(nearFerrisStation()){
         ferrisWaiting=true;syncRideControls();
@@ -4186,10 +4396,9 @@
         return;
       }
       manualVisitorAge+=Math.max(0,frameScale)/60;
-      const fixedOpening=timeModeIndex===5,fixedDeparture=timeModeIndex===6;
+      const fixedOpening=timeModeIndex!==0&&parkHour===parkOpenHour;
       visitors.forEach((v,i)=>{
-        const depart=fixedDeparture?manualVisitorAge>=i*.9:
-          parkHour>=parkDepartureHour+i*.05;
+        const depart=parkHour>=parkDepartureHour+i*.05;
         const arrive=fixedOpening?manualVisitorAge>=i*1.8:parkHour>=parkOpenHour+i*.12;
         if(v.phaseState==="outside"){
           if(depart){hideVisitor(v,"departed");return;}
@@ -4231,13 +4440,12 @@
       group.position.x+=mx;group.position.z+=mz;group.rotation.y=Math.atan2(mx,mz);
       animateVisitor(v,elapsed,true);
     }
-    // 只在時間狀態真的轉換或閉園試乘切換時執行操作，避免每幀反覆顯示訊息。
+    // 只在時間狀態或模式真的轉換時執行操作；營業提示僅顯示於時鐘旁。
     function syncParkOperations(){
       const open=isParkOpenAt(),rideAccess=allowRideBoarding();
       if(!open)for(const v of visitors){if(v.group.visible||v.phaseState!=="outside")hideVisitor(v);}
       const changed=lastOperatingOpen!==open||lastRideAccess!==rideAccess;
       if(!changed)return;
-      const initial=lastOperatingOpen===null,closing=lastOperatingOpen===true&&!open,opening=lastOperatingOpen===false&&open;
       lastOperatingOpen=open;lastRideAccess=rideAccess;
       if(!rideAccess){
         if(ferrisWaiting){ferrisWaiting=false;syncRideControls();}
@@ -4246,10 +4454,7 @@
       }
       if(!rideExitPanel.hidden)refreshRideExitPanel();
       refreshInteractLabel();
-      if(!initial){
-        if(closing)showToast("園區已打烊，遊客已離場。既有搭乘可安全完成。");
-        else if(opening)showToast("Wonderland Park 營業中，歡迎入園！");
-      }
+
     }
     scheduleReady=true;
     resetVisitorSchedule(parkHour);
@@ -4594,6 +4799,7 @@
       updateCoaster(dt);
       updateBoat(dt);
       updateAmbientDecorations(elapsed,dt);
+      updateNightShows(elapsed,dt);
       updateDarkRide(dt);
       updateDarkShow(elapsed,dt);
       updateSkyfall(dt);
