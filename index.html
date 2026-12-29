@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Wonderland Park｜奇幻樂園 v0.13.0</title>
+  <title>Wonderland Park｜奇幻樂園 v0.14.0</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -342,11 +342,11 @@
     }
     #uiDock #perfToggle{position:static;inset:auto;min-width:0;width:100%;min-height:44px;padding:5px 2px;font-size:12px;}
     #uiDock .time-row{display:grid;grid-template-columns:minmax(0,1fr) 49px;gap:5px;align-items:stretch;}
-    #uiDock #timeToggle{display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:14px;padding:2px;gap:0;height:42px;min-height:42px;}
+    #uiDock #timeToggle,.touch-controls #uiDock #timeToggle{position:static;inset:auto;box-sizing:border-box;width:100%;min-width:0;max-width:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:14px;padding:2px;gap:0;height:42px;min-height:42px;overflow:hidden;}
     #timeReadout{font-size:16px;line-height:17px;font-weight:700;}
     #timeModeLabel{font-size:10px;line-height:11px;font-weight:600;opacity:.83;}
     #timeState{display:flex;align-items:center;justify-content:center;text-align:center;min-width:0;
-      font-size:10px;line-height:12px;font-weight:600;color:#ecffed;background:#31594fb3;
+      box-sizing:border-box;width:100%;max-width:100%;font-size:10px;line-height:12px;font-weight:600;color:#ecffed;background:#31594fb3;
       border:1px solid #b1d9bd80;border-radius:2px;pointer-events:none;white-space:nowrap;}
     #timeState[data-phase="departing"]{color:#fff0ca;background:#74562ab3;border-color:#ffd59a80;}
     #timeState[data-phase="closed"]{color:#e6efff;background:#34466cb3;border-color:#a7bde080;}
@@ -454,7 +454,7 @@
 <body>
   <div id="hud">
     <h1>✦ WONDERLAND PARK</h1>
-    <p>奇幻樂園 · 像素版 0.13.0</p>
+    <p>奇幻樂園 · 像素版 0.14.0</p>
     <p id="touchHelp">左手搖桿移動 · 右手滑動視角<br>雙指縮放（第三人稱）</p>
   </div>
 
@@ -492,8 +492,8 @@
         <button id="closedSpeed1" type="button" aria-pressed="false">1×</button>
         <button id="closedSpeed2" type="button" aria-pressed="true">2×</button>
       </div>
-      <p class="time-note">19:00 湖光水舞 · 20:00 城堡煙火</p>
-      <p class="time-note">固定 20:00 可重播夜間表演。體驗模式閉園仍可搭乘。</p>
+      <p class="time-note">12:00 花車遊行 · 19:00 湖光水舞 · 20:00 城堡煙火</p>
+      <p class="time-note">固定 12:00／20:00 可重播表演。體驗模式閉園仍可搭乘。</p>
     </section>
     <section id="perfPanel" class="dock-panel" aria-label="畫質與效能設定" hidden>
       <div class="dock-heading"><h2>畫質與效能</h2><button id="perfClose" class="dock-close" type="button">關閉</button></div>
@@ -510,7 +510,7 @@
     <section id="mapPanel" class="dock-panel" aria-label="園區小地圖" hidden>
       <p id="mapLocation">目前：中央園區</p>
       <div id="mapFrame">
-        <canvas id="mapCanvas" width="680" height="646" role="img" aria-label="北向上的 Wonderland Park 平面導覽圖，包含六座遊樂設施及入口服務廣場"></canvas>
+        <canvas id="mapCanvas" width="680" height="646" role="img" aria-label="北向上的 Wonderland Park 平面導覽圖，包含七座遊樂設施、星願城堡及入口服務廣場"></canvas>
         <div id="mapLabels" aria-hidden="true"></div>
         <span id="mapDestination" aria-hidden="true"></span>
         <span id="mapPlayer" aria-hidden="true">▲</span>
@@ -552,7 +552,7 @@
     }
   </script>
 
-  <div id="startupStatus" style="position:fixed;top:125px;left:20px;right:20px;z-index:100;background:#26364b;color:white;padding:16px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere">正在載入遊戲引擎…（像素樂園 v0.13.0）</div>
+  <div id="startupStatus" style="position:fixed;top:125px;left:20px;right:20px;z-index:100;background:#26364b;color:white;padding:16px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere">正在載入遊戲引擎…（像素樂園 v0.14.0）</div>
   <script>
     window.addEventListener('error', function(e) { document.getElementById('startupStatus').style.display='block'; document.getElementById('startupStatus').textContent='遊戲錯誤：'+(e.message || '資源載入失敗')+' '+(e.lineno || ''); });
     window.addEventListener('unhandledrejection', function(e) { document.getElementById('startupStatus').style.display='block'; document.getElementById('startupStatus').textContent='遊戲錯誤：'+String(e.reason); });
@@ -2571,7 +2571,7 @@
     [
       [-19,-16],[-17,-9],[-19,0],[-19,12],
       [19,-17],[19,-8],[19,3],[19,17],
-      [-10,-18],[10,-19],[-15,17],[5,17]
+      [-10,-18],[10,-19],[-18,17.4],[5,17]
     ].forEach(([x,z], i) => makeTree(x, z, 0.8 + (i % 3) * 0.15));
 
     // ---------- 草坪像素花叢 ----------
@@ -2693,7 +2693,7 @@
       mesh.count=count;mesh.instanceMatrix.needsUpdate=true;if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true;
     }
     const fountainNozzles=[{x:0,z:0,a:0,ring:0}];
-    for(const [radius,n,ring] of [[1.65,6,1],[3.55,10,2]]){
+    for(const [radius,n,ring] of [[1.60,8,1],[3.55,16,2]]){
       for(let j=0;j<n;j++){const a=j/n*Math.PI*2+(ring===1?.22:0);fountainNozzles.push({x:Math.cos(a)*radius,z:Math.sin(a)*radius,a,ring});}
     }
     const fountainBase=new THREE.Group();fountainBase.name="星願湖噴泉";fountainBase.position.set(13,.12,11);scene.add(fountainBase);
@@ -2713,28 +2713,39 @@
       new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.33,depthWrite:false}),fountainNozzles.length*3);
     for(const mesh of [fountainStreams,fountainDrops,fountainRings,fountainReflection]){
       mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);mesh.castShadow=false;mesh.receiveShadow=false;
-      mesh.boundingSphere=new THREE.Sphere(new THREE.Vector3(0,2.5,0),8);
+      mesh.boundingSphere=new THREE.Sphere(new THREE.Vector3(0,3.2,0),10);
       fountainShow.add(mesh);mesh.count=0;
     }
     const horizontalRingQuat=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),-Math.PI/2);
-    // 三段編舞：波浪、拱門、星冠；色彩交替柔和，不使用全畫面閃光。
-    function fountainJet(n,i,t,u,env){
-      const section=Math.floor(t/5)%3, wave=.5+.5*Math.sin(t*1.76-n.a*2);
-      const amplitude=n.ring===0?(3.8+.95*wave):n.ring===1?(1.55+1.7*wave):(1.2+1.65*(.5+.5*Math.sin(t*1.6+n.a*2.4)));
-      const h=amplitude*env*(section===2?1.12:1);
-      if(n.ring===0)return [n.x+.095*Math.sin(t*1.4)*u,.08+h*u,n.z+.085*Math.cos(t*1.4)*u];
-      const vertical=section===2&&n.ring===1;
-      const radius=vertical?.25:n.ring===2?(1.65+.32*Math.sin(t*.9+n.a)):.8+.6*Math.sin(t*.75+n.a);
+    // 原創大型湖畔噴泉：波浪連射、交叉扇形水幕、中央高柱與齊放收尾。
+    const fountainCycle=21;
+    function fountainJetPose(n,i,t,u,env,section){
+      const wave=.5+.5*Math.sin(t*2.2-n.a*2.0);
+      const sweep=.5+.5*Math.sin(t*3.1+n.a*2.3);
+      const accent=.5+.5*Math.sin(t*1.7);
+      const h=(n.ring===0?(section===3?7.1:4.7+2.2*accent):
+        n.ring===1?(section===2?4.8+1.3*accent:1.25+3.5*wave):
+        section===1?2.8+1.4*accent:section===3?3.4+1.1*accent:.70+3.4*sweep)*env;
+      if(n.ring===0)return [n.x+.10*Math.sin(t*1.4)*u,.08+h*u,n.z+.08*Math.cos(t*1.4)*u];
+      const tall=n.ring===1&&(section===2||section===3&&(i%2===0));
+      const reach=tall?.13:n.ring===2?(section===1?4.35:2.1+.85*Math.sin(t*.9+n.a)):(1.15+.50*Math.sin(t*.75+n.a));
       const direction=n.ring===2?-1:1;
-      const offset=radius*u*env*direction;
-      const angle=n.a+.25*Math.sin(t*.7+n.a);
-      const y=vertical?h*u:4*h*u*(1-u);
+      const angle=n.a+(section===1?.28:.40)*Math.sin(t*.88+n.a);
+      const offset=reach*u*env*direction;
+      const y=tall?h*u:4*h*u*(1-u);
       return [n.x+Math.cos(angle)*offset,.08+y,n.z+Math.sin(angle)*offset];
+    }
+    function fountainJet(n,i,t,u,env){
+      const beat=t%fountainCycle,section=beat<5?0:beat<10?1:beat<15?2:3,end=[5,10,15,21][section];
+      const a=fountainJetPose(n,i,t,u,env,section),blend=showEase((beat-end+.85)/.85);
+      if(blend<=0)return a;
+      const b=fountainJetPose(n,i,t,u,env,(section+1)%4);
+      return a.map((v,j)=>v+(b[j]-v)*blend);
     }
     function updateFountainShow(t,env){
       const samples=qualityTier===0?8:12,dropCount=qualityTier===0?3:5;
       let streamIndex=0,dropIndex=0,ringIndex=0,reflectionIndex=0;
-      const stage=Math.floor(t/5)%3;
+      const stage=Math.floor((t%21)/5)%4;
       for(let i=0;i<fountainNozzles.length;i++){
         const n=fountainNozzles[i],colorA=showPalette[(i+stage)%showPalette.length],colorB=showPalette[(i+stage+1)%showPalette.length];
         const mix=.5+.5*Math.sin(t*.65+n.a);
@@ -2744,8 +2755,8 @@
           showAxis.set(point[0]-previous[0],point[1]-previous[1],point[2]-previous[2]);
           const length=Math.max(.001,showAxis.length());
           showQuat.setFromUnitVectors(showUp,showAxis.normalize());
-          showTempColor.copy(colorA).lerp(colorB,mix*.65).lerp(showWhite,.25+(1-u)*.42);
-          const width=(n.ring===0?.15:.105)*(.88+.24*Math.sin(u*15-t*4+i));
+          showTempColor.copy(colorA).lerp(colorB,mix*.58).lerp(showWhite,.48+(1-u)*.33);
+          const width=(n.ring===0?.22:n.ring===1?.135:.097)*(.88+.24*Math.sin(u*15-t*4+i));
           showInstance(fountainStreams,streamIndex++,(previous[0]+point[0])*.5,(previous[1]+point[1])*.5,(previous[2]+point[2])*.5,
             width,length*1.09,width,showTempColor);
           previous=point;
@@ -2890,6 +2901,241 @@
       if(st.fire){updateFireworks(st.fireTime);updateCastleFestive(st.fireTime);}
     }
 
+    // ---------- 星願城堡室內參觀：獨立室內空間，維持原外觀與園區地圖 ----------
+    const castleIndoorZ=105,castleEntryPoint=new THREE.Vector3(0,0,-10.7),
+      castleIndoorEntry=new THREE.Vector3(0,0,castleIndoorZ+8.4);
+    const castleInterior=new THREE.Group();castleInterior.name="星願城堡・室內";castleInterior.position.z=castleIndoorZ;
+    castleInterior.visible=false;scene.add(castleInterior);
+    const castleIndoorStone=mat(0xd7c4a7),castleIndoorTrim=mat(0xc49858),castleIndoorBlue=mat(0x536382),castleIndoorRed=mat(0xa14d68);
+    const castleIndoorGlow=new THREE.MeshBasicMaterial({color:0xffe2a2}),castleStained=[0x76c9e1,0xdd829f,0xe8b96a,0x8d99e3].map(color=>new THREE.MeshBasicMaterial({color}));
+    const castleInteriorCeiling=new THREE.Group();castleInterior.add(castleInteriorCeiling);
+    const castleIndoorColliders=[];
+    function castleInsideBox(x,y,z,w,h,d,m,solid=false){
+      const b=addBox(x,y,z,w,h,d,m,castleInterior);b.castShadow=false;
+      if(solid)castleIndoorColliders.push({x,z,w,d});return b;
+    }
+    castleInsideBox(0,-.09,0,13.6,.18,21.1,castleIndoorStone);
+    for(let x=-6;x<=6;x+=1.5)for(let z=-9;z<=9;z+=1.5){
+      if((Math.round(x/1.5)+Math.round(z/1.5))%2===0)castleInsideBox(x,.013,z,1.48,.024,1.48,mat(0xb5a38e));
+    }
+    castleInsideBox(0,.036,1,2.4,.04,17,castleIndoorRed);
+    for(const x of [-1.27,1.27])castleInsideBox(x,.043,1,.10,.035,17,castleIndoorTrim);
+    for(const x of [-6.55,6.55]){
+      castleInsideBox(x,3.6,0,.33,7.2,21,castleIndoorStone);
+      for(const z of [-7,-2,3,8]){
+        castleInsideBox(x*.962,3.8,z,.09,3.8,1.85,castleIndoorBlue);
+        for(let row=0;row<5;row++)for(let col=0;col<3;col++)
+          castleInsideBox(x*.956,2.38+row*.64,z+(col-1)*.53,.10,.58,.46,castleStained[(row+col)%4]);
+        castleInsideBox(x*.948,5.65,z,.16,.36,2.05,castleIndoorTrim);
+      }
+    }
+    castleInsideBox(0,3.6,-10.35,13.1,7.2,.34,castleIndoorStone);
+    for(const x of [-4.1,4.1]){
+      castleInsideBox(x,3.6,10.35,4.9,7.2,.34,castleIndoorStone);
+    }
+    castleInsideBox(0,5.5,10.35,3.4,3.4,.34,castleIndoorStone);
+    castleInsideBox(0,1.65,10.17,2.7,3.3,.30,castleIndoorBlue);
+    castleInsideBox(0,3.55,9.98,3.05,.24,.30,castleIndoorTrim);
+    for(const x of [-4.1,4.1])for(const z of [-5.6,0,5.6]){
+      castleInsideBox(x,3.2,z,.63,6.4,.63,castleIndoorStone,true);
+      castleInsideBox(x,.24,z,.93,.48,.93,castleIndoorTrim);
+      castleInsideBox(x,6.15,z,.97,.38,.97,castleIndoorTrim);
+      castleInsideBox(x,3.5,z+.44,.13,1.7,.10,castleIndoorRed);
+      castleInsideBox(x,4.3,z+.5,.36,.18,.18,castleIndoorGlow);
+    }
+    // 王座廳、原創星形壁飾和兩側展示台。
+    castleInsideBox(0,.24,-8.1,4.5,.48,2.8,castleIndoorTrim,true);
+    castleInsideBox(0,.52,-8.6,1.6,.22,1.35,castleIndoorRed);
+    castleInsideBox(0,1.65,-9.08,1.7,2.1,.35,castleIndoorBlue);
+    for(const x of [-.92,.92])castleInsideBox(x,.98,-8.45,.28,.52,1.2,castleIndoorTrim);
+    for(let k=0;k<5;k++){
+      const a=Math.PI/2+k*Math.PI*2/5,b=castleInsideBox(Math.cos(a)*.68,5.3+Math.sin(a)*.68,-10.08,.26,1.45,.14,castleIndoorGlow);
+      b.rotation.z=a-Math.PI/2;
+    }
+    for(const x of [-4.8,4.8]){
+      castleInsideBox(x,.45,-2.8,1.3,.9,1.35,castleIndoorBlue,true);
+      castleInsideBox(x,1.01,-2.8,1.4,.22,1.4,castleIndoorTrim);
+      const gem=castleInsideBox(x,1.55,-2.8,.54,.78,.54,castleStained[x<0?0:1]);gem.rotation.y=Math.PI/4;gem.rotation.z=.24;
+    }
+    for(const z of [-5,2]){
+      castleInsideBox(0,6.15,z,.11,1.7,.11,castleIndoorTrim);
+      for(let i=0;i<8;i++){
+        const a=i*Math.PI/4;
+        castleInsideBox(Math.cos(a)*.9,5.2,z+Math.sin(a)*.9,.27,.42,.27,castleIndoorGlow);
+      }
+      addCylinder(0,4.98,z,1.05,1.05,.16,castleIndoorTrim,castleInterior);
+    }
+    addBox(0,7.3,0,13.6,.38,21.1,castleIndoorBlue,castleInteriorCeiling);
+    function canWalkCastle(x,z){
+      const lz=z-castleIndoorZ;
+      if(Math.abs(x)>6.12||lz<-9.72||lz>9.72)return false;
+      for(const b of castleIndoorColliders)if(Math.abs(x-b.x)<b.w/2+.30&&Math.abs(lz-b.z)<b.d/2+.30)return false;
+      return true;
+    }
+
+    // ---------- 海盜船：固定站台、原創船體及擺動支架 ----------
+    const pirateCenter={x:-10.75,z:14.0},pirateStation=new THREE.Vector3(-4.8,0,14.0);
+    const pirateBounds={minX:-16.6,maxX:-5.8,minZ:9.8,maxZ:18.0};
+    const pirateZone=new THREE.Group();pirateZone.name="風暴海盜船";pirateZone.position.set(pirateCenter.x,0,pirateCenter.z);scene.add(pirateZone);
+    const pirateWood=mat(0x856048),pirateDark=mat(0x544450),pirateHull=mat(0x477b88),pirateSail=mat(0xe2c18b),pirateFlag=mat(0xa54459);
+    const pirateLight=new THREE.MeshStandardMaterial({color:0xffd18b,emissive:0xffaa4e,emissiveIntensity:.22,roughness:.7});
+    addBox(0,.12,0,10.4,.28,7.95,mat(0xcab48e),pirateZone);
+    // 獨立連接步道（不更動原有道路）。
+    addBox(-2.98,.05,14,5.65,.10,2.65,textured(pavingDraw,3,1.4),scene);
+    addBox(4.9,.36,0,1.23,.63,3.1,pirateWood,pirateZone);
+    addBox(5.16,.10,0,1.06,.20,2.55,pirateSail,pirateZone);
+    const pirateY=7.45,piratePivot=new THREE.Group();piratePivot.position.y=pirateY;pirateZone.add(piratePivot);
+    function pirateBeam(a,b,width,material,parent){
+      const d=new THREE.Vector3().subVectors(b,a),m=addBox((a.x+b.x)/2,(a.y+b.y)/2,(a.z+b.z)/2,width,d.length(),width,material,parent);
+      m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());return m;
+    }
+    for(const z of [-2.55,2.55]){
+      for(const x of [-3.8,3.8]){
+        pirateBeam(new THREE.Vector3(x,.31,z),new THREE.Vector3(0,pirateY,z),.42,pirateDark,pirateZone);
+        addBox(x,.31,z,.82,.30,.82,pirateWood,pirateZone);
+      }
+      addBox(0,pirateY,z,.75,.75,.82,goldMat,pirateZone);
+    }
+    addBox(0,pirateY,0,.48,.48,5.80,pirateDark,pirateZone);
+    // 船體中心在支點下方，支臂與船一起擺盪。
+    const pirateShip=new THREE.Group();pirateShip.position.y=-5.65;piratePivot.add(pirateShip);
+    for(const z of [-.82,.82])pirateBeam(new THREE.Vector3(0,0,z),new THREE.Vector3(0,-5.18,z),.18,pirateDark,piratePivot);
+    addBox(0,-.33,0,5.7,.62,1.6,pirateWood,pirateShip);
+    addBox(0,-.63,0,4.7,.27,1.19,pirateDark,pirateShip);
+    addBox(0,.025,0,5.85,.13,1.72,pirateSail,pirateShip);
+    for(const z of [-.89,.89]){
+      addBox(0,.25,z,5.65,.59,.16,pirateHull,pirateShip);
+      addBox(0,.60,z,5.8,.10,.22,goldMat,pirateShip);
+      for(let i=0;i<7;i++)addBox(-2.4+i*.8,.26,z*1.022,.23,.21,.07,pirateLight,pirateShip);
+      for(const x of [-3.0,3.0]){
+        const bow=addBox(x,.10,z*.72,.85,.72,.16,pirateHull,pirateShip);bow.rotation.z=Math.sign(x)*.58;
+      }
+    }
+    for(const x of [-3,3]){
+      const tip=addBox(x,.09,0,.88,.75,1.22,pirateWood,pirateShip);tip.rotation.z=Math.sign(x)*.56;
+      addBox(x,.67,0,.24,.85,.18,pirateDark,pirateShip);
+      addBox(x+.28,.94,0,.56,.32,.085,pirateFlag,pirateShip);
+    }
+    for(const x of [-1.8,-.60,.60,1.80]){
+      addBox(x,.34,0,.56,.24,1.48,pirateDark,pirateShip);
+      addBox(x-.26,.61,0,.11,.47,1.47,pirateWood,pirateShip);
+      addBox(x+.28,.58,0,.10,.12,1.5,goldMat,pirateShip);
+    }
+    for(const z of [-3.7,3.7])for(let i=0;i<11;i++){
+      addBox(-4.9+i*.98,.60,z,.12,.8,.12,pirateDark,pirateZone);
+      if(i<10)addBox(-4.41+i*.98,.85,z,.98,.10,.10,goldMat,pirateZone);
+    }
+    for(const z of [-1.65,1.65]){
+      addBox(5.03,1.45,z,.22,2.9,.22,pirateWood,pirateZone);
+      addBox(5.03,3.00,z,.33,.24,.33,pirateLight,pirateZone);
+    }
+    const pirateSignMat=new THREE.MeshStandardMaterial({map:pixelTexture((c,n)=>{
+      c.fillStyle="#293e4d";c.fillRect(0,0,n,n);c.fillStyle="#debd82";c.fillRect(3,7,n-6,4);c.fillRect(3,n-11,n-6,4);
+      c.fillStyle="#fff1cb";c.textAlign="center";c.font="bold 22px monospace";c.fillText?.("STORM",n/2,n*.39);c.fillText?.("PIRATE",n/2,n*.72);
+    },1,1,128),roughness:.85,emissive:0x9f9e74,emissiveIntensity:.15});
+    addBox(5.03,2.83,0,.18,.83,3.52,[pirateSignMat,pirateSignMat,pirateWood,pirateWood,pirateWood,pirateWood],pirateZone);
+    // 船身與支架只使用原本光照，無新增陰影光源。
+    piratePivot.traverse(o=>{if(o.isMesh)o.castShadow=false;});
+    const pirateDuration=38;
+    function pirateAngleAt(t){
+      t=THREE.MathUtils.clamp(t,0,pirateDuration);
+      const envelope=THREE.MathUtils.smoothstep(t,0,9)*(1-THREE.MathUtils.smoothstep(t,27,pirateDuration));
+      return Math.sin(t/5.7*Math.PI*2)*1.02*envelope;
+    }
+    function posePirate(t){piratePivot.rotation.z=pirateAngleAt(t);}
+
+    // ---------- 午間花車遊行：三輛原創主題花車，沿中央主步道環繞 ----------
+    const paradeStartHour=12,paradeEndHour=14.5,paradeSpeed=3.15,paradeSpacing=5.0;
+    let manualParadeAge=0;
+    const paradeRoutePoints=[[0,25.5],[0,5],[8,5],[8,-12],[-7,-12],[-7,5],[0,5],[0,25.5]]
+      .map(([x,z])=>new THREE.Vector3(x,0,z));
+    const paradeRoute=new THREE.CurvePath();
+    let paradeLast=paradeRoutePoints[0].clone();
+    for(let i=1;i<paradeRoutePoints.length-1;i++){
+      const p=paradeRoutePoints[i],a=p.clone().add(paradeRoutePoints[i-1].clone().sub(p).normalize().multiplyScalar(.65)),
+        b=p.clone().add(paradeRoutePoints[i+1].clone().sub(p).normalize().multiplyScalar(.65));
+      paradeRoute.add(new THREE.LineCurve3(paradeLast,a));
+      paradeRoute.add(new THREE.QuadraticBezierCurve3(a,p,b));paradeLast=b;
+    }
+    paradeRoute.add(new THREE.LineCurve3(paradeLast,paradeRoutePoints.at(-1)));
+    const paradeLength=paradeRoute.getLength(),paradeDuration=(paradeLength+paradeSpacing*2)/paradeSpeed;
+    const paradeRoot=new THREE.Group();paradeRoot.name="夢想花車遊行";paradeRoot.visible=false;scene.add(paradeRoot);
+    const paradeFloats=[];
+    const paradeColors=[0x78b7c8,0xc88caa,0x9fb98e],paradeWheelMat=mat(0x594b52),paradeCream=mat(0xffe3a5);
+    const paradeStarMat=new THREE.MeshBasicMaterial({color:0xffdf88});
+    for(let i=0;i<3;i++){
+      const root=new THREE.Group();root.visible=false;paradeRoot.add(root);
+      const base=mat(paradeColors[i]),moving=new THREE.Group();root.add(moving);
+      addBox(0,.43,0,1.62,.62,2.70,base,root);
+      addBox(0,.80,0,1.70,.16,2.8,paradeCream,root);
+      for(const x of [-.81,.81])for(const z of [-.83,.83]){
+        const w=addCylinder(x,.29,z,.29,.29,.18,paradeWheelMat,root);w.rotation.z=Math.PI/2;
+        const hub=addCylinder(x*1.10,.29,z,.13,.13,.07,goldMat,root);hub.rotation.z=Math.PI/2;
+      }
+      for(const x of [-.77,.77])for(let j=0;j<5;j++)addBox(x,.61,-1.02+j*.51,.05,.17,.21,paradeStarMat,root);
+      if(i===0){
+        addBox(0,1.08,0,1.35,.48,1.52,base,root);
+        addBox(0,1.53,0,.72,.65,.80,paradeCream,root);
+        moving.position.y=2.02;
+        for(let j=0;j<5;j++){
+          const a=j*Math.PI*2/5;const tip=addBox(Math.sin(a)*.37,Math.cos(a)*.37,0,.25,.68,.24,paradeStarMat,moving);tip.rotation.z=-a;
+        }
+      }else if(i===1){
+        addBox(0,1.08,0,.91,.52,1.56,mat(0x79935f),root);
+        moving.position.y=1.70;
+        const petals=mat(0xffa9bb);
+        for(let j=0;j<8;j++){
+          const a=j*Math.PI/4,p=addBox(Math.cos(a)*.43,.06,Math.sin(a)*.43,.36,.35,.53,petals,moving);p.rotation.y=-a;
+        }
+        addBox(0,.28,0,.42,.42,.42,paradeStarMat,moving);
+      }else{
+        addBox(0,1.0,0,1.20,.42,1.40,mat(0xba8e60),root);
+        // 小小奇幻城堡花車（原創迷你模型）
+        addBox(0,1.55,0,.73,.85,.72,paradeCream,root);
+        for(const x of [-.48,.48]){
+          addBox(x,1.5,0,.35,.75,.44,paradeCream,root);
+          const roof=addBox(x,2.01,0,.43,.43,.43,mat(0x8277ad),root);roof.rotation.z=Math.PI/4;
+        }
+        moving.position.set(0,2.14,0);addBox(0,.24,0,.08,.63,.08,goldMat,moving);addBox(.23,.46,0,.44,.27,.08,base,moving);
+      }
+      // 花車上的像素表演者；與園區遊客分開，不改變 NPC 計數。
+      const performer=new THREE.Group();performer.position.set(0,.91,.91);root.add(performer);
+      const legs=blockCharacter(performer,i===0?0x725c9c:i===1?0xeac074:0x638da3,.70,0x5c4155);
+      root.traverse(o=>{if(o.isMesh){o.castShadow=false;o.receiveShadow=true;}});
+      paradeFloats.push({root,moving,performer,legs});
+    }
+    function paradeState(hour=parkHour,mode=timeModeIndex,age=manualParadeAge){
+      const noon=hour>=paradeStartHour&&hour<paradeEndHour;
+      const preview=mode!==0&&hour===12;
+      const t=preview?age%(paradeDuration+6):(hour-paradeStartHour)*parkDaySeconds/24;
+      return {active:noon&&t>=0&&t<paradeDuration,t};
+    }
+    function updateParade(elapsed,dt){
+      if(timeModeIndex!==0&&parkHour===12)manualParadeAge+=Math.min(.15,Math.max(0,dt));
+      const st=paradeState();paradeRoot.visible=st.active;
+      for(let i=0;i<paradeFloats.length;i++){
+        const f=paradeFloats[i],d=st.t*paradeSpeed-i*paradeSpacing;
+        f.root.visible=st.active&&d>=0&&d<=paradeLength;
+        if(!f.root.visible)continue;
+        const pathU=THREE.MathUtils.clamp(d/paradeLength,0,1);
+        const p=paradeRoute.getPointAt(pathU),v=paradeRoute.getTangentAt(pathU);
+        f.root.position.copy(p);f.root.rotation.y=Math.atan2(v.x,v.z);
+        f.moving.rotation.y=elapsed*(i===1?.8:.45);
+        f.performer.rotation.y=.20*Math.sin(elapsed*3+i);
+        f.performer.position.y=.91+.045*(1+Math.sin(elapsed*4+i));
+      }
+    }
+    function paradeBlocks(x,z,oldX=x,oldZ=z){
+      if(!paradeRoot.visible)return false;
+      for(const f of paradeFloats){
+        if(!f.root.visible)continue;
+        const current=Math.hypot(oldX-f.root.position.x,oldZ-f.root.position.z);
+        const next=Math.hypot(x-f.root.position.x,z-f.root.position.z);
+        if(next<1.58&&next<=current+1e-5)return true;
+      }
+      return false;
+    }
+
     // ---------- 園區時鐘與可共用的營運日狀態 ----------
     // 所有小時皆為遊戲時間；1x 是原本 360 秒的一日基準。夜間加速只影響時鐘。
     const parkDaySeconds=360,parkOpenHour=8,parkCloseHour=22,parkDepartureHour=20.25;
@@ -3008,6 +3254,7 @@
       skyfallWarn.emissiveIntensity=.44+parkNight*.75;
       skyfallSignMat.emissiveIntensity=.12+parkNight*.50;
       gardenGlow.emissiveIntensity=.20+parkNight*1.1;
+      pirateLight.emissiveIntensity=.22+parkNight*1.25;pirateSignMat.emissiveIntensity=.12+parkNight*.65;
       serviceSignGlow.emissiveIntensity=.24+parkNight*.85;
       for(const sign of [ticketsSign,wcSign,parkSign])sign.emissiveIntensity=.10+parkNight*.60;
     }
@@ -3018,7 +3265,7 @@
       const phase=getOperatingPhase();
       const key=[parkDayNumber,phase,countParkVisitors(),timeModeIndex,closedClockSpeed].join("|");
       if(lastTimePanelKey===key)return;lastTimePanelKey=key;
-      const phaseLabel=phase==="closed"?"已打烊":phase==="departing"?"遊客離場中":"營業中";
+      const phaseLabel=phase==="closed"?"打烊中":phase==="departing"?"遊客離場中":"營業中";
       writeChanged(timeSummary,"第 "+parkDayNumber+" 天｜"+phaseLabel+" · "+countParkVisitors()+" 位遊客");
       timeModeButtons.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===timeModeIndex)));
       closedSpeed1.setAttribute("aria-pressed",String(closedClockSpeed===1));
@@ -3026,7 +3273,7 @@
     }
     function updateTimeLabel(){
       const phase=getOperatingPhase(),text=formatParkTime(parkHour),mode=timeModes[timeModeIndex].label;
-      const status=phase==="closed"?"已打烊":phase==="departing"?"離場中":"營業中";
+      const status=phase==="closed"?"打烊中":phase==="departing"?"離場中":"營業中";
       if(timeState.textContent!==status){
         writeChanged(timeState,status);timeState.setAttribute("data-phase",phase);
       }
@@ -3048,7 +3295,7 @@
     function setTimeMode(index){
       if(!Number.isInteger(index)||index<0||index>=timeModes.length)return;
       const selected=timeModes[index];
-      timeModeIndex=index;manualNightShowAge=0;nightShowKey="";
+      timeModeIndex=index;manualNightShowAge=0;manualParadeAge=0;nightShowKey="";
       if(selected.hour!==null){
         parkHour=selected.hour;
         if(scheduleReady)resetVisitorSchedule(parkHour);
@@ -3085,7 +3332,10 @@
     let darkLookYaw=0,darkLookPitch=0,darkOrbitYaw=0,darkOrbitDistance=6.6;
     let ridingSkyfall=false,skyfallTime=0,skyfallDispatch=0,skyfallPriorMode="third";
     let skyfallLookYaw=-.34,skyfallLookPitch=-.30,skyfallOrbitYaw=0,skyfallOrbitDistance=7.6;
-    function isRiding() { return ridingCarousel || ridingFerris || ridingCoaster || ridingBoat || ridingDark || ridingSkyfall; }
+    let insideCastle=false,castlePriorMode="third",castlePriorDistance=24;
+    let ridingPirate=false,pirateTime=0,pirateDispatch=0,piratePriorMode="third";
+    let pirateLookYaw=0,pirateLookPitch=0,pirateOrbitYaw=0,pirateOrbitDistance=10;
+    function isRiding() { return ridingCarousel || ridingFerris || ridingCoaster || ridingBoat || ridingDark || ridingSkyfall || ridingPirate; }
     scene.add(player);
     player.position.set(0, 0, 8);
 
@@ -3177,7 +3427,7 @@
       rideExitReserve.disabled=closing;
       writeChanged(rideExitReserve,closing?"閉園返站中":rideExitPending()?"取消預約":"預約下車");
       writeChanged(rideExitHint,rideExitPending()?"已預約：下一次抵達安全出口時下車。":
-        ridingCarousel?"預約後，木馬轉到東側出口時離開。":ridingFerris?"預約後，座艙抵達地面月台時離開。":"預約後，完成本次路程並回到月台／碼頭時離開。");
+        ridingPirate?"預約後，船身停止擺動並返回月台時離開。":ridingCarousel?"預約後，木馬轉到東側出口時離開。":ridingFerris?"預約後，座艙抵達地面月台時離開。":"預約後，完成本次路程並回到月台／碼頭時離開。");
     }
     function leaveCarousel(){
       if(!ridingCarousel)return false;
@@ -3189,7 +3439,8 @@
     }
     function leaveRideNow(){
       let done=false;
-      if(ridingSkyfall)done=leaveSkyfall(true);
+      if(ridingPirate)done=leavePirate(true);
+      else if(ridingSkyfall)done=leaveSkyfall(true);
       else if(ridingDark)done=leaveDark(true);
       else if(ridingBoat)done=leaveBoat(true);
       else if(ridingCoaster)done=leaveCoaster(true);
@@ -3201,7 +3452,7 @@
     function toggleRideExitReservation(){
       if(!isRiding())return false;
       if(!allowRideBoarding()&&(ridingFerris||ridingCarousel)){
-        showToast("已打烊，設施將於安全出口停靠。");return false;
+        showToast("打烊中，設施將於安全出口停靠。");return false;
       }
       const requested=!rideExitPending();
       if(ridingFerris)ferrisExitRequested=requested;else rideExitReserved=requested;
@@ -3225,15 +3476,18 @@
       refreshInteractLabel();
     }
     function nearRideAccess(){
-      return nearFerrisStation()||nearDarkStation()||nearBoatStation()||nearCoasterStation()||nearSkyfallStation()||player.position.distanceTo(carousel.position)<6;
+      return nearPirateStation()||nearFerrisStation()||nearDarkStation()||nearBoatStation()||nearCoasterStation()||nearSkyfallStation()||player.position.distanceTo(carousel.position)<6;
     }
     function refreshInteractLabel(){
       let label = "互動", action="";
 
-      if(ridingSkyfall&&skyfallDispatch>0||ridingDark&&darkDispatch>0||ridingBoat&&boatDispatch>0||ridingCoaster&&coasterDispatch>0) label="取消搭乘";
+      if(ridingPirate&&pirateDispatch>0||ridingSkyfall&&skyfallDispatch>0||ridingDark&&darkDispatch>0||ridingBoat&&boatDispatch>0||ridingCoaster&&coasterDispatch>0) label="取消搭乘";
       else if(isRiding()) label=rideExitPending()?"已預約":"下車選單";
       else if(ferrisWaiting) label="取消等候";
-      else if(!allowRideBoarding()&&nearRideAccess()) label="已打烊";
+      else if(!allowRideBoarding()&&nearRideAccess()) label="打烊中";
+      else if(insideCastle){if(nearCastleExit()){label="離開城堡";action="castle-exit";}else label="探索城堡";}
+      else if(nearCastleEntrance()){label="參觀城堡";action="castle-enter";}
+      else if(nearPirateStation()){label="搭乘海盜船";action="board-pirate";}
       else if(nearDarkStation()){label="搭乘極光";action="board-dark";}
       else if(nearDarkPlaza()){label="前往入口";action="guide-dark";}
       else if(nearSkyfallStation()){label="搭乘天穹";action="board-skyfall";}
@@ -3330,7 +3584,10 @@
     });
 
     function rotateView(dx, dy) {
-      if(ridingSkyfall&&cameraMode==="first"){
+      if(ridingPirate&&cameraMode==="first"){
+        pirateLookYaw-=dx*.005;pirateLookPitch=THREE.MathUtils.clamp(pirateLookPitch-dy*.004,-.95,.8);
+      }else if(ridingPirate){pirateOrbitYaw-=dx*.006;}
+      else if(ridingSkyfall&&cameraMode==="first"){
         skyfallLookYaw=angleWrap(skyfallLookYaw-dx*.005+Math.PI)-Math.PI;
         skyfallLookPitch=THREE.MathUtils.clamp(skyfallLookPitch-dy*.004,-1.18,.62);
       }else if(ridingSkyfall){
@@ -3379,7 +3636,9 @@
 
     function pinchZoom(ratio) {
       if (cameraMode !== "third" || !Number.isFinite(ratio) || ratio <= 0) return;
-      if(ridingSkyfall){
+      if(ridingPirate){pirateOrbitDistance=THREE.MathUtils.clamp(pirateOrbitDistance/ratio,6,15);}
+      else if(insideCastle){cameraDistance=THREE.MathUtils.clamp(cameraDistance/ratio,6,12);}
+      else if(ridingSkyfall){
         skyfallOrbitDistance=THREE.MathUtils.clamp(skyfallOrbitDistance/ratio,5.0,13.0);
       }else if(ridingDark){
         darkOrbitDistance=THREE.MathUtils.clamp(darkOrbitDistance/ratio,3.0,9.0);
@@ -3471,6 +3730,8 @@
 
     renderer.domElement.addEventListener("wheel", e => {
       if (cameraMode !== "third") return;
+      if(ridingPirate){pirateOrbitDistance=THREE.MathUtils.clamp(pirateOrbitDistance+e.deltaY*.015,6,15);return;}
+      if(insideCastle){cameraDistance=THREE.MathUtils.clamp(cameraDistance+e.deltaY*.015,6,12);return;}
       if(ridingSkyfall){
         skyfallOrbitDistance=THREE.MathUtils.clamp(skyfallOrbitDistance+e.deltaY*.015,5.0,13.0);
         return;
@@ -3553,7 +3814,7 @@
       { x: 19, z: 17, r: 0.8 },
       { x: -10, z: -18, r: 0.8 },
       { x: 10, z: -19, r: 0.8 },
-      { x: -15, z: 17, r: 0.8 },
+      { x: -18, z: 17.4, r: 0.8 },
       { x: 5, z: 17, r: 0.8 }
     ];
 
@@ -3567,6 +3828,8 @@
 
     // 判斷玩家能不能走到指定位置
     function canMoveTo(x, z) {
+      if(z>castleIndoorZ-12&&z<castleIndoorZ+12)return insideCastle&&canWalkCastle(x,z);
+      if(x>pirateBounds.minX-.22&&x<pirateBounds.maxX+.22&&z>pirateBounds.minZ-.22&&z<pirateBounds.maxZ+.22)return false;
       // 園區邊界
       const originalPark=x>=-20&&x<=20&&z>=-20&&z<=20;
       const eastGate=x>=20&&x<=24&&z>=3.35&&z<=6.65;
@@ -3702,6 +3965,9 @@
       destinationMarker.style.display = "block";
     }
 
+    function canPlayerStep(x,z){
+      return canMoveTo(x,z)&&!paradeBlocks(x,z,player.position.x,player.position.z);
+    }
     // 玩家移動：鍵盤優先，搖桿其次，桌機點地尋路最後。
     function updatePlayer(frameScale = 1) {
       if (isRiding() || frameScale <= 0) return;
@@ -3742,6 +4008,7 @@
         const distance = Math.hypot(vx, vz);
         if (distance < 0.12) {
           // 到達格點前仍檢查碰撞，避免自動移動瞬間跨越障礙物。
+          if(paradeBlocks(next.x,next.z,player.position.x,player.position.z))return;
           if (!canMoveTo(next.x,next.z)) {
             autoPath = [];
             autoDestination = null;
@@ -3772,8 +4039,8 @@
         const speed = Math.min(pathDistance, (followingPath ? 0.10 : 0.12) * strength * frameScale);
         const nextX = player.position.x + dx * speed;
         const nextZ = player.position.z + dz * speed;
-        if (canMoveTo(nextX, player.position.z)) player.position.x = nextX;
-        if (canMoveTo(player.position.x, nextZ)) player.position.z = nextZ;
+        if (canPlayerStep(nextX, player.position.z)) player.position.x = nextX;
+        if (canPlayerStep(player.position.x, nextZ)) player.position.z = nextZ;
         player.rotation.y = cameraMode === "first" ? cameraAngle : Math.atan2(dx, dz);
       }
     }
@@ -3816,7 +4083,9 @@
     }
     function updateFerrisStatus() {
       refreshInteractLabel();
-      if(ridingSkyfall){
+      if(ridingPirate){writeRideStatus("風暴海盜船｜"+(pirateDispatch>0?"準備啟航 · "+Math.ceil(pirateDispatch)+" 秒":"乘坐中 · "+Math.floor(pirateTime/pirateDuration*100)+"%"));}
+      else if(insideCastle){writeRideStatus(nearCastleExit()?"星願城堡｜按互動返回廣場":"星願城堡｜自由參觀・出口在入口方向");}
+      else if(ridingSkyfall){
         const p=skyfallPoseAt(skyfallTime);
         writeRideStatus("天穹之塔｜"+(skyfallDispatch>0?"星能蓄力・"+Math.ceil(skyfallDispatch)+" 秒":p.segment.label+" · "+"離站 "+Math.round(p.y-skyfallBaseY)+" m\n"+p.segment.line));
       }else if(ridingDark){
@@ -3833,7 +4102,11 @@
       } else if(ferrisWaiting) {
         writeRideStatus("星光摩天輪｜等候座艙 · 約 "+Math.ceil(cabinArrival(nextCabin()))+" 秒");
       } else if(!isRiding()&&!allowRideBoarding()&&nearRideAccess()){
-        writeRideStatus("園區已打烊｜08:00 開園");
+        writeRideStatus("園區打烊中｜08:00 開園");
+      } else if(!isRiding()&&nearCastleEntrance()){
+        writeRideStatus("星願城堡｜按互動進入大廳");
+      } else if(!isRiding()&&nearPirateStation()){
+        writeRideStatus("風暴海盜船｜按互動搭乘");
       } else if(!ridingCarousel && nearFerrisStation()) {
         writeRideStatus(touchControls?"星光摩天輪｜按互動搭乘":"星光摩天輪｜按 E 搭乘");
       } else if(!isRiding()&&nearDarkStation()){
@@ -4174,11 +4447,50 @@
       return desired;
     }
 
+    // ---------- 城堡走訪與海盜船乘坐狀態 ----------
+    function nearCastleEntrance(){return !insideCastle&&Math.hypot(player.position.x-castleEntryPoint.x,player.position.z-castleEntryPoint.z)<2.05;}
+    function nearCastleExit(){return insideCastle&&Math.hypot(player.position.x,player.position.z-(castleIndoorZ+8.8))<1.9;}
+    function enterCastle(){
+      if(insideCastle||isRiding()||!nearCastleEntrance())return false;
+      castlePriorMode=cameraMode;castlePriorDistance=cameraDistance;insideCastle=true;castleInterior.visible=true;
+      player.position.copy(castleIndoorEntry);player.rotation.set(0,Math.PI,0);stopRideMovement();
+      cameraDistance=9;setCameraMode("first");cameraAngle=Math.PI;
+      syncRideControls();updateFerrisStatus();showToast("歡迎來到星願城堡，沿地毯參觀王座廳。");return true;
+    }
+    function leaveCastle(){
+      if(!insideCastle||!nearCastleExit())return false;
+      insideCastle=false;castleInterior.visible=false;player.position.copy(castleEntryPoint);player.rotation.set(0,0,0);
+      stopRideMovement();cameraDistance=castlePriorDistance;setCameraMode(castlePriorMode);syncRideControls();updateFerrisStatus();
+      showToast("已回到城堡廣場。");return true;
+    }
+    function nearPirateStation(){return !insideCastle&&Math.hypot(player.position.x-pirateStation.x,player.position.z-pirateStation.z)<2.0;}
+    function boardPirate(){
+      if(!allowRideBoarding()||isRiding()||ferrisWaiting||!nearPirateStation())return false;
+      ridingPirate=true;pirateTime=0;pirateDispatch=2.4;piratePriorMode=cameraMode;
+      pirateLookYaw=0;pirateLookPitch=0;pirateOrbitYaw=0;pirateOrbitDistance=10;
+      posePirate(0);stopRideMovement();setCameraMode("first");syncRideControls();
+      showToast("風暴海盜船即將啟航！");updateFerrisStatus();return true;
+    }
+    function leavePirate(force=false){
+      if(!ridingPirate||!(force||pirateDispatch>0||pirateTime>=pirateDuration))return false;
+      ridingPirate=false;pirateTime=0;pirateDispatch=0;posePirate(0);
+      player.position.copy(pirateStation);player.rotation.set(0,0,0);stopRideMovement();setCameraMode(piratePriorMode);
+      syncRideControls();updateFerrisStatus();showToast("已回到海盜船月台。");return true;
+    }
+    function updatePirate(dt){
+      if(!ridingPirate){posePirate(0);return;}
+      let step=Math.min(.15,Math.max(0,dt));
+      if(pirateDispatch>0){const used=Math.min(pirateDispatch,step);pirateDispatch-=used;step-=used;}
+      if(step>0){pirateTime=Math.min(pirateDuration,pirateTime+step);posePirate(pirateTime);}
+      if(pirateTime>=pirateDuration)leavePirate();
+    }
+
     function interact() {
       autoPath = [];
       autoDestination = null;
       destinationMarker.style.display = "none";
 
+      if(ridingPirate&&pirateDispatch>0)return leavePirate();
       if(ridingSkyfall&&skyfallDispatch>0)return leaveSkyfall();
       if(ridingDark&&darkDispatch>0)return leaveDark();
       if(ridingBoat&&boatDispatch>0)return leaveBoat();
@@ -4189,8 +4501,11 @@
       }
 
       if(!allowRideBoarding()&&nearRideAccess()){
-        showToast("目前已打烊，08:00 開園。");return true;
+        showToast("目前打烊中，08:00 開園。");return true;
       }
+      if(insideCastle){if(nearCastleExit())return leaveCastle();showToast("沿地毯返回入口即可離開。");return true;}
+      if(nearCastleEntrance())return enterCastle();
+      if(nearPirateStation())return boardPirate();
       if(nearFerrisStation()){
         ferrisWaiting=true;syncRideControls();
         const available=ferrisCabins.find(c=>atFerrisStation(c));
@@ -4520,9 +4835,9 @@
               }
             });
 
-            if(canMoveTo(group.position.x+moveX+avoidX,group.position.z+moveZ+avoidZ)){
+            if(canMoveTo(group.position.x+moveX+avoidX,group.position.z+moveZ+avoidZ)&&!paradeBlocks(group.position.x+moveX+avoidX,group.position.z+moveZ+avoidZ,group.position.x,group.position.z)){
               group.position.x+=moveX+avoidX;group.position.z+=moveZ+avoidZ;
-            }else if(canMoveTo(group.position.x+moveX,group.position.z+moveZ)){
+            }else if(canMoveTo(group.position.x+moveX,group.position.z+moveZ)&&!paradeBlocks(group.position.x+moveX,group.position.z+moveZ,group.position.x,group.position.z)){
               group.position.x+=moveX;group.position.z+=moveZ;
             }
 
@@ -4648,6 +4963,9 @@
       route(boatCurve.getPoints(36).map(p=>[p.x,p.z]),"#8dc7cc",2.0);
       rect(41,17.4,5.36,4.12,"#546d87","#e1bf89");
       circle(13,11,5.1,"#68b3c7","#d8ce9e");
+      rect(-2.98,14,5.65,2.65,path);
+      rect(pirateCenter.x,pirateCenter.z,10.4,7.95,"#ad987e","#e4c58c");
+      rect(pirateCenter.x,pirateCenter.z,5.8,1.8,"#477b88","#ffe0a3");
       circle(gardenCenter.x,gardenCenter.z,gardenCenter.r,"#b87f9e","#efdbad");
       // 花圃上的同一個原創星形。
       ctx.beginPath();starVertices.forEach((v,i)=>{const p=mapPixels(gardenCenter.x+v.x,gardenCenter.z+v.z);if(i===0)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y);});
@@ -4663,7 +4981,8 @@
       label(37.5,-2,"琥珀礦山",24);
       label(38.5,21.0,"天穹之塔",19);
       label(0,-20.1,"城堡",21);
-      label(-12,10.5,"木馬",20);
+      label(-12,8.2,"木馬",20);
+      label(-10.75,18.4,"海盜船",19);
       label(16.4,-12.8,"摩天輪",19);
       label(0,0.2,"星願花園",19);
       label(17,16.0,"湖泊",19);
@@ -4675,6 +4994,10 @@
       mapDrawn=true;
     }
     function currentParkArea(){
+      if(insideCastle)return "星願城堡・室內";
+      if(ridingPirate)return "風暴海盜船・搭乘中";
+      if(nearPirateStation())return "風暴海盜船";
+      if(nearCastleEntrance())return "星願城堡・廣場";
       if(ridingSkyfall)return "天穹之塔・搭乘中";
       if(ridingDark)return "極光奇航・搭乘中";
       if(ridingBoat)return "遠古失落世界・搭乘中";
@@ -4697,7 +5020,7 @@
       if(mapPanel.hidden)return;
       if(!force&&elapsed>=mapLastUpdate&&elapsed-mapLastUpdate<.10)return;
       mapLastUpdate=elapsed;drawMapBase();
-      const p=mapPercent(player.position.x,player.position.z);
+      const p=insideCastle?mapPercent(0,-16):mapPercent(player.position.x,player.position.z);
       const x=THREE.MathUtils.clamp(p.x,1,99),y=THREE.MathUtils.clamp(p.y,1,99);
       if(cameraMode==="first")camera.getWorldDirection(mapDirection);
       else player.getWorldDirection(mapDirection);
@@ -4706,7 +5029,7 @@
       mapPlayer.style.left=x+"%";mapPlayer.style.top=y+"%";
       mapPlayer.style.transform="translate(-50%,-50%) rotate("+angle+"rad)";
       writeChanged(mapLocation,"目前："+currentParkArea());
-      if(autoDestination){
+      if(autoDestination&&!insideCastle){
         const d=mapPercent(autoDestination.x,autoDestination.z);
         mapDestination.style.left=THREE.MathUtils.clamp(d.x,1,99)+"%";
         mapDestination.style.top=THREE.MathUtils.clamp(d.y,1,99)+"%";mapDestination.style.display="block";
@@ -4753,7 +5076,7 @@
     for(const [parent,name] of [[scene,"central"],[amberLand,"amber-land"],[lostLand,"lost-land"],
       [starLand,"star-land"],[castle,"castle"],[coasterZone,"mine"],[boatZone,"river"],
       [skyfallStructure,"skyfall-tower"],[skyfallWalkway,"skyfall-walkway"],[skyfallCarriage,"skyfall-carriage"],
-      [wishGarden,"wish-garden"],[southLand,"arrival"],[ticketGroup,"tickets"],[restroomGroup,"restrooms"],[parkingGroup,"parking"],[torchGroup,"river-torches"]]){
+      [wishGarden,"wish-garden"],[southLand,"arrival"],[ticketGroup,"tickets"],[restroomGroup,"restrooms"],[parkingGroup,"parking"],[torchGroup,"river-torches"],[pirateZone,"pirate"],[pirateShip,"pirate-ship"],[castleInterior,"castle-interior"],...paradeFloats.map((f,i)=>[f.root,"parade-"+i])]){
       batchStaticBoxes(parent,name);
     }
     batchReport.reduction=batchReport.source-batchReport.batches;
@@ -4782,7 +5105,7 @@
 
     function syncRideFov(){
       // Vertical field-of-view: wider in portrait so horizontal view does not collapse.
-      const target=ridingDark?(cameraMode==="first"?(camera.aspect<1?100:78):(camera.aspect<1?94:72)):38;
+      const target=ridingDark?(cameraMode==="first"?(camera.aspect<1?100:78):(camera.aspect<1?94:72)):(ridingPirate||insideCastle)?(camera.aspect<1?70:55):38;
       if(camera.fov!==target){camera.fov=target;camera.updateProjectionMatrix();}
     }
     function animate(rafTime) {
@@ -4793,6 +5116,8 @@
       const frameScale = THREE.MathUtils.clamp(dt*60,0,2);
       lastFrameTime = elapsed;
       updateParkTime(dt,true);
+      updateParade(elapsed,dt);
+      castleInteriorCeiling.visible=insideCastle&&cameraMode==="first";
 
       const previousX=player.position.x, previousZ=player.position.z;
       updatePlayer(frameScale);
@@ -4803,6 +5128,7 @@
       updateDarkRide(dt);
       updateDarkShow(elapsed,dt);
       updateSkyfall(dt);
+      updatePirate(dt);
       updateSkyfallEffects(elapsed);
       updateFerris(dt);
       const walking=!isRiding() && Math.hypot(player.position.x-previousX,player.position.z-previousZ)>.001;
@@ -4813,7 +5139,10 @@
       updateCarouselExit();
       horses.forEach((horse,i)=>{horse.position.y=1.6+Math.sin(elapsed*2+i)*.12;});
       // 搭乘時以木馬鞍座為基準，而非把站立角色放在鞍座上方。
-      if(ridingSkyfall){
+      if(ridingPirate){
+        player.position.copy(pirateShip.localToWorld(new THREE.Vector3(.62,.54,0)));
+        player.rotation.set(0,Math.PI/2,piratePivot.rotation.z);playerLegs.forEach(leg=>leg.rotation.x=-1.35);
+      }else if(ridingSkyfall){
         placeSkyfallRider();
       }else if(ridingDark){
         player.position.copy(darkCar.localToWorld(new THREE.Vector3(0,.43,-.16)));
@@ -4840,7 +5169,10 @@
       if (cameraMode === "first") {
         player.visible = false;
         let eye, yaw, pitch;
-        if(ridingSkyfall){
+        if(ridingPirate){
+          eye=pirateShip.localToWorld(new THREE.Vector3(.74,1.54,0));
+          yaw=Math.PI/2+pirateLookYaw;pitch=THREE.MathUtils.clamp(pirateLookPitch+piratePivot.rotation.z*.63,-1.05,1.05);
+        }else if(ridingSkyfall){
           eye=skyfallCarriage.localToWorld(new THREE.Vector3(-2.50,1.93,0));
           yaw=skyfallHeading+skyfallLookYaw;pitch=skyfallLookPitch;
         }else if(ridingDark){
@@ -4882,7 +5214,15 @@
         camera.lookAt(eye.clone().add(lookDirection));
       } else {
         player.visible = true;
-        if(ridingSkyfall){
+        if(insideCastle){
+          const target=player.position.clone().add(new THREE.Vector3(0,.85,0));
+          camera.position.set(THREE.MathUtils.clamp(target.x+Math.sin(cameraAngle)*cameraDistance*.55,-7.5,7.5),
+            7.8+(cameraDistance-6)*.42,THREE.MathUtils.clamp(target.z+Math.cos(cameraAngle)*cameraDistance*.55,castleIndoorZ-11,castleIndoorZ+11));
+          camera.lookAt(target);
+        }else if(ridingPirate){
+          const target=pirateShip.localToWorld(new THREE.Vector3(0,.72,0)),yaw=pirateOrbitYaw+.5;
+          camera.position.copy(target).add(new THREE.Vector3(Math.sin(yaw)*pirateOrbitDistance,3.7,Math.cos(yaw)*pirateOrbitDistance));camera.lookAt(target);
+        }else if(ridingSkyfall){
           const target=skyfallCarriage.localToWorld(new THREE.Vector3(-2.15,1.25,0));
           camera.position.copy(skyfallOrbitCamera(target));camera.lookAt(target);
         }else if(ridingDark){
