@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Wonderland Park｜奇幻樂園 v0.14.0</title>
+  <title>Wonderland Park｜奇幻樂園 v0.14.1</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -454,7 +454,7 @@
 <body>
   <div id="hud">
     <h1>✦ WONDERLAND PARK</h1>
-    <p>奇幻樂園 · 像素版 0.14.0</p>
+    <p>奇幻樂園 · 像素版 0.14.1</p>
     <p id="touchHelp">左手搖桿移動 · 右手滑動視角<br>雙指縮放（第三人稱）</p>
   </div>
 
@@ -552,7 +552,7 @@
     }
   </script>
 
-  <div id="startupStatus" style="position:fixed;top:125px;left:20px;right:20px;z-index:100;background:#26364b;color:white;padding:16px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere">正在載入遊戲引擎…（像素樂園 v0.14.0）</div>
+  <div id="startupStatus" style="position:fixed;top:125px;left:20px;right:20px;z-index:100;background:#26364b;color:white;padding:16px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere">正在載入遊戲引擎…（像素樂園 v0.14.1）</div>
   <script>
     window.addEventListener('error', function(e) { document.getElementById('startupStatus').style.display='block'; document.getElementById('startupStatus').textContent='遊戲錯誤：'+(e.message || '資源載入失敗')+' '+(e.lineno || ''); });
     window.addEventListener('unhandledrejection', function(e) { document.getElementById('startupStatus').style.display='block'; document.getElementById('startupStatus').textContent='遊戲錯誤：'+String(e.reason); });
@@ -2108,6 +2108,49 @@
     darkBox(darkCar,0,.43,.44,1.30,.14,.36,carTrim);
     const hoverGlow=showMesh(new THREE.TorusGeometry(.67,.045,6,28),auroraMats[0],0,.055,0,darkCar);
     hoverGlow.rotation.x=Math.PI/2;hoverGlow.scale.y=1.30;hoverGlow.visible=false;
+    // ---------- 基礎機械運動：距離、速度、加速度，全部使用秒與世界單位 ----------
+    const rideGravity=9.81;
+    function trapezoidMotion(distance,elapsed,duration,rampSeconds){
+      const T=Math.max(1e-6,duration),t=THREE.MathUtils.clamp(elapsed,0,T);
+      const r=Math.min(T*.5,Math.max(.001,rampSeconds));
+      const cruise=distance/(T-r),acc=cruise/r;
+      if(t<=0)return {distance:0,velocity:0,acceleration:acc};
+      if(t>=T)return {distance,velocity:0,acceleration:0};
+      if(t<r)return {distance:.5*acc*t*t,velocity:acc*t,acceleration:acc};
+      if(t<=T-r)return {distance:cruise*(t-r*.5),velocity:cruise,acceleration:0};
+      const left=T-t;
+      return {distance:distance-.5*acc*left*left,velocity:acc*left,acceleration:-acc};
+    }
+    // From rest to rest: true free-fall g followed by an upward braking force.
+    // Compute switch time from distance/T, not a pre-drawn position or velocity curve.
+    function gravityDropMotion(distance,elapsed,duration){
+      const T=Math.max(.001,duration),t=THREE.MathUtils.clamp(elapsed,0,T),d=Math.abs(distance);
+      const sign=Math.sign(distance),peak=2*d/T;
+      if(d<1e-8)return {distance:0,velocity:0,acceleration:0};
+      const fallT=peak/rideGravity;
+      // For an infeasible very short scripted scene, use a controlled vertical actuator instead.
+      if(fallT>=T-.04)return trapezoidMotion(distance,t,T,T*.5);
+      const brakeT=T-fallT,brakeAcceleration=peak/brakeT;
+      if(t<=0)return {distance:0,velocity:0,acceleration:sign*rideGravity,fallT,brakeAcceleration};
+      if(t>=T)return {distance,velocity:0,acceleration:0,fallT,brakeAcceleration};
+      if(t<fallT)return {distance:sign*.5*rideGravity*t*t,velocity:sign*rideGravity*t,acceleration:sign*rideGravity,fallT,brakeAcceleration};
+      const left=T-t;
+      return {distance:distance-sign*.5*brakeAcceleration*left*left,velocity:sign*brakeAcceleration*left,acceleration:-sign*brakeAcceleration,fallT,brakeAcceleration};
+    }
+    // Constant angular acceleration up to motor's rated operating speed.
+    function motorAdvance(omega,target,acceleration,dt){
+      const step=Math.max(0,dt),diff=target-omega;
+      const sign=Math.sign(diff),ramp=Math.min(step,Math.abs(diff)/acceleration);
+      const next=omega+sign*acceleration*ramp;
+      return {omega:ramp<step?target:next,angle:omega*ramp+.5*sign*acceleration*ramp*ramp+(step-ramp)*target};
+    }
+    function motorArrival(omega,target,acceleration,angle){
+      if(angle<=0)return 0;
+      const ramp=Math.max(0,(target-omega)/acceleration),rampAngle=omega*ramp+.5*acceleration*ramp*ramp;
+      if(angle<=rampAngle)return (Math.sqrt(omega*omega+2*acceleration*angle)-omega)/acceleration;
+      return ramp+(angle-rampAngle)/target;
+    }
+
     const darkStart={x:-12,y:.06,z:-35.5,yaw:Math.PI,pitch:0,roll:0};
     const darkSegments=[];
     let darkDuration=0,darkLast={...darkStart};
@@ -2144,10 +2187,17 @@
     function darkPoseAt(time){
       const t=THREE.MathUtils.clamp(time,0,darkDuration);
       const segment=darkSegments.find(v=>t<v.end)||darkSegments[darkSegments.length-1];
-      const p=THREE.MathUtils.clamp((t-segment.start)/segment.duration,0,1),ease=p*p*(3-2*p),a=segment.from,b=segment.to;
+      const local=THREE.MathUtils.clamp(t-segment.start,0,segment.duration),p=local/segment.duration,a=segment.from,b=segment.to;
+      const T=segment.duration,ramp=Math.min(.85,T*.28),turnRamp=Math.min(.35,T*.32);
+      const x=trapezoidMotion(b.x-a.x,local,T,ramp),z=trapezoidMotion(b.z-a.z,local,T,ramp);
+      const y=segment.kind==="drop"?gravityDropMotion(b.y-a.y,local,T):trapezoidMotion(b.y-a.y,local,T,Math.min(.65,T*.29));
       const delta=Math.atan2(Math.sin(b.yaw-a.yaw),Math.cos(b.yaw-a.yaw));
-      return {x:a.x+(b.x-a.x)*ease,y:a.y+(b.y-a.y)*ease,z:a.z+(b.z-a.z)*ease,
-        yaw:a.yaw+delta*ease,pitch:a.pitch+(b.pitch-a.pitch)*ease,roll:a.roll+(b.roll-a.roll)*ease,segment,local:p};
+      const yaw=trapezoidMotion(delta,local,T,turnRamp);
+      const pitch=trapezoidMotion(b.pitch-a.pitch,local,T,turnRamp),roll=trapezoidMotion(b.roll-a.roll,local,T,turnRamp);
+      return {x:a.x+x.distance,y:a.y+y.distance,z:a.z+z.distance,
+        yaw:a.yaw+yaw.distance,pitch:a.pitch+pitch.distance,roll:a.roll+roll.distance,
+        velocity:{x:x.velocity,y:y.velocity,z:z.velocity,yaw:yaw.velocity},acceleration:{x:x.acceleration,y:y.acceleration,z:z.acceleration,yaw:yaw.acceleration},
+        segment,local:p};
     }
     function poseDarkCar(t){
       const p=darkPoseAt(t);darkCar.position.set(p.x,p.y,p.z);darkCar.rotation.set(p.pitch,p.yaw,p.roll,"YXZ");hoverGlow.visible=p.y>.15;return p;
@@ -2352,19 +2402,13 @@
     ];
     let skyfallDuration=0;
     skyfallSegments.forEach(seg=>{seg.start=skyfallDuration;skyfallDuration+=seg.seconds;seg.end=skyfallDuration;});
-    // 連續速度曲線：升降為平滑加減速，落下先加速再於下段制動；不瞬間位移或穿過地面。
+    // Lift motor: constant acceleration/cruise/braking. Drop: g followed by brake force.
     function skyfallPoseAt(time){
       const t=THREE.MathUtils.clamp(time,0,skyfallDuration);
       const seg=skyfallSegments.find(s=>t<s.end)||skyfallSegments[skyfallSegments.length-1];
-      const p=THREE.MathUtils.clamp((t-seg.start)/seg.seconds,0,1);
-      let f=p*p*(3-2*p), derivative=6*p*(1-p);
-      if(seg.kind==="drop"){
-        const a=.72;
-        f=p<=a?p*p/a:1-(1-p)*(1-p)/(1-a);
-        derivative=p<=a?2*p/a:2*(1-p)/(1-a);
-      }
-      if(seg.kind==="hold"){f=0;derivative=0;}
-      return {y:seg.from+(seg.to-seg.from)*f,velocity:(seg.to-seg.from)*derivative/seg.seconds,segment:seg};
+      const local=THREE.MathUtils.clamp(t-seg.start,0,seg.seconds),d=seg.to-seg.from;
+      const motion=seg.kind==="drop"?gravityDropMotion(d,local,seg.seconds):trapezoidMotion(d,local,seg.seconds,Math.min(1.22,seg.seconds*.28));
+      return {y:seg.from+motion.distance,velocity:motion.velocity,acceleration:motion.acceleration,segment:seg};
     }
     function poseSkyfall(time){
       const pose=skyfallPoseAt(time);
@@ -3034,14 +3078,55 @@
       c.fillStyle="#fff1cb";c.textAlign="center";c.font="bold 22px monospace";c.fillText?.("STORM",n/2,n*.39);c.fillText?.("PIRATE",n/2,n*.72);
     },1,1,128),roughness:.85,emissive:0x9f9e74,emissiveIntensity:.15});
     addBox(5.03,2.83,0,.18,.83,3.52,[pirateSignMat,pirateSignMat,pirateWood,pirateWood,pirateWood,pirateWood],pirateZone);
-    // 船身與支架只使用原本光照，無新增陰影光源。
-    piratePivot.traverse(o=>{if(o.isMesh)o.castShadow=false;});
-    const pirateDuration=38;
-    function pirateAngleAt(t){
-      t=THREE.MathUtils.clamp(t,0,pirateDuration);
-      const envelope=THREE.MathUtils.smoothstep(t,0,9)*(1-THREE.MathUtils.smoothstep(t,27,pirateDuration));
-      return Math.sin(t/5.7*Math.PI*2)*1.02*envelope;
+    // 暖金船身燈、青色支架燈與登船月台照明。只有一盞無陰影點光源。
+    const pirateAccentGlow=new THREE.MeshStandardMaterial({color:0x74cbd1,emissive:0x53bfcf,emissiveIntensity:.10,roughness:.7});
+    for(const z of [-.89,.89]){
+      for(let i=0;i<8;i++){
+        const x=-2.65+i*.76;
+        const lamp=addBox(x,.60,z*1.075,.17,.105,.09,i%2?pirateAccentGlow:pirateLight,pirateShip);
+        lamp.castShadow=false;
+      }
     }
+    for(const z of [-3.7,3.7])for(const x of [-4.9,-2.94,-.98,.98,2.94,4.9]){
+      const cap=addBox(x,1.03,z,.22,.20,.22,pirateLight,pirateZone);cap.castShadow=false;
+    }
+    for(const z of [-2.55,2.55]){
+      const beacon=addBox(0,7.93,z,.39,.24,.39,pirateAccentGlow,pirateZone);beacon.castShadow=false;
+    }
+    const pirateStationLight=new THREE.PointLight(0xffcc87,0,10.5,2);
+    pirateStationLight.position.set(3.0,3.65,0);pirateStationLight.castShadow=false;pirateStationLight.visible=false;
+    pirateZone.add(pirateStationLight);
+
+    piratePivot.traverse(o=>{if(o.isMesh)o.castShadow=false;});
+    // Physical driven pendulum. Fixed-step integration only once at startup; interpolated angle is its simulated state.
+    const pirateDuration=38,piratePendulumLength=5.65,piratePhysicsHz=240;
+    const pirateMotionSamples=new Float32Array((pirateDuration*piratePhysicsHz+1)*2);
+    {
+      const dt=1/piratePhysicsHz,k=rideGravity/piratePendulumLength,targetEnergy=k*(1-Math.cos(1.06));
+      let angle=0,omega=0;
+      for(let i=1;i<=pirateDuration*piratePhysicsHz;i++){
+        const t=(i-1)*dt,energy=.5*omega*omega+k*(1-Math.cos(angle));
+        let motor=0,damping=.055;
+        if(t<27){
+          // Drive torque is added only near the bottom; gravity performs the rest of each swing.
+          const gain=THREE.MathUtils.clamp((targetEnergy-energy)*3.2,0,1);
+          motor=(omega>=0?1:-1)*.78*gain*Math.max(0,1-Math.abs(angle)/.65);
+        }else if(t<34){damping=1.1;} // eddy-current braking / friction
+        else{damping=2.8;motor=-2.2*angle;} // gentle final station centering
+        const acceleration=-k*Math.sin(angle)-damping*omega+motor;
+        omega+=acceleration*dt;angle+=omega*dt;
+        pirateMotionSamples[i*2]=angle;pirateMotionSamples[i*2+1]=omega;
+      }
+      // Calculated residual < 0.001 rad; latch the stopped vessel at the exact center.
+      pirateMotionSamples[pirateMotionSamples.length-2]=0;
+      pirateMotionSamples[pirateMotionSamples.length-1]=0;
+    }
+    function pirateMotionAt(t){
+      const p=THREE.MathUtils.clamp(t,0,pirateDuration)*piratePhysicsHz,i=Math.min(pirateDuration*piratePhysicsHz-1,Math.floor(p)),f=p-i;
+      return {angle:pirateMotionSamples[i*2]+(pirateMotionSamples[i*2+2]-pirateMotionSamples[i*2])*f,
+        omega:pirateMotionSamples[i*2+1]+(pirateMotionSamples[i*2+3]-pirateMotionSamples[i*2+1])*f};
+    }
+    function pirateAngleAt(t){return pirateMotionAt(t).angle;}
     function posePirate(t){piratePivot.rotation.z=pirateAngleAt(t);}
 
     // ---------- 午間花車遊行：三輛原創主題花車，沿中央主步道環繞 ----------
@@ -3254,7 +3339,9 @@
       skyfallWarn.emissiveIntensity=.44+parkNight*.75;
       skyfallSignMat.emissiveIntensity=.12+parkNight*.50;
       gardenGlow.emissiveIntensity=.20+parkNight*1.1;
-      pirateLight.emissiveIntensity=.22+parkNight*1.25;pirateSignMat.emissiveIntensity=.12+parkNight*.65;
+      pirateLight.emissiveIntensity=.16+parkNight*1.95;pirateSignMat.emissiveIntensity=.10+parkNight*.85;
+      pirateAccentGlow.emissiveIntensity=.08+parkNight*1.7;
+      pirateStationLight.intensity=parkNight*42;pirateStationLight.visible=parkNight>.025;
       serviceSignGlow.emissiveIntensity=.24+parkNight*.85;
       for(const sign of [ticketsSign,wcSign,parkSign])sign.emissiveIntensity=.10+parkNight*.60;
     }
@@ -3323,10 +3410,11 @@
     let ferrisWaiting = false;
     let ferrisExitRequested = false;
     let currentFerrisCabin = null;
-    let ferrisAngle = 0;
-    let ridingCoaster=false, coasterU=0, coasterDispatch=0, coasterPriorMode="third";
+    let ferrisAngle=0,ferrisOmega=0,carouselAngle=0,carouselOmega=0;
+    const ferrisAngularAcceleration=.055,carouselAngularAcceleration=.13,carouselRatedSpeed=.35;
+    let ridingCoaster=false, coasterU=0, coasterVelocity=0, coasterDispatch=0, coasterPriorMode="third";
     let coasterLookYaw=0,coasterLookPitch=0,coasterOrbitYaw=0,coasterOrbitDistance=7.5;
-    let ridingBoat=false,boatU=0,boatDispatch=0,boatPriorMode="third";
+    let ridingBoat=false,boatU=0,boatVelocity=0,boatDispatch=0,boatPriorMode="third";
     let boatLookYaw=0,boatLookPitch=0,boatOrbitYaw=0,boatOrbitDistance=7.8,boatGuideEnabled=true;
     let ridingDark=false,darkTime=0,darkDispatch=0,darkPriorMode="third";
     let darkLookYaw=0,darkLookPitch=0,darkOrbitYaw=0,darkOrbitDistance=6.6;
@@ -4070,7 +4158,7 @@
     }
     function cabinArrival(cabin) {
       if(atFerrisStation(cabin)) return 0;
-      return angleWrap(-Math.PI/2-cabin.phase-ferrisAngle)/ferrisSpeed;
+      return motorArrival(ferrisOmega,ferrisSpeed,ferrisAngularAcceleration,angleWrap(-Math.PI/2-cabin.phase-ferrisAngle));
     }
     function nextCabin() {
       return ferrisCabins.reduce((best,c)=>cabinArrival(c)<cabinArrival(best)?c:best,ferrisCabins[0]);
@@ -4159,7 +4247,8 @@
     }
     function updateFerris(dt) {
       // 以可見遊戲時間推進，分頁切回時不會突然跳過上下車月台。
-      ferrisAngle=angleWrap(ferrisAngle+Math.max(0,Math.min(.15,dt))*ferrisSpeed);
+      const step=Math.max(0,Math.min(.15,dt)),move=motorAdvance(ferrisOmega,ferrisSpeed,ferrisAngularAcceleration,step);
+      ferrisOmega=move.omega;ferrisAngle=angleWrap(ferrisAngle+move.angle);
       wheelRotor.rotation.z=ferrisAngle;
       // 座艙反向旋轉抵銷輪圈旋轉，因此世界座標的座艙始終水平。
       ferrisCabins.forEach(c=>{c.group.rotation.z=-ferrisAngle;});
@@ -4177,12 +4266,87 @@
     }
 
     // ---------- 飛車搭乘：由月台出發，一圈結束自動安全下車 ----------
-    const coasterSpeedNodes=[[0,.85],[.045,2.2],[.13,1.7],[.27,1.8],[.34,3.4],[.455,9.8],[.49,3.6],[.53,2.7],[.59,2.7],[.64,4.8],[.76,4.8],[.88,4.4],[.96,2.25],[1,.75]];
-    function coasterSpeedAt(u){
-      let i=0;while(i<coasterSpeedNodes.length-2&&u>coasterSpeedNodes[i+1][0])i++;
-      const [a,av]=coasterSpeedNodes[i],[b,bv]=coasterSpeedNodes[i+1];
-      return lerp(av,bv,THREE.MathUtils.smoothstep(u,a,b));
+    // ---------- 簡化機械物理：以路徑斜率、重力、推進、阻力與煞車計算加速度 ----------
+    // m 與 s 為遊戲世界單位。各區段代表實際機構（鏈條、船心水流、制動），而非預製速度曲線。
+    const maxPhysicsStep=1/120;
+    function makeTrackPhysics(curve,length){
+      const n=1024,grade=new Float32Array(n+1);
+      for(let i=0;i<=n;i++)grade[i]=curve.getTangentAt(i/n).normalize().y;
+      return {length,n,grade};
     }
+    const coasterPhysics=makeTrackPhysics(coasterCurve,coasterLength);
+    const boatPhysics=makeTrackPhysics(boatCurve,boatLength);
+    function trackGrade(track,u){
+      const a=THREE.MathUtils.clamp(u,0,1)*track.n,i=Math.min(track.n-1,Math.floor(a));
+      return track.grade[i]+(track.grade[i+1]-track.grade[i])*(a-i);
+    }
+    // Motor governor supplies enough thrust to oppose grade and rolling resistance;
+    // accelerating/braking rates bounded by finite physical equipment.
+    function governedAcceleration(v,target,external,maxDrive,maxBrake){
+      const desired=THREE.MathUtils.clamp((target-v)*2.4,-maxBrake,maxDrive);
+      const motor=THREE.MathUtils.clamp(desired-external,-maxBrake,maxDrive+Math.max(0,-external));
+      return external+motor;
+    }
+    // Energy/stopping-distance rule: once braking is required, remove kinetic energy at a constant
+    // deceleration over the remaining track. This naturally reaches near-zero speed at the platform.
+    function stationAcceleration(track,u,v,external,cruise,brake,maxBrake,drive){
+      const remaining=Math.max(1e-8,(1-u)*track.length);
+      const required=v*v/(2*remaining);
+      if(v>.02&&required>=brake*.94)return -Math.min(maxBrake,required);
+      const target=Math.min(cruise,Math.sqrt(2*brake*remaining));
+      return governedAcceleration(v,target,external,drive,maxBrake);
+    }
+    function coasterAcceleration(u,v){
+      const grade=trackGrade(coasterPhysics,u);
+      const external=-rideGravity*grade-.17-.020*v*v;
+      // Lift chain: powered ascent rather than gravity magically making uphill faster.
+      if(u<.30)return governedAcceleration(v,u<.052?2.3:1.95,external,1.8,3.5);
+      // Cave trim brake uses remaining braking distance to limit entrance speed.
+      if(u>=.39&&u<caveStart){
+        const remaining=(caveStart-u)*coasterLength;
+        const entryLimit=Math.sqrt(3.05*3.05+2*4.8*remaining);
+        if(v>entryLimit-.08)return Math.min(external,Math.max(-7.8,(entryLimit-v)*7-4.8));
+      }
+      if(u>=caveStart&&u<caveEnd)return governedAcceleration(v,3.0,external,2.4,7.0);
+      // Secondary powered hill ensures no stalled train when cresting the second ridge.
+      if(u>=caveEnd&&u<.79&&grade>.09)return governedAcceleration(v,3.3,external,2.0,4.2);
+      // Low-level drive on near-level track only if the train would otherwise stall.
+      if(u<.88&&v<1.25&&grade>-.03)return governedAcceleration(v,1.7,external,1.2,3);
+      if(u>=.87){
+        return stationAcceleration(coasterPhysics,u,v,external,2.5,1.45,7.2,1.3);
+      }
+      return external;
+    }
+    function boatAcceleration(u,v){
+      const grade=trackGrade(boatPhysics,u);
+      // Buoyancy/current drag on horizontal show scenes. Chain drive on the lift.
+      const gravity=-rideGravity*grade;
+      if(u<.80){
+        const lift=u>=.51&&grade>.045;
+        if(lift)return governedAcceleration(v,1.38,gravity-.11-.12*v*v,1.1,3.3);
+        // Current and boat drag oppose relative water speed, not an authored speed keyframe.
+        const relative=1.78-v;
+        return gravity+.72*relative*Math.abs(relative)-.055*v;
+      }
+      // Steep channel is driven by gravity; hydraulic/water resistance limits the top speed.
+      const external=gravity-.18-(u>=.885?.30:.078)*v*v;
+      if(u<.915)return external+(v<.65?.7:0);
+      return stationAcceleration(boatPhysics,u,v,external,1.6,.78,5.2,1.0);
+    }
+    function advanceTrack(track,state,seconds,acceleration){
+      let u=state.u,v=Math.max(0,state.v),remaining=Math.max(0,seconds),a=0;
+      while(remaining>1e-10&&u<1){
+        const h=Math.min(maxPhysicsStep,remaining);remaining-=h;
+        a=acceleration(u,v);
+        const newV=Math.max(0,v+a*h),ds=(v+newV)*.5*h;
+        if(ds>=(1-u)*track.length-1e-10){u=1;v=0;break;}
+        u+=ds/track.length;v=newV;
+        // Stop only within sub-centimetre station tolerance, at an already very low speed.
+        if((1-u)*track.length<.003&&v<.15){u=1;v=0;}
+      }
+      return {u,v,a};
+    }
+
     function coasterStage(u){
       if(u<.08)return "離開車站";
       if(u<.30)return "爬升礦山";
@@ -4198,7 +4362,7 @@
     function boardCoaster(){
       if(!allowRideBoarding())return false;
       if(isRiding()||ferrisWaiting||!nearCoasterStation())return false;
-      ridingCoaster=true;coasterU=0;coasterDispatch=2.3;
+      ridingCoaster=true;coasterU=0;coasterVelocity=0;coasterDispatch=2.3;
       coasterPriorMode=cameraMode;coasterLookYaw=0;coasterLookPitch=0;
       coasterOrbitYaw=0;coasterOrbitDistance=7.5;
       poseMineTrain(0);stopRideMovement();setCameraMode("first");syncRideControls();
@@ -4208,7 +4372,7 @@
       // 只允許出發前取消，或列車完整返回站內。
       if(!ridingCoaster||!(force||coasterU>=1||coasterDispatch>0&&coasterU===0))return false;
       const prior=coasterPriorMode;
-      ridingCoaster=false;coasterDispatch=0;coasterU=0;poseMineTrain(0);
+      ridingCoaster=false;coasterDispatch=0;coasterU=0;coasterVelocity=0;poseMineTrain(0);
       player.position.copy(coasterStation);
       player.rotation.set(0,-Math.PI/2,0);playerLegs.forEach(leg=>leg.rotation.x=0);
       stopRideMovement();setCameraMode(prior);syncRideControls();updateFerrisStatus();
@@ -4216,25 +4380,21 @@
     }
     function updateCoaster(dt){
       if(!ridingCoaster)return;
-      const step=Math.max(0,Math.min(.15,dt));
+      let step=Math.max(0,Math.min(.15,dt));
       if(coasterDispatch>0){
-        coasterDispatch=Math.max(0,coasterDispatch-step);
-        if(coasterDispatch===0)syncRideControls();
-      }else{
-        coasterU=Math.min(1,coasterU+coasterSpeedAt(coasterU)*step/coasterLength);
+        const used=Math.min(coasterDispatch,step);
+        coasterDispatch-=used;step-=used;
+        if(coasterDispatch<=1e-9){coasterDispatch=0;syncRideControls();}
+      }
+      if(coasterDispatch===0&&step>0){
+        const motion=advanceTrack(coasterPhysics,{u:coasterU,v:coasterVelocity},step,coasterAcceleration);
+        coasterU=motion.u;coasterVelocity=motion.v;
         poseMineTrain(coasterU);
         if(coasterU>=1)leaveCoaster();
       }
     }
 
     // ---------- 乘船狀態機：離港、場景節奏、返航與安全出站 ----------
-    const boatSpeedNodes=[[0,.65],[.04,1.7],[.13,1.45],[.26,1.55],[.36,1.30],[.45,1.35],
-      [.52,1.05],[.59,1.18],[.70,1.55],[.76,1.05],[.81,2.8],[.86,6.4],[.904,7.0],[.934,2.4],[1,.65]];
-    function boatSpeedAt(u){
-      let i=0;while(i<boatSpeedNodes.length-2&&u>boatSpeedNodes[i+1][0])i++;
-      const [a,av]=boatSpeedNodes[i],[b,bv]=boatSpeedNodes[i+1];
-      return lerp(av,bv,THREE.MathUtils.smoothstep(u,a,b));
-    }
     // 場景導覽視角：未拖曳時稍微轉向對應恐龍，拖曳後完全由玩家接管。
     const boatSceneFocus=[
       [.035,.195,-38.5,-5.3],[.185,.325,-42.7,5.1],[.305,.445,-47.9,8.1],[.455,.605,-47.3,1.3]
@@ -4270,7 +4430,7 @@
     function boardBoat(){
       if(!allowRideBoarding())return false;
       if(isRiding()||ferrisWaiting||!nearBoatStation())return false;
-      ridingBoat=true;boatU=0;boatDispatch=2.5;boatPriorMode=cameraMode;
+      ridingBoat=true;boatU=0;boatVelocity=0;boatDispatch=2.5;boatPriorMode=cameraMode;
       boatLookYaw=0;boatLookPitch=-.06;boatOrbitYaw=0;boatOrbitDistance=7.8;boatGuideEnabled=true;
       poseLostBoat(0);stopRideMovement();setCameraMode("first");syncRideControls();
       showToast("遠古失落世界即將啟航！拖曳觀看雨林與恐龍。");
@@ -4279,7 +4439,7 @@
     function leaveBoat(force=false){
       if(!ridingBoat||!(force||boatU>=1||boatDispatch>0&&boatU===0))return false;
       const prior=boatPriorMode;
-      ridingBoat=false;boatDispatch=0;boatU=0;poseLostBoat(0);updateSplash(0,false);
+      ridingBoat=false;boatDispatch=0;boatU=0;boatVelocity=0;poseLostBoat(0);updateSplash(0,false);
       player.position.copy(boatStation);player.rotation.set(0,Math.PI/2,0);
       playerLegs.forEach(leg=>leg.rotation.x=0);
       stopRideMovement();setCameraMode(prior);syncRideControls();updateFerrisStatus();
@@ -4287,11 +4447,15 @@
     }
     function updateBoat(dt){
       if(!ridingBoat)return;
-      const step=Math.max(0,Math.min(.15,dt));
+      let step=Math.max(0,Math.min(.15,dt));
       if(boatDispatch>0){
-        boatDispatch=Math.max(0,boatDispatch-step);if(boatDispatch===0)syncRideControls();
-      }else{
-        boatU=Math.min(1,boatU+boatSpeedAt(boatU)*step/boatLength);
+        const used=Math.min(boatDispatch,step);
+        boatDispatch-=used;step-=used;
+        if(boatDispatch<=1e-9){boatDispatch=0;syncRideControls();}
+      }
+      if(boatDispatch===0&&step>0){
+        const motion=advanceTrack(boatPhysics,{u:boatU,v:boatVelocity},step,boatAcceleration);
+        boatU=motion.u;boatVelocity=motion.v;
         poseLostBoat(boatU);
         if(boatU>=1)leaveBoat();
       }
@@ -4344,11 +4508,12 @@
     }
     function updateDarkRide(dt){
       if(!ridingDark)return;
-      const delta=Math.max(0,Math.min(.15,dt));
+      let delta=Math.max(0,Math.min(.15,dt));
       if(darkDispatch>0){
-        darkDispatch=Math.max(0,darkDispatch-delta);
-        if(darkDispatch===0)syncRideControls();
-      }else{
+        const used=Math.min(darkDispatch,delta);darkDispatch-=used;delta-=used;
+        if(darkDispatch<=1e-9){darkDispatch=0;syncRideControls();}
+      }
+      if(darkDispatch===0&&delta>0){
         darkTime=Math.min(darkDuration,darkTime+delta);poseDarkCar(darkTime);
         if(darkTime>=darkDuration)leaveDark();
       }
@@ -5135,9 +5300,11 @@
       playerLegs.forEach((leg,i)=>{leg.rotation.x=walking?Math.sin(elapsed*12+i*Math.PI)*.48:0;});
       updateVisitors(elapsed,frameScale);
 
-      carousel.rotation.y = elapsed * 0.35;
+      const carouselMotion=motorAdvance(carouselOmega,carouselRatedSpeed,carouselAngularAcceleration,Math.max(0,Math.min(.15,dt)));
+      carouselOmega=carouselMotion.omega;carouselAngle+=carouselMotion.angle;
+      carousel.rotation.y=angleWrap(carouselAngle);
       updateCarouselExit();
-      horses.forEach((horse,i)=>{horse.position.y=1.6+Math.sin(elapsed*2+i)*.12;});
+      horses.forEach((horse,i)=>{horse.position.y=1.6+Math.sin(carouselAngle*2/carouselRatedSpeed+i)*.12;});
       // 搭乘時以木馬鞍座為基準，而非把站立角色放在鞍座上方。
       if(ridingPirate){
         player.position.copy(pirateShip.localToWorld(new THREE.Vector3(.62,.54,0)));
