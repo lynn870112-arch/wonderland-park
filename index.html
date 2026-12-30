@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Wonderland Park｜奇幻樂園 v0.17.1</title>
+  <title>Wonderland Park｜奇幻樂園 v0.17.2</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -449,7 +449,7 @@
     @media (orientation:landscape) and (max-height:520px){
       #rideExitPanel{right:calc(var(--dock-right) + 88px);bottom:max(14px,calc(env(safe-area-inset-bottom,0px) + 10px));}
     }
-    /* v0.17.1: shared career / experience and independent demo. */
+    /* v0.17.2: shared career / experience and independent demo. */
     [hidden]{display:none!important}
     .wp-button{font-size:13px;font-weight:700;line-height:1.35;font-family:inherit;color:#fff0c4;background:#354c5c;border:1px solid #d4ba83;border-radius:2px;min-height:40px;padding:8px 10px;cursor:pointer;touch-action:manipulation;box-shadow:2px 2px 0 #17293799}
     .wp-button:disabled{opacity:.42;cursor:not-allowed;box-shadow:none}
@@ -493,7 +493,7 @@
     .time-options .career-hidden[hidden]{display:none!important}
     @media(max-width:560px){.wp-start-card{padding:16px}.wp-menu-actions button{min-height:48px;padding:7px 10px}.wp-start-card .menu-sub{margin-bottom:12px}#sessionControls{gap:3px;margin-top:5px}#sessionControls .wp-button{min-height:34px;padding:4px 6px;font-size:10px}#careerStats{font-size:10px}#careerGoalPanel{width:min(240px,calc(100vw - 24px));top:50%;max-height:calc(100dvh - 40px)}}
     @media(orientation:landscape) and (max-height:520px){#mainMenu{place-items:start center;padding:10px}.wp-start-card{margin:0 auto;width:min(470px,100%);padding:13px}.wp-start-card .menu-sub{margin:4px 0 9px}.wp-menu-actions{grid-template-columns:1fr 1fr}.wp-menu-actions button{font-size:14px;min-height:45px;padding:7px}.wp-start-card h1{font-size:22px}#careerGoalPanel{width:220px;max-height:calc(100dvh - 24px)}}
-    /* v0.17.1: compact session header, three separate stats and vertical icon rail. */
+    /* v0.17.2: compact session header, three separate stats and vertical icon rail. */
     :root{
       --hud-left:max(14px,calc(env(safe-area-inset-left,0px) + 8px));
       --hud-width: min(310px,calc(100vw - var(--hud-left) - var(--dock-right) - var(--dock-width) - 10px));
@@ -608,7 +608,7 @@
       .touch-controls #joystick{left:calc(var(--hud-left) + var(--hud-icon) + 12px);width:96px;height:96px}
       .touch-controls #joystickKnob{width:38px;height:38px}
     }
-    /* v0.17.1 - aligned interaction notice, destination-aware mode icon, icon-only controls. */
+    /* v0.17.2 - aligned interaction notice, destination-aware mode icon, icon-only controls. */
     #sessionMode[data-target-mode="experience"] .mode-management,
     #sessionMode[data-target-mode="management"] .mode-experience,
     #careerPause[data-action="play"] .career-pause,
@@ -641,7 +641,7 @@
         left:calc(var(--hud-left) + var(--hud-icon) + 12px);
       }
     }
-    /* v0.17.1: balanced park header and on-demand financial panel. */
+    /* v0.17.2: balanced park header and on-demand financial panel. */
     .wp-start-card h1,#hud #careerNameLine,.touch-controls #hud #careerNameLine{
       font-family:"Arial Black","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;font-weight:900;
     }
@@ -698,7 +698,7 @@
       #careerHeader{padding:4px 8px;gap:7px}
       #careerFinancePanel{top:var(--hud-rail-top);left:calc(var(--hud-left) + var(--hud-icon) + 9px);max-height:calc(100dvh - var(--hud-rail-top) - max(14px,env(safe-area-inset-bottom,0px)))}
     }
-    /* v0.17.1 — passive overview, upper gameplay controls, lower business actions. */
+    /* v0.17.2 — passive overview, upper gameplay controls, lower business actions. */
     :root{
       --hud-stats-h:48px;
       --top-dock-stack:140px;
@@ -900,7 +900,7 @@
       body.wp-management,body[data-wp-mode="demo"]{--nav-cols:2;--nav-rows:2}
     }
 
-    /* v0.17.1 — aligned overview, non-blocking tool rail and facility catalogue. */
+    /* v0.17.2 — aligned overview, non-blocking tool rail and facility catalogue. */
     body.wp-management{
       --nav-start:var(--hud-rail-top);
       --top-dock-stack:calc(var(--hud-head-h) + var(--hud-stats-h) + 2 * var(--hud-gap) + var(--nav-height));
@@ -965,6 +965,52 @@
     @media(max-width:300px){
       .build-catalog-grid{grid-template-columns:minmax(0,1fr)}
     }
+
+    /* v0.17.2 — consistent clock bars, close icon, two-step construction catalogue. */
+    body:not(.wp-management){
+      --nav-start:var(--hud-rail-top);
+      --top-dock-stack:calc(var(--hud-head-h) + var(--hud-gap) + var(--nav-height));
+    }
+    #uiDock{gap:var(--hud-gap)}
+    #uiDock .time-row{height:var(--hud-head-h);gap:var(--hud-gap)}
+    #uiDock #timeToggle,.touch-controls #uiDock #timeToggle{height:100%;min-height:0}
+    #uiDock #sessionControls #viewToggle{gap:2px;padding:2px 0}
+    #uiDock #sessionControls #viewToggle svg{width:21px;height:21px}
+    body.wp-management #rideStatus{display:none!important}
+    /* One quiet square X, placed at the trailing edge of every closeable panel header. */
+    #uiPanels .dock-panel .panel-close,
+    #careerBuildPanel .panel-close,#careerFinancePanel .panel-close,#careerGoalPanel .panel-close,
+    #rideExitPanel .panel-close,#panel .panel-close{
+      display:inline-flex;flex:0 0 44px;align-items:center;justify-content:center;
+      box-sizing:border-box;width:44px;min-width:44px;height:44px;min-height:44px;
+      padding:0;margin:0;border:1px solid #bca575;border-radius:2px;
+      background:#324955;color:#fff0c4;box-shadow:none;cursor:pointer;touch-action:manipulation;
+    }
+    .panel-close svg{height:19px;width:19px;pointer-events:none}
+    .panel-close:focus-visible{outline:2px solid #c3f3e3;outline-offset:1px}
+    #uiPanels #mapPanel .dock-heading{margin:0 0 4px;gap:3px}
+    #uiPanels #mapPanel .dock-heading #mapLocation{flex:1;min-width:0;margin:0;text-align:left;line-height:1.3}
+    #uiPanels #mapPanel .panel-close{background:#263c48}
+    #rideExitPanel .dock-heading,#panel .dock-heading{margin:0;gap:6px}
+    #rideExitPanel .dock-heading h2{font-size:14px;color:#fff0c4;margin:0}
+    #panel .dock-heading h2{font-size:16px;margin:0}
+    /* Keep the header and X visible while scrolling either catalogue or detailed information. */
+    #careerBuildPanel .build-head{
+      position:sticky;top:0;z-index:1;background:#24394a;
+      margin:-12px -12px 8px;padding:8px 12px;border-bottom:1px solid #d4be8e3d;
+    }
+    #buildCatalog{max-height:none;overflow:visible;overscroll-behavior:auto;padding:0 0 3px;touch-action:pan-y}
+    #buildCatalog .catalog-heading{margin:4px 0 6px}
+    #buildCatalog .catalog-heading.service{margin-top:12px}
+    .build-choice{min-height:56px}
+    .build-actions{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+    .build-actions button{font-size:11px;min-height:44px;padding:4px 1px;line-height:1.25}
+    #buildBack{color:#e0e9dc}
+    #buildReturn{white-space:nowrap}
+    @media(max-width:320px){
+      .build-actions{gap:4px}
+      .build-actions button{font-size:10px}
+    }
   </style>
 </head>
 <body class="wp-menu">
@@ -979,7 +1025,7 @@
       <div class="career-stat rating"><span class="stat-label">評分</span><strong id="careerRating" aria-label="樂園評分 70">70分</strong></div>
     </div>
   </header>
-  <div id="gameSignature" aria-label="Wonderland Park 版本 0.17.1">✦ WONDERLAND PARK · v0.17.1</div>
+  <div id="gameSignature" aria-label="Wonderland Park 版本 0.17.2">✦ WONDERLAND PARK · v0.17.2</div>
 
   <div id="help">
     移動：WASD 或方向鍵／點擊地面<br>
@@ -1001,7 +1047,7 @@
     <button id="careerSave" class="wp-button" type="button" aria-label="本機存檔" title="本機存檔"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 3.5h13.5L21 7v13.5H4z"/><path d="M8 3.5V10h8V3.5M8 20.5v-7h9v7M13 6v2"/></svg></button>
   </div>
     <div id="sessionControls" role="group" aria-label="園區導覽工具">
-      <button id="viewToggle" type="button" data-view="third" aria-label="目前第三人稱，點擊切換第一人稱" title="切換第一人稱"><svg class="view-person" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="6" r="3.2" fill="currentColor"/><path d="M5 21v-3a7 7 0 0 1 14 0v3z" fill="currentColor"/></svg><svg class="view-camera" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="6" width="13.5" height="12" rx="1.4" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 10 5-3v10l-5-3z" fill="currentColor"/></svg></button>
+      <button id="viewToggle" type="button" data-view="third" aria-label="目前第三人稱，點擊切換第一人稱" title="切換第一人稱"><svg class="view-person" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="6" r="3.2" fill="currentColor"/><path d="M5 21v-3a7 7 0 0 1 14 0v3z" fill="currentColor"/></svg><svg class="view-camera" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="6" width="13.5" height="12" rx="1.4" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 10 5-3v10l-5-3z" fill="currentColor"/></svg><span class="nav-label">視角</span></button>
       <button id="perfToggle" type="button" aria-label="畫質與效能設定" aria-controls="perfPanel" aria-expanded="false" title="畫質與效能設定"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3h4l.6 2.5 1.5.9 2.5-.8 2 3.4-1.9 1.8v2.4l1.9 1.8-2 3.4-2.5-.8-1.5.9L14 21h-4l-.6-2.5-1.5-.9-2.5.8-2-3.4 1.9-1.8v-2.4L3.4 9l2-3.4 2.5.8 1.5-.9z"/><circle cx="12" cy="12" r="3.3"/></svg><span class="nav-label">設定</span></button>
       <button id="mapToggle" type="button" aria-label="園區小地圖" aria-controls="mapPanel" aria-expanded="false" title="園區小地圖"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5 9 3l6 2.5L21 3v15.5L15 21l-6-2.5L3 21zM9 3v15.5M15 5.5V21"/></svg><span class="nav-label">地圖</span></button>
       <button id="sessionMenu" class="wp-button" type="button" aria-label="主選單" title="主選單"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10.5 12 3l9 7.5M5.5 9v12h13V9M10 21v-6h4v6"/></svg><span class="nav-label">首頁</span></button>
@@ -1013,7 +1059,7 @@
   </nav>
   <div id="uiPanels" data-open="none">
     <section id="timePanel" class="dock-panel" aria-label="時間與營業設定" hidden>
-      <div class="dock-heading"><h2>園區時間</h2><button id="timeClose" class="dock-close" type="button">關閉</button></div>
+      <div class="dock-heading"><h2>園區時間</h2><button id="timeClose" class="dock-close panel-close" type="button" title="關閉時間設定" aria-label="關閉時間設定"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
       <p id="timeSummary">第 1 天｜營業中 · 0 位遊客</p>
       <p>營業時間 08:00–22:00</p>
       <div class="time-options" role="group" aria-label="時段">
@@ -1032,7 +1078,7 @@
       <p class="time-note" id="careerTimeNote">固定 12:00／20:00 可重播表演。體驗模式閉園仍可搭乘。</p>
     </section>
     <section id="perfPanel" class="dock-panel" aria-label="畫質與效能設定" hidden>
-      <div class="dock-heading"><h2>畫質與效能</h2><button id="perfClose" class="dock-close" type="button">關閉</button></div>
+      <div class="dock-heading"><h2>畫質與效能</h2><button id="perfClose" class="dock-close panel-close" type="button" title="關閉畫質與效能" aria-label="關閉畫質與效能"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
       <button id="pixelToggle" type="button" aria-pressed="true">像素畫質：開</button>
       <div id="perfChoices" role="group" aria-label="畫質模式">
         <button id="qualityStandard" type="button" aria-pressed="true">標準</button>
@@ -1046,7 +1092,7 @@
       <p id="managementControlsHelp">營運鳥瞰：WASD／方向鍵平移，拖曳旋轉，滾輪縮放。</p>
     </section>
     <section id="mapPanel" class="dock-panel" aria-label="園區小地圖" hidden>
-      <p id="mapLocation">目前：中央園區</p>
+      <div class="dock-heading"><p id="mapLocation">目前：中央園區</p><button id="mapClose" class="dock-close panel-close" type="button" title="關閉園區地圖" aria-label="關閉園區地圖"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
       <div id="mapFrame">
         <canvas id="mapCanvas" width="680" height="646" role="img" aria-label="北向上的 Wonderland Park 平面導覽圖，包含七座遊樂設施、星願城堡及入口服務廣場"></canvas>
         <div id="mapLabels" aria-hidden="true"></div>
@@ -1058,10 +1104,10 @@
   </div>
   <button id="interactButton" type="button" aria-controls="rideExitPanel" aria-expanded="false">互動 E</button>
   <section id="rideExitPanel" aria-label="搭乘離場選單" hidden>
+    <div class="dock-heading"><h2>下車選單</h2><button id="rideExitClose" class="panel-close" type="button" title="關閉選單，繼續搭乘" aria-label="關閉選單，繼續搭乘"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
     <p id="rideExitHint"></p>
     <button id="rideExitReserve" type="button">預約下車</button>
     <button id="rideExitNow" type="button">立即下車</button>
-    <button id="rideExitClose" type="button">繼續搭乘</button>
   </section>
   <div id="joystick" role="group" aria-label="移動搖桿" aria-disabled="false">
     <span class="stick-arrow stick-up" aria-hidden="true">▲</span>
@@ -1075,15 +1121,14 @@
   <div id="sceneGlow" aria-hidden="true"></div>
 
   <div id="panel">
-    <h2>🎠 夢幻旋轉木馬</h2>
+    <div class="dock-heading"><h2>🎠 夢幻旋轉木馬</h2><button id="close" class="panel-close" type="button" aria-label="關閉設施介紹" title="關閉設施介紹"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
     <p>歡迎來到奇幻樂園！<br>坐上旋轉木馬，暫時忘記日常的煩惱，在音樂與燈光中享受美好時光。</p>
-    <button id="close">我知道了</button>
   </div>
   <div id="toast"></div>
   <canvas id="game"></canvas>
   <div id="mainMenu" role="dialog" aria-modal="true" aria-label="Wonderland Park 主選單">
     <div class="wp-start-card">
-      <h1>✦ WONDERLAND PARK</h1><p class="menu-sub">奇幻樂園 · 像素版 0.17.1</p>
+      <h1>✦ WONDERLAND PARK</h1><p class="menu-sub">奇幻樂園 · 像素版 0.17.2</p>
       <section id="menuHome">
         <div class="wp-menu-actions">
           <button id="menuManage" class="wp-button primary" type="button">營運模式<small id="menuManageDesc">建立自己的夢想樂園</small></button>
@@ -1127,18 +1172,18 @@
       <button id="goalToggle" class="wp-button career-tool" type="button" title="樂園發展目標" aria-label="樂園發展目標" aria-controls="careerGoalPanel" aria-expanded="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8.6 16c0-2.2-3.1-3.2-3.1-7A6.5 6.5 0 0 1 12 2.5 6.5 6.5 0 0 1 18.5 9c0 3.8-3.1 4.8-3.1 7zM9 19h6m-5 3h4"/><path d="M3 3.5 1.8 2.3M21 3.5l1.2-1.2M2 10H.8M22 10h1.2"/></svg><span class="tool-label">目標</span></button>
   </nav>
   <section id="careerBuildPanel" aria-label="設施建造" hidden>
-    <div class="build-head"><h2>設施建造</h2><button id="buildClose" class="wp-button" type="button">收合</button></div>
+    <div class="build-head"><h2>設施建造</h2><button id="buildClose" class="wp-button panel-close" type="button" title="關閉設施建造" aria-label="關閉設施建造"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
     <div class="build-overview"><span id="buildCount">已建造 0 / 7</span><strong id="buildCash">$0</strong></div>
     <div id="buildCatalog" role="region" aria-label="設施清單">
     <h3 class="catalog-heading">遊樂設施</h3>
     <div class="build-catalog-grid">
-    <button id="buildChoice-carousel" class="build-choice" type="button" aria-pressed="false" aria-controls="buildDetails"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 9 12 3l9 6H3zm2 1v10m14-10v10M9 10v6m6-6v6M3 21h18M8 16l2-2 3 2v3H8z"/></svg><span class="choice-copy"><strong>夢幻旋轉木馬</strong><small id="buildOption-carousel"></small></span></button>
-    <button id="buildChoice-ferris" class="build-choice" type="button" aria-pressed="false" aria-controls="buildDetails"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="10" r="8"/><circle cx="12" cy="10" r="1.5"/><path d="M12 2v16M4 10h16M6.3 4.3l11.4 11.4M17.7 4.3 6.3 15.7M12 11l-5 10m5-10 5 10M4 21h16"/></svg><span class="choice-copy"><strong>星光摩天輪</strong><small id="buildOption-ferris"></small></span></button>
-    <button id="buildChoice-pirate" class="build-choice" type="button" aria-pressed="false" aria-controls="buildDetails"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21h18M4 20 12 3l8 17M12 3v10M4 12q8 6 16 0l-3 6H7z"/></svg><span class="choice-copy"><strong>風暴海盜船</strong><small id="buildOption-pirate"></small></span></button>
-    <button id="buildChoice-skyfall" class="build-choice" type="button" aria-pressed="false" aria-controls="buildDetails"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 22V3h8v19M6 22h12M8 3h8M8 7l8 5-8 5 8 5M4 6v9m-2-2 2 2 2-2M20 6v9m-2-2 2 2 2-2"/><rect x="7" y="10" width="10" height="4" fill="#354c5c"/></svg><span class="choice-copy"><strong>天穹之塔</strong><small id="buildOption-skyfall"></small></span></button>
-    <button id="buildChoice-coaster" class="build-choice" type="button" aria-pressed="false" aria-controls="buildDetails"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 18c3 0 3-12 7-12s3 10 7 10 4-6 6-6M5 15v6M9 6v15M16 16v5M22 10v11M2 21h20"/><path d="m8 3 5 1-.7 3-5-1z"/></svg><span class="choice-copy"><strong>琥珀礦山探險</strong><small id="buildOption-coaster"></small></span></button>
-    <button id="buildChoice-boat" class="build-choice" type="button" aria-pressed="false" aria-controls="buildDetails"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18l-4 6H7zM7 12l5-8 5 8M12 4v8M2 21q2-2 5 0t5 0 5 0 5 0"/></svg><span class="choice-copy"><strong>遠古失落世界</strong><small id="buildOption-boat"></small></span></button>
-    <button id="buildChoice-dark" class="build-choice" type="button" aria-pressed="false" aria-controls="buildDetails"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 21V11a7 7 0 0 1 14 0v10M8 21V11a4 4 0 0 1 8 0v10M3 21h18M12 2v3M4 5l2 2M20 5l-2 2"/><path d="m12 11 1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/></svg><span class="choice-copy"><strong>極光奇航</strong><small id="buildOption-dark"></small></span></button>
+    <button id="buildChoice-carousel" class="build-choice" type="button" aria-controls="buildDetailPage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 9 12 3l9 6H3zm2 1v10m14-10v10M9 10v6m6-6v6M3 21h18M8 16l2-2 3 2v3H8z"/></svg><span class="choice-copy"><strong>夢幻旋轉木馬</strong><small id="buildOption-carousel"></small></span></button>
+    <button id="buildChoice-ferris" class="build-choice" type="button" aria-controls="buildDetailPage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="10" r="8"/><circle cx="12" cy="10" r="1.5"/><path d="M12 2v16M4 10h16M6.3 4.3l11.4 11.4M17.7 4.3 6.3 15.7M12 11l-5 10m5-10 5 10M4 21h16"/></svg><span class="choice-copy"><strong>星光摩天輪</strong><small id="buildOption-ferris"></small></span></button>
+    <button id="buildChoice-pirate" class="build-choice" type="button" aria-controls="buildDetailPage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21h18M4 20 12 3l8 17M12 3v10M4 12q8 6 16 0l-3 6H7z"/></svg><span class="choice-copy"><strong>風暴海盜船</strong><small id="buildOption-pirate"></small></span></button>
+    <button id="buildChoice-skyfall" class="build-choice" type="button" aria-controls="buildDetailPage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 22V3h8v19M6 22h12M8 3h8M8 7l8 5-8 5 8 5M4 6v9m-2-2 2 2 2-2M20 6v9m-2-2 2 2 2-2"/><rect x="7" y="10" width="10" height="4" fill="#354c5c"/></svg><span class="choice-copy"><strong>天穹之塔</strong><small id="buildOption-skyfall"></small></span></button>
+    <button id="buildChoice-coaster" class="build-choice" type="button" aria-controls="buildDetailPage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 18c3 0 3-12 7-12s3 10 7 10 4-6 6-6M5 15v6M9 6v15M16 16v5M22 10v11M2 21h20"/><path d="m8 3 5 1-.7 3-5-1z"/></svg><span class="choice-copy"><strong>琥珀礦山探險</strong><small id="buildOption-coaster"></small></span></button>
+    <button id="buildChoice-boat" class="build-choice" type="button" aria-controls="buildDetailPage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18l-4 6H7zM7 12l5-8 5 8M12 4v8M2 21q2-2 5 0t5 0 5 0 5 0"/></svg><span class="choice-copy"><strong>遠古失落世界</strong><small id="buildOption-boat"></small></span></button>
+    <button id="buildChoice-dark" class="build-choice" type="button" aria-controls="buildDetailPage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 21V11a7 7 0 0 1 14 0v10M8 21V11a4 4 0 0 1 8 0v10M3 21h18M12 2v3M4 5l2 2M20 5l-2 2"/><path d="m12 11 1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/></svg><span class="choice-copy"><strong>極光奇航</strong><small id="buildOption-dark"></small></span></button>
     </div>
     <h3 class="catalog-heading service">公共設施與商業設施</h3>
     <div class="build-catalog-grid">
@@ -1148,6 +1193,7 @@
     <button id="buildFuture-shop" class="build-choice" type="button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 10v11h16V10M3 5h18l1 5a3 3 0 0 1-5 2 3 3 0 0 1-5 0 3 3 0 0 1-5 0 3 3 0 0 1-5-2zM8 21v-6h8v6"/></svg><span class="choice-copy"><strong>商店</strong><small>後續開放</small></span></button>
     </div>
     </div>
+    <div id="buildDetailPage" hidden>
     <div class="build-details" id="buildDetails">
       <div class="build-detail-title"><strong id="buildName"></strong><span id="buildStatus"></span></div>
       <p id="buildPlot"></p>
@@ -1158,12 +1204,13 @@
       </dl>
       <p id="buildHint" role="status" aria-live="polite"></p>
     </div>
-    <div class="build-actions"><button id="buildLocate" class="wp-button" type="button">查看位置</button><button id="buildConfirm" class="wp-button primary" type="button">確認建造</button></div>
+    <div class="build-actions"><button id="buildBack" class="wp-button" type="button">回上頁</button><button id="buildLocate" class="wp-button" type="button">查看位置</button><button id="buildConfirm" class="wp-button primary" type="button">確認建造</button></div>
     <p class="build-note">本階段使用園區預留位置，每種類型最多一座。購買後即時啟用，票價可至門票面板自行調整。</p>
+    </div>
   </section>
   <button id="buildReturn" class="wp-button" type="button" aria-controls="careerBuildPanel" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 5-7 7 7 7M3 12h18"/></svg>返回建造選單</button>
   <section id="careerGoalPanel" aria-label="樂園發展目標" hidden>
-    <div class="goal-head"><h2>樂園發展指引</h2><button id="goalClose" class="wp-button" type="button">收合</button></div>
+    <div class="goal-head"><h2>樂園發展指引</h2><button id="goalClose" class="wp-button panel-close" type="button" title="關閉發展目標" aria-label="關閉發展目標"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
     <p id="goalTitle">下一階段：Lv.2 小型樂園</p>
     <p id="goalVisitors"></p><progress id="goalVisitorProgress" max="400" value="0"></progress>
     <p id="goalRating"></p><progress id="goalRatingProgress" max="72" value="0"></progress>
@@ -1171,7 +1218,7 @@
     <div class="goal-items"><p id="goalUnlock">達到 Lv.2 後解鎖天穹之塔與琥珀礦山探險。</p><p id="goalTip"></p></div>
   </section>
   <section id="careerFinancePanel" aria-label="營運財務與票價" hidden>
-    <div class="finance-head"><h2 id="financeTitle">門票設定</h2><button id="financeClose" class="wp-button" type="button">收合</button></div>
+    <div class="finance-head"><h2 id="financeTitle">門票設定</h2><button id="financeClose" class="wp-button panel-close" type="button" title="關閉門票與營運報表" aria-label="關閉門票與營運報表"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
     <div id="financeTicketSection">
     <div class="finance-ticket">
       <span>全園通行門票</span>
@@ -1210,7 +1257,7 @@
     }
   </script>
 
-  <div id="startupStatus" style="position:fixed;top:125px;left:20px;right:20px;z-index:100;background:#26364b;color:white;padding:16px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere">正在載入遊戲引擎…（像素樂園 v0.17.1）</div>
+  <div id="startupStatus" style="position:fixed;top:125px;left:20px;right:20px;z-index:100;background:#26364b;color:white;padding:16px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere">正在載入遊戲引擎…（像素樂園 v0.17.2）</div>
   <script>
     window.addEventListener('error', function(e) { document.getElementById('startupStatus').style.display='block'; document.getElementById('startupStatus').textContent='遊戲錯誤：'+(e.message || '資源載入失敗')+' '+(e.lineno || ''); });
     window.addEventListener('unhandledrejection', function(e) { document.getElementById('startupStatus').style.display='block'; document.getElementById('startupStatus').textContent='遊戲錯誤：'+String(e.reason); });
@@ -1220,7 +1267,10 @@
     try {
     const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
     status.textContent = '引擎載入成功，正在建立樂園…';
-    // v0.17.1: data model is separate from the existing render/ride simulation.
+    // v0.17.2: data model is separate from the existing render/ride simulation.
+    // Roadmap: after ride upgrades, build show infrastructure (fireworks plaza, fountain,
+    // parade base and stage); upgrade production quality independently; manage schedules
+    // and show operating costs in a dedicated activity panel. No new save fields yet.
     const CAREER_KEY="wonderland-park.career.v1";
     const RIDE_CATALOG=Object.freeze({
       carousel:{name:"夢幻旋轉木馬",cost:9000,value:18},ferris:{name:"星光摩天輪",cost:14000,value:24},
@@ -1243,7 +1293,7 @@
       4:{name:"大型主題樂園",guests:1800,rating:80,rides:4,unlocks:"極光奇航"}
     });
     let menuNeedsRender=true,sessionKind="demo",gameScreen="menu",careerState=null,careerPaused=true,careerClockRate=1;
-    let careerSaveError="",careerHasStoredData=false,careerAutosave=0,goalOpen=false,financeOpen=false,financeView="ticket",buildOpen=false,buildSelected="carousel",buildPreviewActive=false,buildPanelScroll=0,buildCatalogScroll=0;
+    let careerSaveError="",careerHasStoredData=false,careerAutosave=0,goalOpen=false,financeOpen=false,financeView="ticket",buildOpen=false,buildPage="catalog",buildSelected=null,buildPreviewActive=false,buildPanelScroll=0,buildListScroll=0;
     const managerAnchor=new THREE.Vector3(0,0,5);
     let managerYaw=Math.PI/4,managerZoom=42;
     function isCareer(){return sessionKind==="career"&&careerState!==null;}
@@ -1464,6 +1514,7 @@
       else if(activeDockPanel==="perf")setDockPanel(null);
     }
     document.querySelector("#perfClose").addEventListener("click",()=>togglePerfPanel(false));
+    document.querySelector("#mapClose").addEventListener("click",()=>setDockPanel(null));
     function resetPerf(resetReadout=true){
       perfLast=null;perfFrames=0;perfSum=0;autoLow=0;autoHigh=0;
       if(resetReadout){perfFPS=null;perfMs=null;}
@@ -4390,7 +4441,7 @@
       if(ridingPirate&&pirateDispatch>0||ridingSkyfall&&skyfallDispatch>0||ridingDark&&darkDispatch>0||ridingBoat&&boatDispatch>0||ridingCoaster&&coasterDispatch>0) label="取消搭乘";
       else if(isRiding()) label=rideExitPending()?"已預約":"下車選單";
       else if(ferrisWaiting) label="取消等候";
-      else if(!allowRideBoarding()&&nearRideAccess()) label="打烊中";
+      else if(!isManagement()&&!isParkOpenAt()&&!allowRideBoarding()&&nearRideAccess()) label="打烊中";
       else if(insideCastle){if(nearCastleExit()){label="離開城堡";action="castle-exit";}else label="探索城堡";}
       else if(nearCastleEntrance()){label="參觀城堡";action="castle-enter";}
       else if(nearPirateStation()){label="搭乘海盜船";action="board-pirate";}
@@ -4677,7 +4728,7 @@
 
     window.addEventListener("keydown", e => {
       if(gameScreen!=="play")return;
-      if(e.key==="Escape"){if(buildOpen){if(buildPreviewActive)returnToBuildPanel();else closeBuildPanel();}else if(financeOpen){financeOpen=false;refreshFinancePanel();}else if(goalOpen){goalOpen=false;refreshGoalPanel();}else if(!rideExitPanel.hidden)setRideExitPanel(false);else setDockPanel(null);return;}
+      if(e.key==="Escape"){if(buildOpen){if(buildPreviewActive)returnToBuildPanel();else if(buildPage==="detail")backToBuildCatalog();else closeBuildPanel();}else if(financeOpen){financeOpen=false;refreshFinancePanel();}else if(goalOpen){goalOpen=false;refreshGoalPanel();}else if(!rideExitPanel.hidden)setRideExitPanel(false);else setDockPanel(null);return;}
       if(["INPUT","SELECT","TEXTAREA"].includes(e.target?.tagName))return;
       keys[e.key.toLowerCase()] = true;
       if(e.key.toLowerCase()==="e" && !e.repeat) {
@@ -4997,6 +5048,7 @@
       if(rideStatus.style.display!==display)rideStatus.style.display=display;
     }
     function updateFerrisStatus() {
+      if(gameScreen!=="play"||isManagement()){writeRideStatus("");return;}
       refreshInteractLabel();
       if(ridingPirate){writeRideStatus("風暴海盜船｜"+(pirateDispatch>0?"準備啟航 · "+Math.ceil(pirateDispatch)+" 秒":"乘坐中 · "+Math.floor(pirateTime/pirateDuration*100)+"%"));}
       else if(insideCastle){writeRideStatus(nearCastleExit()?"星願城堡｜按互動返回廣場":"星願城堡｜自由參觀・出口在入口方向");}
@@ -5016,7 +5068,7 @@
         writeRideStatus("星光摩天輪｜"+(ferrisExitRequested?"已預約下車 · "+progress:"乘坐中 · "+progress));
       } else if(ferrisWaiting) {
         writeRideStatus("星光摩天輪｜等候座艙 · 約 "+Math.ceil(cabinArrival(nextCabin()))+" 秒");
-      } else if(!isRiding()&&!allowRideBoarding()&&nearRideAccess()){
+      } else if(!isRiding()&&!isParkOpenAt()&&!allowRideBoarding()&&nearRideAccess()){
         writeRideStatus("園區打烊中｜08:00 開園");
       } else if(!isRiding()&&nearCastleEntrance()){
         writeRideStatus("星願城堡｜按互動進入大廳");
@@ -6409,12 +6461,25 @@
       if(e.yesterday){const y=e.yesterday;writeChanged(wp("financeYesterday"),"第 "+y.day+" 天結算："+y.guests.toLocaleString("zh-TW")+" 人 · 淨收支 "+economyMoney(y.income-y.costs-y.construction));}
     }
     function closeBuildPanel(){
-      buildOpen=false;buildPreviewActive=false;buildPanelScroll=0;buildCatalogScroll=0;refreshBuildPanel();
+      buildOpen=false;buildPage="catalog";buildSelected=null;buildPreviewActive=false;buildPanelScroll=0;buildListScroll=0;refreshBuildPanel();
+    }
+    function openBuildDetails(id){
+      if(!isManagement()||gameScreen!=="play"||!buildOpen||buildPreviewActive||buildPage!=="catalog"||!Object.hasOwn(BUILD_PLOTS,id))return false;
+      buildListScroll=wp("careerBuildPanel").scrollTop||0;
+      buildSelected=id;buildPage="detail";refreshBuildPanel();
+      wp("careerBuildPanel").scrollTop=0;
+      return true;
+    }
+    function backToBuildCatalog(){
+      if(!buildOpen||buildPreviewActive||buildPage!=="detail"||!isManagement()||gameScreen!=="play")return false;
+      buildPage="catalog";buildSelected=null;refreshBuildPanel();
+      wp("careerBuildPanel").scrollTop=buildListScroll;
+      return true;
     }
     function returnToBuildPanel(){
       if(!buildOpen||!buildPreviewActive||!isManagement()||gameScreen!=="play")return false;
       buildPreviewActive=false;refreshBuildPanel();
-      wp("careerBuildPanel").scrollTop=buildPanelScroll;wp("buildCatalog").scrollTop=buildCatalogScroll;
+      wp("careerBuildPanel").scrollTop=buildPanelScroll;
       return true;
     }
     function syncBuildOutline(){
@@ -6425,22 +6490,26 @@
     function refreshBuildPanel(){
       const show=isManagement()&&gameScreen==="play"&&buildOpen;
       const preview=show&&buildPreviewActive;
+      const detail=show&&buildPage==="detail"&&Object.hasOwn(BUILD_PLOTS,buildSelected);
       wp("careerBuildPanel").hidden=!show||preview;wp("buildReturn").hidden=!preview;
+      wp("buildCatalog").hidden=!show||preview||detail;wp("buildDetailPage").hidden=!detail||preview;
       wp("buildToggle").setAttribute("aria-expanded",String(show&&!preview));syncBuildOutline();
+      wp("buildConfirm").disabled=!detail||preview;
       if(!show||preview)return;
       const r=careerState;
-      if(!Object.hasOwn(BUILD_PLOTS,buildSelected))buildSelected="carousel";
-      for(const [id,plot] of Object.entries(BUILD_PLOTS)){
-        const def=RIDE_CATALOG[id],state=buildEligibility(r,id);
-        const choice=wp("buildChoice-"+id);
-        choice.setAttribute("aria-pressed",String(id===buildSelected));
-        choice.setAttribute("data-state",state);
-        writeChanged(wp("buildOption-"+id),state==="owned"?"已建造":state==="locked"?"Lv."+plot.level+" 解鎖 · "+economyMoney(def.cost):economyMoney(def.cost)+(state==="funds"?" · 資金不足":""));
+      writeChanged(wp("buildCount"),"已建造 "+r.rides.length+" / 7");
+      writeChanged(wp("buildCash"),economyMoney(r.cash));
+      if(!detail){
+        for(const [id,plot] of Object.entries(BUILD_PLOTS)){
+          const def=RIDE_CATALOG[id],state=buildEligibility(r,id);
+          const choice=wp("buildChoice-"+id);
+          if(choice.getAttribute?.("data-state")!==state)choice.setAttribute("data-state",state);
+          writeChanged(wp("buildOption-"+id),state==="owned"?"已建造":state==="locked"?"Lv."+plot.level+" 解鎖 · "+economyMoney(def.cost):economyMoney(def.cost)+(state==="funds"?" · 資金不足":""));
+        }
+        return;
       }
       const def=RIDE_CATALOG[buildSelected],plot=BUILD_PLOTS[buildSelected],state=buildEligibility(r,buildSelected);
       const projected={...r,rides:[...r.rides,{id:buildSelected,capacity:1,thrill:1,theme:1}]};
-      writeChanged(wp("buildCount"),"已建造 "+r.rides.length+" / 7");
-      writeChanged(wp("buildCash"),economyMoney(r.cash));
       writeChanged(wp("buildName"),def.name);
       writeChanged(wp("buildPlot"),plot.location);
       writeChanged(wp("buildStatus"),state==="owned"?"已建造":state==="locked"?"Lv."+plot.level+" 解鎖":state==="funds"?"資金不足":"可建造");
@@ -6452,14 +6521,14 @@
       wp("buildConfirm").disabled=state!=="ready";
     }
     function locateBuildPlot(mark=true){
-      if(!isManagement()||gameScreen!=="play"||!Object.hasOwn(BUILD_PLOTS,buildSelected))return false;
+      if(!isManagement()||gameScreen!=="play"||!buildOpen||buildPage!=="detail"||!Object.hasOwn(BUILD_PLOTS,buildSelected))return false;
       const p=BUILD_PLOTS[buildSelected];
       clearHeldInputs();managerAnchor.set(p.x,0,p.z);cameraAngle=Math.PI/4;cameraDistance=p.zoom;managerYaw=cameraAngle;managerZoom=cameraDistance;
-      if(mark){buildPanelScroll=wp("careerBuildPanel").scrollTop||0;buildCatalogScroll=wp("buildCatalog").scrollTop||0;}
+      if(mark)buildPanelScroll=wp("careerBuildPanel").scrollTop||0;
       buildPreviewActive=mark;refreshBuildPanel();return true;
     }
     function purchaseRide(id){
-      if(!isManagement()||gameScreen!=="play"||!buildOpen||buildPreviewActive||buildEligibility(careerState,id)!=="ready")return false;
+      if(!isManagement()||gameScreen!=="play"||!buildOpen||buildPage!=="detail"||buildPreviewActive||id!==buildSelected||buildEligibility(careerState,id)!=="ready")return false;
       const r=careerState,def=RIDE_CATALOG[id],remaining=r.cash-def.cost;
       if(!window.confirm("建造 "+def.name+"？\n費用 "+economyMoney(def.cost)+"，剩餘 "+economyMoney(remaining)+"。"))return false;
       captureCareerState();
@@ -6480,10 +6549,9 @@
       if(!isManagement()||gameScreen!=="play")return;
       if(buildOpen){if(buildPreviewActive)returnToBuildPanel();else closeBuildPanel();return;}
       goalOpen=false;financeOpen=false;refreshGoalPanel();refreshFinancePanel();setDockPanel(null);
-      buildOpen=true;buildPreviewActive=false;
-      const choices=Object.keys(BUILD_PLOTS);buildSelected=choices.find(id=>buildEligibility(careerState,id)==="ready")||choices.find(id=>buildEligibility(careerState,id)!=="owned")||choices[0];
+      buildOpen=true;buildPage="catalog";buildSelected=null;buildPreviewActive=false;buildListScroll=0;buildPanelScroll=0;
       refreshBuildPanel();
-      wp("careerBuildPanel").scrollTop=0;wp("buildCatalog").scrollTop=0;
+      wp("careerBuildPanel").scrollTop=0;
     }
     function refreshEconomyHUD(){
       if(!isCareer())return;
@@ -6525,7 +6593,7 @@
         wp("careerSpeed").textContent=careerClockRate+"×";wp("careerSpeed").setAttribute("aria-label","營運速度 "+careerClockRate+" 倍，點擊切換");wp("careerSpeed").setAttribute("title","營運速度 "+careerClockRate+" 倍，點擊切換");
         refreshEconomyHUD();
       }
-      refreshGoalPanel();refreshFinancePanel();refreshBuildPanel();lastTimePanelKey="";updateTimeLabel();syncRideControls();
+      refreshGoalPanel();refreshFinancePanel();refreshBuildPanel();lastTimePanelKey="";updateTimeLabel();syncRideControls();updateFerrisStatus();
     }
     function applyCareerWorld(){
       for(const [id,roots] of Object.entries(careerRoots)){
@@ -6663,10 +6731,8 @@
     }
     wp("buildToggle").addEventListener("click",toggleBuildPanel);
     wp("buildClose").addEventListener("click",closeBuildPanel);
-    for(const id of Object.keys(BUILD_PLOTS))wp("buildChoice-"+id).addEventListener("click",()=>{
-      if(!buildOpen||buildPreviewActive||!isManagement())return;
-      buildSelected=id;refreshBuildPanel();
-    });
+    for(const id of Object.keys(BUILD_PLOTS))wp("buildChoice-"+id).addEventListener("click",()=>openBuildDetails(id));
+    wp("buildBack").addEventListener("click",backToBuildCatalog);
     wp("buildReturn").addEventListener("click",returnToBuildPanel);
     wp("buildLocate").addEventListener("click",()=>{if(buildOpen&&!buildPreviewActive)locateBuildPlot();});
     wp("buildConfirm").addEventListener("click",()=>purchaseRide(buildSelected));
