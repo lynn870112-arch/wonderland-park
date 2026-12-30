@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Wonderland Park｜奇幻樂園 v0.17.3</title>
+  <title>Wonderland Park｜奇幻樂園 v0.17.4</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -449,7 +449,7 @@
     @media (orientation:landscape) and (max-height:520px){
       #rideExitPanel{right:calc(var(--dock-right) + 88px);bottom:max(14px,calc(env(safe-area-inset-bottom,0px) + 10px));}
     }
-    /* v0.17.3: shared career / experience and independent demo. */
+    /* v0.17.4: shared career / experience and independent demo. */
     [hidden]{display:none!important}
     .wp-button{font-size:13px;font-weight:700;line-height:1.35;font-family:inherit;color:#fff0c4;background:#354c5c;border:1px solid #d4ba83;border-radius:2px;min-height:40px;padding:8px 10px;cursor:pointer;touch-action:manipulation;box-shadow:2px 2px 0 #17293799}
     .wp-button:disabled{opacity:.42;cursor:not-allowed;box-shadow:none}
@@ -493,7 +493,7 @@
     .time-options .career-hidden[hidden]{display:none!important}
     @media(max-width:560px){.wp-start-card{padding:16px}.wp-menu-actions button{min-height:48px;padding:7px 10px}.wp-start-card .menu-sub{margin-bottom:12px}#sessionControls{gap:3px;margin-top:5px}#sessionControls .wp-button{min-height:34px;padding:4px 6px;font-size:10px}#careerStats{font-size:10px}#careerGoalPanel{width:min(240px,calc(100vw - 24px));top:50%;max-height:calc(100dvh - 40px)}}
     @media(orientation:landscape) and (max-height:520px){#mainMenu{place-items:start center;padding:10px}.wp-start-card{margin:0 auto;width:min(470px,100%);padding:13px}.wp-start-card .menu-sub{margin:4px 0 9px}.wp-menu-actions{grid-template-columns:1fr 1fr}.wp-menu-actions button{font-size:14px;min-height:45px;padding:7px}.wp-start-card h1{font-size:22px}#careerGoalPanel{width:220px;max-height:calc(100dvh - 24px)}}
-    /* v0.17.3: compact session header, three separate stats and vertical icon rail. */
+    /* v0.17.4: compact session header, three separate stats and vertical icon rail. */
     :root{
       --hud-left:max(14px,calc(env(safe-area-inset-left,0px) + 8px));
       --hud-width: min(310px,calc(100vw - var(--hud-left) - var(--dock-right) - var(--dock-width) - 10px));
@@ -608,7 +608,7 @@
       .touch-controls #joystick{left:calc(var(--hud-left) + var(--hud-icon) + 12px);width:96px;height:96px}
       .touch-controls #joystickKnob{width:38px;height:38px}
     }
-    /* v0.17.3 - aligned interaction notice, destination-aware mode icon, icon-only controls. */
+    /* v0.17.4 - aligned interaction notice, destination-aware mode icon, icon-only controls. */
     #sessionMode[data-target-mode="experience"] .mode-management,
     #sessionMode[data-target-mode="management"] .mode-experience,
     #careerPause[data-action="play"] .career-pause,
@@ -641,7 +641,7 @@
         left:calc(var(--hud-left) + var(--hud-icon) + 12px);
       }
     }
-    /* v0.17.3: balanced park header and on-demand financial panel. */
+    /* v0.17.4: balanced park header and on-demand financial panel. */
     .wp-start-card h1,#hud #careerNameLine,.touch-controls #hud #careerNameLine{
       font-family:"Arial Black","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;font-weight:900;
     }
@@ -698,7 +698,7 @@
       #careerHeader{padding:4px 8px;gap:7px}
       #careerFinancePanel{top:var(--hud-rail-top);left:calc(var(--hud-left) + var(--hud-icon) + 9px);max-height:calc(100dvh - var(--hud-rail-top) - max(14px,env(safe-area-inset-bottom,0px)))}
     }
-    /* v0.17.3 — passive overview, upper gameplay controls, lower business actions. */
+    /* v0.17.4 — passive overview, upper gameplay controls, lower business actions. */
     :root{
       --hud-stats-h:48px;
       --top-dock-stack:140px;
@@ -900,7 +900,7 @@
       body.wp-management,body[data-wp-mode="demo"]{--nav-cols:2;--nav-rows:2}
     }
 
-    /* v0.17.3 — aligned overview, non-blocking tool rail and facility catalogue. */
+    /* v0.17.4 — aligned overview, non-blocking tool rail and facility catalogue. */
     body.wp-management{
       --nav-start:var(--hud-rail-top);
       --top-dock-stack:calc(var(--hud-head-h) + var(--hud-stats-h) + 2 * var(--hud-gap) + var(--nav-height));
@@ -966,7 +966,7 @@
       .build-catalog-grid{grid-template-columns:minmax(0,1fr)}
     }
 
-    /* v0.17.3 — consistent clock bars, close icon, two-step construction catalogue. */
+    /* v0.17.4 — consistent clock bars, close icon, two-step construction catalogue. */
     body:not(.wp-management){
       --nav-start:var(--hud-rail-top);
       --top-dock-stack:calc(var(--hud-head-h) + var(--hud-gap) + var(--nav-height));
@@ -977,7 +977,7 @@
     #uiDock #sessionControls #viewToggle{gap:2px;padding:2px 0}
     #uiDock #sessionControls #viewToggle svg{width:21px;height:21px}
     body.wp-management #rideStatus{display:none!important}
-    /* v0.17.3: half-size close square, anchored at the upper right without enlarging the header. */
+    /* v0.17.4: half-size close square, anchored at the upper right without enlarging the header. */
     #uiPanels .dock-panel .dock-heading,#careerBuildPanel .build-head,
     #careerFinancePanel .finance-head,#careerGoalPanel .goal-head,
     #rideExitPanel .dock-heading,#panel .dock-heading{
@@ -1005,10 +1005,15 @@
     #panel .panel-close{top:-12px;right:-12px}
     /* Keep the compact header and X visible while scrolling either catalogue or detailed information. */
     #careerBuildPanel .build-head{
-      position:sticky;top:0;z-index:1;background:#24394a;
-      margin:-12px -12px 8px;padding:8px 36px 8px 12px;border-bottom:1px solid #d4be8e3d;
+      position:sticky;top:0;z-index:1;background:#24394a;display:block;
+      margin:-12px -12px 12px;padding:10px 12px 10px;border-bottom:1px solid #d4be8e3d;
     }
+    #careerBuildPanel .build-head h2{margin:0 30px 0 0;min-height:22px;line-height:1.3}
     #careerBuildPanel .build-head .panel-close{top:6px;right:6px;}
+    #careerBuildPanel .build-head .build-overview{
+      margin:9px 0 0;padding:9px 0 2px;border-top:1px solid #d4be8e28;
+      min-width:0;line-height:1.4;
+    }
     #buildCatalog{max-height:none;overflow:visible;overscroll-behavior:auto;padding:0 0 3px;touch-action:pan-y}
     #buildCatalog .catalog-heading{margin:4px 0 6px}
     #buildCatalog .catalog-heading.service{margin-top:12px}
@@ -1035,7 +1040,7 @@
       <div class="career-stat rating"><span class="stat-label">評分</span><strong id="careerRating" aria-label="樂園評分 70">70分</strong></div>
     </div>
   </header>
-  <div id="gameSignature" aria-label="Wonderland Park 版本 0.17.3">✦ WONDERLAND PARK · v0.17.3</div>
+  <div id="gameSignature" aria-label="Wonderland Park 版本 0.17.4">✦ WONDERLAND PARK · v0.17.4</div>
 
   <div id="help">
     移動：WASD 或方向鍵／點擊地面<br>
@@ -1138,7 +1143,7 @@
   <canvas id="game"></canvas>
   <div id="mainMenu" role="dialog" aria-modal="true" aria-label="Wonderland Park 主選單">
     <div class="wp-start-card">
-      <h1>✦ WONDERLAND PARK</h1><p class="menu-sub">奇幻樂園 · 像素版 0.17.3</p>
+      <h1>✦ WONDERLAND PARK</h1><p class="menu-sub">奇幻樂園 · 像素版 0.17.4</p>
       <section id="menuHome">
         <div class="wp-menu-actions">
           <button id="menuManage" class="wp-button primary" type="button">營運模式<small id="menuManageDesc">建立自己的夢想樂園</small></button>
@@ -1182,8 +1187,9 @@
       <button id="goalToggle" class="wp-button career-tool" type="button" title="樂園發展目標" aria-label="樂園發展目標" aria-controls="careerGoalPanel" aria-expanded="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8.6 16c0-2.2-3.1-3.2-3.1-7A6.5 6.5 0 0 1 12 2.5 6.5 6.5 0 0 1 18.5 9c0 3.8-3.1 4.8-3.1 7zM9 19h6m-5 3h4"/><path d="M3 3.5 1.8 2.3M21 3.5l1.2-1.2M2 10H.8M22 10h1.2"/></svg><span class="tool-label">目標</span></button>
   </nav>
   <section id="careerBuildPanel" aria-label="設施建造" hidden>
-    <div class="build-head"><h2>設施建造</h2><button id="buildClose" class="wp-button panel-close" type="button" title="關閉設施建造" aria-label="關閉設施建造"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
-    <div class="build-overview"><span id="buildCount">已建造 0 / 7</span><strong id="buildCash">$0</strong></div>
+    <div class="build-head"><h2>設施建造</h2><button id="buildClose" class="wp-button panel-close" type="button" title="關閉設施建造" aria-label="關閉設施建造"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      <div class="build-overview"><span id="buildCount">已建造 0 / 7</span><strong id="buildCash">$0</strong></div>
+    </div>
     <div id="buildCatalog" role="region" aria-label="設施清單">
     <h3 class="catalog-heading">遊樂設施</h3>
     <div class="build-catalog-grid">
@@ -1274,7 +1280,7 @@
     }
   </script>
 
-  <div id="startupStatus" style="position:fixed;top:125px;left:20px;right:20px;z-index:100;background:#26364b;color:white;padding:16px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere">正在載入遊戲引擎…（像素樂園 v0.17.3）</div>
+  <div id="startupStatus" style="position:fixed;top:125px;left:20px;right:20px;z-index:100;background:#26364b;color:white;padding:16px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere">正在載入遊戲引擎…（像素樂園 v0.17.4）</div>
   <script>
     window.addEventListener('error', function(e) { document.getElementById('startupStatus').style.display='block'; document.getElementById('startupStatus').textContent='遊戲錯誤：'+(e.message || '資源載入失敗')+' '+(e.lineno || ''); });
     window.addEventListener('unhandledrejection', function(e) { document.getElementById('startupStatus').style.display='block'; document.getElementById('startupStatus').textContent='遊戲錯誤：'+String(e.reason); });
@@ -1284,7 +1290,7 @@
     try {
     const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
     status.textContent = '引擎載入成功，正在建立樂園…';
-    // v0.17.3: data model is separate from the existing render/ride simulation.
+    // v0.17.4: data model is separate from the existing render/ride simulation.
     // Roadmap: after ride upgrades, build show infrastructure (fireworks plaza, fountain,
     // parade base and stage); upgrade production quality independently; manage schedules
     // and show operating costs in a dedicated activity panel. No new save fields yet.
@@ -4408,7 +4414,7 @@
       player.position.set(-6.7,0,4);player.rotation.set(0,0,0);
       playerLegs.forEach(leg=>leg.rotation.x=0);
       ridingCarousel=false;currentRideHorse=null;
-      stopRideMovement();setCameraMode(carouselPriorMode);syncRideControls();updateFerrisStatus();
+      stopRideMovement();setCameraMode(carouselPriorMode);syncRideControls();updateRideStatus();
       showToast("已回到旋轉木馬出口，繼續探索樂園吧！");return true;
     }
     function leaveRideNow(){
@@ -4431,7 +4437,7 @@
       const requested=!rideExitPending();
       if(ridingFerris)ferrisExitRequested=requested;else rideExitReserved=requested;
       setRideExitPanel(false);
-      syncRideControls();updateFerrisStatus();
+      syncRideControls();updateRideStatus();
       showToast(requested?"已預約下車，抵達安全出口時離開。":"已取消預約，繼續享受旅程。");
       return true;
     }
@@ -4449,29 +4455,53 @@
       if(!isRiding()){rideExitReserved=false;setRideExitPanel(false);}
       refreshInteractLabel();
     }
-    function nearRideAccess(){
-      return nearPirateStation()||nearFerrisStation()||nearDarkStation()||nearBoatStation()||nearCoasterStation()||nearSkyfallStation()||(rideEnabled("carousel")&&player.position.distanceTo(carousel.position)<6);
+    function nearCarouselStation(){
+      return rideEnabled("carousel")&&!insideCastle&&Math.hypot(player.position.x+6.7,player.position.z-4)<2.0;
     }
-    function refreshInteractLabel(){
-      let label = "互動", action="";
-
-      if(ridingPirate&&pirateDispatch>0||ridingSkyfall&&skyfallDispatch>0||ridingDark&&darkDispatch>0||ridingBoat&&boatDispatch>0||ridingCoaster&&coasterDispatch>0) label="取消搭乘";
-      else if(isRiding()) label=rideExitPending()?"已預約":"下車選單";
-      else if(ferrisWaiting) label="取消等候";
-      else if(!isManagement()&&!isParkOpenAt()&&!allowRideBoarding()&&nearRideAccess()) label="打烊中";
-      else if(insideCastle){if(nearCastleExit()){label="離開城堡";action="castle-exit";}else label="探索城堡";}
-      else if(nearCastleEntrance()){label="參觀城堡";action="castle-enter";}
-      else if(nearPirateStation()){label="搭乘海盜船";action="board-pirate";}
-      else if(nearDarkStation()){label="搭乘極光";action="board-dark";}
-      else if(nearDarkPlaza()){label="前往入口";action="guide-dark";}
-      else if(nearSkyfallStation()){label="搭乘天穹";action="board-skyfall";}
-      else if(nearSkyfallPlaza()){label="前往天穹";action="guide-skyfall";}
-      else if(nearParkService()){label="查看資訊";action="service-info";}
-      const text=touchControls?label:label+" E";
-      if(interactButton.textContent!==text){
-        interactButton.textContent=text;
-        interactButton.setAttribute("data-action",action);
+    function nearRideAccess(){
+      return nearPirateStation()||nearFerrisStation()||nearDarkStation()||nearBoatStation()||nearCoasterStation()||nearSkyfallStation()||nearCarouselStation();
+    }
+    // One source of truth for the action button, proximity hint and actual interaction.
+    // Do not use the camera position, saved management position, or an unbuilt ride as a target.
+    function nearbyInteraction(){
+      const target=(action,label,hint,service=null)=>({action,label,hint,service});
+      const boardHint=(name,label)=>name+"｜"+(touchControls?"按「"+label+"」":"按 E 搭乘");
+      if(gameScreen!=="play"||isManagement())return target("","互動","");
+      if(!isParkOpenAt()&&!allowRideBoarding()&&nearRideAccess())return target("closed","打烊中","園區打烊中｜08:00 開園");
+      if(insideCastle)return nearCastleExit()?target("castle-exit","離開城堡","星願城堡｜按互動返回廣場"):target("castle-explore","探索城堡","星願城堡｜自由參觀・出口在入口方向");
+      if(nearCastleEntrance())return target("castle-enter","參觀城堡","星願城堡｜按互動進入大廳");
+      if(nearPirateStation())return target("board-pirate","搭乘海盜船",boardHint("風暴海盜船","搭乘海盜船"));
+      if(nearFerrisStation())return target("board-ferris","搭乘摩天輪",boardHint("星光摩天輪","搭乘摩天輪"));
+      if(nearDarkStation())return target("board-dark","搭乘極光",touchControls?"極光奇航｜已抵達登車區，按「搭乘極光」":"極光奇航｜已抵達登車區，按 E 搭乘");
+      if(nearDarkPlaza())return target("guide-dark","前往入口",touchControls?"極光奇航｜沿青色標記到左側入口，或按「前往入口」":"極光奇航｜沿青色標記到入口，或按 E 自動前往");
+      if(nearBoatStation())return target("board-boat","搭乘遊船",boardHint("遠古失落世界","搭乘遊船"));
+      if(nearCoasterStation())return target("board-coaster","搭乘飛車",boardHint("琥珀礦山","搭乘飛車"));
+      if(nearSkyfallStation())return target("board-skyfall","搭乘天穹",touchControls?"天穹之塔｜已抵達登車區，按「搭乘天穹」":"天穹之塔｜已抵達登車區，按 E 搭乘");
+      if(nearSkyfallPlaza())return target("guide-skyfall","前往天穹",touchControls?"天穹之塔｜沿金色箭頭，或按「前往天穹」":"天穹之塔｜沿金色箭頭，或按 E 自動前往");
+      const service=nearParkService();
+      if(service)return target("service-info","查看資訊",parkServiceText(service)+"\n"+(touchControls?"按「查看資訊」":"按 E 查看資訊"),service);
+      if(nearCarouselStation())return target("board-carousel","搭乘木馬",boardHint("夢幻旋轉木馬","搭乘木馬"));
+      // Optional wayfinding is informational only, not a boarding action.
+      const {x,z}=player.position;
+      if(rideEnabled("dark")&&z<-18&&z>-25.5&&Math.abs(x+7)<2.3)return target("","互動","極光奇航｜沿北側入口前進");
+      if(rideEnabled("boat")&&x<-16&&x>-26&&Math.abs(z+12)<2.3)return target("","互動","遠古失落世界 ← 西側雨林入口");
+      if(x>17&&x<26&&Math.abs(z-5)<2.4){
+        const dirs=[];if(rideEnabled("coaster"))dirs.push("琥珀礦山直走");if(rideEnabled("skyfall"))dirs.push("天穹之塔往南");
+        if(dirs.length)return target("","互動","東側探險區｜"+dirs.join("・"));
       }
+      return target("","互動","");
+    }
+    function refreshInteractLabel(nearby=null){
+      let label="互動",action="";
+      if(gameScreen==="play"&&!isManagement()){
+        if(ridingPirate&&pirateDispatch>0||ridingSkyfall&&skyfallDispatch>0||ridingDark&&darkDispatch>0||ridingBoat&&boatDispatch>0||ridingCoaster&&coasterDispatch>0){label="取消搭乘";action="cancel-boarding";}
+        else if(isRiding()){label=rideExitPending()?"已預約":"下車選單";action="ride-exit";}
+        else if(ferrisWaiting){label="取消等候";action="cancel-wait";}
+        else{const target=nearby??nearbyInteraction();label=target.label;action=target.action;}
+      }
+      const text=touchControls?label:label+" E";
+      if(interactButton.textContent!==text)interactButton.textContent=text;
+      if(interactButton.getAttribute?.("data-action")!==action)interactButton.setAttribute("data-action",action);
     }
 
     function enableTouchControls() {
@@ -5064,11 +5094,11 @@
       const display=text?"flex":"none";
       if(rideStatus.style.display!==display)rideStatus.style.display=display;
     }
-    function updateFerrisStatus() {
-      if(gameScreen!=="play"||isManagement()){writeRideStatus("");return;}
-      refreshInteractLabel();
+    function updateRideStatus() {
+      if(gameScreen!=="play"||isManagement()){writeRideStatus("");refreshInteractLabel();return;}
+      const target=!isRiding()&&!ferrisWaiting?nearbyInteraction():null;
+      refreshInteractLabel(target);
       if(ridingPirate){writeRideStatus("風暴海盜船｜"+(pirateDispatch>0?"準備啟航 · "+Math.ceil(pirateDispatch)+" 秒":"乘坐中 · "+Math.floor(pirateTime/pirateDuration*100)+"%"));}
-      else if(insideCastle){writeRideStatus(nearCastleExit()?"星願城堡｜按互動返回廣場":"星願城堡｜自由參觀・出口在入口方向");}
       else if(ridingSkyfall){
         const p=skyfallPoseAt(skyfallTime);
         writeRideStatus("天穹之塔｜"+(skyfallDispatch>0?"星能蓄力・"+Math.ceil(skyfallDispatch)+" 秒":p.segment.label+" · "+"離站 "+Math.round(p.y-skyfallBaseY)+" m\n"+p.segment.line));
@@ -5085,35 +5115,9 @@
         writeRideStatus("星光摩天輪｜"+(ferrisExitRequested?"已預約下車 · "+progress:"乘坐中 · "+progress));
       } else if(ferrisWaiting) {
         writeRideStatus("星光摩天輪｜等候座艙 · 約 "+Math.ceil(cabinArrival(nextCabin()))+" 秒");
-      } else if(!isRiding()&&!isParkOpenAt()&&!allowRideBoarding()&&nearRideAccess()){
-        writeRideStatus("園區打烊中｜08:00 開園");
-      } else if(!isRiding()&&nearCastleEntrance()){
-        writeRideStatus("星願城堡｜按互動進入大廳");
-      } else if(!isRiding()&&nearPirateStation()){
-        writeRideStatus("風暴海盜船｜按互動搭乘");
-      } else if(!ridingCarousel && nearFerrisStation()) {
-        writeRideStatus(touchControls?"星光摩天輪｜按互動搭乘":"星光摩天輪｜按 E 搭乘");
-      } else if(!isRiding()&&nearDarkStation()){
-        writeRideStatus(touchControls?"極光奇航｜已抵達登車區，按「搭乘極光」":"極光奇航｜已抵達登車區，按 E 搭乘");
-      } else if(!isRiding()&&nearDarkPlaza()){
-        writeRideStatus(touchControls?"極光奇航｜沿青色標記到左側入口，或按「前往入口」":"極光奇航｜沿青色標記到入口，或按 E 自動前往");
-      } else if(!isRiding()&&player.position.z<-18&&player.position.z>-25.5&&Math.abs(player.position.x+7)<2.3){
-        writeRideStatus("極光奇航｜沿北側入口前進");
-      } else if(!isRiding()&&nearBoatStation()){
-        writeRideStatus(touchControls?"遠古失落世界｜按互動搭乘":"遠古失落世界｜按 E 搭乘");
-      } else if(!isRiding()&&player.position.x<-16&&player.position.x>-26&&Math.abs(player.position.z+12)<2.3){
-        writeRideStatus("遠古失落世界 ← 西側雨林入口");
-      } else if(!isRiding()&&nearSkyfallStation()){
-        writeRideStatus(touchControls?"天穹之塔｜已抵達登車區，按「搭乘天穹」":"天穹之塔｜已抵達登車區，按 E 搭乘");
-      } else if(!isRiding()&&nearSkyfallPlaza()){
-        writeRideStatus(touchControls?"天穹之塔｜沿金色箭頭，或按「前往天穹」":"天穹之塔｜沿金色箭頭，或按 E 自動前往");
-      } else if(!isRiding()&&nearParkService()){
-        writeRideStatus(parkServiceText(nearParkService())+"\n"+(touchControls?"按「查看資訊」":"按 E 查看資訊"));
-      } else if(!isRiding()&&nearCoasterStation()) {
-        writeRideStatus(touchControls?"琥珀礦山｜按互動搭乘":"琥珀礦山｜按 E 搭乘");
-      } else if(!isRiding()&&player.position.x>17&&player.position.x<26&&Math.abs(player.position.z-5)<2.4){
-        writeRideStatus("東側探險區｜琥珀礦山直走・天穹之塔往南");
-      } else writeRideStatus("");
+      } else if(ridingCarousel){
+        writeRideStatus("夢幻旋轉木馬｜乘坐中");
+      } else writeRideStatus(target?.hint??"");
     }
     function stopRideMovement() {
       autoPath=[];autoDestination=null;destinationMarker.style.display="none";
@@ -5127,7 +5131,7 @@
       ferrisLookYaw=0;ferrisLookPitch=-.12;ferrisOrbitYaw=0;ferrisOrbitDistance=9.5;
       stopRideMovement();syncRideControls();
       showToast("已登上星光摩天輪！拖曳觀看四周。");
-      updateFerrisStatus();
+      updateRideStatus();
       return true;
     }
     function leaveFerris(force=false) {
@@ -5137,7 +5141,7 @@
       player.rotation.set(0,cameraMode==="first"?cameraAngle:0,0);
       playerLegs.forEach(leg=>leg.rotation.x=0);
       ridingFerris=false;currentFerrisCabin=null;ferrisExitRequested=false;ferrisWaiting=false;
-      stopRideMovement();setCameraMode(ferrisPriorMode);syncRideControls();updateFerrisStatus();
+      stopRideMovement();setCameraMode(ferrisPriorMode);syncRideControls();updateRideStatus();
       showToast("已回到摩天輪月台，繼續探索吧！");
       return true;
     }
@@ -5158,7 +5162,6 @@
         }
       }
       if(ridingFerris && ferrisExitRequested && currentFerrisCabin && atFerrisStation(currentFerrisCabin))leaveFerris();
-      updateFerrisStatus();
     }
 
     // ---------- 飛車搭乘：由月台出發，一圈結束自動安全下車 ----------
@@ -5263,7 +5266,7 @@
       coasterPriorMode=cameraMode;coasterLookYaw=0;coasterLookPitch=0;
       coasterOrbitYaw=0;coasterOrbitDistance=7.5;
       poseMineTrain(0);stopRideMovement();setCameraMode("first");syncRideControls();
-      showToast("琥珀礦山探險即將出發！拖曳觀看四周。");updateFerrisStatus();return true;
+      showToast("琥珀礦山探險即將出發！拖曳觀看四周。");updateRideStatus();return true;
     }
     function leaveCoaster(force=false){
       // 只允許出發前取消，或列車完整返回站內。
@@ -5272,7 +5275,7 @@
       ridingCoaster=false;coasterDispatch=0;coasterU=0;coasterVelocity=0;poseMineTrain(0);
       player.position.copy(coasterStation);
       player.rotation.set(0,-Math.PI/2,0);playerLegs.forEach(leg=>leg.rotation.x=0);
-      stopRideMovement();setCameraMode(prior);syncRideControls();updateFerrisStatus();
+      stopRideMovement();setCameraMode(prior);syncRideControls();updateRideStatus();
       showToast("已回到琥珀礦山月台，歡迎繼續探索！");return true;
     }
     function updateCoaster(dt){
@@ -5332,7 +5335,7 @@
       boatLookYaw=0;boatLookPitch=-.06;boatOrbitYaw=0;boatOrbitDistance=7.8;boatGuideEnabled=true;
       poseLostBoat(0);stopRideMovement();setCameraMode("first");syncRideControls();
       showToast("遠古失落世界即將啟航！拖曳觀看雨林與恐龍。");
-      updateFerrisStatus();return true;
+      updateRideStatus();return true;
     }
     function leaveBoat(force=false){
       if(!ridingBoat||!(force||boatU>=1||boatDispatch>0&&boatU===0))return false;
@@ -5340,7 +5343,7 @@
       ridingBoat=false;boatDispatch=0;boatU=0;boatVelocity=0;poseLostBoat(0);updateSplash(0,false);
       player.position.copy(boatStation);player.rotation.set(0,Math.PI/2,0);
       playerLegs.forEach(leg=>leg.rotation.x=0);
-      stopRideMovement();setCameraMode(prior);syncRideControls();updateFerrisStatus();
+      stopRideMovement();setCameraMode(prior);syncRideControls();updateRideStatus();
       showToast("已安全返抵碼頭，歡迎再來遠古失落世界！");return true;
     }
     function updateBoat(dt){
@@ -5393,7 +5396,7 @@
       poseDarkCar(0);updateDarkDoors(0,true);stopRideMovement();setCameraMode("first");
       player.position.copy(darkCar.localToWorld(new THREE.Vector3(0,.43,-.16)));
       player.quaternion.copy(darkCar.quaternion);syncRideControls();
-      showToast("極光奇航即將出發！準備進入虹彩世界。");updateFerrisStatus();return true;
+      showToast("極光奇航即將出發！準備進入虹彩世界。");updateRideStatus();return true;
     }
     function leaveDark(force=false){
       if(!ridingDark||!(force||darkTime>=darkDuration||darkDispatch>0&&darkTime===0))return false;
@@ -5403,7 +5406,7 @@
       for(const door of darkDoors){door.open=0;for(const {mesh,sign} of door.panels)mesh.position[door.axis]=(door.axis==="x"?door.x:door.z)+sign*1.28;}
       player.position.copy(darkStation);player.rotation.set(0,0,0);
       playerLegs.forEach(leg=>leg.rotation.x=0);
-      stopRideMovement();setCameraMode(prior);syncRideControls();updateFerrisStatus();
+      stopRideMovement();setCameraMode(prior);syncRideControls();updateRideStatus();
       showToast("極光奇航結束，已安全返回入口！");return true;
     }
     function updateDarkRide(dt){
@@ -5473,7 +5476,7 @@
       ridingSkyfall=true;skyfallTime=0;skyfallDispatch=2.5;skyfallPriorMode=cameraMode;
       skyfallLookYaw=-.34;skyfallLookPitch=-.30;skyfallOrbitYaw=0;skyfallOrbitDistance=7.6;
       poseSkyfall(0);stopRideMovement();setCameraMode("first");placeSkyfallRider();syncRideControls();
-      showToast("天穹之塔｜星能引擎即將啟動，向天際出發！");updateFerrisStatus();return true;
+      showToast("天穹之塔｜星能引擎即將啟動，向天際出發！");updateRideStatus();return true;
     }
     function leaveSkyfall(force=false){
       if(!ridingSkyfall||!(force||skyfallTime>=skyfallDuration||skyfallDispatch>0&&skyfallTime===0))return false;
@@ -5481,7 +5484,7 @@
       ridingSkyfall=false;skyfallTime=0;skyfallDispatch=0;poseSkyfall(0);
       player.position.copy(skyfallStation);player.rotation.set(0,0,0);
       playerLegs.forEach(leg=>leg.rotation.x=0);
-      stopRideMovement();setCameraMode(prior);syncRideControls();updateFerrisStatus();
+      stopRideMovement();setCameraMode(prior);syncRideControls();updateRideStatus();
       showToast("星能已穩定，歡迎回到天穹之塔月台！");return true;
     }
     function updateSkyfall(dt){
@@ -5522,12 +5525,12 @@
       castlePriorMode=cameraMode;castlePriorDistance=cameraDistance;insideCastle=true;castleInterior.visible=true;
       player.position.copy(castleIndoorEntry);player.rotation.set(0,Math.PI,0);stopRideMovement();
       cameraDistance=9;setCameraMode("first");cameraAngle=Math.PI;
-      syncRideControls();updateFerrisStatus();showToast("歡迎來到星願城堡，沿地毯參觀王座廳。");return true;
+      syncRideControls();updateRideStatus();showToast("歡迎來到星願城堡，沿地毯參觀王座廳。");return true;
     }
     function leaveCastle(){
       if(!insideCastle||!nearCastleExit())return false;
       insideCastle=false;castleInterior.visible=false;player.position.copy(castleEntryPoint);player.rotation.set(0,0,0);
-      stopRideMovement();cameraDistance=castlePriorDistance;setCameraMode(castlePriorMode);syncRideControls();updateFerrisStatus();
+      stopRideMovement();cameraDistance=castlePriorDistance;setCameraMode(castlePriorMode);syncRideControls();updateRideStatus();
       showToast("已回到城堡廣場。");return true;
     }
     function nearPirateStation(){return rideEnabled("pirate")&&!insideCastle&&Math.hypot(player.position.x-pirateStation.x,player.position.z-pirateStation.z)<2.0;}
@@ -5536,18 +5539,21 @@
       ridingPirate=true;pirateTime=0;pirateDispatch=2.4;piratePriorMode=cameraMode;
       pirateLookYaw=0;pirateLookPitch=0;pirateOrbitYaw=0;pirateOrbitDistance=10;
       posePirate(0);stopRideMovement();setCameraMode("first");syncRideControls();
-      showToast("風暴海盜船即將啟航！");updateFerrisStatus();return true;
+      showToast("風暴海盜船即將啟航！");updateRideStatus();return true;
     }
     function leavePirate(force=false){
       if(!ridingPirate||!(force||pirateDispatch>0||pirateTime>=pirateDuration))return false;
       ridingPirate=false;pirateTime=0;pirateDispatch=0;posePirate(0);
       player.position.copy(pirateStation);player.rotation.set(0,0,0);stopRideMovement();setCameraMode(piratePriorMode);
-      syncRideControls();updateFerrisStatus();showToast("已回到海盜船月台。");return true;
+      syncRideControls();updateRideStatus();showToast("已回到海盜船月台。");return true;
     }
     function updatePirate(dt){
       if(!ridingPirate){posePirate(0);return;}
       let step=Math.min(.15,Math.max(0,dt));
-      if(pirateDispatch>0){const used=Math.min(pirateDispatch,step);pirateDispatch-=used;step-=used;}
+      if(pirateDispatch>0){
+        const used=Math.min(pirateDispatch,step);pirateDispatch-=used;step-=used;
+        if(pirateDispatch<=1e-9){pirateDispatch=0;syncRideControls();}
+      }
       if(step>0){pirateTime=Math.min(pirateDuration,pirateTime+step);posePirate(pirateTime);}
       if(pirateTime>=pirateDuration)leavePirate();
     }
@@ -5566,41 +5572,33 @@
       if(ridingCoaster&&coasterDispatch>0)return leaveCoaster();
       if(isRiding()){setRideExitPanel(rideExitPanel.hidden);return true;}
       if(ferrisWaiting){
-        ferrisWaiting=false;syncRideControls();updateFerrisStatus();showToast("已取消等候摩天輪。");return true;
+        ferrisWaiting=false;syncRideControls();updateRideStatus();showToast("已取消等候摩天輪。");return true;
       }
 
-      if(!allowRideBoarding()&&nearRideAccess()){
-        showToast("目前打烊中，08:00 開園。");return true;
-      }
-      if(insideCastle){if(nearCastleExit())return leaveCastle();showToast("沿地毯返回入口即可離開。");return true;}
-      if(nearCastleEntrance())return enterCastle();
-      if(nearPirateStation())return boardPirate();
-      if(nearFerrisStation()){
+      const target=nearbyInteraction();
+      if(target.action==="closed"){showToast("目前打烊中，08:00 開園。");return true;}
+      if(target.action==="castle-exit")return leaveCastle();
+      if(target.action==="castle-explore"){showToast("沿地毯返回入口即可離開。");return true;}
+      if(target.action==="castle-enter")return enterCastle();
+      if(target.action==="board-pirate")return boardPirate();
+      if(target.action==="board-ferris"){
         ferrisWaiting=true;syncRideControls();
         const available=ferrisCabins.find(c=>atFerrisStation(c));
         if(available)boardFerris(available);
         else showToast("請在月台旁等候下一個座艙。");
-        updateFerrisStatus();return true;
+        updateRideStatus();return true;
       }
-
-      if(nearDarkStation())return boardDark();
-      if(nearDarkPlaza())return guideDarkEntrance();
-      if(nearBoatStation())return boardBoat();
-      if(nearCoasterStation())return boardCoaster();
-      if(nearSkyfallStation())return boardSkyfall();
-      if(nearSkyfallPlaza())return guideSkyfallEntrance();
-      const service=nearParkService();
-      if(service){
-        showToast(parkServiceText(service)+"｜營運模式開放後可升級。");
+      if(target.action==="board-dark")return boardDark();
+      if(target.action==="guide-dark")return guideDarkEntrance();
+      if(target.action==="board-boat")return boardBoat();
+      if(target.action==="board-coaster")return boardCoaster();
+      if(target.action==="board-skyfall")return boardSkyfall();
+      if(target.action==="guide-skyfall")return guideSkyfallEntrance();
+      if(target.action==="service-info"){
+        showToast(parkServiceText(target.service)+"｜營運模式開放後可升級。");
         return true;
       }
-
-      // 尚未搭乘：判斷是否靠近旋轉木馬
-      const distance = player.position.distanceTo(
-        carousel.position
-      );
-
-      if (rideEnabled("carousel")&&distance < 6) {
+      if(target.action==="board-carousel"){
         carouselPriorMode=cameraMode;
         ridingCarousel = true;
 
@@ -5611,7 +5609,7 @@
         rideOrbitYaw = 0;
         rideOrbitDistance = 7.5;
         stopJoystick();
-        syncRideControls();
+        syncRideControls();updateRideStatus();
 
         showToast(touchControls ? "🎠 拖曳可觀看四周，按下車選單離開。" : "🎠 搭乘旋轉木馬！拖曳可觀看四周，再按 E 開啟下車選單。");
         return true;
@@ -6255,6 +6253,9 @@
         player.rotation.set(0,ferrisHeading(),0);
         playerLegs.forEach(leg=>{leg.rotation.x=-1.35;});
       }
+      // Refresh once after all ride motion, dispatch counters and actual player movement.
+      // This is deliberately outside updateFerris(), including parks without a wheel.
+      updateRideStatus();
       syncRideFov();
       if(isManagement()){applyManagerView();}
       else if (cameraMode === "first") {
@@ -6610,7 +6611,7 @@
         wp("careerSpeed").textContent=careerClockRate+"×";wp("careerSpeed").setAttribute("aria-label","營運速度 "+careerClockRate+" 倍，點擊切換");wp("careerSpeed").setAttribute("title","營運速度 "+careerClockRate+" 倍，點擊切換");
         refreshEconomyHUD();
       }
-      refreshGoalPanel();refreshFinancePanel();refreshBuildPanel();lastTimePanelKey="";updateTimeLabel();syncRideControls();updateFerrisStatus();
+      refreshGoalPanel();refreshFinancePanel();refreshBuildPanel();lastTimePanelKey="";updateTimeLabel();syncRideControls();updateRideStatus();
     }
     function applyCareerWorld(){
       for(const [id,roots] of Object.entries(careerRoots)){
