@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Wonderland Park｜奇幻樂園 v0.17.5</title>
+  <title>Wonderland Park｜奇幻樂園 v0.17.6</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -449,7 +449,7 @@
     @media (orientation:landscape) and (max-height:520px){
       #rideExitPanel{right:calc(var(--dock-right) + 88px);bottom:max(14px,calc(env(safe-area-inset-bottom,0px) + 10px));}
     }
-    /* v0.17.5: shared career / experience and independent demo. */
+    /* v0.17.6: shared career / experience and independent demo. */
     [hidden]{display:none!important}
     .wp-button{font-size:13px;font-weight:700;line-height:1.35;font-family:inherit;color:#fff0c4;background:#354c5c;border:1px solid #d4ba83;border-radius:2px;min-height:40px;padding:8px 10px;cursor:pointer;touch-action:manipulation;box-shadow:2px 2px 0 #17293799}
     .wp-button:disabled{opacity:.42;cursor:not-allowed;box-shadow:none}
@@ -493,7 +493,7 @@
     .time-options .career-hidden[hidden]{display:none!important}
     @media(max-width:560px){.wp-start-card{padding:16px}.wp-menu-actions button{min-height:48px;padding:7px 10px}.wp-start-card .menu-sub{margin-bottom:12px}#sessionControls{gap:3px;margin-top:5px}#sessionControls .wp-button{min-height:34px;padding:4px 6px;font-size:10px}#careerStats{font-size:10px}#careerGoalPanel{width:min(240px,calc(100vw - 24px));top:50%;max-height:calc(100dvh - 40px)}}
     @media(orientation:landscape) and (max-height:520px){#mainMenu{place-items:start center;padding:10px}.wp-start-card{margin:0 auto;width:min(470px,100%);padding:13px}.wp-start-card .menu-sub{margin:4px 0 9px}.wp-menu-actions{grid-template-columns:1fr 1fr}.wp-menu-actions button{font-size:14px;min-height:45px;padding:7px}.wp-start-card h1{font-size:22px}#careerGoalPanel{width:220px;max-height:calc(100dvh - 24px)}}
-    /* v0.17.5: compact session header, three separate stats and vertical icon rail. */
+    /* v0.17.6: compact session header, three separate stats and vertical icon rail. */
     :root{
       --hud-left:max(14px,calc(env(safe-area-inset-left,0px) + 8px));
       --hud-width: min(310px,calc(100vw - var(--hud-left) - var(--dock-right) - var(--dock-width) - 10px));
@@ -608,7 +608,7 @@
       .touch-controls #joystick{left:calc(var(--hud-left) + var(--hud-icon) + 12px);width:96px;height:96px}
       .touch-controls #joystickKnob{width:38px;height:38px}
     }
-    /* v0.17.5 - aligned interaction notice, destination-aware mode icon, icon-only controls. */
+    /* v0.17.6 - aligned interaction notice, destination-aware mode icon, icon-only controls. */
     #sessionMode[data-target-mode="experience"] .mode-management,
     #sessionMode[data-target-mode="management"] .mode-experience,
     #careerPause[data-action="play"] .career-pause,
@@ -641,7 +641,7 @@
         left:calc(var(--hud-left) + var(--hud-icon) + 12px);
       }
     }
-    /* v0.17.5: balanced park header and on-demand financial panel. */
+    /* v0.17.6: balanced park header and on-demand financial panel. */
     .wp-start-card h1,#hud #careerNameLine,.touch-controls #hud #careerNameLine{
       font-family:"Arial Black","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;font-weight:900;
     }
@@ -697,7 +697,7 @@
       #careerHeader{padding:4px 8px;gap:7px}
       #careerFinancePanel{top:var(--hud-rail-top);left:calc(var(--hud-left) + var(--hud-icon) + 9px);max-height:calc(100dvh - var(--hud-rail-top) - max(14px,env(safe-area-inset-bottom,0px)))}
     }
-    /* v0.17.5 — passive overview, upper gameplay controls, lower business actions. */
+    /* v0.17.6 — passive overview, upper gameplay controls, lower business actions. */
     :root{
       --hud-stats-h:48px;
       --top-dock-stack:140px;
@@ -899,7 +899,7 @@
       body.wp-management,body[data-wp-mode="demo"]{--nav-cols:2;--nav-rows:2}
     }
 
-    /* v0.17.5 — aligned overview, non-blocking tool rail and facility catalogue. */
+    /* v0.17.6 — aligned overview, non-blocking tool rail and facility catalogue. */
     body.wp-management{
       --nav-start:var(--hud-rail-top);
       --top-dock-stack:calc(var(--hud-head-h) + var(--hud-stats-h) + 2 * var(--hud-gap) + var(--nav-height));
@@ -965,7 +965,7 @@
       .build-catalog-grid{grid-template-columns:minmax(0,1fr)}
     }
 
-    /* v0.17.5 — consistent clock bars, close icon, two-step construction catalogue. */
+    /* v0.17.6 — consistent clock bars, close icon, two-step construction catalogue. */
     body:not(.wp-management){
       --nav-start:var(--hud-rail-top);
       --top-dock-stack:calc(var(--hud-head-h) + var(--hud-gap) + var(--nav-height));
@@ -976,7 +976,7 @@
     #uiDock #sessionControls #viewToggle{gap:2px;padding:2px 0}
     #uiDock #sessionControls #viewToggle svg{width:21px;height:21px}
     body.wp-management #rideStatus{display:none!important}
-    /* v0.17.5: half-size close square, anchored at the upper right without enlarging the header. */
+    /* v0.17.6: half-size close square, anchored at the upper right without enlarging the header. */
     #uiPanels .dock-panel .dock-heading,#careerBuildPanel .build-head,
     #careerFinancePanel .finance-head,#careerGoalPanel .goal-head,
     #rideExitPanel .dock-heading,#panel .dock-heading{
@@ -1026,6 +1026,32 @@
       .build-actions{gap:4px}
       .build-actions button{font-size:10px}
     }
+
+    /* v0.17.6: private-by-convention test workspace, no extra controls in the ordinary park. */
+    #menuDevEntry{display:block;margin:6px auto 0;padding:6px 12px;min-height:32px;border:0;background:none;color:#a8c1b8;font:inherit;font-size:11px;cursor:pointer;touch-action:manipulation}
+    #menuDevEntry:focus-visible{outline:2px solid #c3f3e3}
+    #menuDevPin input,#devPanel input,#devPanel select{width:100%;min-width:0;min-height:40px;border:1px solid #aabca4;border-radius:2px;background:#172d3b;color:#fff0c4;font:inherit;font-size:16px;padding:6px 8px;box-sizing:border-box}
+    #menuDevPin .menu-footer,#menuDevLobby .menu-footer{margin-top:10px}
+    #menuDevLobby .wp-menu-actions button{min-height:49px}
+    #devGateMessage,#devLobbyMessage{min-height:17px;color:#f1c3a5}
+    #hud #devToggle{pointer-events:auto;cursor:pointer;touch-action:manipulation;flex:none;min-height:26px;padding:4px 6px;line-height:1.1;font-family:inherit;font-size:10px;font-weight:700;color:#e6f6d8;background:#4d6c59;border:1px solid #c0d8a9;border-radius:2px;white-space:nowrap;box-shadow:0 0 0 1px #17293744}
+    #hud #devToggle:focus-visible{outline:2px solid #c3f3e3;outline-offset:2px}
+    #devOverlay{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:#101d2cc4;padding:max(10px,env(safe-area-inset-top,0px)) max(10px,env(safe-area-inset-right,0px)) max(10px,env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px));touch-action:auto;overscroll-behavior:contain}
+    #devPanel{width:min(440px,100%);max-height:100%;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;background:#24394a;color:#fff2d1;border:2px solid #c5d5a7;box-shadow:4px 4px 0 #142531;padding:12px;font-size:12px}
+    #devPanel .dev-head{position:sticky;top:0;z-index:2;background:#24394a;margin:-12px -12px 10px;padding:10px 40px 10px 12px;border-bottom:1px solid #9ba88b77;min-height:44px}
+    #devPanel h2{font-size:17px;margin:0}
+    #devPanel .panel-close{position:absolute;top:10px;right:10px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:22px;min-width:22px;max-width:22px;height:22px;min-height:22px;max-height:22px;padding:0;margin:0;line-height:1;border:1px solid #bca575;border-radius:2px;background:#324955;color:#fff0c4;cursor:pointer;touch-action:manipulation}
+    #devPanel .dev-section{border-top:1px solid #9ba88b44;padding-top:10px;margin-top:10px}
+    #devPanel .dev-section h3{font-size:13px;color:#d1e6bc;margin:0 0 6px}
+    #devPanel p{margin:5px 0;color:#c4d8d2;font-size:11px;line-height:1.45}
+    #devPanel label{display:block;color:#e1ead4;margin:0 0 4px}
+    #devPanel .dev-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;align-items:end}
+    #devPanel .dev-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+    #devPanel .wp-button:not(.panel-close){width:100%;min-height:42px;font-size:12px;padding:5px 4px;line-height:1.25;white-space:normal}
+    #devPanel .dev-status{padding:8px;background:#34564b;color:#e3efcb;min-height:30px;white-space:pre-line;overflow-wrap:anywhere}
+    #devPanel .dev-wide{grid-column:1/-1}
+    #devPanel #devReset{border-color:#b99d85;color:#f6d9bf;background:#594c43}
+    #devPanel .dev-summary{color:#f6e4b4;font-weight:700}
   </style>
 </head>
 <body class="wp-menu">
@@ -1033,6 +1059,7 @@
     <div id="careerHeader">
       <h1 id="careerNameLine">Wonderland Park</h1>
       <span id="careerModeBadge" data-mode="demo">示範園區</span>
+      <button id="devToggle" type="button" aria-label="開啟開發測試工具" aria-controls="devOverlay" aria-expanded="false" hidden>測試工具</button>
     </div>
     <div id="careerStats" role="group" aria-label="營運資訊" hidden>
       <div class="career-stat cash"><span class="stat-label">資金</span><strong id="careerCash">$12,000</strong></div>
@@ -1040,7 +1067,7 @@
       <div class="career-stat rating"><span class="stat-label">評分</span><strong id="careerRating" aria-label="樂園評分 70">70分</strong></div>
     </div>
   </header>
-  <div id="gameSignature" aria-label="Wonderland Park 版本 0.17.5">✦ WONDERLAND PARK · v0.17.5</div>
+  <div id="gameSignature" aria-label="Wonderland Park 版本 0.17.6">✦ WONDERLAND PARK · v0.17.6</div>
 
   <div id="help">
     移動：WASD 或方向鍵／點擊地面<br>
@@ -1143,7 +1170,7 @@
   <canvas id="game"></canvas>
   <div id="mainMenu" role="dialog" aria-modal="true" aria-label="Wonderland Park 主選單">
     <div class="wp-start-card">
-      <h1>✦ WONDERLAND PARK</h1><p class="menu-sub">奇幻樂園 · 像素版 0.17.5</p>
+      <h1>✦ WONDERLAND PARK</h1><p class="menu-sub">奇幻樂園 · 像素版 0.17.6</p>
       <section id="menuHome">
         <div class="wp-menu-actions">
           <button id="menuManage" class="wp-button primary" type="button">營運模式<small id="menuManageDesc">建立自己的夢想樂園</small></button>
@@ -1152,6 +1179,28 @@
           <button id="menuSettings" class="wp-button" type="button">遊戲設定<small>畫質及存檔管理</small></button>
         </div>
         <p id="saveNotice" role="status" aria-live="polite">正在載入…</p>
+        <button id="menuDevEntry" type="button">開發測試</button>
+      </section>
+      <section id="menuDevPin" hidden>
+        <h2>開發測試</h2>
+        <form id="devPinForm" autocomplete="off">
+          <label for="devPin">測試 PIN</label>
+          <input id="devPin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="off" placeholder="輸入四位數 PIN" required>
+          <p id="devGateMessage" role="status" aria-live="polite"></p>
+          <div class="menu-footer"><button id="devPinBack" class="wp-button" type="button">返回</button><button id="devPinSubmit" class="wp-button primary" type="submit">進入</button></div>
+        </form>
+      </section>
+      <section id="menuDevLobby" hidden>
+        <h2>開發測試園區</h2>
+        <p>獨立測試存檔，不影響正式營運。選擇情境會重置測試存檔。</p>
+        <div class="wp-menu-actions">
+          <button id="devContinue" class="wp-button primary" type="button">繼續測試<small id="devContinueDesc">尚無測試存檔</small></button>
+          <button id="devPresetInitial" class="wp-button" type="button">初期園區<small>$12,000 · Lv.1 · 2 座設施</small></button>
+          <button id="devPresetGrowth" class="wp-button" type="button">成長型園區<small>$100,000 · Lv.3 · 4 座設施</small></button>
+          <button id="devPresetFull" class="wp-button" type="button">完整園區<small>$1,000,000 · Lv.4 · 7 座設施</small></button>
+        </div>
+        <p id="devLobbyMessage" role="status" aria-live="polite"></p>
+        <div class="menu-footer"><button id="devLobbyBack" class="wp-button" type="button">返回並上鎖</button></div>
       </section>
       <section id="menuNew" hidden>
         <h2>建立新樂園</h2>
@@ -1178,6 +1227,64 @@
         <div class="menu-footer"><button id="menuBack" class="wp-button" type="button">返回</button><button id="menuNewGame" class="wp-button" type="button">建立新存檔</button></div>
       </section>
     </div>
+  </div>
+
+  <div id="devOverlay" role="dialog" aria-modal="true" aria-labelledby="devTitle" hidden>
+    <section id="devPanel">
+      <div class="dev-head"><h2 id="devTitle">開發測試工具</h2><button id="devClose" class="panel-close" type="button" title="關閉測試工具" aria-label="關閉測試工具"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+      <p id="devSummary" class="dev-summary"></p>
+      <div class="dev-section">
+        <h3>營運條件</h3>
+        <div class="dev-grid">
+          <div><label for="devCash">設定資金</label><input id="devCash" type="number" min="0" max="1000000000000" step="1" inputmode="numeric"></div>
+          <button id="devCashApply" class="wp-button" type="button">套用金額</button>
+          <button id="devCashAdd" class="wp-button" type="button">增加 $100,000</button>
+          <button id="devUnlockAll" class="wp-button" type="button">解鎖全部設施</button>
+          <div><label for="devLevel">樂園等級</label><select id="devLevel"><option value="1">Lv.1</option><option value="2">Lv.2</option><option value="3">Lv.3</option><option value="4">Lv.4</option></select></div>
+          <button id="devLevelApply" class="wp-button" type="button">套用等級</button>
+        </div>
+      </div>
+      <div class="dev-section">
+        <h3>指定設施</h3>
+        <label for="devRide">設施</label><select id="devRide"><option value="carousel">夢幻旋轉木馬</option><option value="ferris">星光摩天輪</option><option value="pirate">風暴海盜船</option><option value="skyfall">天穹之塔</option><option value="coaster">琥珀礦山探險</option><option value="boat">遠古失落世界</option><option value="dark">極光奇航</option></select>
+        <div class="dev-grid three" style="margin-top:6px">
+          <div><label for="devCapacity">容客量</label><select id="devCapacity"><option value="1">Lv.1</option><option value="2">Lv.2</option><option value="3">Lv.3</option><option value="4">Lv.4</option><option value="5">Lv.5</option></select></div>
+          <div><label for="devThrill">刺激度</label><select id="devThrill"><option value="1">Lv.1</option><option value="2">Lv.2</option><option value="3">Lv.3</option><option value="4">Lv.4</option><option value="5">Lv.5</option></select></div>
+          <div><label for="devTheme">主題度</label><select id="devTheme"><option value="1">Lv.1</option><option value="2">Lv.2</option><option value="3">Lv.3</option><option value="4">Lv.4</option><option value="5">Lv.5</option></select></div>
+        </div>
+        <div class="dev-grid" style="margin-top:6px">
+          <button id="devRideApply" class="wp-button" type="button">套用測試等級</button>
+          <button id="devLocate" class="wp-button" type="button">快速定位</button>
+        </div>
+        <p id="devRideNote">升級數值已可測試存檔；實際設施效果從 v0.18 起分批開放。</p>
+      </div>
+      <div class="dev-section">
+        <h3>時間與演出</h3>
+        <div class="dev-grid">
+          <div><label for="devTime">視覺預覽時刻</label><input id="devTime" type="time" value="20:00" step="60"></div>
+          <button id="devTimeApply" class="wp-button" type="button">預覽時刻</button>
+          <button id="devTimeResume" class="wp-button" type="button">返回營運時鐘</button>
+          <button id="devShows" class="wp-button" type="button">預覽演出：關</button>
+        </div>
+        <p>預覽時刻不計收入、支出；結束預覽回到原營運時間。12:00／20:00 可循環預覽現有演出。</p>
+      </div>
+      <div class="dev-section">
+        <h3>快速結算</h3>
+        <div class="dev-grid">
+          <button id="devDayOne" class="wp-button" type="button">推進至隔天 08:00</button>
+          <button id="devDaySeven" class="wp-button" type="button">推進 7 天</button>
+        </div>
+        <p>以目前門票、設施、正常營運公式結算；首日從當前營運時刻起算。結算後停在早上 08:00 並暫停。</p>
+      </div>
+      <div class="dev-section">
+        <h3>測試存檔</h3>
+        <div class="dev-grid">
+          <button id="devSave" class="wp-button" type="button">儲存測試進度</button>
+          <button id="devReset" class="wp-button" type="button">重置為初期</button>
+        </div>
+      </div>
+      <p id="devStatus" class="dev-status" role="status" aria-live="polite">僅影響測試園區。</p>
+    </section>
   </div>
   <nav id="careerTools" aria-label="營運工具列" hidden>
     <button id="buildToggle" class="wp-button career-tool" type="button" title="設施建造" aria-label="設施建造" aria-controls="careerBuildPanel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21h18M5 21v-9l7-6 7 6v9M9 21v-5h6v5M18 3v6M15 6h6"/></svg><span class="tool-label">建造</span></button>
@@ -1280,7 +1387,7 @@
     }
   </script>
 
-  <div id="startupStatus" style="position:fixed;top:125px;left:20px;right:20px;z-index:100;background:#26364b;color:white;padding:16px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere">正在載入遊戲引擎…（像素樂園 v0.17.5）</div>
+  <div id="startupStatus" style="position:fixed;top:125px;left:20px;right:20px;z-index:100;background:#26364b;color:white;padding:16px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere">正在載入遊戲引擎…（像素樂園 v0.17.6）</div>
   <script>
     window.addEventListener('error', function(e) { document.getElementById('startupStatus').style.display='block'; document.getElementById('startupStatus').textContent='遊戲錯誤：'+(e.message || '資源載入失敗')+' '+(e.lineno || ''); });
     window.addEventListener('unhandledrejection', function(e) { document.getElementById('startupStatus').style.display='block'; document.getElementById('startupStatus').textContent='遊戲錯誤：'+String(e.reason); });
@@ -1290,11 +1397,17 @@
     try {
     const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
     status.textContent = '引擎載入成功，正在建立樂園…';
-    // v0.17.5: data model is separate from the existing render/ride simulation.
+    // v0.17.6: data model is separate from the existing render/ride simulation.
     // Roadmap: after ride upgrades, build show infrastructure (fireworks plaza, fountain,
     // parade base and stage); upgrade production quality independently; manage schedules
     // and show operating costs in a dedicated activity panel. No new save fields yet.
     const CAREER_KEY="wonderland-park.career.v1";
+    const TEST_CAREER_KEY="wonderland-park.test.v1";
+    // Static Pages PIN is only an accidental-access guard, not server authentication.
+    const DEV_PIN_DIGEST="853469ff9e977c2e05978eb9b55d69a6eb2fae21cc413f747743caec13f1a39c";
+    let devUnlocked=false,testActive=false,formalSnapshot=null,testMemory=null,devOpen=false,devPreviewBase=null,devMenuPage="home";
+    let devTestReadError="",devPinAttempt=0;
+    function isTestSession(){return testActive&&devUnlocked&&isCareer()&&gameScreen==="play";}
     const RIDE_CATALOG=Object.freeze({
       carousel:{name:"夢幻旋轉木馬",cost:9000,value:18},ferris:{name:"星光摩天輪",cost:14000,value:24},
       pirate:{name:"風暴海盜船",cost:18000,value:28},skyfall:{name:"天穹之塔",cost:32000,value:38},
@@ -1311,9 +1424,9 @@
       dark:{level:4,location:"北側極光預留地",x:0,z:-41.5,w:36.8,d:25.8,zoom:49}
     });
     const CAREER_GOALS=Object.freeze({
-      2:{name:"小型樂園",guests:400,rating:72,rides:2,unlocks:"天穹之塔、琥珀礦山探險"},
-      3:{name:"人氣樂園",guests:1000,rating:76,rides:3,unlocks:"遠古失落世界"},
-      4:{name:"大型主題樂園",guests:1800,rating:80,rides:4,unlocks:"極光奇航"}
+      2:{name:"小型樂園",guests:650,rating:72,rides:2,unlocks:"天穹之塔、琥珀礦山探險"},
+      3:{name:"人氣樂園",guests:1600,rating:76,rides:3,unlocks:"遠古失落世界"},
+      4:{name:"大型主題樂園",guests:3000,rating:80,rides:4,unlocks:"極光奇航"}
     });
     let menuNeedsRender=true,sessionKind="demo",gameScreen="menu",careerState=null,careerPaused=true,careerClockRate=1;
     let careerSaveError="",careerHasStoredData=false,careerAutosave=0,goalOpen=false,financeOpen=false,financeView="ticket",buildOpen=false,buildPage="catalog",buildSelected=null,buildPreviewActive=false,buildPanelScroll=0,buildListScroll=0;
@@ -1436,6 +1549,13 @@
     }
     function writeCareerState(){
       if(!careerState)return false;
+      if(testActive){
+        if(!devUnlocked)return false;
+        // Test slot never writes the normal save, even on pagehide, autosave or purchase.
+        const encoded=JSON.stringify(careerState);testMemory=encoded;
+        try{localStorage.setItem(TEST_CAREER_KEY,encoded);careerHasStoredData=true;careerSaveError="";return true;}
+        catch(e){careerSaveError="測試存檔無法寫入本機，僅保留本次頁面進度。";return false;}
+      }
       try{localStorage.setItem(CAREER_KEY,JSON.stringify(careerState));careerHasStoredData=true;careerSaveError="";return true;}
       catch(e){careerSaveError="本機儲存失敗，請匯出 JSON 備份。";return false;}
     }
@@ -4251,7 +4371,7 @@
       closedSpeed2.setAttribute("aria-pressed",String(closedClockSpeed===2));
     }
     function updateTimeLabel(){
-      const phase=getOperatingPhase(),text=formatParkTime(parkHour),mode=isCareer()?(!careerState.started?"未開園":isManagement()&&careerPaused?"暫停":isManagement()?careerClockRate+"×":"自動"):timeModes[timeModeIndex].label;
+      const phase=getOperatingPhase(),text=formatParkTime(parkHour),mode=isTestSession()&&devPreviewBase?"預覽":isCareer()?(!careerState.started?"未開園":(isManagement()||isTestSession())&&careerPaused?"暫停":isManagement()?careerClockRate+"×":"自動"):timeModes[timeModeIndex].label;
       const status=isCareer()&&!careerState.started?"準備中":phase==="closed"?"打烊中":phase==="departing"?"離場中":"營業中";
       if(timeState.textContent!==status){
         writeChanged(timeState,status);timeState.setAttribute("data-phase",phase);
@@ -4265,7 +4385,7 @@
     let lightingElapsed=0;
     function updateParkTime(dt,optimized=false){
       const step=Math.min(.15,Math.max(0,dt));
-      if(timeModeIndex===0&&(!isCareer()||(careerState.started&&!(isManagement()&&careerPaused))))advanceParkClock(step);
+      if(timeModeIndex===0&&!(isTestSession()&&(devOpen||devPreviewBase))&&(!isCareer()||(careerState.started&&!((isManagement()||isTestSession())&&careerPaused))))advanceParkClock(step);
       lightingElapsed+=step;
       if(!optimized||(timeModeIndex===0&&lightingElapsed>=.10)){setParkLighting(parkHour);lightingElapsed=0;}
       if(scheduleReady)syncParkOperations();
@@ -4775,6 +4895,7 @@
 
     window.addEventListener("keydown", e => {
       if(gameScreen!=="play")return;
+      if(devOpen){if(e.key==="Escape"){setDevPanel(false);e.preventDefault?.();}return;}
       if(e.key==="Escape"){if(buildOpen){if(buildPreviewActive)returnToBuildPanel();else if(buildPage==="detail")backToBuildCatalog();else closeBuildPanel();}else if(financeOpen){financeOpen=false;refreshFinancePanel();}else if(goalOpen){goalOpen=false;refreshGoalPanel();}else if(!rideExitPanel.hidden)setRideExitPanel(false);else setDockPanel(null);return;}
       if(["INPUT","SELECT","TEXTAREA"].includes(e.target?.tagName))return;
       keys[e.key.toLowerCase()] = true;
@@ -5559,7 +5680,7 @@
     }
 
     function interact() {
-      if(gameScreen!=="play"||isManagement())return true;
+      if(gameScreen!=="play"||isManagement()||devOpen)return true;
       if(isCareer()&&!isRiding()&&!insideCastle)captureCareerState();
       autoPath = [];
       autoDestination = null;
@@ -6401,7 +6522,11 @@
     buildOutline.visible=false;buildOutline.renderOrder=45;scene.add(buildOutline);
     const allCareerModeElements=[wp("careerStats"),wp("sessionMode")];
     function refreshMenu(page="home"){
+      if(page==="devLobby"&&!devUnlocked)page="devPin";
+      if(page!=="devLobby"&&page!=="devPin"&&!testActive)devUnlocked=false;
+      devMenuPage=page;
       menuHome.hidden=page!=="home";menuNew.hidden=page!=="new";menuOptions.hidden=page!=="options";
+      wp("menuDevPin").hidden=page!=="devPin";wp("menuDevLobby").hidden=page!=="devLobby";
       wp("menuManageDesc").textContent=careerState?"繼續 "+careerState.name+" · 第 "+careerState.day+" 天":"建立自己的夢想樂園";
       wp("menuExperienceDesc").textContent=careerState?"探索 "+careerState.name:"先建立自己的樂園";
       wp("saveNotice").textContent=careerSaveError|| (careerState?"本機存檔："+careerState.name:"尚未建立營運存檔");
@@ -6419,7 +6544,7 @@
       newMode=mode;newChoices=["carousel","ferris"];wp("careerName").value="Wonderland Park";refreshStarterSelection();refreshMenu("new");
     }
     function replaceCareerFromStart(){
-      if(!validStarters(newChoices))return false;
+      if(testActive||!validStarters(newChoices))return false;
       if((careerState||careerHasStoredData)&&!window.confirm("建立新樂園會覆蓋原本的營運存檔，建議先匯出備份。確定建立？"))return false;
       careerState=createCareer(wp("careerName").value,newChoices);
       writeCareerState();enterCareer(newMode);return true;
@@ -6600,10 +6725,16 @@
       wp("careerNameLine").textContent=parkName;wp("careerNameLine").setAttribute("title",parkName);
       wp("careerModeBadge").textContent=management?"營運模式":career?"體驗模式":"示範園區";
       wp("careerModeBadge").setAttribute("data-mode",management?"management":career?"experience":"demo");
+      const testing=isTestSession();
+      wp("careerModeBadge").hidden=testing;wp("devToggle").hidden=!testing;
+      wp("devToggle").textContent=management?"測試 · 營運 ⚙":"測試 · 體驗 ⚙";
+      wp("devToggle").setAttribute("aria-label",management?"測試營運模式，開啟測試工具":"測試體驗模式，開啟測試工具");
+      if(!testing&&devOpen)setDevPanel(false);
+      if(!devOpen)wp("devOverlay").hidden=true;
       // Manual presets are allowed ONLY in the independent demo.
       for(let i=1;i<timeModeButtons.length;i++){timeModeButtons[i].hidden=career;timeModeButtons[i].disabled=career;}
       wp("showScheduleText").textContent=career?"正式演出與營運解鎖將於後續版本啟用。":"12:00 花車遊行 · 19:00 湖光水舞 · 20:00 城堡煙火";
-      wp("careerTimeNote").textContent=career?"與營運模式共用時間；不可直接跳時。閉園體驗試乘仍可使用。":"固定 12:00／20:00 可重播表演。體驗模式閉園仍可搭乘。";
+      wp("careerTimeNote").textContent=testing?"測試工具可預覽時段，不影響營運帳本。":career?"與營運模式共用時間；不可直接跳時。閉園體驗試乘仍可使用。":"固定 12:00／20:00 可重播表演。體驗模式閉園仍可搭乘。";
       if(career){
         const playbackAction=!careerState.started?"開始營業":careerPaused?"繼續營業":"暫停時間";
         wp("careerPause").setAttribute("aria-label",playbackAction);wp("careerPause").setAttribute("title",playbackAction);
@@ -6634,8 +6765,9 @@
     }
     function captureCareerState(){
       if(!isCareer()||gameScreen!=="play")return;
-      rotateEconomyDay(careerState,parkDayNumber);careerState.day=parkDayNumber;careerState.hour=normalizedParkHour(parkHour);careerState.closedSpeed=closedClockSpeed;
-      careerState.paused=careerPaused;careerState.clockRate=careerClockRate;careerState.lastMode=parkMode;
+      const effective=(testActive&&devPreviewBase)?devPreviewBase:{day:parkDayNumber,hour:parkHour,paused:careerPaused};
+      rotateEconomyDay(careerState,effective.day);careerState.day=effective.day;careerState.hour=normalizedParkHour(effective.hour);careerState.closedSpeed=closedClockSpeed;
+      careerState.paused=effective.paused;careerState.clockRate=careerClockRate;careerState.lastMode=parkMode;
       // A save while riding/inside uses the last safe outdoor position, never transient animated coordinates.
       if(!isManagement()&&!isRiding()&&!insideCastle&&canMoveTo(player.position.x,player.position.z)){
         careerState.experience={x:player.position.x,z:player.position.z,angle:angleWrap(cameraAngle),pitch:cameraPitch,
@@ -6644,7 +6776,7 @@
     }
     function saveCareer(notify=false){
       captureCareerState();const ok=writeCareerState();
-      if(notify)showToast(ok?"已儲存至本機瀏覽器。":careerSaveError);
+      if(notify)showToast(ok?(testActive?"已儲存獨立測試存檔。":"已儲存至本機瀏覽器。"):careerSaveError);
       return ok;
     }
     function canChangeSession(){
@@ -6654,6 +6786,7 @@
     }
     function stopSessionInputs(){
       clearHeldInputs();autoPath=[];autoDestination=null;destinationMarker.style.display="none";financeOpen=false;closeBuildPanel();setDockPanel(null);setRideExitPanel(false);
+      if(devOpen)setDevPanel(false);
     }
     function enterCareer(mode="management"){
       if(!careerState||!canChangeSession())return false;
@@ -6669,7 +6802,7 @@
       saveCareer();return true;
     }
     function startDemo(){
-      if(!canChangeSession())return false;
+      if(testActive||!canChangeSession())return false;
       if(isCareer())saveCareer();
       stopSessionInputs();sessionKind="demo";parkMode="experience";gameScreen="play";parkHour=8;parkDayNumber=1;
       timeModeIndex=0;closedClockSpeed=2;manualNightShowAge=manualParadeAge=0;nightShowKey="";goalOpen=false;
@@ -6689,7 +6822,9 @@
     function returnToMainMenu(){
       if(!canChangeSession())return false;
       if(isCareer())saveCareer();
-      stopSessionInputs();gameScreen="menu";menuNeedsRender=true;goalOpen=false;refreshSessionUI();refreshMenu("home");return true;
+      stopSessionInputs();gameScreen="menu";menuNeedsRender=true;goalOpen=false;
+      if(testActive)restoreFormalSlot();
+      refreshSessionUI();refreshMenu("home");return true;
     }
     function updateManagerCamera(frameScale){
       // Management panning moves a camera target, never the saved player's body.
@@ -6715,22 +6850,270 @@
     }
     function changeCareerPause(){
       if(!isManagement())return;
+      if(isTestSession()&&devPreviewBase){
+        endDevPreview();
+        if(careerState.started&&!careerPaused){refreshSessionUI();saveCareer();return;}
+      }
       if(!careerState.started){careerState.started=true;careerPaused=false;resetVisitorSchedule(parkHour);}
       else careerPaused=!careerPaused;
       refreshSessionUI();saveCareer();showToast(careerPaused?"營運時間暫停。":"營業時間開始流逝。");
     }
     function acceptCareerImport(raw){
+      if(testActive)return false;
       const candidate=normalizeCareer(raw);
       if((careerState||careerHasStoredData)&&!window.confirm("匯入將覆蓋目前營運存檔。確定匯入？"))return false;
       careerState=candidate;writeCareerState();refreshMenu("options");return true;
     }
     function exportCareer(){
-      if(!careerState)return;
+      if(!careerState||testActive)return;
       const url=URL.createObjectURL(new Blob([JSON.stringify(careerState,null,2)],{type:"application/json"}));
       const a=document.createElement("a");a.href=url;a.download="wonderland-park-save.json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
     }
-    wp("menuManage").addEventListener("click",()=>careerState?enterCareer("management"):openNewMenu("management"));
-    wp("menuExperience").addEventListener("click",()=>careerState?enterCareer("experience"):openNewMenu("experience"));
+    // ---------- PIN-gated development sandbox. Same simulation, completely separate state. ----------
+    const DEV_SCENARIOS=Object.freeze({
+      initial:{name:"測試・初期園區",cash:12000,level:1,guests:0,rating:70,rides:["carousel","ferris"]},
+      growth:{name:"測試・成長園區",cash:100000,level:3,guests:1600,rating:78,rides:["carousel","ferris","pirate","skyfall"]},
+      full:{name:"測試・完整園區",cash:1000000,level:4,guests:3000,rating:85,rides:Object.keys(RIDE_CATALOG)}
+    });
+    function createTestCareer(preset){
+      if(!Object.hasOwn(DEV_SCENARIOS,preset))return null;
+      const p=DEV_SCENARIOS[preset],r=createCareer(p.name,["carousel","ferris"]);
+      r.cash=p.cash;r.level=p.level;r.lifetimeGuests=p.guests;r.rating=p.rating;
+      r.rides=p.rides.map(id=>({id,capacity:1,thrill:1,theme:1}));
+      r.ticket=careerSuggestedTicket(r);return r;
+    }
+    function readTestCareer(){
+      devTestReadError="";
+      try{
+        const encoded=testMemory??localStorage.getItem(TEST_CAREER_KEY);
+        return encoded===null?null:normalizeCareer(JSON.parse(encoded));
+      }catch(err){devTestReadError="無法讀取測試存檔，可選擇新情境。";return null;}
+    }
+    function showDevLobby(){
+      if(!devUnlocked||gameScreen!=="menu"||testActive)return false;
+      const stored=readTestCareer();
+      wp("devContinue").disabled=!stored;
+      wp("devContinueDesc").textContent=stored?stored.name+" · 第 "+stored.day+" 天":"尚無測試存檔";
+      wp("devLobbyMessage").textContent=devTestReadError;
+      refreshMenu("devLobby");return true;
+    }
+    function openDevGate(){
+      if(gameScreen!=="menu"||testActive)return false;
+      devUnlocked=false;devPinAttempt++;wp("devPin").value="";wp("devGateMessage").textContent="";wp("devPinSubmit").disabled=false;
+      refreshMenu("devPin");return true;
+    }
+    async function verifyDevPin(){
+      if(gameScreen!=="menu"||testActive||devMenuPage!=="devPin")return false;
+      const entered=String(wp("devPin").value??"");wp("devPin").value="";
+      const attempt=++devPinAttempt;
+      if(!/^[0-9]{4}$/.test(entered)){devUnlocked=false;wp("devGateMessage").textContent="請輸入四位數 PIN。";return false;}
+      wp("devPinSubmit").disabled=true;wp("devGateMessage").textContent="正在驗證…";
+      try{
+        if(!globalThis.crypto?.subtle)throw Error("請使用 GitHub Pages 的 HTTPS 網址。");
+        const bytes=await globalThis.crypto.subtle.digest("SHA-256",new TextEncoder().encode("wonderland-park.dev-pin.v1:"+entered));
+        if(attempt!==devPinAttempt||gameScreen!=="menu"||testActive||devMenuPage!=="devPin")return false;
+        const digest=Array.from(new Uint8Array(bytes),v=>v.toString(16).padStart(2,"0")).join("");
+        if(digest!==DEV_PIN_DIGEST){devUnlocked=false;wp("devGateMessage").textContent="PIN 不正確，請再試一次。";return false;}
+        devUnlocked=true;return showDevLobby();
+      }catch(err){
+        if(attempt===devPinAttempt&&devMenuPage==="devPin")wp("devGateMessage").textContent="無法驗證 PIN："+err.message;
+        return false;
+      }finally{if(attempt===devPinAttempt)wp("devPinSubmit").disabled=false;}
+    }
+    function startTestCareer(preset=null){
+      if(gameScreen!=="menu"||testActive||!devUnlocked||devMenuPage!=="devLobby")return false;
+      const existing=readTestCareer();
+      let next=existing;
+      if(preset!==null){
+        next=createTestCareer(preset);
+        if(!next)return false;
+        if((existing||devTestReadError)&&!window.confirm("這會重置原本的測試園區。正式存檔不受影響。確定？"))return false;
+      }
+      if(!next)return false;
+      // Preserve formal state, including an unsaved in-memory slot or a read error.
+      formalSnapshot={state:careerState,has:careerHasStoredData,error:careerSaveError};
+      testActive=true;careerState=next;careerHasStoredData=!!existing;careerSaveError="";devPreviewBase=null;
+      if(!enterCareer(preset===null?next.lastMode:"management")){restoreFormalSlot();return false;}
+      showToast("開發測試已啟用，點左上「測試」開啟工具。");return true;
+    }
+    function restoreFormalSlot(){
+      if(!testActive)return;
+      const original=formalSnapshot;
+      testActive=false;devUnlocked=false;devPreviewBase=null;devOpen=false;formalSnapshot=null;
+      careerState=original?.state??null;careerHasStoredData=original?.has??false;careerSaveError=original?.error??"";
+      sessionKind="demo";parkMode="experience";parkHour=8;parkDayNumber=1;timeModeIndex=0;
+      manualNightShowAge=manualParadeAge=0;nightShowKey="";
+      applyCareerWorld();updateNightShows(0,0);updateParade(0,0);
+      wp("devOverlay").hidden=true;wp("devPin").value="";
+    }
+    function devFeedback(message){
+      wp("devStatus").textContent=message;
+    }
+    function readDevRide(){
+      const id=String(wp("devRide").value??"");
+      return Object.hasOwn(RIDE_CATALOG,id)?id:"carousel";
+    }
+    function refreshDevRideFields(){
+      if(!isTestSession())return;
+      const id=readDevRide();wp("devRide").value=id;
+      const r=careerState.rides.find(x=>x.id===id);
+      for(const [field,key] of [["devCapacity","capacity"],["devThrill","thrill"],["devTheme","theme"]]){
+        wp(field).value=String(r?.[key]??1);wp(field).disabled=!r;
+      }
+      wp("devRideApply").disabled=!r;
+      wp("devLocate").disabled=!r&&!isManagement();
+      wp("devRideNote").textContent=r?"目前 Lv."+r.capacity+"／"+r.thrill+"／"+r.theme+"。等級僅寫入測試數據，實際效果由 v0.18 起實裝。":"尚未建造；可先解鎖全部設施或以建造工具購買。";
+    }
+    function refreshDevPanel(){
+      if(!isTestSession()||!devOpen)return;
+      const r=careerState;
+      wp("devSummary").textContent="第 "+r.day+" 天 · "+economyMoney(r.cash)+" · Lv."+r.level+" · "+r.rides.length+"/7 座";
+      wp("devCash").value=String(Math.floor(r.cash));wp("devLevel").value=String(Math.min(4,r.level));
+      wp("devTime").value=formatParkTime(parkHour);wp("devTimeResume").disabled=!devPreviewBase;
+      const enabled=Object.values(r.shows).every(Boolean);
+      wp("devShows").textContent="預覽演出："+(enabled?"開":"關");wp("devShows").setAttribute("aria-pressed",String(enabled));
+      refreshDevRideFields();
+    }
+    function setDevPanel(open){
+      if(open){
+        if(!isTestSession()||!canChangeSession())return false;
+        clearHeldInputs();autoPath=[];autoDestination=null;destinationMarker.style.display="none";
+        goalOpen=false;financeOpen=false;closeBuildPanel();refreshGoalPanel();refreshFinancePanel();setDockPanel(null);setRideExitPanel(false);
+        devOpen=true;wp("devOverlay").hidden=false;wp("devToggle").setAttribute("aria-expanded","true");
+        wp("devPanel").scrollTop=0;devFeedback("僅影響測試園區。");refreshDevPanel();return true;
+      }
+      devOpen=false;wp("devOverlay").hidden=true;wp("devToggle").setAttribute("aria-expanded","false");clearHeldInputs();return true;
+    }
+    function canDevEdit(){
+      return isTestSession()&&devOpen&&!isRiding()&&!insideCastle&&!ferrisWaiting;
+    }
+    function devCommit(message){
+      refreshSessionUI();const saved=saveCareer();refreshDevPanel();
+      devFeedback(message+(saved?"":"\n"+careerSaveError));return true;
+    }
+    function devCashChange(add=false){
+      if(!canDevEdit())return false;
+      const entered=String(wp("devCash").value??"").trim();
+      const amount=add?Math.min(1e12,Math.floor(careerState.cash)+100000):Number(entered);
+      if((!add&&!entered)||!Number.isSafeInteger(amount)||amount<0||amount>1e12){devFeedback("請輸入 0–1 兆的整數金額。");return false;}
+      careerState.cash=amount;
+      return devCommit("資金已設定為 "+economyMoney(amount)+"。");
+    }
+    function devSetLevel(){
+      if(!canDevEdit())return false;
+      const level=Number(wp("devLevel").value);
+      if(!Number.isInteger(level)||level<1||level>4)return false;
+      careerState.level=level;
+      return devCommit("已設定 Lv."+level+"。後續正常營運仍會依達標條件再次升級。");
+    }
+    function devUnlockAll(){
+      if(!canDevEdit())return false;
+      captureCareerState();
+      const r=careerState;for(const id of Object.keys(RIDE_CATALOG))if(!r.rides.some(x=>x.id===id))r.rides.push({id,capacity:1,thrill:1,theme:1});
+      r.level=4;applyCareerWorld();
+      if(!canMoveTo(r.experience.x,r.experience.z)){r.experience.x=0;r.experience.z=8;player.position.set(0,0,8);}
+      for(const v of visitors){const p=v.group.position;if(v.group.visible&&!canMoveTo(p.x,p.z))putVisitorInPark(v);}
+      lastRideAccess=null;syncParkOperations();
+      return devCommit("全部七座設施已啟用。未扣除建造費；既有設施等級、門票不變。");
+    }
+    function devSetRideLevels(){
+      if(!canDevEdit())return false;
+      const r=careerState.rides.find(x=>x.id===readDevRide());
+      if(!r)return false;
+      const levels=["devCapacity","devThrill","devTheme"].map(id=>Number(wp(id).value));
+      if(levels.some(v=>!Number.isInteger(v)||v<1||v>5))return false;
+      [r.capacity,r.thrill,r.theme]=levels;
+      return devCommit("已設定 "+RIDE_CATALOG[r.id].name+" 的等級。此版本尚未啟用升級效果。");
+    }
+    function devLocateRide(){
+      if(!canDevEdit())return false;
+      const id=readDevRide(),p=BUILD_PLOTS[id];
+      if(isManagement()){
+        managerAnchor.set(p.x,0,p.z);cameraAngle=Math.PI/4;cameraDistance=p.zoom;managerYaw=cameraAngle;managerZoom=cameraDistance;
+      }else{
+        if(!rideEnabled(id)){devFeedback("請先建造該設施。");return false;}
+        const stations={carousel:new THREE.Vector3(-6.7,0,4),ferris:ferrisStation,pirate:pirateStation,skyfall:skyfallStation,coaster:coasterStation,boat:boatStation,dark:darkStation};
+        const pt=stations[id];
+        if(!canMoveTo(pt.x,pt.z)){devFeedback("目前入口被阻擋，未移動玩家。");return false;}
+        player.position.copy(pt);player.rotation.set(0,cameraAngle,0);playerLegs.forEach(leg=>leg.rotation.x=0);
+      }
+      setDevPanel(false);updateRideStatus();saveCareer();showToast("已定位至 "+RIDE_CATALOG[id].name+"。");return true;
+    }
+    function resetDevVisualTime(){
+      manualNightShowAge=manualParadeAge=0;nightShowKey="";lastTimePanelKey="";
+      setParkLighting(parkHour);resetVisitorSchedule(parkHour);lastOperatingOpen=null;lastRideAccess=null;syncParkOperations();
+      updateParade(0,0);updateNightShows(0,0);mapDrawn=false;updateTimeLabel();updateRideStatus();
+    }
+    function endDevPreview(){
+      if(!devPreviewBase)return false;
+      const base=devPreviewBase;devPreviewBase=null;
+      parkHour=base.hour;parkDayNumber=base.day;careerPaused=base.paused;timeModeIndex=0;resetDevVisualTime();return true;
+    }
+    function devPreviewTime(){
+      if(!canDevEdit())return false;
+      const value=String(wp("devTime").value??"");
+      if(!/^([01][0-9]|2[0-3]):[0-5][0-9]$/.test(value)){devFeedback("請輸入有效時間。");return false;}
+      if(!devPreviewBase){captureCareerState();devPreviewBase={hour:parkHour,day:parkDayNumber,paused:careerPaused};}
+      const [h,m]=value.split(":").map(Number);parkHour=h+m/60;
+      // Use the existing noon/evening loop renderer only for those exact preview slots.
+      timeModeIndex=Math.max(0,timeModes.findIndex(t=>t.hour===parkHour));resetDevVisualTime();
+      devCommit("視覺預覽 "+value+"；營運時間與帳本沒有改變。");setDevPanel(false);return true;
+    }
+    function devResumeTime(){
+      if(!canDevEdit()||!endDevPreview())return false;
+      return devCommit("已回到原有營運時間。");
+    }
+    function devToggleShows(){
+      if(!canDevEdit())return false;
+      const r=careerState,enable=!Object.values(r.shows).every(Boolean);
+      for(const k of Object.keys(r.shows))r.shows[k]=enable;
+      manualNightShowAge=manualParadeAge=0;nightShowKey="";updateParade(0,0);updateNightShows(0,0);
+      return devCommit(enable?"已啟用現有演出預覽，不產生演出成本。":"已關閉演出預覽。");
+    }
+    function devSettleDays(days){
+      if(!canDevEdit()||![1,7].includes(days)||parkDayNumber>1e9-days)return false;
+      endDevPreview();captureCareerState();
+      const r=careerState,startCash=r.cash,startGuests=r.lifetimeGuests;
+      let income=0,cost=0;
+      r.started=true;
+      for(let n=0;n<days;n++){
+        const e=r.economy,beforeIncome=e.income,beforeCost=e.costs;
+        accountCareerMinutes(r,parkHour,parkCloseHour);
+        income+=e.income-beforeIncome;cost+=e.costs-beforeCost;
+        parkDayNumber++;rotateEconomyDay(r,parkDayNumber);parkHour=8;
+      }
+      careerPaused=true;timeModeIndex=0;resetDevVisualTime();
+      return devCommit("推進 "+days+" 天｜新增入園 "+(r.lifetimeGuests-startGuests).toLocaleString("zh-TW")+" 人\n門票 "+economyMoney(income)+" · 成本 "+economyMoney(cost)+"\n資金變化 "+economyMoney(r.cash-startCash)+"（含待支付費用清償）");
+    }
+    function resetTestCareer(){
+      if(!canDevEdit()||!window.confirm("重置為初期測試園區？正式樂園不受影響。"))return false;
+      endDevPreview();careerState=createTestCareer("initial");
+      enterCareer("management");showToast("已重置測試園區。");return true;
+    }
+    wp("menuDevEntry").addEventListener("click",openDevGate);
+    wp("devPinForm").addEventListener("submit",e=>{e.preventDefault();verifyDevPin();});
+    for(const id of ["devPinBack","devLobbyBack"])wp(id).addEventListener("click",()=>{devUnlocked=false;devPinAttempt++;wp("devPin").value="";refreshMenu("home");});
+    wp("devContinue").addEventListener("click",()=>startTestCareer());
+    for(const [id,preset] of [["devPresetInitial","initial"],["devPresetGrowth","growth"],["devPresetFull","full"]])wp(id).addEventListener("click",()=>startTestCareer(preset));
+    wp("devToggle").addEventListener("click",()=>setDevPanel(!devOpen));
+    wp("devClose").addEventListener("click",()=>setDevPanel(false));
+    wp("devCashApply").addEventListener("click",()=>devCashChange(false));
+    wp("devCashAdd").addEventListener("click",()=>devCashChange(true));
+    wp("devLevelApply").addEventListener("click",devSetLevel);
+    wp("devUnlockAll").addEventListener("click",devUnlockAll);
+    wp("devRide").addEventListener("change",refreshDevRideFields);
+    wp("devRideApply").addEventListener("click",devSetRideLevels);
+    wp("devLocate").addEventListener("click",devLocateRide);
+    wp("devTimeApply").addEventListener("click",devPreviewTime);
+    wp("devTimeResume").addEventListener("click",devResumeTime);
+    wp("devShows").addEventListener("click",devToggleShows);
+    wp("devDayOne").addEventListener("click",()=>devSettleDays(1));
+    wp("devDaySeven").addEventListener("click",()=>devSettleDays(7));
+    wp("devSave").addEventListener("click",()=>{if(canDevEdit())devFeedback(saveCareer()?"測試進度已儲存。":careerSaveError);});
+    wp("devReset").addEventListener("click",resetTestCareer);
+
+    wp("menuManage").addEventListener("click",()=>{if(!testActive)careerState?enterCareer("management"):openNewMenu("management");});
+    wp("menuExperience").addEventListener("click",()=>{if(!testActive)careerState?enterCareer("experience"):openNewMenu("experience");});
     wp("menuDemo").addEventListener("click",startDemo);
     wp("menuSettings").addEventListener("click",()=>refreshMenu("options"));wp("menuBack").addEventListener("click",()=>refreshMenu());
     wp("menuNewGame").addEventListener("click",()=>openNewMenu());wp("newCancel").addEventListener("click",()=>refreshMenu());
