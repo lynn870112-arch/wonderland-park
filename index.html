@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Wonderland Park｜奇幻樂園 v0.17.4</title>
+  <title>Wonderland Park｜奇幻樂園 v0.17.5</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -449,7 +449,7 @@
     @media (orientation:landscape) and (max-height:520px){
       #rideExitPanel{right:calc(var(--dock-right) + 88px);bottom:max(14px,calc(env(safe-area-inset-bottom,0px) + 10px));}
     }
-    /* v0.17.4: shared career / experience and independent demo. */
+    /* v0.17.5: shared career / experience and independent demo. */
     [hidden]{display:none!important}
     .wp-button{font-size:13px;font-weight:700;line-height:1.35;font-family:inherit;color:#fff0c4;background:#354c5c;border:1px solid #d4ba83;border-radius:2px;min-height:40px;padding:8px 10px;cursor:pointer;touch-action:manipulation;box-shadow:2px 2px 0 #17293799}
     .wp-button:disabled{opacity:.42;cursor:not-allowed;box-shadow:none}
@@ -493,7 +493,7 @@
     .time-options .career-hidden[hidden]{display:none!important}
     @media(max-width:560px){.wp-start-card{padding:16px}.wp-menu-actions button{min-height:48px;padding:7px 10px}.wp-start-card .menu-sub{margin-bottom:12px}#sessionControls{gap:3px;margin-top:5px}#sessionControls .wp-button{min-height:34px;padding:4px 6px;font-size:10px}#careerStats{font-size:10px}#careerGoalPanel{width:min(240px,calc(100vw - 24px));top:50%;max-height:calc(100dvh - 40px)}}
     @media(orientation:landscape) and (max-height:520px){#mainMenu{place-items:start center;padding:10px}.wp-start-card{margin:0 auto;width:min(470px,100%);padding:13px}.wp-start-card .menu-sub{margin:4px 0 9px}.wp-menu-actions{grid-template-columns:1fr 1fr}.wp-menu-actions button{font-size:14px;min-height:45px;padding:7px}.wp-start-card h1{font-size:22px}#careerGoalPanel{width:220px;max-height:calc(100dvh - 24px)}}
-    /* v0.17.4: compact session header, three separate stats and vertical icon rail. */
+    /* v0.17.5: compact session header, three separate stats and vertical icon rail. */
     :root{
       --hud-left:max(14px,calc(env(safe-area-inset-left,0px) + 8px));
       --hud-width: min(310px,calc(100vw - var(--hud-left) - var(--dock-right) - var(--dock-width) - 10px));
@@ -608,7 +608,7 @@
       .touch-controls #joystick{left:calc(var(--hud-left) + var(--hud-icon) + 12px);width:96px;height:96px}
       .touch-controls #joystickKnob{width:38px;height:38px}
     }
-    /* v0.17.4 - aligned interaction notice, destination-aware mode icon, icon-only controls. */
+    /* v0.17.5 - aligned interaction notice, destination-aware mode icon, icon-only controls. */
     #sessionMode[data-target-mode="experience"] .mode-management,
     #sessionMode[data-target-mode="management"] .mode-experience,
     #careerPause[data-action="play"] .career-pause,
@@ -641,7 +641,7 @@
         left:calc(var(--hud-left) + var(--hud-icon) + 12px);
       }
     }
-    /* v0.17.4: balanced park header and on-demand financial panel. */
+    /* v0.17.5: balanced park header and on-demand financial panel. */
     .wp-start-card h1,#hud #careerNameLine,.touch-controls #hud #careerNameLine{
       font-family:"Arial Black","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;font-weight:900;
     }
@@ -663,7 +663,6 @@
     #careerFinancePanel .finance-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
     #careerFinancePanel h2{margin:0;font-size:17px}
     #careerFinancePanel h3{margin:12px 0 4px;font-size:13px;color:#e2d7b9}
-    #careerFinancePanel .finance-head button{min-height:34px;padding:5px 9px}
     .finance-ticket{border:1px solid #a9a07d6e;background:#172e3b9c;padding:9px;display:grid;gap:6px}
     .ticket-stepper{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:6px;text-align:center}
     .ticket-stepper .wp-button{height:44px;min-height:44px;padding:0;font-size:23px;line-height:1}
@@ -698,7 +697,7 @@
       #careerHeader{padding:4px 8px;gap:7px}
       #careerFinancePanel{top:var(--hud-rail-top);left:calc(var(--hud-left) + var(--hud-icon) + 9px);max-height:calc(100dvh - var(--hud-rail-top) - max(14px,env(safe-area-inset-bottom,0px)))}
     }
-    /* v0.17.4 — passive overview, upper gameplay controls, lower business actions. */
+    /* v0.17.5 — passive overview, upper gameplay controls, lower business actions. */
     :root{
       --hud-stats-h:48px;
       --top-dock-stack:140px;
@@ -900,7 +899,7 @@
       body.wp-management,body[data-wp-mode="demo"]{--nav-cols:2;--nav-rows:2}
     }
 
-    /* v0.17.4 — aligned overview, non-blocking tool rail and facility catalogue. */
+    /* v0.17.5 — aligned overview, non-blocking tool rail and facility catalogue. */
     body.wp-management{
       --nav-start:var(--hud-rail-top);
       --top-dock-stack:calc(var(--hud-head-h) + var(--hud-stats-h) + 2 * var(--hud-gap) + var(--nav-height));
@@ -966,7 +965,7 @@
       .build-catalog-grid{grid-template-columns:minmax(0,1fr)}
     }
 
-    /* v0.17.4 — consistent clock bars, close icon, two-step construction catalogue. */
+    /* v0.17.5 — consistent clock bars, close icon, two-step construction catalogue. */
     body:not(.wp-management){
       --nav-start:var(--hud-rail-top);
       --top-dock-stack:calc(var(--hud-head-h) + var(--hud-gap) + var(--nav-height));
@@ -977,7 +976,7 @@
     #uiDock #sessionControls #viewToggle{gap:2px;padding:2px 0}
     #uiDock #sessionControls #viewToggle svg{width:21px;height:21px}
     body.wp-management #rideStatus{display:none!important}
-    /* v0.17.4: half-size close square, anchored at the upper right without enlarging the header. */
+    /* v0.17.5: half-size close square, anchored at the upper right without enlarging the header. */
     #uiPanels .dock-panel .dock-heading,#careerBuildPanel .build-head,
     #careerFinancePanel .finance-head,#careerGoalPanel .goal-head,
     #rideExitPanel .dock-heading,#panel .dock-heading{
@@ -988,13 +987,14 @@
     #rideExitPanel .panel-close,#panel .panel-close{
       position:absolute;top:-4px;right:-4px;z-index:2;
       display:inline-flex;align-items:center;justify-content:center;
-      box-sizing:border-box;width:22px;min-width:22px;height:22px;min-height:22px;
-      padding:0;margin:0;border:1px solid #bca575;border-radius:2px;
+      box-sizing:border-box;width:22px;min-width:22px;max-width:22px;
+      height:22px;min-height:22px;max-height:22px;
+      padding:0;margin:0;line-height:1;flex:none;border:1px solid #bca575;border-radius:2px;
       background:#324955;color:#fff0c4;box-shadow:none;cursor:pointer;touch-action:manipulation;
     }
     /* Transparent extension preserves a 34px touch target without taking layout space. */
     .panel-close::after{content:"";position:absolute;inset:-6px;pointer-events:auto;}
-    .panel-close svg{height:13px;width:13px;pointer-events:none}
+    .panel-close svg{display:block;width:13px;height:13px;min-width:13px;min-height:13px;flex:0 0 13px;pointer-events:none}
     .panel-close:focus-visible{outline:2px solid #c3f3e3;outline-offset:1px}
     #uiPanels #mapPanel .dock-heading{margin:0 0 4px;gap:3px;min-height:22px;padding-right:28px}
     #uiPanels #mapPanel .dock-heading #mapLocation{flex:1;min-width:0;margin:0;text-align:left;line-height:1.3}
@@ -1040,7 +1040,7 @@
       <div class="career-stat rating"><span class="stat-label">評分</span><strong id="careerRating" aria-label="樂園評分 70">70分</strong></div>
     </div>
   </header>
-  <div id="gameSignature" aria-label="Wonderland Park 版本 0.17.4">✦ WONDERLAND PARK · v0.17.4</div>
+  <div id="gameSignature" aria-label="Wonderland Park 版本 0.17.5">✦ WONDERLAND PARK · v0.17.5</div>
 
   <div id="help">
     移動：WASD 或方向鍵／點擊地面<br>
@@ -1143,7 +1143,7 @@
   <canvas id="game"></canvas>
   <div id="mainMenu" role="dialog" aria-modal="true" aria-label="Wonderland Park 主選單">
     <div class="wp-start-card">
-      <h1>✦ WONDERLAND PARK</h1><p class="menu-sub">奇幻樂園 · 像素版 0.17.4</p>
+      <h1>✦ WONDERLAND PARK</h1><p class="menu-sub">奇幻樂園 · 像素版 0.17.5</p>
       <section id="menuHome">
         <div class="wp-menu-actions">
           <button id="menuManage" class="wp-button primary" type="button">營運模式<small id="menuManageDesc">建立自己的夢想樂園</small></button>
@@ -1280,7 +1280,7 @@
     }
   </script>
 
-  <div id="startupStatus" style="position:fixed;top:125px;left:20px;right:20px;z-index:100;background:#26364b;color:white;padding:16px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere">正在載入遊戲引擎…（像素樂園 v0.17.4）</div>
+  <div id="startupStatus" style="position:fixed;top:125px;left:20px;right:20px;z-index:100;background:#26364b;color:white;padding:16px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere">正在載入遊戲引擎…（像素樂園 v0.17.5）</div>
   <script>
     window.addEventListener('error', function(e) { document.getElementById('startupStatus').style.display='block'; document.getElementById('startupStatus').textContent='遊戲錯誤：'+(e.message || '資源載入失敗')+' '+(e.lineno || ''); });
     window.addEventListener('unhandledrejection', function(e) { document.getElementById('startupStatus').style.display='block'; document.getElementById('startupStatus').textContent='遊戲錯誤：'+String(e.reason); });
@@ -1290,7 +1290,7 @@
     try {
     const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
     status.textContent = '引擎載入成功，正在建立樂園…';
-    // v0.17.4: data model is separate from the existing render/ride simulation.
+    // v0.17.5: data model is separate from the existing render/ride simulation.
     // Roadmap: after ride upgrades, build show infrastructure (fireworks plaza, fountain,
     // parade base and stage); upgrade production quality independently; manage schedules
     // and show operating costs in a dedicated activity panel. No new save fields yet.
