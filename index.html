@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Wonderland Park｜奇幻樂園 v0.17.7.1</title>
+  <title>Wonderland Park｜奇幻樂園 v0.18.0</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -449,7 +449,7 @@
     @media (orientation:landscape) and (max-height:520px){
       #rideExitPanel{right:calc(var(--dock-right) + 88px);bottom:max(14px,calc(env(safe-area-inset-bottom,0px) + 10px));}
     }
-    /* v0.17.7.1: shared career / experience and independent demo. */
+    /* v0.18.0: shared career / experience and independent demo. */
     [hidden]{display:none!important}
     .wp-button{font-size:13px;font-weight:700;line-height:1.35;font-family:inherit;color:#fff0c4;background:#354c5c;border:1px solid #d4ba83;border-radius:2px;min-height:40px;padding:8px 10px;cursor:pointer;touch-action:manipulation;box-shadow:2px 2px 0 #17293799}
     .wp-button:disabled{opacity:.42;cursor:not-allowed;box-shadow:none}
@@ -493,7 +493,7 @@
     .time-options .career-hidden[hidden]{display:none!important}
     @media(max-width:560px){.wp-start-card{padding:16px}.wp-menu-actions button{min-height:48px;padding:7px 10px}.wp-start-card .menu-sub{margin-bottom:12px}#sessionControls{gap:3px;margin-top:5px}#sessionControls .wp-button{min-height:34px;padding:4px 6px;font-size:10px}#careerStats{font-size:10px}#careerGoalPanel{width:min(240px,calc(100vw - 24px));top:50%;max-height:calc(100dvh - 40px)}}
     @media(orientation:landscape) and (max-height:520px){#mainMenu{place-items:start center;padding:10px}.wp-start-card{margin:0 auto;width:min(470px,100%);padding:13px}.wp-start-card .menu-sub{margin:4px 0 9px}.wp-menu-actions{grid-template-columns:1fr 1fr}.wp-menu-actions button{font-size:14px;min-height:45px;padding:7px}.wp-start-card h1{font-size:22px}#careerGoalPanel{width:220px;max-height:calc(100dvh - 24px)}}
-    /* v0.17.7.1: compact session header, three separate stats and vertical icon rail. */
+    /* v0.18.0: compact session header, three separate stats and vertical icon rail. */
     :root{
       --hud-left:max(14px,calc(env(safe-area-inset-left,0px) + 8px));
       --hud-width: min(310px,calc(100vw - var(--hud-left) - var(--dock-right) - var(--dock-width) - 10px));
@@ -608,7 +608,7 @@
       .touch-controls #joystick{left:calc(var(--hud-left) + var(--hud-icon) + 12px);width:96px;height:96px}
       .touch-controls #joystickKnob{width:38px;height:38px}
     }
-    /* v0.17.7.1 - aligned interaction notice, destination-aware mode icon, icon-only controls. */
+    /* v0.18.0 - aligned interaction notice, destination-aware mode icon, icon-only controls. */
     #sessionMode[data-target-mode="experience"] .mode-management,
     #sessionMode[data-target-mode="management"] .mode-experience,
     #careerPause[data-action="play"] .career-pause,
@@ -641,7 +641,7 @@
         left:calc(var(--hud-left) + var(--hud-icon) + 12px);
       }
     }
-    /* v0.17.7.1: balanced park header and on-demand financial panel. */
+    /* v0.18.0: balanced park header and on-demand financial panel. */
     .wp-start-card h1,#hud #careerNameLine,.touch-controls #hud #careerNameLine{
       font-family:"Arial Black","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;font-weight:900;
     }
@@ -697,7 +697,7 @@
       #careerHeader{padding:4px 8px;gap:7px}
       #careerFinancePanel{top:var(--hud-rail-top);left:calc(var(--hud-left) + var(--hud-icon) + 9px);max-height:calc(100dvh - var(--hud-rail-top) - max(14px,env(safe-area-inset-bottom,0px)))}
     }
-    /* v0.17.7.1 — passive overview, upper gameplay controls, lower business actions. */
+    /* v0.18.0 — passive overview, upper gameplay controls, lower business actions. */
     :root{
       --hud-stats-h:48px;
       --top-dock-stack:140px;
@@ -899,7 +899,7 @@
       body.wp-management,body[data-wp-mode="demo"]{--nav-cols:2;--nav-rows:2}
     }
 
-    /* v0.17.7.1 — aligned overview, non-blocking tool rail and facility catalogue. */
+    /* v0.18.0 — aligned overview, non-blocking tool rail and facility catalogue. */
     body.wp-management{
       --nav-start:var(--hud-rail-top);
       --top-dock-stack:calc(var(--hud-head-h) + var(--hud-stats-h) + 2 * var(--hud-gap) + var(--nav-height));
@@ -965,7 +965,7 @@
       .build-catalog-grid{grid-template-columns:minmax(0,1fr)}
     }
 
-    /* v0.17.7.1 — consistent clock bars, close icon, two-step construction catalogue. */
+    /* v0.18.0 — consistent clock bars, close icon, two-step construction catalogue. */
     body:not(.wp-management){
       --nav-start:var(--hud-rail-top);
       --top-dock-stack:calc(var(--hud-head-h) + var(--hud-gap) + var(--nav-height));
@@ -976,7 +976,7 @@
     #uiDock #sessionControls #viewToggle{gap:2px;padding:2px 0}
     #uiDock #sessionControls #viewToggle svg{width:21px;height:21px}
     body.wp-management #rideStatus{display:none!important}
-    /* v0.17.7.1: half-size close square, anchored at the upper right without enlarging the header. */
+    /* v0.18.0: half-size close square, anchored at the upper right without enlarging the header. */
     #uiPanels .dock-panel .dock-heading,#careerBuildPanel .build-head,
     #careerFinancePanel .finance-head,#careerGoalPanel .goal-head,
     #rideExitPanel .dock-heading,#panel .dock-heading{
@@ -1027,7 +1027,34 @@
       .build-actions button{font-size:10px}
     }
 
-    /* v0.17.7.1: private-by-convention test workspace, no extra controls in the ordinary park. */
+    /* Upgrade and deck selection: existing park palette; compact, scrollable mobile layout. */
+    #careerUpgradePanel{position:fixed;z-index:15;right:var(--nav-panel-right);bottom:var(--op-panel-bottom);width:min(306px,var(--nav-panel-width));max-height:max(88px,calc(100dvh - var(--nav-panel-top) - var(--op-panel-bottom) - 7px));overflow:auto;overscroll-behavior:contain;touch-action:pan-y;background:#24394af7;color:#fff2d1;border:2px solid #e2c78f;padding:12px;box-shadow:4px 4px 0 #17293799;font-size:12px;font-variant-numeric:tabular-nums;scrollbar-width:thin;scrollbar-color:#bda579 #1a303d}
+    body:not(.wp-management) #careerUpgradePanel,[hidden]#careerUpgradePanel,[hidden]#carouselDeckPanel{display:none!important}
+    #careerUpgradePanel .build-head{position:sticky;top:0;z-index:1;display:block;background:#24394a;margin:-12px -12px 10px;padding:10px 12px 8px;border-bottom:1px solid #d4be8e3d}
+    #careerUpgradePanel h2{font-size:17px;margin:0 30px 0 0}
+    #careerUpgradePanel .build-overview{margin:7px 0 0;padding-top:7px;border-top:1px solid #d4be8e28}
+    #careerUpgradePanel .panel-close,#carouselDeckPanel .panel-close{position:absolute;top:7px;right:7px;z-index:2;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;min-width:22px;min-height:22px;max-width:22px;max-height:22px;padding:0;line-height:1;border:1px solid #bca575;border-radius:2px;background:#324955;color:#fff0c4;box-shadow:none}
+    #upgradeCatalog{display:grid;grid-template-columns:1fr;gap:6px}
+    #upgradeCatalog .build-choice{min-height:44px;padding:7px 8px}
+    #upgradeCatalog .build-choice strong{font-size:13px}
+    #upgradeDetail h3{margin:5px 0 10px;font-size:15px}
+    .upgrade-path{padding:9px 8px;background:#172e3b9c;border:1px solid #a9a07d6e;margin:0 0 8px;line-height:1.4}
+    .upgrade-path-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px}
+    .upgrade-path-head strong{font-size:13px}
+    .upgrade-path-head span{color:#e8cf9a;font-weight:700;white-space:nowrap}
+    .upgrade-effect{font-size:12px;color:#c3e6d7;margin:4px 0;overflow-wrap:anywhere}
+    .upgrade-advice{color:#c4d1d5;font-size:11px;line-height:1.4;margin:5px 0}
+    .upgrade-purchase{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-top:7px}
+    .upgrade-purchase span{font-weight:700;overflow-wrap:anywhere}
+    .upgrade-purchase button,#upgradeBack{min-height:40px;padding:5px 8px;font-size:12px;touch-action:manipulation}
+    #upgradeBack{width:100%;margin-top:3px}
+    #upgradeCatalog[hidden],#upgradeDetail[hidden]{display:none}
+    #carouselDeckPanel{position:fixed;z-index:19;top:50%;left:50%;transform:translate(-50%,-50%);width:min(260px,calc(100vw - 38px));background:#24394af7;color:#fff2d1;border:2px solid #e2c78f;padding:13px;box-shadow:4px 4px 0 #17293799;box-sizing:border-box}
+    #carouselDeckPanel h2{margin:0 27px 10px 0;font-size:17px}
+    #carouselDeckPanel p{margin:4px 0 10px;font-size:12px;color:#d0e0d3}
+    #carouselDeckPanel .deck-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+    #carouselDeckPanel .deck-grid button{min-height:48px;line-height:1.3}
+    /* v0.18.0: private-by-convention test workspace, no extra controls in the ordinary park. */
     #menuDevEntry{display:block;margin:6px auto 0;padding:6px 12px;min-height:32px;border:0;background:none;color:#a8c1b8;font:inherit;font-size:11px;cursor:pointer;touch-action:manipulation}
     #menuDevEntry:focus-visible{outline:2px solid #c3f3e3}
     #menuDevPin input,#devPanel input,#devPanel select{width:100%;min-width:0;min-height:40px;border:1px solid #aabca4;border-radius:2px;background:#172d3b;color:#fff0c4;font:inherit;font-size:16px;padding:6px 8px;box-sizing:border-box}
@@ -1067,7 +1094,7 @@
       <div class="career-stat rating"><span class="stat-label">評分</span><strong id="careerRating" aria-label="樂園評分 70">70分</strong></div>
     </div>
   </header>
-  <div id="gameSignature" aria-label="Wonderland Park 版本 0.17.7.1">✦ WONDERLAND PARK · v0.17.7.1</div>
+  <div id="gameSignature" aria-label="Wonderland Park 版本 0.18.0">✦ WONDERLAND PARK · v0.18.0</div>
 
   <div id="help">
     移動：WASD 或方向鍵／點擊地面<br>
@@ -1170,7 +1197,7 @@
   <canvas id="game"></canvas>
   <div id="mainMenu" role="dialog" aria-modal="true" aria-label="Wonderland Park 主選單">
     <div class="wp-start-card">
-      <h1>✦ WONDERLAND PARK</h1><p class="menu-sub">奇幻樂園 · 像素版 0.17.7.1</p>
+      <h1>✦ WONDERLAND PARK</h1><p class="menu-sub">奇幻樂園 · 像素版 0.18.0</p>
       <section id="menuHome">
         <div class="wp-menu-actions">
           <button id="menuManage" class="wp-button primary" type="button">營運模式<small id="menuManageDesc">建立自己的夢想樂園</small></button>
@@ -1256,7 +1283,7 @@
           <button id="devRideApply" class="wp-button" type="button">套用測試等級</button>
           <button id="devLocate" class="wp-button" type="button">快速定位</button>
         </div>
-        <p id="devRideNote">升級數值已可測試存檔；實際設施效果從 v0.18 起分批開放。</p>
+        <p id="devRideNote">木馬、摩天輪、海盜船的等級即時套用；其餘設施後續開放。</p>
       </div>
       <div class="dev-section">
         <h3>時間與演出</h3>
@@ -1288,7 +1315,7 @@
   </div>
   <nav id="careerTools" aria-label="營運工具列" hidden>
     <button id="buildToggle" class="wp-button career-tool" type="button" title="設施建造" aria-label="設施建造" aria-controls="careerBuildPanel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21h18M5 21v-9l7-6 7 6v9M9 21v-5h6v5M18 3v6M15 6h6"/></svg><span class="tool-label">建造</span></button>
-    <button id="upgradeToggle" class="wp-button career-tool future-tool" type="button" title="升級（後續版本開放）" aria-label="升級（後續版本開放）" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20h16M6 16l6-6 6 6M12 10v10M6 9l6-6 6 6"/></svg><span class="tool-label">升級</span><span class="tool-lock" aria-hidden="true">未開放</span></button>
+    <button id="upgradeToggle" class="wp-button career-tool" type="button" title="設施升級" aria-label="設施升級" aria-controls="careerUpgradePanel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20h16M6 16l6-6 6 6M12 10v10M6 9l6-6 6 6"/></svg><span class="tool-label">升級</span></button>
     <button id="ticketToggle" class="wp-button career-tool" type="button" title="調整門票" aria-label="調整門票" aria-controls="careerFinancePanel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 5h18v4a3 3 0 0 0 0 6v4H3v-4a3 3 0 0 0 0-6zM14 5v2m0 3v2m0 3v2m0 2v1"/></svg><span class="tool-label">門票</span></button>
     <button id="reportToggle" class="wp-button career-tool" type="button" title="營運報表" aria-label="營運報表" aria-controls="careerFinancePanel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 17h8M8 14v-3m4 3V7m4 7v-5"/></svg><span class="tool-label">報表</span></button>
       <button id="goalToggle" class="wp-button career-tool" type="button" title="樂園發展目標" aria-label="樂園發展目標" aria-controls="careerGoalPanel" aria-expanded="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8.6 16c0-2.2-3.1-3.2-3.1-7A6.5 6.5 0 0 1 12 2.5 6.5 6.5 0 0 1 18.5 9c0 3.8-3.1 4.8-3.1 7zM9 19h6m-5 3h4"/><path d="M3 3.5 1.8 2.3M21 3.5l1.2-1.2M2 10H.8M22 10h1.2"/></svg><span class="tool-label">目標</span></button>
@@ -1339,6 +1366,44 @@
     </div>
   </section>
   <button id="buildReturn" class="wp-button" type="button" aria-controls="careerBuildPanel" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 5-7 7 7 7M3 12h18"/></svg>返回建造選單</button>
+  <section id="careerUpgradePanel" aria-label="設施升級" hidden>
+    <div class="build-head"><h2>設施升級</h2><button id="upgradeClose" class="wp-button panel-close" type="button" title="關閉升級" aria-label="關閉升級"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button><div class="build-overview"><span>可用資金</span><strong id="upgradeCash">$0</strong></div></div>
+    <div id="upgradeCatalog">
+      <button id="upgradeChoice-carousel" class="build-choice" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 9 12 3l9 6H3zm2 1v10m14-10v10M9 10v6m6-6v6M3 21h18M8 16l2-2 3 2v3H8z"/></svg><span class="choice-copy"><strong>夢幻旋轉木馬</strong><small id="upgradeSummary-carousel"></small></span></button>
+      <button id="upgradeChoice-ferris" class="build-choice" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="10" r="8"/><circle cx="12" cy="10" r="1.5"/><path d="M12 2v16M4 10h16M6.3 4.3l11.4 11.4M17.7 4.3 6.3 15.7M12 11l-5 10m5-10 5 10M4 21h16"/></svg><span class="choice-copy"><strong>星光摩天輪</strong><small id="upgradeSummary-ferris"></small></span></button>
+      <button id="upgradeChoice-pirate" class="build-choice" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21h18M4 20 12 3l8 17M12 3v10M4 12q8 6 16 0l-3 6H7z"/></svg><span class="choice-copy"><strong>風暴海盜船</strong><small id="upgradeSummary-pirate"></small></span></button>
+      <button id="upgradeChoice-skyfall" class="build-choice" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 22V3h8v19M6 22h12M8 3h8M8 7l8 5-8 5 8 5M4 6v9m-2-2 2 2 2-2M20 6v9m-2-2 2 2 2-2"/><rect x="7" y="10" width="10" height="4" fill="#354c5c"/></svg><span class="choice-copy"><strong>天穹之塔</strong><small id="upgradeSummary-skyfall"></small></span></button>
+      <button id="upgradeChoice-coaster" class="build-choice" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 18c3 0 3-12 7-12s3 10 7 10 4-6 6-6M5 15v6M9 6v15M16 16v5M22 10v11M2 21h20"/><path d="m8 3 5 1-.7 3-5-1z"/></svg><span class="choice-copy"><strong>琥珀礦山探險</strong><small id="upgradeSummary-coaster"></small></span></button>
+      <button id="upgradeChoice-boat" class="build-choice" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18l-4 6H7zM7 12l5-8 5 8M12 4v8M2 21q2-2 5 0t5 0 5 0 5 0"/></svg><span class="choice-copy"><strong>遠古失落世界</strong><small id="upgradeSummary-boat"></small></span></button>
+      <button id="upgradeChoice-dark" class="build-choice" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 21V11a7 7 0 0 1 14 0v10M8 21V11a4 4 0 0 1 8 0v10M3 21h18M12 2v3M4 5l2 2M20 5l-2 2"/><path d="m12 11 1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/></svg><span class="choice-copy"><strong>極光奇航</strong><small id="upgradeSummary-dark"></small></span></button>
+    </div>
+    <div id="upgradeDetail" hidden><h3 id="upgradeName"></h3>
+      <article class="upgrade-path">
+        <div class="upgrade-path-head"><strong>容客量</strong><span id="upgradeLevel-capacity"></span></div>
+        <div id="upgradeEffect-capacity" class="upgrade-effect"></div>
+        <p id="upgradeAdvice-capacity" class="upgrade-advice"></p>
+        <div class="upgrade-purchase"><span id="upgradePrice-capacity"></span><button id="upgradeBuy-capacity" class="wp-button primary" type="button">升級</button></div>
+      </article>
+      <article class="upgrade-path">
+        <div class="upgrade-path-head"><strong>刺激度</strong><span id="upgradeLevel-thrill"></span></div>
+        <div id="upgradeEffect-thrill" class="upgrade-effect"></div>
+        <p id="upgradeAdvice-thrill" class="upgrade-advice"></p>
+        <div class="upgrade-purchase"><span id="upgradePrice-thrill"></span><button id="upgradeBuy-thrill" class="wp-button primary" type="button">升級</button></div>
+      </article>
+      <article class="upgrade-path">
+        <div class="upgrade-path-head"><strong>主題度</strong><span id="upgradeLevel-theme"></span></div>
+        <div id="upgradeEffect-theme" class="upgrade-effect"></div>
+        <p id="upgradeAdvice-theme" class="upgrade-advice"></p>
+        <div class="upgrade-purchase"><span id="upgradePrice-theme"></span><button id="upgradeBuy-theme" class="wp-button primary" type="button">升級</button></div>
+      </article>
+      <button id="upgradeBack" class="wp-button" type="button">返回設施清單</button>
+    </div>
+  </section>
+  <section id="carouselDeckPanel" aria-label="旋轉木馬樓層選擇" hidden>
+    <h2>選擇乘坐樓層</h2><button id="carouselDeckClose" class="wp-button panel-close" type="button" aria-label="取消"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    <p>兩層皆可使用第一、第三人稱。</p>
+    <div class="deck-grid"><button class="wp-button" id="carouselDeckLower" type="button">下層</button><button class="wp-button primary" id="carouselDeckUpper" type="button">上層</button></div>
+  </section>
   <section id="careerGoalPanel" aria-label="樂園發展目標" hidden>
     <div class="goal-head"><h2>樂園發展指引</h2><button id="goalClose" class="wp-button panel-close" type="button" title="關閉發展目標" aria-label="關閉發展目標"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
     <p id="goalTitle">下一階段：Lv.2 小型樂園</p>
@@ -1370,6 +1435,7 @@
       <div><dt>營運成本</dt><dd id="financeCosts">$0</dd></div>
       <div><dt>營運淨收益</dt><dd id="financeOperatingNet">$0</dd></div>
       <div><dt>建造支出</dt><dd id="financeConstruction">$0</dd></div>
+      <div><dt>升級支出</dt><dd id="financeUpgrades">$0</dd></div>
       <div class="finance-net"><dt>今日淨收支</dt><dd id="financeNet">$0</dd></div>
       <div id="financeDebtRow" hidden><dt>待支付費用</dt><dd id="financeDebt">$0</dd></div>
     </dl>
@@ -1387,7 +1453,7 @@
     }
   </script>
 
-  <div id="startupStatus" style="position:fixed;top:125px;left:20px;right:20px;z-index:100;background:#26364b;color:white;padding:16px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere">正在載入遊戲引擎…（像素樂園 v0.17.7.1）</div>
+  <div id="startupStatus" style="position:fixed;top:125px;left:20px;right:20px;z-index:100;background:#26364b;color:white;padding:16px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere">正在載入遊戲引擎…（像素樂園 v0.18.0）</div>
   <script>
     window.addEventListener('error', function(e) { document.getElementById('startupStatus').style.display='block'; document.getElementById('startupStatus').textContent='遊戲錯誤：'+(e.message || '資源載入失敗')+' '+(e.lineno || ''); });
     window.addEventListener('unhandledrejection', function(e) { document.getElementById('startupStatus').style.display='block'; document.getElementById('startupStatus').textContent='遊戲錯誤：'+String(e.reason); });
@@ -1397,10 +1463,10 @@
     try {
     const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
     status.textContent = '引擎載入成功，正在建立樂園…';
-    // v0.17.7.1: data model is separate from the existing render/ride simulation.
-    // Roadmap: after ride upgrades, build show infrastructure (fireworks plaza, fountain,
+    // v0.18.0: data model is separate from the existing render/ride simulation.
+    // Roadmap: v0.18.4 adds autonomous cycles/boarding for the five currently idle rides; then build show infrastructure (fireworks plaza, fountain,
     // parade base and stage); upgrade production quality independently; manage schedules
-    // and show operating costs in a dedicated activity panel. No new save fields yet.
+    // and show operating costs in a dedicated activity panel. Upgrade spending is an optional v1 ledger field; older saves migrate without changes.
     const CAREER_KEY="wonderland-park.career.v1";
     const TEST_CAREER_KEY="wonderland-park.test.v1";
     // Static Pages PIN is only an accidental-access guard, not server authentication.
@@ -1413,6 +1479,38 @@
       pirate:{name:"風暴海盜船",cost:18000,value:28},skyfall:{name:"天穹之塔",cost:32000,value:38},
       coaster:{name:"琥珀礦山探險",cost:48000,value:50},boat:{name:"遠古失落世界",cost:60000,value:55},dark:{name:"極光奇航",cost:75000,value:65}
     });
+    const UPGRADE_RIDES=Object.freeze({
+      carousel:{seats:[8,10,12,20,24],speed:[.35,.39,.43,.47,.51],themes:["經典木馬","糖果彩棚","夢境彩燈","皇家星冠","星夢宮殿"]},
+      ferris:{seats:[20,22,24,26,28],speed:[1,1.12,1.24,1.36,1.48],themes:["經典彩艙","科技金屬","星際觀景艙","流動 LED 光環","星際軌道燈光秀"]},
+      pirate:{seats:[8,10,12,14,16],speed:[1.06,1.13,1.20,1.27,1.34],themes:["經典帆船","藏寶港口","浪花航道","海戰劇場","暴風海戰"]},
+    });
+    const UPGRADE_AXES={capacity:"容客量",thrill:"刺激度",theme:"主題度"};
+    const UPGRADE_MULTIPLIERS=[.40,.65,.95,1.35];
+    function rideLevel(id,axis){return isCareer()?(careerState.rides.find(r=>r.id===id)?.[axis]??1):1;}
+    function upgradePrice(id,level){return Math.ceil(RIDE_CATALOG[id].cost*UPGRADE_MULTIPLIERS[level-1]/100)*100;}
+    function upgradeEligibility(r,id,axis){
+      if(!r||!Object.hasOwn(UPGRADE_RIDES,id)||!Object.hasOwn(UPGRADE_AXES,axis))return "invalid";
+      const ride=r.rides.find(x=>x.id===id);
+      if(!ride)return "unbuilt";
+      if(ride[axis]>=5)return "max";
+      if(r.level<ride[axis])return "locked";
+      if(r.economy.owed>0||r.cash<upgradePrice(id,ride[axis]))return "funds";
+      return "ready";
+    }
+    function upgradeRideValue(ride){
+      return Object.hasOwn(UPGRADE_RIDES,ride.id)?RIDE_CATALOG[ride.id].value*(.06*(ride.capacity-1)+.08*(ride.thrill-1)+.10*(ride.theme-1)):0;
+    }
+    function upgradeCapacitySteps(r){return r.rides.reduce((n,x)=>n+(Object.hasOwn(UPGRADE_RIDES,x.id)?x.capacity-1:0),0);}
+    function upgradeRatingBonus(r){return r.rides.reduce((n,x)=>n+(Object.hasOwn(UPGRADE_RIDES,x.id)?(.4*(x.capacity-1)+.5*(x.thrill-1)+.9*(x.theme-1)):0),0);}
+    function upgradeCostFactor(ride){return Object.hasOwn(UPGRADE_RIDES,ride.id)?1+.05*(ride.capacity-1)+.08*(ride.thrill-1)+.06*(ride.theme-1):1;}
+    function upgradeEffect(id,axis,level){
+      const d=UPGRADE_RIDES[id],i=level-1;
+      if(axis==="capacity")return d.seats[i]+" 席"+(id==="carousel"&&level>=4?"・雙層":"");
+      if(axis==="theme")return d.themes[i];
+      if(id==="carousel")return (d.speed[i]*60/(2*Math.PI)).toFixed(1)+" 圈／分鐘";
+      if(id==="ferris")return (40/d.speed[i]).toFixed(1)+" 秒／圈";
+      return "目標擺幅 "+Math.round(d.speed[i]*180/Math.PI)+"°";
+    }
     const STARTERS=["carousel","ferris","pirate"];
     const BUILD_PLOTS=Object.freeze({
       carousel:{level:1,location:"中央園區・左側廣場",x:-12,z:4,w:9,d:9,zoom:26},
@@ -1431,6 +1529,7 @@
     let menuNeedsRender=true,sessionKind="demo",gameScreen="menu",careerState=null,careerPaused=true,careerClockRate=1;
     // 觸控裝置會在場景尚未建完時呼叫 syncRideControls；先等同乘系統就緒。
     let ridePassengersReady=false;
+    let upgradeOpen=false,upgradeSelected=null,carouselDeckOpen=false;
     let careerSaveError="",careerHasStoredData=false,careerAutosave=0,goalOpen=false,financeOpen=false,financeView="ticket",buildOpen=false,buildPage="catalog",buildSelected=null,buildPreviewActive=false,buildPanelScroll=0,buildListScroll=0;
     const managerAnchor=new THREE.Vector3(0,0,5);
     let managerYaw=Math.PI/4,managerZoom=42;
@@ -1473,26 +1572,26 @@
     // v0.16: one aggregate ledger per simulated day, with fractional admission/cost carry.
     // No per-guest objects or timers are created by the economy.
     function newEconomyLedger(day){
-      return {day,guests:0,income:0,costs:0,construction:0,guestCarry:0,costCarry:0,owed:0,yesterday:null};
+      return {day,guests:0,income:0,costs:0,construction:0,upgrades:0,guestCarry:0,costCarry:0,owed:0,yesterday:null};
     }
     function normalizeEconomy(raw,day){
       if(raw===undefined)return newEconomyLedger(day); // migrate v0.15.x without retroactive earnings
       const integer=(v,max=1e15)=>Number.isSafeInteger(v)&&v>=0&&v<=max;
       const decimal=(v,max)=>typeof v==="number"&&Number.isFinite(v)&&v>=0&&v<=max;
-      const totals=e=>e&&integer(e.day,1e9)&&e.day>=1&&integer(e.guests,1e12)&&integer(e.income)&&integer(e.costs)&&(e.construction===undefined||integer(e.construction));
+      const totals=e=>e&&integer(e.day,1e9)&&e.day>=1&&integer(e.guests,1e12)&&integer(e.income)&&integer(e.costs)&&(e.construction===undefined||integer(e.construction))&&(e.upgrades===undefined||integer(e.upgrades));
       if(!totals(raw)||raw.day!==day||!decimal(raw.guestCarry,1)||raw.guestCarry>=1||!decimal(raw.costCarry,1)||raw.costCarry>=1||!decimal(raw.owed,1e15)||
         !(raw.yesterday===null||(totals(raw.yesterday)&&raw.yesterday.day===day-1)))throw Error("營運收支存檔內容不正確。");
       const y=raw.yesterday;
-      return {day,guests:raw.guests,income:raw.income,costs:raw.costs,construction:raw.construction??0,guestCarry:raw.guestCarry,costCarry:raw.costCarry,owed:raw.owed,
-        yesterday:y?{day:y.day,guests:y.guests,income:y.income,costs:y.costs,construction:y.construction??0}:null};
+      return {day,guests:raw.guests,income:raw.income,costs:raw.costs,construction:raw.construction??0,upgrades:raw.upgrades??0,guestCarry:raw.guestCarry,costCarry:raw.costCarry,owed:raw.owed,
+        yesterday:y?{day:y.day,guests:y.guests,income:y.income,costs:y.costs,construction:y.construction??0,upgrades:y.upgrades??0}:null};
     }
     function rotateEconomyDay(r,day){
       const e=r.economy;
       if(e.day===day)return false;
-      const previous=day===e.day+1?{day:e.day,guests:e.guests,income:e.income,costs:e.costs,construction:e.construction??0}:null;
+      const previous=day===e.day+1?{day:e.day,guests:e.guests,income:e.income,costs:e.costs,construction:e.construction??0,upgrades:e.upgrades??0}:null;
       r.economy={...newEconomyLedger(day),owed:e.owed,yesterday:previous};return true;
     }
-    function careerFairTicket(r){return 30+r.rides.reduce((n,ride)=>n+RIDE_CATALOG[ride.id].value,0);}
+    function careerFairTicket(r){return Math.round(30+r.rides.reduce((n,ride)=>n+RIDE_CATALOG[ride.id].value+upgradeRideValue(ride),0));}
     function careerSuggestedTicket(r){return Math.floor(careerFairTicket(r)*.85/5)*5;}
     function careerMaxTicket(r){return Math.ceil(careerFairTicket(r)*2/5)*5;}
     function careerPriceFactor(r){
@@ -1503,12 +1602,12 @@
       // Late departures stop selling tickets at 20:15 but maintenance runs until 22:00.
       const traffic=h<8||h>=20.25?0:h<10?.72:h<12?1.05:h<16?1.15:h<19?1:.55;
       const base=14+(careerFairTicket(r)-30)*.42;
-      return Math.min(80,base*(.8+r.rating/350)*careerPriceFactor(r)*traffic);
+      return Math.min(80+upgradeCapacitySteps(r)*5,base*(.8+r.rating/350)*careerPriceFactor(r)*traffic*(1+upgradeCapacitySteps(r)*.018));
     }
-    function careerCostRate(r){return 150+r.rides.reduce((n,ride)=>n+RIDE_CATALOG[ride.id].cost*.018,0);}
+    function careerCostRate(r){return 150+r.rides.reduce((n,ride)=>n+RIDE_CATALOG[ride.id].cost*.018*upgradeCostFactor(ride),0);}
     function careerRatingTarget(r){
       const ratio=r.ticket/careerFairTicket(r),priceScore=ratio<=1?2+5*(1-ratio):-30*(ratio-1);
-      return Math.max(0,Math.min(100,70+(r.rides.length-1)*4+priceScore));
+      return Math.max(0,Math.min(100,70+(r.rides.length-1)*4+priceScore+upgradeRatingBonus(r)));
     }
     function careerDailyEstimate(r){return Math.round(careerGuestRate(r,9)*2+careerGuestRate(r,11)*2+careerGuestRate(r,13)*4+careerGuestRate(r,17)*3+careerGuestRate(r,19.5)*1.25);}
     function careerLv2Ready(r){return careerGoalReady(r,CAREER_GOALS[2]);}
@@ -1617,6 +1716,8 @@
       if(name&&goalOpen){goalOpen=false;refreshGoalPanel();}
       if(name&&financeOpen){financeOpen=false;refreshFinancePanel();}
       if(name&&buildOpen){closeBuildPanel();}
+      if(name&&upgradeOpen){closeUpgradePanel();}
+      if(name&&carouselDeckOpen){closeCarouselDeckPicker();}
       activeDockPanel=name;
       uiPanels.setAttribute("data-open",name??"none");
       for(const [key,[button,panel]] of Object.entries(dockPanels)){
@@ -2138,7 +2239,7 @@
     addCylinder(0, 3.7, 0, 0.4, 0.4, 0.2, goldMat, carousel);
     const canopy = new THREE.Mesh(
       new THREE.ConeGeometry(3.5, 1.5, 16),
-      mat(0xc36c93)
+      mat(0xc36c93).clone()
     );
     canopy.position.y = 4.4;
     canopy.castShadow = true;
@@ -2155,6 +2256,7 @@
       const x=Math.cos(a)*3.48,z=Math.sin(a)*3.48;
       addBox(x,3.60,z,.22,.25,.22,i%2===0?lampGlow:roseLampGlow,carousel).rotation.y=-a;
     }
+    const carouselRoofParts=carousel.children.filter(o=>o.position.y>=3.0);
     const horses = [];
     for (let i = 0; i < 8; i++) {
       const a = i / 8 * Math.PI * 2;
@@ -2280,7 +2382,7 @@
       const cabin=new THREE.Group();
       cabin.position.set(x,y,0);
       wheelRotor.add(cabin);
-      const color=mat(cabinColors[i%cabinColors.length]);
+      const color=mat(cabinColors[i%cabinColors.length]).clone();
       // 開放式觀景座艙：底板、腰牆、四角柱、階梯式屋頂與座椅。
       addBox(0,-1.99,0,1.58,.16,1.75,wheelDark,cabin);
       addBox(0,-1.85,0,1.62,.15,1.78,wheelGold,cabin);
@@ -2302,7 +2404,7 @@
       addBox(0,-1.27,-.68,1.31,.36,.12,color,cabin);
       const ceilingLight=addBox(0,-.36,0,.29,.05,.29,cabinLampMaterial,cabin);
       ceilingLight.castShadow=false;
-      ferrisCabins.push({group:cabin,phase:a,index:i});
+      ferrisCabins.push({group:cabin,phase:a,index:i,cross,color,baseColor:cabinColors[i%cabinColors.length]});
     }
     // 候車入口牌，以原創點陣字型製作，無外部圖檔。
     const letters={
@@ -4068,10 +4170,12 @@
       addBox(x,.67,0,.24,.85,.18,pirateDark,pirateShip);
       addBox(x+.28,.94,0,.56,.32,.085,pirateFlag,pirateShip);
     }
+    const pirateRows=[];
     for(const x of [-1.8,-.60,.60,1.80]){
-      addBox(x,.34,0,.56,.24,1.48,pirateDark,pirateShip);
-      addBox(x-.26,.61,0,.11,.47,1.47,pirateWood,pirateShip);
-      addBox(x+.28,.58,0,.10,.12,1.5,goldMat,pirateShip);
+      const row=new THREE.Group();row.position.x=x;pirateShip.add(row);pirateRows.push(row);
+      addBox(0,.34,0,.56,.24,1.48,pirateDark,row);
+      addBox(-.26,.61,0,.11,.47,1.47,pirateWood,row);
+      addBox(.28,.58,0,.10,.12,1.5,goldMat,row);
     }
     for(const z of [-3.7,3.7])for(let i=0;i<11;i++){
       addBox(-4.9+i*.98,.60,z,.12,.8,.12,pirateDark,pirateZone);
@@ -4108,9 +4212,9 @@
     piratePivot.traverse(o=>{if(o.isMesh)o.castShadow=false;});
     // Physical driven pendulum. Fixed-step integration only once at startup; interpolated angle is its simulated state.
     const pirateDuration=38,piratePendulumLength=5.65,piratePhysicsHz=240;
-    const pirateMotionSamples=new Float32Array((pirateDuration*piratePhysicsHz+1)*2);
-    {
-      const dt=1/piratePhysicsHz,k=rideGravity/piratePendulumLength,targetEnergy=k*(1-Math.cos(1.06));
+    function makePirateMotionSamples(level){
+      const pirateMotionSamples=new Float32Array((pirateDuration*piratePhysicsHz+1)*2);
+      const dt=1/piratePhysicsHz,k=rideGravity/piratePendulumLength,targetEnergy=k*(1-Math.cos(UPGRADE_RIDES.pirate.speed[level-1]));
       let angle=0,omega=0;
       for(let i=1;i<=pirateDuration*piratePhysicsHz;i++){
         const t=(i-1)*dt,energy=.5*omega*omega+k*(1-Math.cos(angle));
@@ -4118,7 +4222,7 @@
         if(t<27){
           // Drive torque is added only near the bottom; gravity performs the rest of each swing.
           const gain=THREE.MathUtils.clamp((targetEnergy-energy)*3.2,0,1);
-          motor=(omega>=0?1:-1)*.78*gain*Math.max(0,1-Math.abs(angle)/.65);
+          motor=(omega>=0?1:-1)*(.78+.10*(level-1))*gain*Math.max(0,1-Math.abs(angle)/.65);
         }else if(t<34){damping=1.1;} // eddy-current braking / friction
         else{damping=2.8;motor=-2.2*angle;} // gentle final station centering
         const acceleration=-k*Math.sin(angle)-damping*omega+motor;
@@ -4128,8 +4232,12 @@
       // Calculated residual < 0.001 rad; latch the stopped vessel at the exact center.
       pirateMotionSamples[pirateMotionSamples.length-2]=0;
       pirateMotionSamples[pirateMotionSamples.length-1]=0;
+      return pirateMotionSamples;
     }
+    const pirateMotionLevels=Array.from({length:5},(_,i)=>makePirateMotionSamples(i+1));
+    const pirateMotionSamples=pirateMotionLevels[0];
     function pirateMotionAt(t){
+      const pirateMotionSamples=pirateMotionLevels[rideLevel("pirate","thrill")-1];
       const p=THREE.MathUtils.clamp(t,0,pirateDuration)*piratePhysicsHz,i=Math.min(pirateDuration*piratePhysicsHz-1,Math.floor(p)),f=p-i;
       return {angle:pirateMotionSamples[i*2]+(pirateMotionSamples[i*2+2]-pirateMotionSamples[i*2])*f,
         omega:pirateMotionSamples[i*2+1]+(pirateMotionSamples[i*2+3]-pirateMotionSamples[i*2+1])*f};
@@ -4535,7 +4643,7 @@
       if(!ridingCarousel)return false;
       player.position.set(-6.7,0,4);player.rotation.set(0,0,0);
       playerLegs.forEach(leg=>leg.rotation.x=0);
-      ridingCarousel=false;currentRideHorse=null;
+      ridingCarousel=false;currentRideHorse=null;player.scale.setScalar(1);
       stopRideMovement();setCameraMode(carouselPriorMode);syncRideControls();updateRideStatus();
       showToast("已回到旋轉木馬出口，繼續探索樂園吧！");return true;
     }
@@ -4899,7 +5007,7 @@
     window.addEventListener("keydown", e => {
       if(gameScreen!=="play")return;
       if(devOpen){if(e.key==="Escape"){setDevPanel(false);e.preventDefault?.();}return;}
-      if(e.key==="Escape"){if(buildOpen){if(buildPreviewActive)returnToBuildPanel();else if(buildPage==="detail")backToBuildCatalog();else closeBuildPanel();}else if(financeOpen){financeOpen=false;refreshFinancePanel();}else if(goalOpen){goalOpen=false;refreshGoalPanel();}else if(!rideExitPanel.hidden)setRideExitPanel(false);else setDockPanel(null);return;}
+      if(e.key==="Escape"){if(carouselDeckOpen){closeCarouselDeckPicker();}else if(upgradeOpen){closeUpgradePanel();}else if(buildOpen){if(buildPreviewActive)returnToBuildPanel();else if(buildPage==="detail")backToBuildCatalog();else closeBuildPanel();}else if(financeOpen){financeOpen=false;refreshFinancePanel();}else if(goalOpen){goalOpen=false;refreshGoalPanel();}else if(!rideExitPanel.hidden)setRideExitPanel(false);else setDockPanel(null);return;}
       if(["INPUT","SELECT","TEXTAREA"].includes(e.target?.tagName))return;
       keys[e.key.toLowerCase()] = true;
       if(e.key.toLowerCase()==="e" && !e.repeat) {
@@ -5207,7 +5315,7 @@
     }
     function cabinArrival(cabin) {
       if(atFerrisStation(cabin)) return 0;
-      return motorArrival(ferrisOmega,ferrisSpeed,ferrisAngularAcceleration,angleWrap(-Math.PI/2-cabin.phase-ferrisAngle));
+      return motorArrival(ferrisOmega,ferrisTargetSpeed(),ferrisAngularAcceleration,angleWrap(-Math.PI/2-cabin.phase-ferrisAngle));
     }
     function nextCabin() {
       return ferrisCabins.reduce((best,c)=>cabinArrival(c)<cabinArrival(best)?c:best,ferrisCabins[0]);
@@ -5240,7 +5348,7 @@
       } else if(ferrisWaiting) {
         writeRideStatus("星光摩天輪｜等候座艙 · 約 "+Math.ceil(cabinArrival(nextCabin()))+" 秒");
       } else if(ridingCarousel){
-        writeRideStatus("夢幻旋轉木馬｜乘坐中");
+        writeRideStatus("夢幻旋轉木馬｜乘坐中"+(rideLevel("carousel","capacity")>=4?(currentRideHorse?.userData.deck===1?"・上層":"・下層"):""));
       } else writeRideStatus(target?.hint??"");
     }
     function stopRideMovement() {
@@ -5251,7 +5359,7 @@
     function boardFerris(cabin) {
       if(!allowRideBoarding())return false;
       if(!ferrisWaiting || isRiding() || !atFerrisStation(cabin) || !nearFerrisStation()) return false;
-      ferrisWaiting=false;ferrisPriorMode=cameraMode;ridingFerris=true;currentFerrisCabin=cabin;ferrisExitRequested=false;
+      ferrisWaiting=false;ferrisPriorMode=cameraMode;ridingFerris=true;currentFerrisCabin=cabin;ferrisExitRequested=false;player.scale.setScalar(cabin.group.scale.x);
       ferrisLookYaw=0;ferrisLookPitch=-.12;ferrisOrbitYaw=0;ferrisOrbitDistance=9.5;
       stopRideMovement();syncRideControls();
       showToast("已登上星光摩天輪！拖曳觀看四周。");
@@ -5264,14 +5372,14 @@
       player.position.copy(ferrisStation);
       player.rotation.set(0,cameraMode==="first"?cameraAngle:0,0);
       playerLegs.forEach(leg=>leg.rotation.x=0);
-      ridingFerris=false;currentFerrisCabin=null;ferrisExitRequested=false;ferrisWaiting=false;
+      ridingFerris=false;currentFerrisCabin=null;ferrisExitRequested=false;ferrisWaiting=false;player.scale.setScalar(1);
       stopRideMovement();setCameraMode(ferrisPriorMode);syncRideControls();updateRideStatus();
       showToast("已回到摩天輪月台，繼續探索吧！");
       return true;
     }
     function updateFerris(dt) {
       // 以可見遊戲時間推進，分頁切回時不會突然跳過上下車月台。
-      const step=Math.max(0,Math.min(.15,dt)),move=motorAdvance(ferrisOmega,ferrisSpeed,ferrisAngularAcceleration,step);
+      const step=Math.max(0,Math.min(.15,dt)),move=motorAdvance(ferrisOmega,ferrisTargetSpeed(),ferrisAngularAcceleration,step);
       ferrisOmega=move.omega;ferrisAngle=angleWrap(ferrisAngle+move.angle);
       wheelRotor.rotation.z=ferrisAngle;
       // 座艙反向旋轉抵銷輪圈旋轉，因此世界座標的座艙始終水平。
@@ -5723,11 +5831,20 @@
         return true;
       }
       if(target.action==="board-carousel"){
-        carouselPriorMode=cameraMode;
+        if(rideLevel("carousel","capacity")>=4){openCarouselDeckPicker();return true;}
+        return boardCarouselDeck(0);
+      }
+      showToast("靠近設施入口或月台再互動。");
+      return false;
+    }
+    function boardCarouselDeck(deck){
+        if(![0,1].includes(deck)||gameScreen!=="play"||!allowRideBoarding()||isRiding()||!nearCarouselStation()||devOpen)return false;
+        const horse=horses.find(h=>(h.userData.deck??0)===deck);if(!horse)return false;
+        closeCarouselDeckPicker();carouselPriorMode=cameraMode;
         ridingCarousel = true;
 
         // 選擇第一匹木馬
-        currentRideHorse = horses[0];
+        currentRideHorse = horse;player.scale.setScalar(horse.scale.x);
         rideLookYaw = 0;
         rideLookPitch = -0.04;
         rideOrbitYaw = 0;
@@ -5737,9 +5854,6 @@
 
         showToast(touchControls ? "🎠 拖曳可觀看四周，按下車選單離開。" : "🎠 搭乘旋轉木馬！拖曳可觀看四周，再按 E 開啟下車選單。");
         return true;
-      }
-      showToast("靠近設施入口或月台再互動。");
-      return false;
     }
 
 
@@ -6313,7 +6427,7 @@
       const target=ridingDark?(cameraMode==="first"?(camera.aspect<1?100:78):(camera.aspect<1?94:72)):(ridingPirate||insideCastle)?(camera.aspect<1?70:55):38;
       if(camera.fov!==target){camera.fov=target;camera.updateProjectionMatrix();}
     }
-    // v0.17.7.1：同乘遊客是低多邊形、可重用的視覺代表，不會改變營運客流或收入。
+    // v0.18.0：同乘遊客是低多邊形、可重用的視覺代表，不會改變營運客流或收入。
     // 座位座標以座面為原點；合併所有方塊與頂點色，每位乘客只需一個 mesh。
     const passengerPalette=[0xa86583,0x648b9d,0xc99b56,0x779774,0x8876ad,0xb86c57,0x568d88];
     function makePassengerGeometry(color,index,onHorse=false){
@@ -6385,11 +6499,11 @@
       // 保留玩家自己的座位，先分配同車角色，再分配背景乘客。
       if(together){
         if(active==="carousel"){
-          for(const i of [1,horses.length-1,3])if(horses[i]!==currentRideHorse)seat(active,horses[i],-.04,.575,0,Math.PI/2,.82,true);
+          for(const horse of carouselCompanionHorses())seat(active,horse,-.04,.575,0,Math.PI/2,.82,true);
         }else if(active==="ferris"){
           seat(active,currentFerrisCabin?.group,-.48,-1.425,-.45,0,.68,true);
         }else if(active==="pirate"){
-          for(const x of [1.80,-.60,-1.80])seat(active,pirateShip,x,.46,0,Math.PI/2,.86,true);
+          for(const x of pirateCompanionRows())seat(active,pirateShip,x,.46,0,Math.PI/2,.86,true);
         }else if(active==="coaster"){
           for(const x of [-.30,.30])seat(active,mineRear,x,.765,-.26,0,.77,true);
         }else if(active==="boat"){
@@ -6402,8 +6516,8 @@
         }
       }
       if(open&&rideEnabled("carousel")&&active!=="carousel"){
-        const indices=qualityTier===0?[1]:[1,4];
-        for(const i of indices)seat("carousel",horses[i],-.04,.575,0,Math.PI/2,.82);
+        const choices=qualityTier===0?[horses[1]]:[horses[1],horses.find(h=>h.userData.deck===1)||horses[4]];
+        for(const h of choices)seat("carousel",h,-.04,.575,0,Math.PI/2,.82);
       }
       if(open&&rideEnabled("ferris")){
         const indices=qualityTier===0?[2]:[2,6];
@@ -6417,6 +6531,274 @@
         npc.position.set(slot.x,slot.y,slot.z);npc.rotation.set(0,slot.yaw,0);npc.scale.setScalar(slot.scale);
         npc.userData.ride=slot.ride;npc.userData.companion=slot.companion;
       });
+    }
+
+    // v0.18: reusable model pools. Capacity affects real seat layout; theme meshes do not alter collisions.
+    // Merge each horse's painted boxes into one mesh (one draw call per horse).
+    // Geometry remains in the horse's local coordinates, so all riders follow the same transform.
+    const horsePaintMaterial=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.85,flatShading:true});
+    function mergeHorseModel(horse){
+      const positions=[],normals=[],colors=[];
+      for(const part of horse.children.slice()){
+        if(!part.isMesh||Array.isArray(part.material)||!part.material.color)continue;
+        part.updateMatrix();
+        const geo=(part.geometry.index?part.geometry.toNonIndexed():part.geometry.clone()).applyMatrix4(part.matrix);
+        const p=geo.getAttribute("position").array,n=geo.getAttribute("normal").array,c=part.material.color;
+        for(let i=0;i<p.length;i+=3){positions.push(p[i],p[i+1],p[i+2]);normals.push(n[i],n[i+1],n[i+2]);colors.push(c.r,c.g,c.b);}
+        geo.dispose();horse.remove(part);
+      }
+      if(!positions.length)return;
+      const geo=new THREE.BufferGeometry();
+      geo.setAttribute("position",new THREE.Float32BufferAttribute(positions,3));
+      geo.setAttribute("normal",new THREE.Float32BufferAttribute(normals,3));
+      geo.setAttribute("color",new THREE.Float32BufferAttribute(colors,3));geo.computeBoundingSphere();
+      const mesh=new THREE.Mesh(geo,horsePaintMaterial);mesh.castShadow=true;mesh.receiveShadow=true;horse.add(mesh);
+    }
+    horses.forEach(mergeHorseModel);
+    ferrisCabins.forEach(c=>batchStaticBoxes(c.group,"ferris-cabin"));
+    const lowerHorsePool=horses.slice(),upperHorsePool=[],carouselRoofHeights=carouselRoofParts.map(o=>o.position.y);
+    const cabinPool=ferrisCabins.slice(),pirateRowPool=pirateRows.slice();
+    let appliedUpgradeKey="",upperDeckModel=null,carouselCrown=null,ferrisTechRing=null,pirateDecor=null,pirateFx=null,upgradeLightTick=-1;
+    const carouselColors=[0xc36c93,0xe9a5b7,0x75b6b3,0x9678bd,0x495b9e];
+    const ferryColors=[0xf6bf8c,0x86bdcc,0x5a91c7,0x7d85be,0x375b92];
+    const carouselThemeGlow=new THREE.MeshStandardMaterial({color:0xffdba0,emissive:0xffc47c,emissiveIntensity:.35,roughness:.72});
+    const techTrim=new THREE.MeshStandardMaterial({color:0x95dfe8,emissive:0x43bded,emissiveIntensity:.4,roughness:.52,metalness:.25});
+    function carouselTargetSpeed(){return UPGRADE_RIDES.carousel.speed[rideLevel("carousel","thrill")-1];}
+    function ferrisTargetSpeed(){return ferrisSpeed*UPGRADE_RIDES.ferris.speed[rideLevel("ferris","thrill")-1];}
+    function useChild(child,parent,enabled){if(enabled){if(child.parent!==parent)parent.add(child);}else if(child.parent)child.parent.remove(child);}
+    function ensureHorse(pool,index){
+      if(!pool[index]){
+        // Reference the reserved base horse, never clone a passenger mesh.
+        const source=lowerHorsePool[index%8];
+        const clone=new THREE.Group();
+        for(const part of source.children)if(!part.name.startsWith("同乘遊客"))clone.add(part.clone(true));
+        pool[index]=clone;
+      }
+      return pool[index];
+    }
+    function makeUpperDeck(){
+      const g=new THREE.Group(),floor=mat(0xceaf83),rail=mat(0xe6ba6f),trim=mat(0x8a658c);
+      addCylinder(0,3.72,0,3.51,3.51,.22,rail,g);
+      addCylinder(0,3.87,0,3.40,3.40,.1,floor,g);
+      addCylinder(0,5.46,0,.25,.25,3.1,goldMat,g);
+      // Decorative stair follows the outer edge; no free-walking collision changes.
+      for(let i=0;i<16;i++){
+        const a=2.18+i*2.52/15;
+        const step=addBox(Math.cos(a)*3.72,.48+i*.215,Math.sin(a)*3.72,.62,.19,.68,i%2?floor:rail,g);step.rotation.y=-a;
+      }
+      for(let i=0;i<18;i++){
+        const a=i/18*Math.PI*2,b=(i+1)/18*Math.PI*2;
+        const x=Math.cos(a)*3.4,z=Math.sin(a)*3.4;
+        addBox(x,4.15,z,.10,.54,.10,rail,g);
+        const bar=addBox((x+Math.cos(b)*3.4)/2,4.42,(z+Math.sin(b)*3.4)/2,1.17,.085,.09,trim,g);
+        bar.rotation.y=-(a+b)/2-Math.PI/2;
+      }
+      for(let i=0;i<12;i++){
+        const a=i/12*Math.PI*2;
+        const light=addBox(Math.cos(a)*3.43,3.69,Math.sin(a)*3.43,.15,.12,.15,carouselThemeGlow,g);light.castShadow=false;
+      }
+      batchStaticBoxes(g,"carousel-upper");return g;
+    }
+    function makeCarouselCrown(){
+      const g=new THREE.Group(),geo=new THREE.OctahedronGeometry(.26,0);
+      for(let i=0;i<8;i++){
+        const a=i*Math.PI/4,star=new THREE.Mesh(geo,carouselThemeGlow);
+        star.position.set(Math.cos(a)*2.65,4.15,Math.sin(a)*2.65);star.scale.y=1.4;g.add(star);
+      }
+      return g;
+    }
+    function layoutCarousel(capacity,theme){
+      const lower=Math.min(12,UPGRADE_RIDES.carousel.seats[capacity-1]),upper=capacity===4?8:capacity===5?12:0;
+      if(upper&&!upperDeckModel)upperDeckModel=makeUpperDeck();
+      if(upperDeckModel)useChild(upperDeckModel,carousel,!!upper);
+      carouselRoofParts.forEach((o,i)=>o.position.y=carouselRoofHeights[i]+(upper?3.25:0));
+      horses.length=0;
+      for(const [deck,count,pool] of [[0,lower,lowerHorsePool],[1,upper,upperHorsePool]]){
+        for(let i=0;i<count;i++){
+          const horse=ensureHorse(pool,i);useChild(horse,carousel,true);
+          const phase=i/count*Math.PI*2,r=count>=12?2.64:2.5,baseY=1.6+(deck?3.25:0);
+          horse.position.set(Math.cos(phase)*r,baseY,Math.sin(phase)*r);
+          horse.rotation.y=Math.PI/2-phase;horse.scale.setScalar(count>=12?.92:1);
+          horse.userData.deck=deck;horse.userData.baseY=baseY;horses.push(horse);
+        }
+        for(let i=count;i<pool.length;i++)if(pool[i])useChild(pool[i],carousel,false);
+      }
+      canopy.material.color.setHex(carouselColors[theme-1]);
+      carouselThemeGlow.color.setHex([0xffdba0,0xffb0db,0x9ff9db,0xf9d1ff,0x9edaff][theme-1]);
+      carouselThemeGlow.emissive.copy(carouselThemeGlow.color);
+      if(theme>=3&&!carouselCrown)carouselCrown=makeCarouselCrown();
+      if(carouselCrown){
+        useChild(carouselCrown,carousel,theme>=3);carouselCrown.position.y=upper?3.25:0;
+        carouselCrown.children.forEach((o,i)=>o.visible=theme>=4||i%2===0);
+      }
+    }
+    function carouselCompanionHorses(){
+      const floor=currentRideHorse?.userData.deck??0,list=horses.filter(h=>(h.userData.deck??0)===floor),i=list.indexOf(currentRideHorse);
+      return [list[(i+1+list.length)%list.length],list[(i+list.length-1)%list.length],list[(i+3)%list.length]].filter(h=>h&&h!==currentRideHorse);
+    }
+    function makeCabinTech(cabin){
+      const group=new THREE.Group();group.name="科技外裝";cabin.group.add(group);
+      // No glazing mesh in the player sightline. Faceted roof and waist lighting preserve a panoramic window.
+      const cap=new THREE.Mesh(new THREE.CylinderGeometry(.57,.91,.22,8),techTrim);cap.position.y=-.10;group.add(cap);
+      for(const z of [-.85,.85])addBox(0,-1.17,z,1.48,.075,.045,techTrim,group).castShadow=false;
+      for(const x of [-.78,.78])addBox(x,-1.17,0,.045,.075,1.56,techTrim,group).castShadow=false;
+      batchStaticBoxes(group,"ferris-tech");return group;
+    }
+    function ensureCabin(index){
+      if(cabinPool[index])return cabinPool[index];
+      const src=cabinPool[index%10],cabin=new THREE.Group(),color=src.color.clone();
+      for(const part of src.group.children){
+        if(part.name==="科技外裝"||part.name.startsWith("同乘遊客"))continue;
+        const clone=part.clone(true);if(clone.material===src.color)clone.material=color;cabin.add(clone);
+      }
+      const cross=src.cross.clone();
+      const record={group:cabin,cross,color,baseColor:cabinPool[index%10].baseColor,index,phase:0};cabinPool[index]=record;return record;
+    }
+    function makeFerrisTechRing(){
+      const g=new THREE.InstancedMesh(new THREE.BoxGeometry(.19,.19,.11),new THREE.MeshBasicMaterial({color:0xffffff}),72);
+      for(let i=0;i<72;i++){
+        const a=(i%36)*Math.PI*2/36,j=i<36?-.66:.66;
+        g.setMatrixAt(i,new THREE.Matrix4().makeTranslation(Math.cos(a)*5.47,Math.sin(a)*5.47,j));
+        g.setColorAt(i,new THREE.Color(0x79d5f5));
+      }
+      g.instanceMatrix.needsUpdate=true;g.instanceColor.needsUpdate=true;g.computeBoundingSphere();return g;
+    }
+    function layoutFerris(capacity,theme){
+      const count=UPGRADE_RIDES.ferris.seats[capacity-1]/2;
+      ferrisCabins.length=0;
+      for(let i=0;i<count;i++){
+        const c=ensureCabin(i),a=-Math.PI/2+i*Math.PI*2/count;
+        useChild(c.cross,wheelRotor,true);useChild(c.group,wheelRotor,true);
+        c.phase=a;c.index=i;c.group.position.set(Math.cos(a)*ferrisRadius,Math.sin(a)*ferrisRadius,0);c.cross.position.copy(c.group.position);
+        // The two highest cabin counts use slightly compact shells to retain clearance.
+        c.group.scale.setScalar(count>=14?.87:count>=13?.94:1);
+        c.group.rotation.z=-ferrisAngle;
+        if(theme===1)c.color.color.setHex(c.baseColor);
+        else c.color.color.setHex(ferryColors[theme-1]).lerp(new THREE.Color(i%2?0xa5d7e8:0x506b99),.18);
+        if(theme>=2&&!c.tech)c.tech=makeCabinTech(c);
+        if(c.tech){c.tech.visible=theme>=2;c.tech.children[0].visible=theme>=3;}
+        ferrisCabins.push(c);
+      }
+      for(let i=count;i<cabinPool.length;i++){const c=cabinPool[i];useChild(c.group,wheelRotor,false);useChild(c.cross,wheelRotor,false);}
+      if(theme>=4&&!ferrisTechRing)ferrisTechRing=makeFerrisTechRing();
+      if(ferrisTechRing)useChild(ferrisTechRing,wheelRotor,theme>=4);
+      upgradeLightTick=-1;
+    }
+    function layoutPirate(capacity){
+      const count=UPGRADE_RIDES.pirate.seats[capacity-1]/2;
+      pirateRows.length=0;
+      for(let i=0;i<count;i++){
+        const row=pirateRowPool[i]||(pirateRowPool[i]=pirateRowPool[0].clone(true));
+        useChild(row,pirateShip,true);
+        row.position.x=count===4?[-1.8,-.60,.60,1.80][i]:-2.3+i*4.6/(count-1);
+        row.scale.x=count>=7?.82:count>=6?.92:1;
+        pirateRows.push(row);
+      }
+      for(let i=count;i<pirateRowPool.length;i++)useChild(pirateRowPool[i],pirateShip,false);
+    }
+    function piratePlayerSeatX(){return pirateRows.reduce((best,row)=>Math.abs(row.position.x-.6)<Math.abs(best-.6)?row.position.x:best,pirateRows[0].position.x)+.02;}
+    function pirateCompanionRows(){
+      const x=piratePlayerSeatX(),others=pirateRows.map(r=>r.position.x).filter(n=>Math.abs(n-x)>.12);
+      const front=others.filter(n=>n>x).sort((a,b)=>a-b),back=others.filter(n=>n<x).sort((a,b)=>b-a);
+      return [front[front.length-1],...back].filter(Number.isFinite).slice(0,3);
+    }
+    function makePirateDecor(){
+      const harbor=new THREE.Group(),battle=new THREE.Group(),storm=new THREE.Group();
+      const plank=mat(0x906344),brass=mat(0xd4a54e),cloth=mat(0xb65367),stone=mat(0x587380);
+      for(const z of [-3.12,3.12]){
+        for(const x of [-3.8,3.8]){
+          addBox(x,.48,z,.75,.62,.65,plank,harbor);addBox(x,.83,z,.77,.11,.67,brass,harbor);
+          addBox(x,.72,z+.16,.16,.34,.18,brass,harbor);
+          addCylinder(x+.75,.48,z,.34,.34,.70,plank,harbor);
+          addCylinder(x+.75,.66,z,.35,.35,.085,brass,harbor);
+        }
+        addBox(-2.9,1.4,z,.12,2.5,.12,plank,harbor);addBox(-2.5,2.45,z,.8,.45,.07,cloth,harbor);
+        // Scenic silhouettes: faux gunport facades and harbor watch towers.
+        for(const x of [-3.5,3.5]){
+          addBox(x,.64,z,1.08,.9,.63,stone,battle);addBox(x,.77,z*.88,.77,.43,.10,pirateDark,battle);
+          addBox(x,.95,z,1.21,.15,.7,brass,battle);
+        }
+        addBox(-4.25,1.75,z,.8,2.1,.64,stone,storm);addBox(-4.25,2.9,z,1.05,.22,.81,techTrim,storm);
+      }
+      for(const [g,name] of [[harbor,"harbor"],[battle,"battle"],[storm,"storm"]])batchStaticBoxes(g,name);
+      pirateZone.add(harbor,battle,storm);return {harbor,battle,storm};
+    }
+    function makePirateEffects(){
+      const water=new THREE.InstancedMesh(new THREE.BoxGeometry(.09,.28,.09),new THREE.MeshBasicMaterial({color:0x9ee8fa,transparent:true,opacity:.75,depthWrite:false}),40);
+      const smoke=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.3,0),new THREE.MeshBasicMaterial({color:0xbdccd1,transparent:true,opacity:.40,depthWrite:false}),16);
+      const flash=new THREE.InstancedMesh(new THREE.OctahedronGeometry(.38,0),new THREE.MeshBasicMaterial({color:0xffcc78,transparent:true,opacity:.9,depthWrite:false}),4);
+      const rain=new THREE.InstancedMesh(new THREE.BoxGeometry(.035,.42,.035),new THREE.MeshBasicMaterial({color:0x8bb9e8,transparent:true,opacity:.5,depthWrite:false}),36);
+      for(const m of [water,smoke,flash,rain]){m.frustumCulled=false;m.visible=false;pirateZone.add(m);}
+      return {water,smoke,flash,rain,dummy:new THREE.Object3D()};
+    }
+    function updatePirateVisuals(theme){
+      if(theme>=2&&!pirateDecor)pirateDecor=makePirateDecor();
+      if(pirateDecor){pirateDecor.harbor.visible=theme>=2;pirateDecor.battle.visible=theme>=4;pirateDecor.storm.visible=theme>=5;}
+      if(theme>=3&&!pirateFx)pirateFx=makePirateEffects();
+      if(pirateFx)for(const m of [pirateFx.water,pirateFx.smoke,pirateFx.flash,pirateFx.rain])m.visible=false;
+    }
+    function applyRideUpgrades(){
+      if(!ridePassengersReady)return;
+      const key=Object.keys(UPGRADE_RIDES).map(id=>["capacity","thrill","theme"].map(axis=>rideLevel(id,axis)).join("")).join("|");
+      if(key===appliedUpgradeKey)return;
+      appliedUpgradeKey=key;clearRidePassengers();
+      layoutCarousel(rideLevel("carousel","capacity"),rideLevel("carousel","theme"));
+      layoutFerris(rideLevel("ferris","capacity"),rideLevel("ferris","theme"));
+      layoutPirate(rideLevel("pirate","capacity"));updatePirateVisuals(rideLevel("pirate","theme"));
+      batchReport.reduction=batchReport.source-batchReport.batches;
+      renderer.shadowMap.needsUpdate=qualityTiers[qualityTier].shadows;
+      updateRidePassengers();
+    }
+    const upgradeFxColor=new THREE.Color();
+    function updateUpgradeEffects(elapsed){
+      const ct=rideLevel("carousel","theme"),ft=rideLevel("ferris","theme"),pt=rideLevel("pirate","theme");
+      carouselThemeGlow.emissiveIntensity=.25+parkNight*(.55+ct*.15);
+      techTrim.emissiveIntensity=.18+parkNight*(.35+ft*.24);
+      if(ferrisTechRing?.parent&&rideEnabled("ferris")){
+        const tick=Math.floor(elapsed*12);
+        if(tick!==upgradeLightTick){
+          upgradeLightTick=tick;
+          for(let i=0;i<72;i++){
+            const a=i%36,phase=(a/36-elapsed*(ft===5?.23:.13)+10)%1;
+            upgradeFxColor.setHSL(ft===5?(phase*.82+.48)%1:.54+.11*Math.sin(phase*Math.PI*2),.84,.34+(parkNight*.22)+.13*Math.sin(phase*Math.PI*2));
+            ferrisTechRing.setColorAt(i,upgradeFxColor);
+          }
+          ferrisTechRing.instanceColor.needsUpdate=true;
+        }
+      }
+      if(!pirateFx)return;
+      const {water,smoke,flash,rain,dummy}=pirateFx;
+      const t=pirateTime,active=ridingPirate&&pirateDispatch<=0&&t>1&&t<35;
+      const waterAge=t%4.4,shotAge=(t+1.3)%6.1;
+      water.visible=active&&pt>=3&&waterAge<1.4;
+      smoke.visible=active&&pt>=4&&t>7&&t<29&&shotAge<1.8;
+      flash.visible=smoke.visible&&shotAge<.16;
+      rain.visible=active&&pt>=5&&t>=17&&t<29;
+      function put(mesh,i,x,y,z,sx,sy,sz,rz=0){
+        dummy.position.set(x,y,z);dummy.rotation.set(0,0,rz);dummy.scale.set(sx,sy,sz);dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix);
+      }
+      if(water.visible){
+        water.count=qualityTier===0?20:40;
+        for(let i=0;i<water.count;i++){
+          const side=i%2?1:-1,v=Math.max(0,waterAge-(i%5)*.06),height=Math.max(0,4.6*v-3.9*v*v);
+          put(water,i,-3.7+(i%10)*.81,.40+height,side*(2.85-v*.52),1,1+.24*Math.sin(i),1,side*.24);
+        }water.instanceMatrix.needsUpdate=true;
+      }
+      if(smoke.visible){
+        smoke.count=qualityTier===0?8:16;
+        for(let i=0;i<smoke.count;i++){
+          const side=i%2?1:-1,x=i%4<2?-3.5:3.5,age=shotAge,scale=.6+age*.65;
+          put(smoke,i,x+Math.sin(i*2.2)*age*.28,1+age*.82+(i%3)*.12,side*(2.75-age*.43),scale,scale,scale);
+        }smoke.instanceMatrix.needsUpdate=true;
+      }
+      if(flash.visible){for(let i=0;i<4;i++){put(flash,i,i<2?-3.5:3.5,.94,i%2?2.78:-2.78,1.15,1,1);}flash.instanceMatrix.needsUpdate=true;}
+      if(rain.visible){
+        rain.count=qualityTier===0?18:36;
+        for(let i=0;i<rain.count;i++){
+          const fall=(t*5.6+i*.69)%5.6;
+          put(rain,i,-4.5+(i*2.137)%9,6.0-fall,-3.2+(i*1.17)%6.4,1,1,1,-.23);
+        }rain.instanceMatrix.needsUpdate=true;
+      }
     }
 
     function animate(rafTime) {
@@ -6451,14 +6833,16 @@
       playerLegs.forEach((leg,i)=>{leg.rotation.x=walking?Math.sin(elapsed*12+i*Math.PI)*.48:0;});
       updateVisitors(elapsed,frameScale);
 
-      const carouselMotion=motorAdvance(carouselOmega,carouselRatedSpeed,carouselAngularAcceleration,Math.max(0,Math.min(.15,dt)));
+      if(carouselDeckOpen&&!nearCarouselStation())closeCarouselDeckPicker();
+      updateUpgradeEffects(elapsed);
+      const carouselMotion=motorAdvance(carouselOmega,carouselTargetSpeed(),carouselAngularAcceleration,Math.max(0,Math.min(.15,dt)));
       carouselOmega=carouselMotion.omega;carouselAngle+=carouselMotion.angle;
       carousel.rotation.y=angleWrap(carouselAngle);
       updateCarouselExit();
-      horses.forEach((horse,i)=>{horse.position.y=1.6+Math.sin(carouselAngle*2/carouselRatedSpeed+i)*.12;});
+      horses.forEach((horse,i)=>{horse.position.y=(horse.userData.baseY??1.6)+Math.sin(carouselAngle*2/carouselRatedSpeed+i)*.12;});
       // 搭乘時以木馬鞍座為基準，而非把站立角色放在鞍座上方。
       if(ridingPirate){
-        player.position.copy(pirateShip.localToWorld(new THREE.Vector3(.62,.54,0)));
+        player.position.copy(pirateShip.localToWorld(new THREE.Vector3(piratePlayerSeatX(),.54,0)));
         player.rotation.set(0,Math.PI/2,piratePivot.rotation.z);playerLegs.forEach(leg=>leg.rotation.x=-1.35);
       }else if(ridingSkyfall){
         placeSkyfallRider();
@@ -6493,7 +6877,7 @@
         player.visible = false;
         let eye, yaw, pitch;
         if(ridingPirate){
-          eye=pirateShip.localToWorld(new THREE.Vector3(.74,1.54,0));
+          eye=pirateShip.localToWorld(new THREE.Vector3(piratePlayerSeatX()+.12,1.54,0));
           yaw=Math.PI/2+pirateLookYaw;pitch=THREE.MathUtils.clamp(pirateLookPitch+piratePivot.rotation.z*.63,-1.05,1.05);
         }else if(ridingSkyfall){
           eye=skyfallCarriage.localToWorld(new THREE.Vector3(-2.50,1.93,0));
@@ -6675,7 +7059,7 @@
       wp("goalRideProgress").max=g.rides;wp("goalRideProgress").value=Math.min(r.rides.length,g.rides);
       writeChanged(wp("goalUnlock"),next?"升級解鎖："+next.unlocks+"。":"全部設施已解鎖，接著建造完整七座設施。");
       writeChanged(wp("goalTip"),!r.started?"先按右上播放圖示開始營業，再點右下報表查看收支。":
-        r.rides.length>=7?"恭喜！七座設施全部完成，接著準備設備升級。":
+        r.rides.length>=7?"恭喜！七座設施全部完成，點右下「升級」改善體驗。":
         r.ticket>careerFairTicket(r)?"票價偏高，試著降到建議票價以提升入園與評價。":
         r.rides.length<g.rides?"累積資金後，點右下「建造」增加設施。":
         rating<g.rating?"維持合理票價，讓遊客評價逐步改善。":
@@ -6706,12 +7090,13 @@
       writeChanged(wp("financeCosts"),economyMoney(e.costs));
       writeChanged(wp("financeOperatingNet"),economyMoney(e.income-e.costs));
       writeChanged(wp("financeConstruction"),economyMoney(e.construction));
-      writeChanged(wp("financeNet"),economyMoney(e.income-e.costs-e.construction));
-      wp("financeNet").setAttribute("data-negative",String(e.income<e.costs+e.construction));
+      writeChanged(wp("financeUpgrades"),economyMoney(e.upgrades??0));
+      writeChanged(wp("financeNet"),economyMoney(e.income-e.costs-e.construction-(e.upgrades??0)));
+      wp("financeNet").setAttribute("data-negative",String(e.income<e.costs+e.construction+(e.upgrades??0)));
       wp("financeDebtRow").hidden=e.owed<=0;
       writeChanged(wp("financeDebt"),economyMoney(e.owed));
       wp("financeYesterday").hidden=!e.yesterday;
-      if(e.yesterday){const y=e.yesterday;writeChanged(wp("financeYesterday"),"第 "+y.day+" 天結算："+y.guests.toLocaleString("zh-TW")+" 人 · 淨收支 "+economyMoney(y.income-y.costs-y.construction));}
+      if(e.yesterday){const y=e.yesterday;writeChanged(wp("financeYesterday"),"第 "+y.day+" 天結算："+y.guests.toLocaleString("zh-TW")+" 人 · 淨收支 "+economyMoney(y.income-y.costs-y.construction-(y.upgrades??0)));}
     }
     function closeBuildPanel(){
       buildOpen=false;buildPage="catalog";buildSelected=null;buildPreviewActive=false;buildPanelScroll=0;buildListScroll=0;refreshBuildPanel();
@@ -6798,10 +7183,65 @@
       showToast(saved?def.name+" 建造完成！可至體驗模式搭乘。":def.name+" 已建造，但本機儲存失敗，請匯出備份。");
       return true;
     }
+    function closeCarouselDeckPicker(){carouselDeckOpen=false;wp("carouselDeckPanel").hidden=true;}
+    function openCarouselDeckPicker(){
+      if(gameScreen!=="play"||isManagement()||!nearCarouselStation()||isRiding()||rideLevel("carousel","capacity")<4)return false;
+      clearHeldInputs();stopJoystick();setDockPanel(null);carouselDeckOpen=true;wp("carouselDeckPanel").hidden=false;return true;
+    }
+    function closeUpgradePanel(){upgradeOpen=false;upgradeSelected=null;wp("careerUpgradePanel").hidden=true;wp("upgradeToggle").setAttribute("aria-expanded","false");}
+    function toggleUpgradePanel(){
+      if(!isManagement()||gameScreen!=="play"||devOpen)return false;
+      if(upgradeOpen){closeUpgradePanel();return true;}
+      closeBuildPanel();financeOpen=goalOpen=false;refreshFinancePanel();refreshGoalPanel();setDockPanel(null);
+      upgradeOpen=true;upgradeSelected=null;refreshUpgradePanel();wp("careerUpgradePanel").scrollTop=0;return true;
+    }
+    function openUpgradeDetails(id){
+      if(!upgradeOpen||!isManagement()||!Object.hasOwn(UPGRADE_RIDES,id)||!rideEnabled(id))return false;
+      upgradeSelected=id;refreshUpgradePanel();wp("careerUpgradePanel").scrollTop=0;return true;
+    }
+    function refreshUpgradePanel(){
+      const show=upgradeOpen&&gameScreen==="play"&&isManagement();
+      const detail=show&&Object.hasOwn(UPGRADE_RIDES,upgradeSelected)&&rideEnabled(upgradeSelected);
+      wp("careerUpgradePanel").hidden=!show;wp("upgradeToggle").setAttribute("aria-expanded",String(show));
+      wp("upgradeCatalog").hidden=!show||detail;wp("upgradeDetail").hidden=!detail;
+      if(!show)return;
+      const r=careerState;
+      writeChanged(wp("upgradeCash"),economyMoney(r.cash));
+      for(const id of Object.keys(RIDE_CATALOG)){
+        const ride=r.rides.find(x=>x.id===id),supported=Object.hasOwn(UPGRADE_RIDES,id),button=wp("upgradeChoice-"+id);
+        button.disabled=!ride||!supported;
+        writeChanged(wp("upgradeSummary-"+id),!supported?"後續開放":!ride?"尚未建造":"容客 Lv."+ride.capacity+" · 刺激 Lv."+ride.thrill+" · 主題 Lv."+ride.theme);
+      }
+      if(!detail)return;
+      const id=upgradeSelected,ride=r.rides.find(x=>x.id===id);
+      writeChanged(wp("upgradeName"),RIDE_CATALOG[id].name);
+      for(const axis of Object.keys(UPGRADE_AXES)){
+        const level=ride[axis],state=upgradeEligibility(r,id,axis),next=level<5?level+1:level,price=level<5?upgradePrice(id,level):0;
+        writeChanged(wp("upgradeLevel-"+axis),"Lv."+level+(level<5?" → "+next:" ・滿級"));
+        writeChanged(wp("upgradeEffect-"+axis),upgradeEffect(id,axis,level)+(level<5?" → "+upgradeEffect(id,axis,next):""));
+        const projected={...r,rides:r.rides.map(x=>x.id!==id?x:{...x,[axis]:next})};
+        const advice=state==="max"?"已達最高等級。":state==="locked"?"樂園 Lv."+level+" 解鎖。":r.economy.owed>0?"請先清償營運費用。":
+          "建議票價 "+economyMoney(careerSuggestedTicket(r))+" → "+economyMoney(careerSuggestedTicket(projected))+"；每小時成本 +"+economyMoney(careerCostRate(projected)-careerCostRate(r));
+        writeChanged(wp("upgradeAdvice-"+axis),advice);
+        writeChanged(wp("upgradePrice-"+axis),level===5?"已完成":economyMoney(price)+(state==="funds"&&r.cash<price?"・不足":""));
+        const buy=wp("upgradeBuy-"+axis);buy.disabled=state!=="ready";
+        writeChanged(buy,state==="max"?"滿級":state==="locked"?"未解鎖":state==="funds"?"資金不足":"升級");
+      }
+    }
+    function purchaseUpgrade(id,axis){
+      if(!isManagement()||gameScreen!=="play"||devOpen||!upgradeOpen||id!==upgradeSelected||upgradeEligibility(careerState,id,axis)!=="ready")return false;
+      const r=careerState,ride=r.rides.find(x=>x.id===id),old=ride[axis],price=upgradePrice(id,old);
+      if(!window.confirm(RIDE_CATALOG[id].name+"｜"+UPGRADE_AXES[axis]+" Lv."+old+" → "+(old+1)+"\n費用 "+economyMoney(price)+"；剩餘 "+economyMoney(r.cash-price)+"。"))return false;
+      if(r!==careerState||ride[axis]!==old||upgradeEligibility(r,id,axis)!=="ready")return false;
+      captureCareerState();r.cash-=price;r.economy.upgrades=(r.economy.upgrades??0)+price;ride[axis]++;
+      applyRideUpgrades();refreshSessionUI();const saved=saveCareer();
+      showToast(RIDE_CATALOG[id].name+" "+UPGRADE_AXES[axis]+" Lv."+ride[axis]+(saved?" 已升級！":" 已升級，但儲存失敗，請匯出備份。"));
+      return true;
+    }
     function toggleBuildPanel(){
       if(!isManagement()||gameScreen!=="play")return;
       if(buildOpen){if(buildPreviewActive)returnToBuildPanel();else closeBuildPanel();return;}
-      goalOpen=false;financeOpen=false;refreshGoalPanel();refreshFinancePanel();setDockPanel(null);
+      goalOpen=false;financeOpen=false;closeUpgradePanel();refreshGoalPanel();refreshFinancePanel();setDockPanel(null);
       buildOpen=true;buildPage="catalog";buildSelected=null;buildPreviewActive=false;buildListScroll=0;buildPanelScroll=0;
       refreshBuildPanel();
       wp("careerBuildPanel").scrollTop=0;
@@ -6815,6 +7255,7 @@
       if(goalOpen)refreshGoalPanel();
       if(financeOpen)refreshFinancePanel();
       if(buildOpen)refreshBuildPanel();
+      if(upgradeOpen)refreshUpgradePanel();
     }
     function setCareerTicket(amount){
       if(!isManagement()||!Number.isFinite(amount))return false;
@@ -6852,13 +7293,14 @@
         wp("careerSpeed").textContent=careerClockRate+"×";wp("careerSpeed").setAttribute("aria-label","營運速度 "+careerClockRate+" 倍，點擊切換");wp("careerSpeed").setAttribute("title","營運速度 "+careerClockRate+" 倍，點擊切換");
         refreshEconomyHUD();
       }
-      refreshGoalPanel();refreshFinancePanel();refreshBuildPanel();lastTimePanelKey="";updateTimeLabel();syncRideControls();updateRideStatus();
+      refreshGoalPanel();refreshFinancePanel();refreshBuildPanel();refreshUpgradePanel();lastTimePanelKey="";updateTimeLabel();syncRideControls();updateRideStatus();
     }
     function applyCareerWorld(){
       for(const [id,roots] of Object.entries(careerRoots)){
         const visible=rideEnabled(id);
         for(const root of roots)root.visible=visible;
       }
+      applyRideUpgrades();
       // These visibility flags are animation/light controlled and must be restored consistently.
       darkInterior.visible=false;darkCar.visible=false;splashMesh.visible=false;castleInterior.visible=false;
       setParkLighting(parkHour);
@@ -6895,7 +7337,7 @@
       return true;
     }
     function stopSessionInputs(){
-      clearRidePassengers();
+      clearRidePassengers();closeUpgradePanel();closeCarouselDeckPicker();
       clearHeldInputs();autoPath=[];autoDestination=null;destinationMarker.style.display="none";financeOpen=false;closeBuildPanel();setDockPanel(null);setRideExitPanel(false);
       if(devOpen)setDevPanel(false);
     }
@@ -7073,7 +7515,7 @@
       }
       wp("devRideApply").disabled=!r;
       wp("devLocate").disabled=!r&&!isManagement();
-      wp("devRideNote").textContent=r?"目前 Lv."+r.capacity+"／"+r.thrill+"／"+r.theme+"。等級僅寫入測試數據，實際效果由 v0.18 起實裝。":"尚未建造；可先解鎖全部設施或以建造工具購買。";
+      wp("devRideNote").textContent=r?"目前 Lv."+r.capacity+"／"+r.thrill+"／"+r.theme+"。前三座設施已生效；其餘設施後續開放。":"尚未建造；可先解鎖全部設施或以建造工具購買。";
     }
     function refreshDevPanel(){
       if(!isTestSession()||!devOpen)return;
@@ -7089,7 +7531,7 @@
       if(open){
         if(!isTestSession()||!canChangeSession())return false;
         clearHeldInputs();autoPath=[];autoDestination=null;destinationMarker.style.display="none";
-        goalOpen=false;financeOpen=false;closeBuildPanel();refreshGoalPanel();refreshFinancePanel();setDockPanel(null);setRideExitPanel(false);
+        goalOpen=false;financeOpen=false;closeBuildPanel();closeUpgradePanel();closeCarouselDeckPicker();refreshGoalPanel();refreshFinancePanel();setDockPanel(null);setRideExitPanel(false);
         devOpen=true;wp("devOverlay").hidden=false;wp("devToggle").setAttribute("aria-expanded","true");
         wp("devPanel").scrollTop=0;devFeedback("僅影響測試園區。");refreshDevPanel();return true;
       }
@@ -7134,7 +7576,8 @@
       const levels=["devCapacity","devThrill","devTheme"].map(id=>Number(wp(id).value));
       if(levels.some(v=>!Number.isInteger(v)||v<1||v>5))return false;
       [r.capacity,r.thrill,r.theme]=levels;
-      return devCommit("已設定 "+RIDE_CATALOG[r.id].name+" 的等級。此版本尚未啟用升級效果。");
+      applyRideUpgrades();
+      return devCommit("已設定 "+RIDE_CATALOG[r.id].name+" 的等級。"+(Object.hasOwn(UPGRADE_RIDES,r.id)?"實體效果已套用。":"實體效果將於後續開放。"));
     }
     function devLocateRide(){
       if(!canDevEdit())return false;
@@ -7233,14 +7676,22 @@
     });
     wp("newConfirm").addEventListener("click",replaceCareerFromStart);
     wp("sessionMenu").addEventListener("click",returnToMainMenu);wp("sessionMode").addEventListener("click",switchCareerMode);
-    wp("goalToggle").addEventListener("click",()=>{goalOpen=!goalOpen;if(goalOpen){financeOpen=false;closeBuildPanel();refreshFinancePanel();setDockPanel(null);}refreshGoalPanel();});wp("goalClose").addEventListener("click",()=>{goalOpen=false;refreshGoalPanel();});
+    wp("goalToggle").addEventListener("click",()=>{goalOpen=!goalOpen;if(goalOpen){financeOpen=false;closeBuildPanel();closeUpgradePanel();refreshFinancePanel();setDockPanel(null);}refreshGoalPanel();});wp("goalClose").addEventListener("click",()=>{goalOpen=false;refreshGoalPanel();});
     function toggleFinanceView(view){
       if(!isManagement()||gameScreen!=="play")return;
       const alreadyOpen=financeOpen&&financeView===view;
       financeOpen=!alreadyOpen;financeView=view;
-      if(financeOpen){goalOpen=false;closeBuildPanel();refreshGoalPanel();setDockPanel(null);}
+      if(financeOpen){goalOpen=false;closeBuildPanel();closeUpgradePanel();refreshGoalPanel();setDockPanel(null);}
       refreshFinancePanel();
     }
+    wp("upgradeToggle").addEventListener("click",toggleUpgradePanel);
+    wp("upgradeClose").addEventListener("click",closeUpgradePanel);
+    wp("upgradeBack").addEventListener("click",()=>{upgradeSelected=null;refreshUpgradePanel();wp("careerUpgradePanel").scrollTop=0;});
+    for(const id of Object.keys(RIDE_CATALOG))wp("upgradeChoice-"+id).addEventListener("click",()=>openUpgradeDetails(id));
+    for(const axis of Object.keys(UPGRADE_AXES))wp("upgradeBuy-"+axis).addEventListener("click",()=>purchaseUpgrade(upgradeSelected,axis));
+    wp("carouselDeckClose").addEventListener("click",closeCarouselDeckPicker);
+    wp("carouselDeckLower").addEventListener("click",()=>boardCarouselDeck(0));
+    wp("carouselDeckUpper").addEventListener("click",()=>boardCarouselDeck(1));
     wp("buildToggle").addEventListener("click",toggleBuildPanel);
     wp("buildClose").addEventListener("click",closeBuildPanel);
     for(const id of Object.keys(BUILD_PLOTS))wp("buildChoice-"+id).addEventListener("click",()=>openBuildDetails(id));
