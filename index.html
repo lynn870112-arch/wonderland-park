@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Wonderland Park｜奇幻樂園 v0.18.0.1</title>
+  <title>Wonderland Park｜奇幻樂園 v0.18.0.2</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -449,7 +449,7 @@
     @media (orientation:landscape) and (max-height:520px){
       #rideExitPanel{right:calc(var(--dock-right) + 88px);bottom:max(14px,calc(env(safe-area-inset-bottom,0px) + 10px));}
     }
-    /* v0.18.0.1: shared career / experience and independent demo. */
+    /* v0.18.0.2: shared career / experience and independent demo. */
     [hidden]{display:none!important}
     .wp-button{font-size:13px;font-weight:700;line-height:1.35;font-family:inherit;color:#fff0c4;background:#354c5c;border:1px solid #d4ba83;border-radius:2px;min-height:40px;padding:8px 10px;cursor:pointer;touch-action:manipulation;box-shadow:2px 2px 0 #17293799}
     .wp-button:disabled{opacity:.42;cursor:not-allowed;box-shadow:none}
@@ -493,7 +493,7 @@
     .time-options .career-hidden[hidden]{display:none!important}
     @media(max-width:560px){.wp-start-card{padding:16px}.wp-menu-actions button{min-height:48px;padding:7px 10px}.wp-start-card .menu-sub{margin-bottom:12px}#sessionControls{gap:3px;margin-top:5px}#sessionControls .wp-button{min-height:34px;padding:4px 6px;font-size:10px}#careerStats{font-size:10px}#careerGoalPanel{width:min(240px,calc(100vw - 24px));top:50%;max-height:calc(100dvh - 40px)}}
     @media(orientation:landscape) and (max-height:520px){#mainMenu{place-items:start center;padding:10px}.wp-start-card{margin:0 auto;width:min(470px,100%);padding:13px}.wp-start-card .menu-sub{margin:4px 0 9px}.wp-menu-actions{grid-template-columns:1fr 1fr}.wp-menu-actions button{font-size:14px;min-height:45px;padding:7px}.wp-start-card h1{font-size:22px}#careerGoalPanel{width:220px;max-height:calc(100dvh - 24px)}}
-    /* v0.18.0.1: compact session header, three separate stats and vertical icon rail. */
+    /* v0.18.0.2: compact session header, three separate stats and vertical icon rail. */
     :root{
       --hud-left:max(14px,calc(env(safe-area-inset-left,0px) + 8px));
       --hud-width: min(310px,calc(100vw - var(--hud-left) - var(--dock-right) - var(--dock-width) - 10px));
@@ -608,7 +608,7 @@
       .touch-controls #joystick{left:calc(var(--hud-left) + var(--hud-icon) + 12px);width:96px;height:96px}
       .touch-controls #joystickKnob{width:38px;height:38px}
     }
-    /* v0.18.0.1 - aligned interaction notice, destination-aware mode icon, icon-only controls. */
+    /* v0.18.0.2 - aligned interaction notice, destination-aware mode icon, icon-only controls. */
     #sessionMode[data-target-mode="experience"] .mode-management,
     #sessionMode[data-target-mode="management"] .mode-experience,
     #careerPause[data-action="play"] .career-pause,
@@ -641,7 +641,7 @@
         left:calc(var(--hud-left) + var(--hud-icon) + 12px);
       }
     }
-    /* v0.18.0.1: balanced park header and on-demand financial panel. */
+    /* v0.18.0.2: balanced park header and on-demand financial panel. */
     .wp-start-card h1,#hud #careerNameLine,.touch-controls #hud #careerNameLine{
       font-family:"Arial Black","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;font-weight:900;
     }
@@ -697,7 +697,7 @@
       #careerHeader{padding:4px 8px;gap:7px}
       #careerFinancePanel{top:var(--hud-rail-top);left:calc(var(--hud-left) + var(--hud-icon) + 9px);max-height:calc(100dvh - var(--hud-rail-top) - max(14px,env(safe-area-inset-bottom,0px)))}
     }
-    /* v0.18.0.1 — passive overview, upper gameplay controls, lower business actions. */
+    /* v0.18.0.2 — passive overview, upper gameplay controls, lower business actions. */
     :root{
       --hud-stats-h:48px;
       --top-dock-stack:140px;
@@ -899,7 +899,7 @@
       body.wp-management,body[data-wp-mode="demo"]{--nav-cols:2;--nav-rows:2}
     }
 
-    /* v0.18.0.1 — aligned overview, non-blocking tool rail and facility catalogue. */
+    /* v0.18.0.2 — aligned overview, non-blocking tool rail and facility catalogue. */
     body.wp-management{
       --nav-start:var(--hud-rail-top);
       --top-dock-stack:calc(var(--hud-head-h) + var(--hud-stats-h) + 2 * var(--hud-gap) + var(--nav-height));
@@ -965,7 +965,7 @@
       .build-catalog-grid{grid-template-columns:minmax(0,1fr)}
     }
 
-    /* v0.18.0.1 — consistent clock bars, close icon, two-step construction catalogue. */
+    /* v0.18.0.2 — consistent clock bars, close icon, two-step construction catalogue. */
     body:not(.wp-management){
       --nav-start:var(--hud-rail-top);
       --top-dock-stack:calc(var(--hud-head-h) + var(--hud-gap) + var(--nav-height));
@@ -976,7 +976,7 @@
     #uiDock #sessionControls #viewToggle{gap:2px;padding:2px 0}
     #uiDock #sessionControls #viewToggle svg{width:21px;height:21px}
     body.wp-management #rideStatus{display:none!important}
-    /* v0.18.0.1: half-size close square, anchored at the upper right without enlarging the header. */
+    /* v0.18.0.2: half-size close square, anchored at the upper right without enlarging the header. */
     #uiPanels .dock-panel .dock-heading,#careerBuildPanel .build-head,
     #careerFinancePanel .finance-head,#careerGoalPanel .goal-head,
     #rideExitPanel .dock-heading,#panel .dock-heading{
@@ -1054,7 +1054,7 @@
     #carouselDeckPanel p{margin:4px 0 10px;font-size:12px;color:#d0e0d3}
     #carouselDeckPanel .deck-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
     #carouselDeckPanel .deck-grid button{min-height:48px;line-height:1.3}
-    /* v0.18.0.1: private-by-convention test workspace, no extra controls in the ordinary park. */
+    /* v0.18.0.2: private-by-convention test workspace, no extra controls in the ordinary park. */
     #menuDevEntry{display:block;margin:6px auto 0;padding:6px 12px;min-height:32px;border:0;background:none;color:#a8c1b8;font:inherit;font-size:11px;cursor:pointer;touch-action:manipulation}
     #menuDevEntry:focus-visible{outline:2px solid #c3f3e3}
     #menuDevPin input,#devPanel input,#devPanel select{width:100%;min-width:0;min-height:40px;border:1px solid #aabca4;border-radius:2px;background:#172d3b;color:#fff0c4;font:inherit;font-size:16px;padding:6px 8px;box-sizing:border-box}
@@ -1079,6 +1079,42 @@
     #devPanel .dev-wide{grid-column:1/-1}
     #devPanel #devReset{border-color:#b99d85;color:#f6d9bf;background:#594c43}
     #devPanel .dev-summary{color:#f6e4b4;font-weight:700}
+    /* v0.18.0.2 — one low, balanced management toolbar, with safe-area spacing. */
+    body.wp-management{
+      --op-height:56px;
+      --op-bottom:env(safe-area-inset-bottom,0px);
+      --op-panel-bottom:calc(var(--op-height) + var(--op-bottom) + 8px);
+    }
+    body.wp-management #careerTools{
+      inset:auto 0 0 0;width:100%;height:calc(var(--op-height) + var(--op-bottom));
+      display:grid;grid-template-columns:repeat(5,minmax(0,132px));justify-content:center;
+      align-content:center;align-items:center;gap:clamp(3px,1vw,9px);
+      box-sizing:border-box;padding:4px max(7px,env(safe-area-inset-right,0px)) calc(4px + var(--op-bottom)) max(7px,env(safe-area-inset-left,0px));
+      background:linear-gradient(180deg,#30495aef,#203442f7);border-top:2px solid #d7bb86;
+      box-shadow:0 -3px 0 #17293755;z-index:12;
+    }
+    body.wp-management #careerTools .career-tool{
+      width:100%;height:44px;min-width:0;min-height:44px;padding:2px 3px;gap:1px;
+      border:1px solid #c5aa77;border-radius:2px;background:#2b4350;box-shadow:none;
+      color:#fff0c4;font-size:12px;touch-action:manipulation;
+    }
+    body.wp-management #careerTools .career-tool[aria-expanded="true"]{background:#e2c78f;color:#24394a}
+    body.wp-management #careerTools .career-tool svg{width:20px;height:20px}
+    body.wp-management #careerTools .tool-label{font-size:11px;line-height:12px}
+    body.wp-management.touch-controls #joystick{bottom:calc(var(--op-height) + var(--op-bottom) + 15px)}
+    body.wp-management #gameSignature{bottom:calc(var(--op-height) + var(--op-bottom) + 2px)}
+    body.wp-management #toast{bottom:calc(var(--op-height) + var(--op-bottom) + 48px)}
+    body.wp-management.touch-controls #toast{bottom:calc(var(--op-height) + var(--op-bottom) + 138px);max-width:70%}
+    @media(orientation:landscape) and (max-height:520px){
+      body.wp-management{--op-height:50px}
+      body.wp-management #careerTools{padding-top:2px;padding-bottom:calc(2px + var(--op-bottom))}
+      body.wp-management.touch-controls #joystick{bottom:calc(var(--op-height) + var(--op-bottom) + 10px)}
+      body.wp-management.touch-controls #toast{bottom:calc(var(--op-height) + var(--op-bottom) + 12px);max-width:calc(100% - 280px)}
+    }
+    @media(max-width:300px){
+      body.wp-management #careerTools{gap:3px;padding-left:4px;padding-right:4px}
+      body.wp-management #careerTools .tool-label{font-size:10px}
+    }
   </style>
 </head>
 <body class="wp-menu">
@@ -1094,7 +1130,7 @@
       <div class="career-stat rating"><span class="stat-label">評分</span><strong id="careerRating" aria-label="樂園評分 70">70分</strong></div>
     </div>
   </header>
-  <div id="gameSignature" aria-label="Wonderland Park 版本 0.18.0.1">✦ WONDERLAND PARK · v0.18.0.1</div>
+  <div id="gameSignature" aria-label="Wonderland Park 版本 0.18.0.2">✦ WONDERLAND PARK · v0.18.0.2</div>
 
   <div id="help">
     移動：WASD 或方向鍵／點擊地面<br>
@@ -1197,7 +1233,7 @@
   <canvas id="game"></canvas>
   <div id="mainMenu" role="dialog" aria-modal="true" aria-label="Wonderland Park 主選單">
     <div class="wp-start-card">
-      <h1>✦ WONDERLAND PARK</h1><p class="menu-sub">奇幻樂園 · 像素版 0.18.0.1</p>
+      <h1>✦ WONDERLAND PARK</h1><p class="menu-sub">奇幻樂園 · 像素版 0.18.0.2</p>
       <section id="menuHome">
         <div class="wp-menu-actions">
           <button id="menuManage" class="wp-button primary" type="button">營運模式<small id="menuManageDesc">建立自己的夢想樂園</small></button>
@@ -1453,7 +1489,7 @@
     }
   </script>
 
-  <div id="startupStatus" style="position:fixed;top:125px;left:20px;right:20px;z-index:100;background:#26364b;color:white;padding:16px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere">正在載入遊戲引擎…（像素樂園 v0.18.0.1）</div>
+  <div id="startupStatus" style="position:fixed;top:125px;left:20px;right:20px;z-index:100;background:#26364b;color:white;padding:16px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere">正在載入遊戲引擎…（像素樂園 v0.18.0.2）</div>
   <script>
     window.addEventListener('error', function(e) { document.getElementById('startupStatus').style.display='block'; document.getElementById('startupStatus').textContent='遊戲錯誤：'+(e.message || '資源載入失敗')+' '+(e.lineno || ''); });
     window.addEventListener('unhandledrejection', function(e) { document.getElementById('startupStatus').style.display='block'; document.getElementById('startupStatus').textContent='遊戲錯誤：'+String(e.reason); });
@@ -1463,7 +1499,7 @@
     try {
     const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
     status.textContent = '引擎載入成功，正在建立樂園…';
-    // v0.18.0.1: data model is separate from the existing render/ride simulation.
+    // v0.18.0.2: data model is separate from the existing render/ride simulation.
     // Roadmap: v0.18.4 adds autonomous cycles/boarding for the five currently idle rides; then build show infrastructure (fireworks plaza, fountain,
     // parade base and stage); upgrade production quality independently; manage schedules
     // and show operating costs in a dedicated activity panel. Upgrade spending is an optional v1 ledger field; older saves migrate without changes.
@@ -1480,8 +1516,8 @@
       coaster:{name:"琥珀礦山探險",cost:48000,value:50},boat:{name:"遠古失落世界",cost:60000,value:55},dark:{name:"極光奇航",cost:75000,value:65}
     });
     const UPGRADE_RIDES=Object.freeze({
-      carousel:{seats:[8,10,12,20,24],speed:[.35,.49,.65,.82,1.0],themes:["經典木馬","糖果嘉年華","幻花夢境","皇家星冠","浮空星夢宮殿"]},
-      ferris:{seats:[20,22,24,26,28],speed:[1,40/36,40/32,40/28,40/25],themes:["經典彩艙","科技金屬","星際觀景艙","極光能量輪","超維星際之門"]},
+      carousel:{seats:[8,10,12,20,24],speed:[.27,.31,.35,.39,.44],themes:["經典木馬","金色古典","歐式宮廷","皇家御庭","帝國金殿"]},
+      ferris:{seats:[20,22,24,26,28],speed:[1,44/40,44/36,44/32,44/28],themes:["經典彩艙","金屬景觀艙","圓弧全景艙","科技太空艙","豪華全景太空艙"]},
       pirate:{seats:[8,10,12,14,16],speed:[1.06,1.22,1.43,Math.PI/2,2*Math.PI],themes:["經典帆船","藏寶港口","浪花航道","海戰波浪劇場","暴風海戰・巨浪"]},
     });
     const UPGRADE_AXES={capacity:"容客量",thrill:"刺激度",theme:"主題度"};
@@ -1507,9 +1543,9 @@
       const d=UPGRADE_RIDES[id],i=level-1;
       if(axis==="capacity")return d.seats[i]+" 席"+(id==="carousel"&&level>=4?"・雙層":id==="ferris"&&level>=3?"・"+["","","加大輪體","巨型輪體","超大型輪體"][i]:id==="pirate"&&level>=3?"・"+["","","加長船身","大型戰船","巨型戰船"][i]:"");
       if(axis==="theme")return d.themes[i];
-      if(id==="carousel")return (d.speed[i]*60/(2*Math.PI)).toFixed(1)+" 圈／分鐘"+(level>=3?"・強化起伏":"");
-      if(id==="ferris")return (40/d.speed[i]).toFixed(1)+" 秒／圈";
-      return level===5?"360° 全翻轉":level===4?"90° 垂直擺盪":"目標擺幅 "+Math.round(d.speed[i]*180/Math.PI)+"°";
+      if(id==="carousel")return (d.speed[i]*60/(2*Math.PI)).toFixed(1)+" 圈／分鐘"+(level>=3?"・柔和起伏":"");
+      if(id==="ferris")return (44/d.speed[i]).toFixed(1)+" 秒／圈";
+      return level===5?"漸增擺幅・360° 翻轉":level===4?"90° 垂直擺盪":"目標擺幅 "+Math.round(d.speed[i]*180/Math.PI)+"°";
     }
     const STARTERS=["carousel","ferris","pirate"];
     const BUILD_PLOTS=Object.freeze({
@@ -2288,7 +2324,7 @@
     // ---------- 星光摩天輪：獨立設施模型 ----------
     // 保存亂數狀態，避免影響既有的樹木配色與花園。
     const seedBeforeFerris = seed;
-    const ferrisRadius = 5.5, ferrisHubHeight = 7.7, ferrisPeriod = 40;
+    const ferrisRadius = 5.5, ferrisHubHeight = 7.7, ferrisPeriod = 44;
     const ferrisSpeed = Math.PI * 2 / ferrisPeriod;
     const ferrisCount = 10;
     const ferris = new THREE.Group();
@@ -4216,12 +4252,40 @@
     const pirateDuration=38,piratePendulumLength=5.65,piratePhysicsHz=240;
     function makePirateMotionSamples(level){
       const pirateMotionSamples=new Float32Array((pirateDuration*piratePhysicsHz+1)*2);
-      // Lv4/5 are fictional motor-driven stunt rides. Smooth, analytic angular profiles
-      // guarantee zero velocity at turnarounds and a continuous, exact station return.
-      if(level>=4){
+      // Lv5: continuously driven pendulum. Bottom-pass energy grows on both
+      // sides until the same swing crosses the inverted apex with nonzero velocity.
+      // Brake progressively only after the complete revolution, then center the ship.
+      if(level===5){
+        const dt=1/piratePhysicsHz,k=rideGravity/piratePendulumLength;
+        let angle=0,omega=0,flip=0,flipTime=0;
+        for(let i=1;i<=pirateDuration*piratePhysicsHz;i++){
+          const t=(i-1)*dt,local=Math.atan2(Math.sin(angle),Math.cos(angle));
+          const energy=.5*omega*omega+k*(1-Math.cos(angle));
+          // Gradually increase the drive's energy target past the inversion threshold.
+          const target=k*(1-Math.cos(Math.min(Math.PI,.68+t*.154)))+THREE.MathUtils.clamp((t-16)*.20,0,1);
+          let motor=(omega>=0?1:-1)*2.5*THREE.MathUtils.clamp((target-energy)*2.5,0,1)*Math.max(0,1-Math.abs(local)/1.1);
+          let damping=.025;
+          if(!flip&&Math.abs(angle)>=Math.PI*2){flip=Math.sign(angle);flipTime=t;}
+          if(flip){
+            const age=t-flipTime;
+            damping=THREE.MathUtils.lerp(.025,1.5,THREE.MathUtils.clamp(age/.60,0,1));
+            const center=THREE.MathUtils.clamp((age-4)/1.5,0,1);
+            damping=THREE.MathUtils.lerp(damping,2.8,center);
+            motor=-2.2*(angle-flip*Math.PI*2)*center;
+          }
+          omega+=(-k*Math.sin(angle)-damping*omega+motor)*dt;
+          angle+=omega*dt;
+          pirateMotionSamples[2*i]=angle;pirateMotionSamples[2*i+1]=omega;
+        }
+        // The drive has already settled to the station within simulation precision.
+        pirateMotionSamples[pirateMotionSamples.length-2]=flip*Math.PI*2;
+        pirateMotionSamples[pirateMotionSamples.length-1]=0;
+        return pirateMotionSamples;
+      }
+      // Lv4: exact 90-degree powered swing.
+      if(level===4){
         const deg=Math.PI/180;
-        const points=(level===4?[[0,0],[3,40],[7,-63],[11,82],[15,-90],[19,90],[23,-90],[27,90],[31,-44],[35,0],[38,0]]:
-          [[0,0],[3,48],[7,-76],[11,96],[15,-105],[19,0],[21,0],[33,360],[38,360]]);
+        const points=[[0,0],[3,40],[7,-63],[11,82],[15,-90],[19,90],[23,-90],[27,90],[31,-44],[35,0],[38,0]];
         let j=0;
         for(let i=0;i<=pirateDuration*piratePhysicsHz;i++){
           const t=i/piratePhysicsHz;
@@ -4552,7 +4616,7 @@
     let ferrisExitRequested = false;
     let currentFerrisCabin = null;
     let ferrisAngle=0,ferrisOmega=0,carouselAngle=0,carouselOmega=0;
-    const ferrisAngularAcceleration=.055,carouselAngularAcceleration=.13,carouselRatedSpeed=.35;
+    const ferrisAngularAcceleration=.055,carouselAngularAcceleration=.10,carouselRatedSpeed=.27;
     let ridingCoaster=false, coasterU=0, coasterVelocity=0, coasterDispatch=0, coasterPriorMode="third";
     let coasterLookYaw=0,coasterLookPitch=0,coasterOrbitYaw=0,coasterOrbitDistance=7.5;
     let ridingBoat=false,boatU=0,boatVelocity=0,boatDispatch=0,boatPriorMode="third";
@@ -6446,7 +6510,7 @@
       const target=ridingDark?(cameraMode==="first"?(camera.aspect<1?100:78):(camera.aspect<1?94:72)):(ridingPirate||insideCastle)?(camera.aspect<1?70:55):38;
       if(camera.fov!==target){camera.fov=target;camera.updateProjectionMatrix();}
     }
-    // v0.18.0.1：同乘遊客是低多邊形、可重用的視覺代表，不會改變營運客流或收入。
+    // v0.18.0.2：同乘遊客是低多邊形、可重用的視覺代表，不會改變營運客流或收入。
     // 座位座標以座面為原點；合併所有方塊與頂點色，每位乘客只需一個 mesh。
     const passengerPalette=[0xa86583,0x648b9d,0xc99b56,0x779774,0x8876ad,0xb86c57,0x568d88];
     function makePassengerGeometry(color,index,onHorse=false){
@@ -6577,10 +6641,10 @@
     ferrisCabins.forEach(c=>batchStaticBoxes(c.group,"ferris-cabin"));
     const lowerHorsePool=horses.slice(),upperHorsePool=[],carouselRoofHeights=carouselRoofParts.map(o=>o.position.y);
     const cabinPool=ferrisCabins.slice(),pirateRowPool=pirateRows.slice();
-    let appliedUpgradeKey="",upperDeckModel=null,carouselCrown=null,ferrisTechRing=null,pirateDecor=null,pirateFx=null,upgradeLightTick=-1;
+    let appliedUpgradeKey="",upperDeckModel=null,carouselCrown=null,pirateDecor=null,pirateFx=null;
     const carouselThemes=[],carouselInteriorThemes=[],ferrisCapacityModels=[],pirateCapacityModels=[];
-    let ferrisCosmos=null,pirateSea=null;
-    const carouselBob=[.12,.18,.23,.29,.34];
+    let pirateSea=null;
+    const carouselBob=[.06,.075,.09,.105,.13];
     const ferrisSize=[1,1,1.08,1.16,1.25],ferrisCabinSize=[1,1,1.025,1.07,1.12];
     const pirateLengthScale=[1,1,1.12,1.23,1.36],pirateWidthScale=[1,1,1.025,1.065,1.10];
     function accentMesh(parent,geometry,material,x,y,z,sx=1,sy=1,sz=1){
@@ -6612,8 +6676,8 @@
     function accentTorus(parent,r,t,material,x,y,z,rx=0,ry=0){
       const o=accentMesh(parent,new THREE.TorusGeometry(r,t,5,32),material,x,y,z);o.rotation.set(rx,ry,0);return o;
     }
-    const carouselColors=[0xc36c93,0xe9a5b7,0x75b6b3,0x9678bd,0x495b9e];
-    const ferryColors=[0xf6bf8c,0x86bdcc,0x5a91c7,0x7d85be,0x375b92];
+    const carouselColors=[0xc36c93,0xa74454,0x2f5773,0x873343,0x702941];
+    const ferryColors=[0xf6bf8c,0x96b6c4,0xa1c1d0,0xa3b9cc,0xd7cfbd];
     const carouselThemeGlow=new THREE.MeshStandardMaterial({color:0xffdba0,emissive:0xffc47c,emissiveIntensity:.35,roughness:.72});
     const techTrim=new THREE.MeshStandardMaterial({color:0x95dfe8,emissive:0x43bded,emissiveIntensity:.4,roughness:.52,metalness:.25});
     function carouselTargetSpeed(){return UPGRADE_RIDES.carousel.speed[rideLevel("carousel","thrill")-1];}
@@ -6653,94 +6717,113 @@
       batchStaticBoxes(g,"carousel-upper");return g;
     }
     function makeCarouselTheme(level){
-      const g=new THREE.Group();g.name="木馬主題 Lv"+level;
-      const pink=mat(0xe991ba),cream=mat(0xffe0a5),violet=mat(0x9a74c3),mint=mat(0x8bddd2);
-      const cyan=glowColor(0x9efbff),amber=glowColor(0xffda83),magenta=glowColor(0xf9a7f2);
-      const gem=new THREE.OctahedronGeometry(.5,0),ball=new THREE.IcosahedronGeometry(.5,0),cone=new THREE.ConeGeometry(.46,1.1,8);
-      if(level===2){
-        // Alternating candy panels conform to the conical roof. Large candy finials ring the edge.
-        for(let i=0;i<16;i++){
-          const a=i*Math.PI*2/16,b=(i+1)*Math.PI*2/16;
-          const r=3.53,geo=new THREE.BufferGeometry();
-          geo.setAttribute("position",new THREE.Float32BufferAttribute([0,5.19,0,r*Math.cos(a),3.65,r*Math.sin(a),r*Math.cos(b),3.65,r*Math.sin(b)],3));geo.computeVertexNormals();
-          const stripe=new THREE.Mesh(geo,(i%2?cream:pink).clone());stripe.material.side=THREE.DoubleSide;g.add(stripe);
-          const t=(a+b)/2;
-          accentMesh(g,ball,i%2?pink:mint,Math.cos(t)*3.47,3.97,Math.sin(t)*3.47,.7,.85,.7);
+      const g=new THREE.Group();g.name="皇家木馬主題 Lv"+level;
+      const ivory=mat(0xffe4b4),gold=mat(0xdbb263),antique=mat(0xae7939),velvet=mat(level===3?0x2d5775:0x83334f);
+      const pearl=glowColor(0xffe2a2),bead=new THREE.IcosahedronGeometry(.17,0),finial=new THREE.OctahedronGeometry(.24,0);
+      const dome=new THREE.SphereGeometry(1,16,8,0,Math.PI*2,0,Math.PI/2);
+      // Architectural frieze: increasingly deep cream/gold cornices, velvet relief panels,
+      // warm pearl lamps and scalloped shields rather than floating fantasy ornaments.
+      addCylinder(0,3.78,0,3.63,3.63,.18,gold,g);
+      addCylinder(0,3.94,0,3.60,3.64,level>=4?.22:.14,ivory,g);
+      addCylinder(0,3.60,0,3.51,3.56,.12,antique,g);
+      const n=level>=4?16:12;
+      for(let i=0;i<n;i++){
+        const a=i*Math.PI*2/n,x=Math.cos(a)*3.55,z=Math.sin(a)*3.55;
+        // Tangential decorative panels, raised filigree rosettes and gold mouldings.
+        const panel=addBox(x,3.91,z,level>=4?.72:.88,.20,.085,velvet,g);panel.rotation.y=-a-Math.PI/2;
+        const oval=accentMesh(g,bead,level===2?ivory:gold,Math.cos(a)*3.61,4.04,Math.sin(a)*3.61,1.12,1.38,.65);oval.rotation.y=-a-Math.PI/2;
+        accentMesh(g,bead,pearl,Math.cos(a)*3.47,3.50,Math.sin(a)*3.47,.5,.52,.5);
+        if(level>=3){
+          // Roof ribs join finial to lower cornice; their profile follows the cone.
+          const b=new THREE.Vector3(Math.cos(a)*3.43,3.76,Math.sin(a)*3.43);
+          const c=new THREE.Vector3(Math.cos(a)*.44,5.03,Math.sin(a)*.44);
+          wheelBeam(g,b,c,level>=4?.105:.075,.09,gold);
+          if(level>=4)accentMesh(g,finial,gold,Math.cos(a)*3.35,4.20,Math.sin(a)*3.35,.6,1.2,.6);
         }
-        accentMesh(g,ball,pink,0,5.65,0,1.6,1.25,1.6);accentMesh(g,gem,cream,0,6.18,0,.55,.8,.55);
-      }else if(level===3){
-        // Blooming roof silhouette, glowing flower centers and a giant lotus crown.
-        for(let i=0;i<10;i++){
-          const a=i*2*Math.PI/10,r=2.7;
-          const petal=accentMesh(g,ball,i%2?pink:violet,Math.cos(a)*r,4.38,Math.sin(a)*r,1.05,1.8,.65);
-          petal.rotation.set(Math.sin(a)*.66,0,-Math.cos(a)*.66);
-          accentMesh(g,gem,cyan,Math.cos(a)*3.45,3.95,Math.sin(a)*3.45,.35,.6,.35);
-        }
-        for(let i=0;i<6;i++){
-          const a=i*Math.PI/3,o=accentMesh(g,ball,i%2?mint:pink,Math.cos(a)*.63,5.6,Math.sin(a)*.63,.88,1.5,.88);o.rotation.z=-Math.cos(a)*.45;
-        }
-        accentMesh(g,gem,amber,0,6.15,0,.9,1.4,.9);
-      }else if(level===4){
-        // Palace-like tiered golden crown with eight spires and banners.
-        addCylinder(0,5.15,0,1.58,1.93,.43,goldMat,g);
-        addCylinder(0,5.78,0,.55,1.52,.86,violet,g);
-        for(let i=0;i<8;i++){
-          const a=i*Math.PI/4,x=Math.cos(a)*2.58,z=Math.sin(a)*2.58;
-          addCylinder(x,4.74,z,.32,.38,.95,cream,g);accentMesh(g,cone,goldMat,x,5.6,z,1,1,1);
-          accentMesh(g,gem,amber,x,6.21,z,.31,.5,.31);
-          const flag=addBox(x,5.16,z,.50,.34,.09,violet,g);flag.rotation.y=-a;
-        }
-        accentMesh(g,gem,amber,0,6.53,0,1.1,1.65,1.1);
-        accentTorus(g,1.3,.09,goldMat,0,5.95,0,Math.PI/2);
-      }else if(level===5){
-        // Floating, impossible celestial palace: levitating crystals and two intersecting star orbits.
-        const dark=mat(0x46569a);
-        addCylinder(0,5.02,0,1.72,2.35,.3,dark,g);
-        for(let i=0;i<12;i++){
-          const a=i*Math.PI/6,x=Math.cos(a)*2.8,z=Math.sin(a)*2.8;
-          accentMesh(g,gem,i%3===0?magenta:cyan,x,4.55+(i%2)*.42,z,.47,1.3,.47);
-        }
-        const floating=new THREE.Group();floating.position.y=6.02;g.add(floating);
-        accentMesh(floating,gem,cyan,0,.61,0,1.85,2.9,1.85);
-        accentMesh(floating,gem,magenta,0,2.05,0,.65,.95,.65);
-        accentTorus(floating,2.05,.09,amber,0,.5,0,1.21,.47);
-        accentTorus(floating,2.48,.075,cyan,0,.53,0,1.87,-.5);
-        for(let i=0;i<8;i++){
-          const a=i*Math.PI/4;accentMesh(floating,gem,i%2?magenta:amber,Math.cos(a)*2.2,.5+Math.sin(a)*.55,Math.sin(a)*2.2,.42,.67,.42);
-        }
-        g.userData.floating=floating;
       }
-      if(g.userData.floating)mergeAccents(g.userData.floating);
+      if(level===2){
+        addCylinder(0,5.24,0,.40,.53,.22,antique,g);
+        accentMesh(g,bead,gold,0,5.54,0,1.7,2.0,1.7);
+      }
+      if(level===3){
+        addCylinder(0,5.12,0,1.03,1.24,.21,ivory,g);
+        accentMesh(g,dome,velvet,0,5.20,0,1.03,.78,1.03);
+        accentTorus(g,1.03,.065,gold,0,5.22,0,Math.PI/2);
+        accentMesh(g,finial,gold,0,6.10,0,.75,1.16,.75);
+      }
+      if(level>=4){
+        addCylinder(0,5.12,0,1.37,1.64,.28,gold,g);
+        addCylinder(0,5.42,0,1.23,1.35,.42,ivory,g);
+        for(let i=0;i<8;i++){
+          const a=i*Math.PI/4,x=Math.cos(a)*1.21,z=Math.sin(a)*1.21;
+          const inset=addBox(x,5.47,z,.45,.35,.06,velvet,g);inset.rotation.y=-a-Math.PI/2;
+          const post=addCylinder(Math.cos(a+.39)*1.25,5.43,Math.sin(a+.39)*1.25,.07,.10,.49,gold,g);
+        }
+        accentMesh(g,dome,velvet,0,5.63,0,1.27,.89,1.27);
+        accentTorus(g,1.27,.09,gold,0,5.64,0,Math.PI/2);
+        for(let i=0;i<8;i++){
+          const a=i*Math.PI/4,x=Math.cos(a)*2.51,z=Math.sin(a)*2.51;
+          addCylinder(x,4.66,z,.23,.32,.68,ivory,g);
+          accentMesh(g,new THREE.ConeGeometry(.35,.72,8),velvet,x,5.26,z);
+          accentMesh(g,finial,gold,x,5.68,z,.58,.90,.58);
+        }
+        accentMesh(g,finial,gold,0,6.68,0,1,1.25,1);
+      }
+      if(level===5){
+        // Grand baroque crown, additional gilded arches, carved-looking medallions.
+        addCylinder(0,6.37,0,.68,.82,.22,ivory,g);
+        addCylinder(0,6.61,0,.52,.63,.31,gold,g);
+        for(let i=0;i<8;i++){
+          const a=i*Math.PI/4,x=Math.cos(a)*.65,z=Math.sin(a)*.65;
+          accentMesh(g,finial,gold,x,6.86,z,.7,1.33,.7);
+          accentMesh(g,bead,pearl,x,7.14,z,.55,.6,.55);
+        }
+        accentMesh(g,dome,velvet,0,6.86,0,.48,.42,.48);
+        addCylinder(0,7.32,0,.045,.075,.48,gold,g);
+        const f=addBox(.25,7.57,0,.49,.27,.035,velvet,g);
+        for(let i=0;i<16;i++){
+          const a=i*Math.PI/8,x=Math.cos(a)*3.46,z=Math.sin(a)*3.46;
+          accentMesh(g,bead,gold,x,4.13,z,.78,.85,.78);
+        }
+      }
       mergeAccents(g);return g;
     }
     function makeCarouselInterior(level){
-      const g=new THREE.Group(),gem=new THREE.OctahedronGeometry(.22),ball=new THREE.IcosahedronGeometry(.22,0);
-      const warm=glowColor(0xffdb94),rose=glowColor(0xffa9de),cyan=glowColor(0x91f8ff),violet=glowColor(0xb6acff);
-      // Overhead eave details stay above the saddle-eye position. All lower
-      // decorations are confined to the central column, clear of the horses.
-      for(let i=0;i<12;i++){
-        const a=i*Math.PI/6,x=Math.cos(a)*3.07,z=Math.sin(a)*3.07;
-        if(level===2)accentMesh(g,ball,i%2?rose:warm,x,3.31,z,.75,1.15,.75);
-        if(level===3){
-          for(let j=0;j<3;j++)accentMesh(g,ball,j===1?cyan:rose,x+Math.cos(a+j*2.09)*.21,3.31,z+Math.sin(a+j*2.09)*.21,.65,.78,.65);
+      const g=new THREE.Group(),gold=mat(0xe1bc77),ivory=mat(0xffe5ba),velvet=mat(level===3?0x305471:0x843d50);
+      const pearl=glowColor(0xffe5ab),bulb=new THREE.IcosahedronGeometry(.10,0);
+      // The ornate mirrored-looking central column and warm chandelier remain
+      // well away from the horses and below the ceiling.
+      const radius=[0,.0,.38,.46,.53,.62][level];
+      addCylinder(0,2.07,0,radius,radius,2.48,ivory,g);
+      addCylinder(0,.91,0,radius+.13,radius+.16,.23,gold,g);
+      addCylinder(0,3.28,0,radius+.18,radius+.12,.25,gold,g);
+      for(const y of [1.24,2.84,3.14])addCylinder(0,y,0,radius+.06,radius+.06,.10,gold,g);
+      const count=level>=4?8:6;
+      for(let i=0;i<count;i++){
+        const a=i*Math.PI*2/count,x=Math.cos(a)*(radius+.045),z=Math.sin(a)*(radius+.045);
+        const panel=addBox(x,2.03,z,level>=4?.33:.27,1.12,.055,velvet,g);panel.rotation.y=-a-Math.PI/2;
+        const crest=accentMesh(g,new THREE.OctahedronGeometry(.13),gold,x,2.56,z,.8,1.4,.65);crest.rotation.y=-a-Math.PI/2;
+        if(level>=3){
+          const x2=Math.cos(a+Math.PI/count)*(radius+.06),z2=Math.sin(a+Math.PI/count)*(radius+.06);
+          addCylinder(x2,2.05,z2,.038,.045,1.59,gold,g);
         }
-        if(level>=4)accentMesh(g,gem,level===4?warm:[cyan,violet,rose][i%3],x,3.34,z,.69,1.16,.69);
       }
-      for(let i=0;i<5;i++){
-        const y=1.08+i*.43;
-        addCylinder(0,y,0,level===2?.39:.48,level===2?.39:.48,.13,level===2?(i%2?mat(0xf49abc):mat(0xffe3af)):level===3?mat(0x8acbb4):goldMat,g);
+      for(let i=0;i<12;i++){
+        const a=i*Math.PI/6,x=Math.cos(a)*3.12,z=Math.sin(a)*3.12;
+        accentMesh(g,bulb,pearl,x,3.31,z,1,1,1);
+        if(level>=3){const trim=addBox(x,3.43,z,.36,.08,.12,gold,g);trim.rotation.y=-a-Math.PI/2;}
       }
-      if(level===3)for(let i=0;i<6;i++){
-        const a=i*Math.PI/3;accentMesh(g,ball,i%2?rose:cyan,Math.cos(a)*.58,2.12,Math.sin(a)*.58,1.03,1.65,1.03);
-      }
-      if(level===4)for(let i=0;i<4;i++){
-        const a=i*Math.PI/2;accentMesh(g,gem,warm,Math.cos(a)*.56,2.32,Math.sin(a)*.56,.85,1.65,.85);
+      if(level>=4){
+        accentTorus(g,.86,.045,gold,0,3.14,0,Math.PI/2);
+        for(let i=0;i<8;i++){
+          const a=i*Math.PI/4;
+          accentMesh(g,bulb,pearl,Math.cos(a)*.86,3.06,Math.sin(a)*.86,1,1.45,1);
+        }
       }
       if(level===5){
-        accentTorus(g,.88,.055,cyan,0,2.45,0,Math.PI/2);
-        accentTorus(g,1.1,.052,rose,0,1.95,0,Math.PI/2);
-        for(let i=0;i<8;i++){
-          const a=i*Math.PI/4;accentMesh(g,gem,i%2?violet:cyan,Math.cos(a)*1.12,2.43+Math.sin(a*2)*.26,Math.sin(a)*1.12,.72,1.15,.72);
+        accentTorus(g,1.05,.055,gold,0,3.30,0,Math.PI/2);
+        for(let i=0;i<12;i++){
+          const a=i*Math.PI/6;accentMesh(g,bulb,pearl,Math.cos(a)*1.05,3.23,Math.sin(a)*1.05);
         }
       }
       mergeAccents(g);return g;
@@ -6762,7 +6845,7 @@
         for(let i=count;i<pool.length;i++)if(pool[i])useChild(pool[i],carousel,false);
       }
       canopy.material.color.setHex(carouselColors[theme-1]);
-      carouselThemeGlow.color.setHex([0xffdba0,0xffb0db,0x9ff9db,0xf9d1ff,0x9edaff][theme-1]);
+      carouselThemeGlow.color.setHex([0xffdba0,0xffdfa4,0xffe5bb,0xffd58e,0xffe0ae][theme-1]);
       carouselThemeGlow.emissive.copy(carouselThemeGlow.color);
       if(theme>=2&&!carouselThemes[theme])carouselThemes[theme]=makeCarouselTheme(theme);
       for(let level=2;level<=5;level++)if(carouselThemes[level]){
@@ -6781,32 +6864,104 @@
       const floor=currentRideHorse?.userData.deck??0,list=horses.filter(h=>(h.userData.deck??0)===floor),i=list.indexOf(currentRideHorse);
       return [list[(i+1+list.length)%list.length],list[(i+list.length-1)%list.length],list[(i+3)%list.length]].filter(h=>h&&h!==currentRideHorse);
     }
-    function makeCabinTech(cabin){
-      const group=new THREE.Group();group.name="科技外裝";cabin.group.add(group);
-      // No glazing mesh in the player sightline. Faceted roof and waist lighting preserve a panoramic window.
-      const cap=new THREE.Mesh(new THREE.CylinderGeometry(.57,.91,.22,8),techTrim);cap.position.y=-.10;group.add(cap);
-      for(const z of [-.85,.85])addBox(0,-1.17,z,1.48,.075,.045,techTrim,group).castShadow=false;
-      for(const x of [-.78,.78])addBox(x,-1.17,0,.045,.075,1.56,techTrim,group).castShadow=false;
-      batchStaticBoxes(group,"ferris-tech");return group;
+    const ferrisPodPrototypes=[];
+    const podMetal=mat(0xb9c6c9,.39),podFrame=mat(0x536674,.48),podBase=mat(0x344652,.58);
+    const podGlass=new THREE.MeshStandardMaterial({color:0xb7ddeb,roughness:.24,metalness:.03,transparent:true,opacity:.16,depthWrite:false,side:THREE.DoubleSide,forceSinglePass:true});
+    const podLighting=new THREE.MeshStandardMaterial({color:0xc7f2ff,emissive:0x8acbe3,emissiveIntensity:.25,roughness:.55});
+    // Generic original panoramic gondola; each ring is [height, half-width, half-depth].
+    // Indexed bands are separated into one opaque shell and one transparent glazing mesh.
+    function podBandGeometry(rings,sides,segments){
+      const verts=[],idx=[];
+      for(const [y,rx,rz] of rings)for(let i=0;i<sides;i++){
+        const a=(i+.5)*Math.PI*2/sides;verts.push(Math.cos(a)*rx,y,Math.sin(a)*rz);
+      }
+      for(const j of segments)for(let i=0;i<sides;i++){
+        const a=j*sides+i,b=j*sides+(i+1)%sides,c=(j+1)*sides+(i+1)%sides,d=(j+1)*sides+i;
+        idx.push(a,d,b,b,d,c);
+      }
+      const geo=new THREE.BufferGeometry();geo.setAttribute("position",new THREE.Float32BufferAttribute(verts,3));geo.setIndex(idx);geo.computeVertexNormals();return geo;
+    }
+    function makePodPrototype(level){
+      const g=new THREE.Group();g.name="全景座艙 Lv"+level;
+      const ringsByLevel={
+        2:[[-2.065,.77,.83],[-1.87,.88,.92],[-1.28,.91,.96],[-.40,.91,.96],[-.21,.75,.79],[-.06,.30,.34]],
+        3:[[-2.065,.69,.75],[-1.85,.89,.94],[-1.50,.95,.98],[-.64,.95,.98],[-.32,.80,.85],[-.065,.38,.43]],
+        4:[[-2.065,.60,.65],[-1.91,.83,.88],[-1.56,.94,.99],[-.78,.96,.99],[-.35,.79,.85],[-.11,.38,.42],[-.035,.19,.23]],
+        5:[[-2.065,.55,.62],[-1.91,.82,.88],[-1.57,.96,.99],[-.73,.97,1.00],[-.33,.80,.87],[-.105,.40,.44],[-.035,.20,.25]]
+      };
+      const rings=ringsByLevel[level],n=level===2?8:level===5?16:12,glassBands=level===2?[2]:level===5?[1,2,3,4]:[1,2,3],opaque=[];
+      const metal=level===5?mat(0xd6c8ae,.36):podMetal,frameMat=level===5?mat(0x354452,.42):podFrame;
+      for(let i=0;i<rings.length-1;i++)if(!glassBands.includes(i))opaque.push(i);
+      const shellMat=mat(ferryColors[level-1],.41);
+      const shell=new THREE.Mesh(podBandGeometry(rings,n,opaque),shellMat);shell.name="金屬艙殼";g.add(shell);
+      const glass=new THREE.Mesh(podBandGeometry(rings,n,glassBands),podGlass);glass.name="全景透明窗";glass.castShadow=false;glass.receiveShadow=false;g.add(glass);
+      // Solid sealed floor, roof cap and bench. Same seat/eye anchors as the original model.
+      addCylinder(0,-1.99,0,rings[1][1]*.90,rings[0][1],.15,podBase,g).scale.z=1.12;
+      addCylinder(0,-.045,0,.23,.32,.07,metal,g);
+      addBox(0,-1.53,-.47,1.24,.13,.40,mat(level>=4?0x8b4841:0x455c75),g);
+      addBox(0,-1.31,-.64,1.22,.34,.10,mat(level>=4?0x9d6052:0x56718b),g);
+      addBox(0,-1.89,0,1.16,.035,1.10,mat(0xb48b68),g);
+      const frame=new THREE.Group();frame.name="座艙門窗框";g.add(frame);
+      const point=(j,i)=>{const [y,rx,rz]=rings[j],a=(i+.5)*Math.PI*2/n;return new THREE.Vector3(Math.cos(a)*rx,y,Math.sin(a)*rz);};
+      // Rings only at the edge of the glazing, leaving unbroken panoramic windows.
+      for(const j of [glassBands[0],glassBands.at(-1)+1,rings.length-1])
+        for(let i=0;i<n;i++)wheelBeam(frame,point(j,i),point(j,(i+1)%n),level>=4?.055:.064,.055,podMetal);
+      // Major tapered ribs, thin mullions. Continuous vertical frame follows curved pod silhouette.
+      for(let i=0;i<n;i++){
+        if(level>=3&&i%2!==0)continue;
+        for(let j=0;j<rings.length-1;j++)wheelBeam(frame,point(j,i),point(j+1,i),level>=4?.076:.060,.055,podFrame);
+      }
+      // A forward double door with a dark gasket and silver handle. Its glass is
+      // the same transparent band; door is closed visually while in motion.
+      const z=rings[2][2]*.94;
+      if(level>=3){
+        for(const x of [-.38,.38])addBox(x,-1.02,z,.044,1.26,.044,metal,frame);
+        addBox(.12,-1.09,z+.015,.022,1.38,.035,frameMat,frame);
+        for(const x of [.025,.215])addBox(x,-1.20,z+.038,.041,.19,.043,metal,frame);
+        addBox(0,-1.76,z,.84,.065,.085,metal,frame);
+      }
+      if(level>=4){
+        // Segmented brushed-metal shoulder bands; warm cabin floor and cool edge lights.
+        for(const side of [-1,1]){
+          const y=-1.88,xx=rings[1][1]*side;
+          addBox(xx,y,0,.035,.10,.76,metal,frame);
+        }
+        addBox(0,-1.86,-z,.84,.05,.045,metal,frame);
+        // Roof plating and a slim exterior safety beacon.
+        addCylinder(0,-.14,0,.38,.46,.075,frameMat,frame);
+      }
+      if(level===5){
+        // Premium dark structural band, riveted plates, illuminated door sill.
+        for(const side of [-1,1])for(const zz of [-.34,.34])
+          addBox(side*.77,-1.90,zz,.045,.12,.26,frameMat,frame);
+        for(const x of [-.33,.33])addBox(x,-.37,0,.09,.045,.53,metal,frame);
+        for(let i=0;i<6;i++){
+          const a=(i+.5)*Math.PI/3;
+          const stud=accentMesh(frame,new THREE.IcosahedronGeometry(.036,0),metal,Math.cos(a)*.80,-1.86,Math.sin(a)*.87);
+        }
+      }
+      mergeAccents(frame);
+      const lamps=new THREE.Group();g.add(lamps);
+      addBox(0,-.28,0,.45,.04,.38,podLighting,lamps);
+      if(level>=4)for(const z of [-.72,.72])addBox(0,-1.92,z,.72,.045,.055,podLighting,lamps);
+      if(level===5)for(const x of [-.52,.52])addBox(x,-.37,0,.065,.04,.75,podLighting,lamps);
+      batchStaticBoxes(lamps,"pod-lamps");
+      // Merge the opaque internal parts while retaining the shell and glazing
+      // as independent meshes. All cabin instances share this prototype geometry.
+      const internals=new THREE.Group();
+      for(const o of [...g.children])if(o.isMesh&&o!==shell&&o!==glass)internals.add(o);
+      mergeAccents(internals);g.add(internals);
+      return g;
     }
     function ensureCabin(index){
       if(cabinPool[index])return cabinPool[index];
       const src=cabinPool[index%10],cabin=new THREE.Group(),color=src.color.clone();
-      for(const part of src.group.children){
-        if(part.name==="科技外裝"||part.name==="容量外裝"||part.name==="星艙外裝"||part.name.startsWith("同乘遊客"))continue;
-        const clone=part.clone(true);if(clone.material===src.color)clone.material=color;cabin.add(clone);
+      for(const part of src.baseParts||src.group.children){
+        if(part.name==="科技外裝"||part.name==="容量外裝"||part.name.startsWith("全景座艙")||part.name.startsWith("同乘遊客"))continue;
+        const clone=part.clone(true);clone.visible=true;if(clone.material===src.color)clone.material=color;cabin.add(clone);
       }
       const cross=src.cross.clone();
       const record={group:cabin,cross,color,baseColor:cabinPool[index%10].baseColor,index,phase:0};cabinPool[index]=record;return record;
-    }
-    function makeFerrisTechRing(){
-      const g=new THREE.InstancedMesh(new THREE.BoxGeometry(.19,.19,.11),new THREE.MeshBasicMaterial({color:0xffffff}),72);
-      for(let i=0;i<72;i++){
-        const a=(i%36)*Math.PI*2/36,j=i<36?-.66:.66;
-        g.setMatrixAt(i,new THREE.Matrix4().makeTranslation(Math.cos(a)*5.47,Math.sin(a)*5.47,j));
-        g.setColorAt(i,new THREE.Color(0x79d5f5));
-      }
-      g.instanceMatrix.needsUpdate=true;g.instanceColor.needsUpdate=true;g.computeBoundingSphere();return g;
     }
     function makeWheelCapacity(level){
       const g=new THREE.Group(),rim=level===3?cream:level===4?wheelGold:steelLight;
@@ -6832,33 +6987,6 @@
       addBox(0,-.10,0,1.73,.18,1.65,wheelGold,d);
       for(const x of [a,b,d])mergeAccents(x);return {g,a,b,d};
     }
-    function makeCosmos(){
-      const root=new THREE.Group(),iris=new THREE.Group(),satellites=new THREE.Group();
-      const cyan=glowColor(0x78efff),pink=glowColor(0xf6a1fa),gold=glowColor(0xffd17f),violet=glowColor(0x9ca6ff);
-      root.add(iris,satellites);
-      for(const z of [-1.16,1.16]){
-        accentMesh(root,new THREE.IcosahedronGeometry(.92,1),violet,0,0,z,1,1,1);
-        accentMesh(root,new THREE.OctahedronGeometry(.83),cyan,0,0,z*1.65,.72,.72,.5);
-      }
-      accentTorus(iris,3.12,.12,cyan,0,0,0,.64,.3);
-      accentTorus(iris,3.68,.095,pink,0,0,0,-.47,-.52);
-      accentTorus(iris,2.1,.1,gold,0,0,0,1.15,.21);
-      const gem=new THREE.IcosahedronGeometry(.34,0);
-      for(let i=0;i<8;i++){
-        const a=i*Math.PI/4;accentMesh(satellites,gem,[pink,cyan,gold,violet][i%4],Math.cos(a)*3.7,Math.sin(a)*3.7,Math.sin(a*2)*.8,1.15,1.15,1.15);
-      }
-      mergeAccents(root);mergeAccents(iris);mergeAccents(satellites);return {root,iris,satellites};
-    }
-    function makeStarCabin(c){
-      const g=new THREE.Group();g.name="星艙外裝";c.group.add(g);
-      const color=glowColor(0x8ff8ff),purple=glowColor(0xf5a1ff);
-      // Levitation rings are below the cabin floor, not across the window/eye.
-      const halo=accentTorus(g,.94,.055,color,0,-2.00,0,Math.PI/2);
-      for(const x of [-.74,.74])for(const z of [-.76,.76])
-        accentMesh(g,new THREE.OctahedronGeometry(.18),purple,x,-.10,z,1,1.7,1);
-      const cap=accentMesh(g,new THREE.CylinderGeometry(.32,.80,.28,6),techTrim,0,.06,0);
-      mergeAccents(g);return {g};
-    }
     function layoutFerris(capacity,theme){
       const count=UPGRADE_RIDES.ferris.seats[capacity-1]/2;
       const rs=ferrisSize[capacity-1],cs=ferrisCabinSize[capacity-1];
@@ -6873,23 +7001,23 @@
         useChild(c.cross,wheelRotor,true);useChild(c.group,wheelRotor,true);
         c.phase=a;c.index=i;c.group.position.set(Math.cos(a)*ferrisRadius,Math.sin(a)*ferrisRadius,0);c.cross.position.copy(c.group.position);
         c.group.scale.setScalar(cs/rs);
+        if(!c.baseParts)c.baseParts=c.group.children.filter(o=>!o.name.startsWith("同乘遊客"));
+        for(const part of c.baseParts)part.visible=theme===1;
         if(capacity>=3&&!c.capacityModel)c.capacityModel=makeCabinCapacity(c);
-        if(c.capacityModel){const m=c.capacityModel;m.g.visible=capacity>=3;m.b.visible=capacity>=4;m.d.visible=capacity>=5;}
-        if(theme>=5&&!c.starModel)c.starModel=makeStarCabin(c);
-        if(c.starModel)c.starModel.g.visible=theme>=5;
+        if(c.capacityModel){const m=c.capacityModel;m.g.visible=theme===1&&capacity>=3;m.b.visible=capacity>=4;m.d.visible=capacity>=5;}
+        c.pods??=[];
+        if(theme>=2&&!c.pods[theme]){
+          ferrisPodPrototypes[theme]??=makePodPrototype(theme);c.pods[theme]=ferrisPodPrototypes[theme].clone(true);
+        }
+        for(let l=2;l<=5;l++)if(c.pods[l])useChild(c.pods[l],c.group,l===theme);
+        c.activePod=c.pods[theme]??null;
         c.group.rotation.z=-ferrisAngle;
         if(theme===1)c.color.color.setHex(c.baseColor);
-        else c.color.color.setHex(ferryColors[theme-1]).lerp(new THREE.Color(i%2?0xa5d7e8:0x506b99),.18);
-        if(theme>=2&&!c.tech)c.tech=makeCabinTech(c);
-        if(c.tech){c.tech.visible=theme>=2;c.tech.children[0].visible=theme>=3;}
         ferrisCabins.push(c);
       }
       for(let i=count;i<cabinPool.length;i++){const c=cabinPool[i];useChild(c.group,wheelRotor,false);useChild(c.cross,wheelRotor,false);}
-      if(theme>=4&&!ferrisTechRing)ferrisTechRing=makeFerrisTechRing();
-      if(ferrisTechRing)useChild(ferrisTechRing,wheelRotor,theme>=4);
-      if(theme>=5&&!ferrisCosmos)ferrisCosmos=makeCosmos();
-      if(ferrisCosmos)useChild(ferrisCosmos.root,wheelRotor,theme>=5);
-      upgradeLightTick=-1;
+      // Theme upgrades affect the cabin only; retain the original wheel and
+      // its ordinary nighttime rim lamps. Capacity still changes wheel size.
     }
     function makePirateCapacity(level){
       const g=new THREE.Group(),trim=mat(0xdeba77),pane=mat(0x6c9eae);
@@ -7016,31 +7144,11 @@
       renderer.shadowMap.needsUpdate=qualityTiers[qualityTier].shadows;
       updateRidePassengers();
     }
-    const upgradeFxColor=new THREE.Color();
     function updateUpgradeEffects(elapsed){
       const ct=rideLevel("carousel","theme"),ft=rideLevel("ferris","theme"),pt=rideLevel("pirate","theme");
       carouselThemeGlow.emissiveIntensity=.25+parkNight*(.55+ct*.15);
-      techTrim.emissiveIntensity=.18+parkNight*(.35+ft*.24);
-      if(ferrisTechRing?.parent&&rideEnabled("ferris")){
-        const tick=Math.floor(elapsed*12);
-        if(tick!==upgradeLightTick){
-          upgradeLightTick=tick;
-          for(let i=0;i<72;i++){
-            const a=i%36,phase=(a/36-elapsed*(ft===5?.23:.13)+10)%1;
-            upgradeFxColor.setHSL(ft===5?(phase*.82+.48)%1:.54+.11*Math.sin(phase*Math.PI*2),.84,.34+(parkNight*.22)+.13*Math.sin(phase*Math.PI*2));
-            ferrisTechRing.setColorAt(i,upgradeFxColor);
-          }
-          ferrisTechRing.instanceColor.needsUpdate=true;
-        }
-      }
-      if(carouselCrown?.userData.floating&&rideEnabled("carousel")){
-        carouselCrown.userData.floating.rotation.y=elapsed*.31;
-        carouselCrown.userData.floating.position.y=6.12+.16*Math.sin(elapsed*1.4);
-      }
-      if(ferrisCosmos?.root.parent&&rideEnabled("ferris")){
-        ferrisCosmos.iris.rotation.set(elapsed*.18,elapsed*.27,elapsed*.12);
-        ferrisCosmos.satellites.rotation.z=-elapsed*.43;
-      }
+      techTrim.emissiveIntensity=.18+parkNight*(.35+pt*.24);
+      podLighting.emissiveIntensity=.22+parkNight*(.65+ft*.09);
       updatePirateSea(elapsed,pt);
       if(!pirateFx)return;
       const {water,smoke,flash,rain,dummy}=pirateFx;
@@ -7112,11 +7220,11 @@
 
       if(carouselDeckOpen&&!nearCarouselStation())closeCarouselDeckPicker();
       updateUpgradeEffects(elapsed);
-      const carouselMotion=motorAdvance(carouselOmega,carouselTargetSpeed(),carouselAngularAcceleration*(1+.25*(rideLevel("carousel","thrill")-1)),Math.max(0,Math.min(.15,dt)));
+      const carouselMotion=motorAdvance(carouselOmega,carouselTargetSpeed(),carouselAngularAcceleration*(1+.08*(rideLevel("carousel","thrill")-1)),Math.max(0,Math.min(.15,dt)));
       carouselOmega=carouselMotion.omega;carouselAngle+=carouselMotion.angle;
       carousel.rotation.y=angleWrap(carouselAngle);
       updateCarouselExit();
-      horses.forEach((horse,i)=>{horse.position.y=(horse.userData.baseY??1.6)+Math.sin(carouselAngle*2/carouselRatedSpeed+i)*carouselBob[rideLevel("carousel","thrill")-1];});
+      horses.forEach((horse,i)=>{horse.position.y=(horse.userData.baseY??1.6)+Math.sin(carouselAngle*4+i)*carouselBob[rideLevel("carousel","thrill")-1];});
       // 搭乘時以木馬鞍座為基準，而非把站立角色放在鞍座上方。
       if(ridingPirate){
         player.position.copy(pirateShip.localToWorld(new THREE.Vector3(piratePlayerSeatX(),.54,0)));
