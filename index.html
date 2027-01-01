@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Wonderland Park｜奇幻樂園 v0.18.1.2.1</title>
+  <title>Wonderland Park｜奇幻樂園 v0.18.1.3</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -449,7 +449,7 @@
     @media (orientation:landscape) and (max-height:520px){
       #rideExitPanel{right:calc(var(--dock-right) + 88px);bottom:max(14px,calc(env(safe-area-inset-bottom,0px) + 10px));}
     }
-    /* v0.18.1.2.1: shared career / experience and independent demo. */
+    /* v0.18.1.3: shared career / experience and independent demo. */
     [hidden]{display:none!important}
     .wp-button{font-size:13px;font-weight:700;line-height:1.35;font-family:inherit;color:#fff0c4;background:#354c5c;border:1px solid #d4ba83;border-radius:2px;min-height:40px;padding:8px 10px;cursor:pointer;touch-action:manipulation;box-shadow:2px 2px 0 #17293799}
     .wp-button:disabled{opacity:.42;cursor:not-allowed;box-shadow:none}
@@ -493,7 +493,7 @@
     .time-options .career-hidden[hidden]{display:none!important}
     @media(max-width:560px){.wp-start-card{padding:16px}.wp-menu-actions button{min-height:48px;padding:7px 10px}.wp-start-card .menu-sub{margin-bottom:12px}#sessionControls{gap:3px;margin-top:5px}#sessionControls .wp-button{min-height:34px;padding:4px 6px;font-size:10px}#careerStats{font-size:10px}#careerGoalPanel{width:min(240px,calc(100vw - 24px));top:50%;max-height:calc(100dvh - 40px)}}
     @media(orientation:landscape) and (max-height:520px){#mainMenu{place-items:start center;padding:10px}.wp-start-card{margin:0 auto;width:min(470px,100%);padding:13px}.wp-start-card .menu-sub{margin:4px 0 9px}.wp-menu-actions{grid-template-columns:1fr 1fr}.wp-menu-actions button{font-size:14px;min-height:45px;padding:7px}.wp-start-card h1{font-size:22px}#careerGoalPanel{width:220px;max-height:calc(100dvh - 24px)}}
-    /* v0.18.1.2.1: compact session header, three separate stats and vertical icon rail. */
+    /* v0.18.1.3: compact session header, three separate stats and vertical icon rail. */
     :root{
       --hud-left:max(14px,calc(env(safe-area-inset-left,0px) + 8px));
       --hud-width: min(310px,calc(100vw - var(--hud-left) - var(--dock-right) - var(--dock-width) - 10px));
@@ -608,7 +608,7 @@
       .touch-controls #joystick{left:calc(var(--hud-left) + var(--hud-icon) + 12px);width:96px;height:96px}
       .touch-controls #joystickKnob{width:38px;height:38px}
     }
-    /* v0.18.1.2.1 - aligned interaction notice, destination-aware mode icon, icon-only controls. */
+    /* v0.18.1.3 - aligned interaction notice, destination-aware mode icon, icon-only controls. */
     #sessionMode[data-target-mode="experience"] .mode-management,
     #sessionMode[data-target-mode="management"] .mode-experience,
     #careerPause[data-action="play"] .career-pause,
@@ -641,7 +641,7 @@
         left:calc(var(--hud-left) + var(--hud-icon) + 12px);
       }
     }
-    /* v0.18.1.2.1: balanced park header and on-demand financial panel. */
+    /* v0.18.1.3: balanced park header and on-demand financial panel. */
     .wp-start-card h1,#hud #careerNameLine,.touch-controls #hud #careerNameLine{
       font-family:"Arial Black","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;font-weight:900;
     }
@@ -697,7 +697,7 @@
       #careerHeader{padding:4px 8px;gap:7px}
       #careerFinancePanel{top:var(--hud-rail-top);left:calc(var(--hud-left) + var(--hud-icon) + 9px);max-height:calc(100dvh - var(--hud-rail-top) - max(14px,env(safe-area-inset-bottom,0px)))}
     }
-    /* v0.18.1.2.1 — passive overview, upper gameplay controls, lower business actions. */
+    /* v0.18.1.3 — passive overview, upper gameplay controls, lower business actions. */
     :root{
       --hud-stats-h:48px;
       --top-dock-stack:140px;
@@ -899,7 +899,7 @@
       body.wp-management,body[data-wp-mode="demo"]{--nav-cols:2;--nav-rows:2}
     }
 
-    /* v0.18.1.2.1 — aligned overview, non-blocking tool rail and facility catalogue. */
+    /* v0.18.1.3 — aligned overview, non-blocking tool rail and facility catalogue. */
     body.wp-management{
       --nav-start:var(--hud-rail-top);
       --top-dock-stack:calc(var(--hud-head-h) + var(--hud-stats-h) + 2 * var(--hud-gap) + var(--nav-height));
@@ -965,7 +965,7 @@
       .build-catalog-grid{grid-template-columns:minmax(0,1fr)}
     }
 
-    /* v0.18.1.2.1 — consistent clock bars, close icon, two-step construction catalogue. */
+    /* v0.18.1.3 — consistent clock bars, close icon, two-step construction catalogue. */
     body:not(.wp-management){
       --nav-start:var(--hud-rail-top);
       --top-dock-stack:calc(var(--hud-head-h) + var(--hud-gap) + var(--nav-height));
@@ -976,7 +976,7 @@
     #uiDock #sessionControls #viewToggle{gap:2px;padding:2px 0}
     #uiDock #sessionControls #viewToggle svg{width:21px;height:21px}
     body.wp-management #rideStatus{display:none!important}
-    /* v0.18.1.2.1: half-size close square, anchored at the upper right without enlarging the header. */
+    /* v0.18.1.3: half-size close square, anchored at the upper right without enlarging the header. */
     #uiPanels .dock-panel .dock-heading,#careerBuildPanel .build-head,
     #careerFinancePanel .finance-head,#careerGoalPanel .goal-head,
     #rideExitPanel .dock-heading,#panel .dock-heading{
@@ -1054,7 +1054,7 @@
     #carouselDeckPanel p{margin:4px 0 10px;font-size:12px;color:#d0e0d3}
     #carouselDeckPanel .deck-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
     #carouselDeckPanel .deck-grid button{min-height:48px;line-height:1.3}
-    /* v0.18.1.2.1: private-by-convention test workspace, no extra controls in the ordinary park. */
+    /* v0.18.1.3: private-by-convention test workspace, no extra controls in the ordinary park. */
     #menuDevEntry{display:block;margin:6px auto 0;padding:6px 12px;min-height:32px;border:0;background:none;color:#a8c1b8;font:inherit;font-size:11px;cursor:pointer;touch-action:manipulation}
     #menuDevEntry:focus-visible{outline:2px solid #c3f3e3}
     #menuDevPin input,#devPanel input,#devPanel select{width:100%;min-width:0;min-height:40px;border:1px solid #aabca4;border-radius:2px;background:#172d3b;color:#fff0c4;font:inherit;font-size:16px;padding:6px 8px;box-sizing:border-box}
@@ -1079,7 +1079,7 @@
     #devPanel .dev-wide{grid-column:1/-1}
     #devPanel #devReset{border-color:#b99d85;color:#f6d9bf;background:#594c43}
     #devPanel .dev-summary{color:#f6e4b4;font-weight:700}
-    /* v0.18.1.2.1 — one low, balanced management toolbar, with safe-area spacing. */
+    /* v0.18.1.3 — one low, balanced management toolbar, with safe-area spacing. */
     body.wp-management{
       --op-height:56px;
       --op-bottom:env(safe-area-inset-bottom,0px);
@@ -1130,7 +1130,7 @@
       <div class="career-stat rating"><span class="stat-label">評分</span><strong id="careerRating" aria-label="樂園評分 70">70分</strong></div>
     </div>
   </header>
-  <div id="gameSignature" aria-label="Wonderland Park 版本 0.18.1.2.1">✦ WONDERLAND PARK · v0.18.1.2.1</div>
+  <div id="gameSignature" aria-label="Wonderland Park 版本 0.18.1.3">✦ WONDERLAND PARK · v0.18.1.3</div>
 
   <div id="help">
     移動：WASD 或方向鍵／點擊地面<br>
@@ -1233,7 +1233,7 @@
   <canvas id="game"></canvas>
   <div id="mainMenu" role="dialog" aria-modal="true" aria-label="Wonderland Park 主選單">
     <div class="wp-start-card">
-      <h1>✦ WONDERLAND PARK</h1><p class="menu-sub">奇幻樂園 · 像素版 0.18.1.2.1</p>
+      <h1>✦ WONDERLAND PARK</h1><p class="menu-sub">奇幻樂園 · 像素版 0.18.1.3</p>
       <section id="menuHome">
         <div class="wp-menu-actions">
           <button id="menuManage" class="wp-button primary" type="button">營運模式<small id="menuManageDesc">建立自己的夢想樂園</small></button>
@@ -1489,7 +1489,7 @@
     }
   </script>
 
-  <div id="startupStatus" style="position:fixed;top:125px;left:20px;right:20px;z-index:100;background:#26364b;color:white;padding:16px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere">正在載入遊戲引擎…（像素樂園 v0.18.1.2.1）</div>
+  <div id="startupStatus" style="position:fixed;top:125px;left:20px;right:20px;z-index:100;background:#26364b;color:white;padding:16px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere">正在載入遊戲引擎…（像素樂園 v0.18.1.3）</div>
   <script>
     window.addEventListener('error', function(e) { document.getElementById('startupStatus').style.display='block'; document.getElementById('startupStatus').textContent='遊戲錯誤：'+(e.message || '資源載入失敗')+' '+(e.lineno || ''); });
     window.addEventListener('unhandledrejection', function(e) { document.getElementById('startupStatus').style.display='block'; document.getElementById('startupStatus').textContent='遊戲錯誤：'+String(e.reason); });
@@ -1499,7 +1499,7 @@
     try {
     const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
     status.textContent = '引擎載入成功，正在建立樂園…';
-    // v0.18.1.2.1: data model is separate from the existing render/ride simulation.
+    // v0.18.1.3: data model is separate from the existing render/ride simulation.
     // Roadmap: v0.18.2 adds boat/dark upgrades; then autonomous cycles/boarding for the five currently idle rides; then build show infrastructure (fireworks plaza, fountain,
     // parade base and stage); upgrade production quality independently; manage schedules
     // and show operating costs in a dedicated activity panel. Upgrade spending is an optional v1 ledger field; older saves migrate without changes.
@@ -1519,7 +1519,7 @@
       carousel:{seats:[8,10,12,20,24],speed:[.27,.31,.35,.39,.44],themes:["經典木馬","金色古典","歐式宮廷","皇家御庭","帝國金殿"]},
       ferris:{seats:[20,22,24,26,28],speed:[1,44/40,44/36,44/32,44/28],themes:["經典彩艙","翡翠觀景電車","琥珀寶石纜艙","極光太空艙","珍珠水晶球艙"]},
       pirate:{seats:[8,10,12,14,16],speed:[1.06,1.22,1.43,Math.PI/2,2*Math.PI],themes:["經典帆船","藏寶港口","浪花航道","海戰波浪劇場","暴風海戰・巨浪"]},
-      coaster:{seats:[4,6,8,10,12],speed:[1,1.15,1.30,1.46,1.64],themes:["琥珀礦山","蒸汽採礦站","翡翠水晶洞窟","熔岩礦脈","極光秘晶王國"]},
+      coaster:{seats:[4,8,12,12,16],trains:[1,2,3,3,4],speed:[1,1.15,1.30,1.46,1.64],themes:["琥珀礦山","蒸汽採礦站","翡翠水晶洞窟","熔岩礦脈","極光秘晶王國"]},
       skyfall:{seats:[3,6,8,10,12],speed:[30,45,60,80,100],themes:["天穹觀測塔","蒸汽機械塔","浮空神殿","UFO 引力塔","星際母艦"]},
     });
     const UPGRADE_AXES={capacity:"容客量",thrill:"刺激度",theme:"主題度"};
@@ -1543,7 +1543,7 @@
     function upgradeCostFactor(ride){return Object.hasOwn(UPGRADE_RIDES,ride.id)?1+.05*(ride.capacity-1)+.08*(ride.thrill-1)+.06*(ride.theme-1):1;}
     function upgradeEffect(id,axis,level){
       const d=UPGRADE_RIDES[id],i=level-1;
-      if(axis==="capacity"&&id==="coaster")return d.seats[i]+" 席・"+d.seats[i]/2+" 節礦車";
+      if(axis==="capacity"&&id==="coaster")return d.trains[i]+" 列車・每列 4 席"+(level>=4?"・上下車分流":"")+"（依軌道分區調度）";
       if(axis==="capacity"&&id==="skyfall")return d.seats[i]+" 席・"+["單面座椅","雙面座椅","三面座椅","四面座椅","四面滿載"][i];
       if(axis==="capacity")return d.seats[i]+" 席"+(id==="carousel"&&level>=4?"・雙層":id==="ferris"&&level>=3?"・"+["","","加大輪體","巨型輪體","超大型輪體"][i]:id==="pirate"&&level>=3?"・"+["","","加長船身","大型戰船","巨型戰船"][i]:"");
       if(axis==="theme")return d.themes[i];
@@ -2723,8 +2723,8 @@
     stationLight.position.set(32.5,3.4,5.4);scene.add(stationLight);
 
     // 一列原創礦車：車頭與車廂各自沿著同一條路徑取樣。
-    const mineTrain=new THREE.Group();scene.add(mineTrain);
-    const mineRear=new THREE.Group();scene.add(mineRear);
+    let mineTrain=new THREE.Group();coasterZone.add(mineTrain);
+    let mineRear=new THREE.Group();coasterZone.add(mineRear);
     const cartPaint=mat(0x9a5547).clone(), cartTrim=mat(0xd79a53).clone();
     function makeMineCart(cart,front){
       addBox(0,.24,0,1.32,.32,1.72,amberWood,cart);
@@ -2746,7 +2746,7 @@
       if(front)addBox(0,.60,.92,.32,.28,.12,amberLamp,cart);
     }
     makeMineCart(mineTrain,true);makeMineCart(mineRear,false);
-    const mineCarts=[mineTrain,mineRear];
+    let mineCarts=[mineTrain,mineRear];
     let activeMineCars=2;
     // Articulated train: fixed chord clearance, not a fixed arc gap that clips on tight turns.
     // Precompute rear-car offsets once. Linear lookup is O(1) per wagon and frame.
@@ -2776,23 +2776,29 @@
       const t=mineWrap(u)*mineGapSamples,i=Math.floor(t);
       return mineWrap(u-THREE.MathUtils.lerp(mineGapOffsets[i],mineGapOffsets[i+1],t-i));
     }
-    const mineLinks=new THREE.InstancedMesh(new THREE.BoxGeometry(.105,.105,1),mat(0x77695d),5);
+    let mineLinks=new THREE.InstancedMesh(new THREE.BoxGeometry(.105,.105,1),mat(0x77695d),5);
     mineLinks.frustumCulled=false;mineLinks.castShadow=false;coasterZone.add(mineLinks);
     const mineLinkMatrix=new THREE.Matrix4(),mineLinkUp=new THREE.Vector3(0,0,1);
-    function poseMineTrain(u){
+    const mineFleet=[{id:1,cars:mineCarts,links:mineLinks,s:0,v:0,state:"reserve",wait:0,npcs:[]}];
+    let mineFleetKey="",mineFleetCount=1,mineBlockStarts=[],mineTail=4.6,mineUnload=-1,mineServiceEnabled=false;
+    let minePlayerTrain=null,mineUnloadGroup=null,mineSimulationCarry=0,mineDispatchInterval=0,mineSinceDispatch=Infinity;
+    const mineNose=1.15,mineBuffer=.25;
+    function bindMineTrain(t){mineCarts=t.cars;mineTrain=t.cars[0];mineRear=t.cars[1];mineLinks=t.links;}
+    function poseMineTrain(u){poseFleetTrain({cars:mineCarts,links:mineLinks},u);}
+    function poseFleetTrain(t,u){
       const f=coasterFrame(u);
-      mineTrain.position.copy(f.p).addScaledVector(f.up,.13);mineTrain.quaternion.copy(f.q);
+      t.cars[0].position.copy(f.p).addScaledVector(f.up,.13);t.cars[0].quaternion.copy(f.q);
       let rearU=u;
-      for(let i=1;i<activeMineCars;i++){
+      for(let i=1;i<t.cars.length;i++){
         rearU=rearMineU(rearU);
-        const back=coasterFrame(rearU),cart=mineCarts[i],front=mineCarts[i-1];
+        const back=coasterFrame(rearU),cart=t.cars[i],front=t.cars[i-1];
         cart.position.copy(back.p).addScaledVector(back.up,.13);cart.quaternion.copy(back.q);
         const a=new THREE.Vector3(0,.25,-.86).applyQuaternion(front.quaternion).add(front.position),
           b=new THREE.Vector3(0,.25,.86).applyQuaternion(cart.quaternion).add(cart.position),delta=b.clone().sub(a);
         mineLinkMatrix.compose(a.clone().lerp(b,.5),new THREE.Quaternion().setFromUnitVectors(mineLinkUp,delta.clone().normalize()),new THREE.Vector3(1,1,delta.length()+.12));
-        mineLinks.setMatrixAt(i-1,mineLinkMatrix);
+        t.links.setMatrixAt(i-1,mineLinkMatrix);
       }
-      mineLinks.count=activeMineCars-1;mineLinks.instanceMatrix.needsUpdate=true;
+      t.links.count=t.cars.length-1;t.links.instanceMatrix.needsUpdate=true;
     }
     poseMineTrain(0);
 
@@ -4836,7 +4842,7 @@
     let currentFerrisCabin = null;
     let ferrisAngle=0,ferrisOmega=0,carouselAngle=0,carouselOmega=0;
     const ferrisAngularAcceleration=.055,carouselAngularAcceleration=.10,carouselRatedSpeed=.27;
-    let ridingCoaster=false, coasterU=0, coasterVelocity=0, coasterDispatch=0, coasterPriorMode="third";
+    let coasterWaiting=false, ridingCoaster=false, coasterU=0, coasterVelocity=0, coasterDispatch=0, coasterPriorMode="third";
     let coasterLookYaw=0,coasterLookPitch=0,coasterOrbitYaw=-Math.PI*2/3,coasterOrbitDistance=22;
     const coasterDroneFocus=new THREE.Vector3();
     let coasterDroneReady=false,coasterDroneYaw=coasterOrbitYaw,coasterDroneZoom=coasterOrbitDistance;
@@ -5057,7 +5063,7 @@
       if(gameScreen==="play"&&!isManagement()){
         if(ridingPirate&&pirateDispatch>0||ridingSkyfall&&skyfallDispatch>0||ridingDark&&darkDispatch>0||ridingBoat&&boatDispatch>0||ridingCoaster&&coasterDispatch>0){label="取消搭乘";action="cancel-boarding";}
         else if(isRiding()){label=rideExitPending()?"已預約":"下車選單";action="ride-exit";}
-        else if(ferrisWaiting){label="取消等候";action="cancel-wait";}
+        else if(ferrisWaiting||coasterWaiting){label="取消等候";action="cancel-wait";}
         else{const target=nearby??nearbyInteraction();label=target.label;action=target.action;}
       }
       const text=touchControls?label:label+" E";
@@ -5659,7 +5665,7 @@
     }
     function updateRideStatus() {
       if(gameScreen!=="play"||isManagement()){writeRideStatus("");refreshInteractLabel();return;}
-      const target=!isRiding()&&!ferrisWaiting?nearbyInteraction():null;
+      const target=!isRiding()&&!ferrisWaiting&&!coasterWaiting?nearbyInteraction():null;
       refreshInteractLabel(target);
       if(ridingPirate){writeRideStatus("風暴海盜船｜"+(pirateDispatch>0?"準備啟航 · "+Math.ceil(pirateDispatch)+" 秒":"乘坐中 · "+Math.floor(pirateTime/pirateDuration*100)+"%"));}
       else if(ridingSkyfall){
@@ -5671,7 +5677,9 @@
       }else if(ridingBoat){
         writeRideStatus("遠古失落世界｜"+(boatDispatch>0?"即將啟航 · "+Math.ceil(boatDispatch)+" 秒":boatStage(boatU)+" · "+Math.floor(boatU*100)+"%"));
       }else if(ridingCoaster) {
-        writeRideStatus("琥珀礦山｜"+(coasterDispatch>0?"即將出發 · "+Math.ceil(coasterDispatch)+" 秒":coasterStage(coasterU)+" · "+Math.floor(coasterU*100)+"%"));
+        writeRideStatus("琥珀礦山｜"+(minePlayerTrain?.state==="loading"?((minePlayerTrain?.wait??0)>.001?"即將出發 · "+Math.ceil(minePlayerTrain.wait)+" 秒":"等候列車調度"):coasterStage(coasterU)+" · "+Math.floor(coasterU*100)+"%"));
+      } else if(coasterWaiting){
+        writeRideStatus("琥珀礦山｜等候下一列車到站");
       } else if(ridingFerris && currentFerrisCabin){
         const secs=Math.ceil(cabinArrival(currentFerrisCabin));
         const progress=secs===0?"座艙位於月台":("回到月台約 "+secs+" 秒");
@@ -5759,6 +5767,11 @@
       const target=Math.min(cruise,Math.sqrt(2*brake*remaining));
       return governedAcceleration(v,target,external,drive,maxBrake);
     }
+    function assistSpeed(v,target,external,drive){
+      // Powered rail offsets gravity only as speed falls toward its minimum.
+      // No motor braking merely because a train enters an uphill/turn section.
+      return external+THREE.MathUtils.clamp((target-v)*1.8-external,0,drive+Math.max(0,-external))*THREE.MathUtils.clamp((target+2-v)/2,0,1);
+    }
     function coasterAcceleration(u,v){
       const grade=trackGrade(coasterPhysics,u),level=coasterThrillLevel;
       if(level>=2){
@@ -5768,14 +5781,14 @@
         // Physical stopping-distance prediction starts on the final descent if the station is close.
         if(seg.kind==="brake"||(u>=sections.at(-2).start&&v*v/(2*remaining)>2.0))
           return stationAcceleration(coasterPhysics,u,v,external,2.5,2.2,12,1.8);
-        if(seg.kind==="lift")return governedAcceleration(v,[0,1.8,1.65,1.48,1.36][level-1],external,2.5,7);
-        if(seg.kind==="drive")return governedAcceleration(v,seg.label==="離開車站"?2.1:level===2?2.5:3.3,external,2.7,7);
+        if(seg.kind==="lift")return seg===sections[1]?governedAcceleration(v,[0,1.8,1.65,1.48,1.36][level-1],external,2.5,7):assistSpeed(v,level===5?7.8:7.0,external,3.8);
+        if(seg.kind==="drive")return seg===sections[0]?governedAcceleration(v,2.1,external,2.7,7):v>18?Math.min(external,governedAcceleration(v,18,external,2.5,10)):assistSpeed(v,level===2?5.5:7.2,external,2.6);
         if(seg.kind==="loop"){
           // Powered anti-stall rail in the first half; gravity takes over beyond the crest.
-          if(progress<.56&&v<7.5)return governedAcceleration(v,7.8,external,5.5,10);
+          if(progress<.56&&v<9.8)return assistSpeed(v,9.8,external,5.5);
           return v>17?Math.min(external,governedAcceleration(v,17,external,3,9)):external;
         }
-        if(seg.kind==="roll")return governedAcceleration(v,4.5,external,3,8);
+        if(seg.kind==="roll")return v>13?Math.min(external,governedAcceleration(v,13,external,3,8)):assistSpeed(v,7.5,external,3);
         if(v>18)return Math.min(external,governedAcceleration(v,18,external,2.5,10));
         if(v<1.8&&grade>-.03)return governedAcceleration(v,2.5,external,2.5,6);
         return external;
@@ -5793,7 +5806,7 @@
       }
       if(u>=caveStart&&u<caveEnd)return governedAcceleration(v,3.0*(1+.38*(m-1)),external,2.4*m,7.0*m);
       // Secondary powered hill ensures no stalled train when cresting the second ridge.
-      if(u>=caveEnd&&u<.79&&grade>.09)return governedAcceleration(v,3.3*m,external,2.0*m,4.2);
+      if(u>=caveEnd&&u<.79&&grade>.09)return assistSpeed(v,5.0*m,external,2.7*m);
       // Low-level drive on near-level track only if the train would otherwise stall.
       if(u<.88&&v<1.25*m&&grade>-.03)return governedAcceleration(v,1.7*m,external,1.2*m,3);
       if(u>=.87){
@@ -5848,38 +5861,151 @@
       if(!rideEnabled("coaster"))return false;
       return Math.hypot(player.position.x-coasterStation.x,player.position.z-coasterStation.z)<2.2;
     }
-    function boardCoaster(){
-      if(!allowRideBoarding())return false;
-      if(isRiding()||ferrisWaiting||!nearCoasterStation())return false;
-      ridingCoaster=true;coasterU=0;coasterVelocity=0;coasterDispatch=2.3;
+    function mineDistance(a,b){return ((b-a)%coasterLength+coasterLength)%coasterLength;}
+    function activeMineFleet(){return mineFleet.slice(0,mineFleetCount).filter(t=>t.state!=="reserve");}
+    function mineBlockAt(s){
+      s=mineDistance(0,s);
+      for(let i=mineBlockStarts.length-1;i>=0;i--)if(s>=mineBlockStarts[i])return i;
+      return mineBlockStarts.length-1;
+    }
+    function mineBlocks(t){
+      if(t.state==="reserve")return [];
+      const start=mineDistance(0,t.s-mineTail),result=[mineBlockAt(start)];
+      for(let i=0;i<mineBlockStarts.length;i++)if(mineDistance(start,mineBlockStarts[i])<=mineTail+mineNose+1e-7&&!result.includes(i))result.push(i);
+      return result;
+    }
+    function mineStationClear(){
+      const station=mineBlockAt(0);
+      return activeMineFleet().every(t=>!mineBlocks(t).includes(station));
+    }
+    function setMineTrainVisible(t,state){
+      const visible=state!=="reserve";t.state=state;
+      for(const c of t.cars)c.visible=visible;
+      t.links.visible=visible;
+    }
+    function mineAtStation(){return activeMineFleet().find(t=>t.state==="loading");}
+    function mineOpen(){return gameScreen==="play"&&rideEnabled("coaster")&&(!isCareer()||careerState.started)&&isParkOpenAt();}
+    function activateMineTrain(t,open){
+      t.s=0;t.v=0;t.wait=open?(mineFleetKey.startsWith("4|")||mineFleetKey.startsWith("5|")?3.2:4.5):0;t.publicPassengers=open;t.blocked=false;
+      setMineTrainVisible(t,"loading");
+      poseFleetTrain(t,0);
+    }
+    function attachMinePlayer(t){
+      if(!t||t.state!=="loading"||isRiding()||!nearCoasterStation())return false;
+      coasterWaiting=false;minePlayerTrain=t;bindMineTrain(t);
+      ridingCoaster=true;coasterU=0;coasterVelocity=0;t.wait=Math.max(t.wait,2.3);coasterDispatch=t.wait;
       coasterPriorMode=cameraMode;coasterLookYaw=0;coasterLookPitch=0;
       coasterOrbitYaw=coasterDroneDefaultYaw;coasterOrbitDistance=coasterDroneDefaultZoom;coasterDroneReady=false;
-      poseMineTrain(0);stopRideMovement();setCameraMode("first");syncRideControls();
-      showToast("琥珀礦山探險即將出發！拖曳觀看四周。");updateRideStatus();return true;
+      stopRideMovement();setCameraMode("first");syncRideControls();
+      showToast("已搭上第 "+t.id+" 列車！拖曳觀看四周。");updateRideStatus();return true;
+    }
+    function boardCoaster(){
+      if(!allowRideBoarding()||isRiding()||ferrisWaiting||!nearCoasterStation())return false;
+      if(!mineFleetKey)layoutMineTrain(rideLevel("coaster","capacity"),rideLevel("coaster","thrill"),rideLevel("coaster","theme"));
+      if(mineAtStation())return attachMinePlayer(mineAtStation());
+      coasterWaiting=true;syncRideControls();updateRideStatus();showToast("請在月台旁等候下一列車。");return true;
     }
     function leaveCoaster(force=false){
-      // 只允許出發前取消，或列車完整返回站內。
-      if(!ridingCoaster||!(force||coasterU>=1||coasterDispatch>0&&coasterU===0))return false;
+      if(!ridingCoaster||!(force||coasterU>=1||minePlayerTrain?.state==="unloading"||minePlayerTrain?.state==="loading"))return false;
       const prior=coasterPriorMode;
-      ridingCoaster=false;coasterDispatch=0;coasterU=0;coasterVelocity=0;coasterDroneReady=false;poseMineTrain(0);
-      player.position.copy(coasterStation);
-      player.rotation.set(0,-Math.PI/2,0);playerLegs.forEach(leg=>leg.rotation.x=0);
+      ridingCoaster=false;coasterWaiting=false;minePlayerTrain=null;coasterDispatch=0;coasterU=0;coasterVelocity=0;coasterDroneReady=false;
+      player.position.copy(coasterStation);player.rotation.set(0,-Math.PI/2,0);playerLegs.forEach(leg=>leg.rotation.x=0);
       stopRideMovement();setCameraMode(prior);syncRideControls();updateRideStatus();
       showToast("已回到琥珀礦山月台，歡迎繼續探索！");return true;
     }
-    function updateCoaster(dt){
-      if(!ridingCoaster)return;
-      let step=Math.max(0,Math.min(.15,dt));
-      if(coasterDispatch>0){
-        const used=Math.min(coasterDispatch,step);
-        coasterDispatch-=used;step-=used;
-        if(coasterDispatch<=1e-9){coasterDispatch=0;syncRideControls();}
+    function mineClearanceAhead(t){
+      // Entire coupled train owns all blocks touched by its nose/tail.
+      // Look ahead to the first protected block, not just the next boundary.
+      let limit=Infinity;
+      for(const other of activeMineFleet()){
+        if(other===t)continue;
+        limit=Math.min(limit,Math.max(0,mineDistance(t.s,other.s)-mineTail-mineNose-mineBuffer));
+        for(const i of mineBlocks(other)){
+          const d=mineDistance(t.s,mineBlockStarts[i])-mineNose-mineBuffer;
+          limit=Math.min(limit,Math.max(0,d));
+        }
       }
-      if(coasterDispatch===0&&step>0){
-        const motion=advanceTrack(coasterPhysics,{u:coasterU,v:coasterVelocity},step,coasterAcceleration);
-        coasterU=motion.u;coasterVelocity=motion.v;
-        poseMineTrain(coasterU);
-        if(coasterU>=1)leaveCoaster();
+      return limit;
+    }
+    function mineStep(h,open){
+      mineSinceDispatch+=h;
+      const active=activeMineFleet();
+      const running=active.some(t=>t.state!=="loading");
+      for(const t of active){
+        if(t.state==="loading"){
+          t.publicPassengers=open;
+          if(!open&&minePlayerTrain!==t){
+            if(running&&!coasterWaiting)setMineTrainVisible(t,"reserve");
+            continue;
+          }
+          t.wait=Math.max(0,t.wait-h);
+          // Leave only with enough unoccupied track for the first lift.
+          const clear=mineClearanceAhead(t);
+          t.blocked=clear<5||mineSinceDispatch<mineDispatchInterval;
+          if(t.wait<=1e-8&&!t.blocked){t.wait=0;t.state="running";t.v=0;mineSinceDispatch=0;}
+          continue;
+        }
+        if(t.state==="unloading"){
+          t.wait=Math.max(0,t.wait-h);if(t.wait>1e-8)continue;
+          t.state="returning";t.v=0;
+        }
+        const unload=mineUnload>=0&&t.state==="running";
+        const end=unload?mineUnload:coasterLength;
+        const endDist=Math.max(0,end-t.s);
+        const clear=mineClearanceAhead(t),remaining=Math.min(clear,endDist);
+        let a=t.state==="returning"?governedAcceleration(t.v,2.3,-.12,1.8,5):coasterAcceleration(t.s/coasterLength,t.v);
+        // Block approach braking uses the distance to the stop line and the current kinetic energy.
+        // The unloading platform is a second stop, separate from the boarding stop.
+        if(remaining<Infinity&&(clear<endDist||unload||t.state==="returning")){
+          const required=t.v*t.v/(2*Math.max(.001,remaining));
+          const limit=Math.sqrt(2*3.4*Math.max(0,remaining));
+          if(required>=3.1&&t.v>.025)a=Math.min(a,-Math.min(14,required));
+          else if(t.v>limit-.2)a=Math.min(a,(limit-t.v)*3);
+          // Restart uphill after a signal clears without remaining stalled.
+          else if(t.v<.9&&remaining>.4)a=Math.max(a,1.2);
+        }
+        const nv=Math.max(0,t.v+a*h),ds=(t.v+nv)*.5*h;
+        t.blocked=clear<endDist&&remaining<.08;
+        if(remaining<.003&&t.v<.15||ds>=remaining-1e-9){
+          t.s+=remaining;t.v=0;
+          if(endDist<=clear+1e-7){
+            if(unload){
+              t.s=end;t.state="unloading";t.wait=2.0;t.publicPassengers=false;
+              if(minePlayerTrain===t)leaveCoaster();
+            }else{
+              if(minePlayerTrain===t){coasterU=1;leaveCoaster();}
+              t.s=0;t.state="loading";t.wait=mineFleetKey.startsWith("4|")||mineFleetKey.startsWith("5|")?3.2:4.5;t.publicPassengers=open;
+              if(!open&&activeMineFleet().some(q=>q!==t&&q.state!=="loading")&&!coasterWaiting)setMineTrainVisible(t,"reserve");
+            }
+          }
+        }else{t.s+=ds;t.v=nv;}
+      }
+      // Keep the station available to arriving trains; a spare enters from storage only
+      // when its entire station block is clear and there is at least one free block.
+      const visible=activeMineFleet();
+      if(mineStationClear()&&visible.length<Math.min(mineFleetCount,mineBlockStarts.length-1)){
+        const arriving=visible.some(t=>mineDistance(t.s,0)<(mineUnload>=0?13:11));
+        const spare=mineFleet.slice(0,mineFleetCount).find(t=>t.state==="reserve");
+        if(spare&&!arriving&&(open||coasterWaiting||!visible.length))activateMineTrain(spare,open);
+      }
+      if(coasterWaiting&&mineAtStation())attachMinePlayer(mineAtStation());
+    }
+    function updateCoaster(dt){
+      if(!mineFleetKey||gameScreen!=="play"||!rideEnabled("coaster"))return;
+      const open=mineOpen();
+      if(coasterWaiting&&(!nearCoasterStation()||!allowRideBoarding()||isManagement()||isRiding())){
+        coasterWaiting=false;syncRideControls();updateRideStatus();
+      }
+      mineSimulationCarry+=Math.max(0,Math.min(.15,dt));
+      while(mineSimulationCarry>=maxPhysicsStep-1e-9){mineStep(maxPhysicsStep,open);mineSimulationCarry-=maxPhysicsStep;}
+      for(const t of mineFleet){
+        if(t.state!=="reserve")poseFleetTrain(t,t.s/coasterLength);
+        for(let i=0;i<t.npcs.length;i++)t.npcs[i].visible=t.state!=="reserve"&&t.publicPassengers&&t!==minePlayerTrain&&(qualityTier!==0||i===0);
+      }
+      if(minePlayerTrain){
+        const t=minePlayerTrain,prior=coasterDispatch;
+        coasterU=t.s/coasterLength;coasterVelocity=t.v;coasterDispatch=t.state==="loading"?Math.max(.001,t.wait):0;
+        if(prior>0&&coasterDispatch===0)syncRideControls();
       }
     }
 
@@ -6163,6 +6289,7 @@
       if(ridingBoat&&boatDispatch>0)return leaveBoat();
       if(ridingCoaster&&coasterDispatch>0)return leaveCoaster();
       if(isRiding()){setRideExitPanel(rideExitPanel.hidden);return true;}
+      if(coasterWaiting){coasterWaiting=false;syncRideControls();updateRideStatus();showToast("已取消等候列車。");return true;}
       if(ferrisWaiting){
         ferrisWaiting=false;syncRideControls();updateRideStatus();showToast("已取消等候摩天輪。");return true;
       }
@@ -6428,7 +6555,7 @@
       if(!changed)return;
       lastOperatingOpen=open;lastRideAccess=rideAccess;
       if(!rideAccess){
-        if(ferrisWaiting){ferrisWaiting=false;syncRideControls();}
+        if(ferrisWaiting||coasterWaiting){ferrisWaiting=false;coasterWaiting=false;syncRideControls();}
         if(ridingFerris)ferrisExitRequested=true;
         if(ridingCarousel)rideExitReserved=true;
       }
@@ -6805,7 +6932,7 @@
       const target=ridingCoaster?(cameraMode==="third"?(camera.aspect<1?72:54):coasterThrillLevel>=2?(camera.aspect<1?72:58):38):ridingDark?(cameraMode==="first"?(camera.aspect<1?100:78):(camera.aspect<1?94:72)):(ridingPirate||insideCastle)?(camera.aspect<1?70:55):isManagement()?38+27*towerManagerFocus():38;
       if(camera.fov!==target){camera.fov=target;camera.updateProjectionMatrix();}
     }
-    // v0.18.1.2.1：同乘遊客是低多邊形、可重用的視覺代表，不會改變營運客流或收入。
+    // v0.18.1.3：同乘遊客是低多邊形、可重用的視覺代表，不會改變營運客流或收入。
     // 座位座標以座面為原點；合併所有方塊與頂點色，每位乘客只需一個 mesh。
     const passengerPalette=[0xa86583,0x648b9d,0xc99b56,0x779774,0x8876ad,0xb86c57,0x568d88];
     function makePassengerGeometry(color,index,onHorse=false){
@@ -6867,7 +6994,7 @@
       const together=!!active&&passengerRideOpen&&rideEnabled(active);
       // 同一次搭乘期間不因 22:00 打烊或畫質切換而清空同車乘客。
       const cabin=currentFerrisCabin?.index??-1;
-      const key=[active,together,open,cabin,qualityTier,rideEnabled("carousel"),rideEnabled("ferris")].join("|");
+      const key=[active,together,open,cabin,minePlayerTrain?.id??0,qualityTier,rideEnabled("carousel"),rideEnabled("ferris")].join("|");
       if(key===passengerLayoutKey)return;
       passengerLayoutKey=key;
       const slots=[];
@@ -6887,7 +7014,7 @@
           // Keep occupancy stable when the adaptive resolution changes.
           seat(active,mineTrain,.30,.765,-.26,0,.68,true);
           seat(active,mineRear,.30,.765,-.26,0,.77,true);
-          if(activeMineCars>2)seat(active,mineCarts[2],-.30,.765,-.26,0,.77,true);
+          seat(active,mineRear,-.30,.765,-.26,0,.70,true);
         }else if(active==="boat"){
           seat(active,lostBoat,.46,.685,.43,0,.68,true);
           for(const x of [-.33,.33])seat(active,lostBoat,x,.685,-.72,0,.78,true);
@@ -7554,7 +7681,7 @@
       if(theme>=3&&!pirateFx)pirateFx=makePirateEffects();
       if(pirateFx)for(const m of [pirateFx.water,pirateFx.smoke,pirateFx.flash,pirateFx.rain])m.visible=false;
     }
-    // ---------- v0.18.1.2.1：礦山與天穹獨立升級 ----------
+    // ---------- v0.18.1.3：礦山與天穹獨立升級 ----------
     // Allocate only when a level is purchased/previewed. Each prototype remains cached.
     let mineThemeGroups=[],mineThemeGlow=[];
     const mineThemeCache=new Map(),mineThemeColors=[
@@ -7673,18 +7800,87 @@
       else{rebuildMineGaps();coasterLayout.gaps=new Float32Array(mineGapOffsets);}
       mapDrawn=false;mapLabels.replaceChildren();mapLastUpdate=-Infinity;
     }
-    function layoutMineTrain(capacity,thrill,theme){
-      if(ridingCoaster&&coasterLayout.level!==thrill)leaveCoaster(true);
-      selectMineLayout(thrill);coasterThrillLevel=thrill;mineThemeLevel=theme;
-      const count=UPGRADE_RIDES.coaster.seats[capacity-1]/2;
-      while(mineCarts.length<count){
-        const cart=new THREE.Group();cart.name="加掛礦車 "+(mineCarts.length+1);
-        makeMineCart(cart,false);mergeCartParts(cart);coasterZone.add(cart);mineCarts.push(cart);
+    function setupMineBlocks(capacity){
+      // Station owns the wrap-around block. Other boundaries are placed on upright
+      // lift/straight segments; never in a vertical loop or barrel roll.
+      const L=coasterLength;
+      mineTail=Math.max(...mineGapOffsets)*L+1.15;
+      const stationStart=L-Math.max(6.6,mineTail+.7);
+      mineUnload=capacity>=4?stationStart-2.4:-1;
+      // Do not stop on the steep final descent: on short/steep layouts use a
+      // separate exit-side platform at the existing flat station instead.
+      if(mineUnload>=0){
+        const u=mineUnload/L;
+        if([u,rearMineU(u)].some(q=>Math.abs(coasterFrame(q).forward.y)>.22))mineUnload=-1;
       }
-      activeMineCars=count;
-      // The original two root groups are controlled by applyCareerWorld; later cars by their own capacity flag.
-      for(let i=2;i<mineCarts.length;i++)mineCarts[i].visible=i<count;
-      poseMineTrain(ridingCoaster?coasterU:0);
+      const starts=[8];
+      for(const seg of coasterLayout.sections){
+        if(seg.kind==="lift"||seg.kind==="lift2"){
+          starts.push(seg.start*L+(seg.end-seg.start)*L*.55);
+          if(seg!==coasterLayout.sections[1])starts.push(seg.end*L-2);
+        }else if(seg.kind==="drive"&&seg!==coasterLayout.sections[0])starts.push(seg.start*L+(seg.end-seg.start)*L*.65);
+      }
+      if(coasterThrillLevel===1)starts.push(L*.67);
+      if(capacity>=4)starts.push(mineUnload-7.5);
+      const result=[];
+      for(const x of starts.sort((a,b)=>a-b))if(x>7.9&&x<stationStart-8&&(!result.length||x-result.at(-1)>=8))result.push(x);
+      result.push(stationStart);mineBlockStarts=result;
+      // Nominal cycle spacing prevents bunching before the signal system has to brake.
+      // Account for the second stop and slow roll into the separate boarding area.
+      let nominal={u:0,v:0},duration=0;
+      while(nominal.u<1&&duration<180){nominal=advanceTrack(coasterPhysics,nominal,.05,coasterAcceleration);duration+=.05;}
+      mineDispatchInterval=(duration+(mineUnload>=0?8:capacity>=4?3.2:4.5)+.7)/Math.min(mineFleetCount,mineBlockStarts.length-1);
+      if(mineUnloadGroup){mineUnloadGroup.parent?.remove(mineUnloadGroup);mineUnloadGroup=null;}
+      if(capacity>=4){
+        // Compact stepped exit decks follow the rail at the separate unloading point.
+        const g=new THREE.Group();g.name="礦車下車月台";coasterZone.add(g);mineUnloadGroup=g;
+        if(mineUnload<0){
+          // Boarding is west of the track, exit deck is east under the same canopy.
+          addBox(35.5,.36,5.4,1.35,.72,5.25,stationFloor,g);
+          addBox(36.16,.97,5.4,.11,.65,4.6,cartTrim,g);
+          for(const z of [3.0,7.8])addBox(36.12,1.10,z,.16,.87,.16,cartTrim,g);
+          addBox(35.62,.13,8.38,1.1,.24,.65,stationFloor,g);
+          addBox(35.62,.27,8.05,1.1,.45,.65,stationFloor,g);
+        }else for(const u of [mineUnload/L,rearMineU(mineUnload/L)]){
+          const f=coasterFrame(u),p=f.p.clone().addScaledVector(f.right,-1.65);
+          const deck=new THREE.Group();deck.position.copy(p);deck.rotation.y=Math.atan2(f.forward.x,f.forward.z);g.add(deck);
+          addBox(0,.16,0,1.40,.22,2.25,amberWood,deck);
+          for(const z of [-.78,.78])addBox(-.50,-p.y/2,z,.16,p.y+.12,.16,amberWood,deck);
+          addBox(-.64,.72,0,.11,.95,2.15,cartTrim,deck);
+          for(const z of [-.85,.85])addBox(-.63,.62,z,.17,.95,.17,cartTrim,deck);
+        }
+        batchStaticBoxes(g,"mine-unload");
+      }
+    }
+    function resetMineFleet(){
+      if(ridingCoaster)leaveCoaster(true);
+      coasterWaiting=false;minePlayerTrain=null;mineSimulationCarry=0;mineSinceDispatch=Infinity;
+      for(const t of mineFleet){t.s=0;t.v=0;t.wait=0;t.publicPassengers=false;t.blocked=false;setMineTrainVisible(t,"reserve");for(const npc of t.npcs)npc.visible=false;}
+      bindMineTrain(mineFleet[0]);
+      if(rideEnabled("coaster"))activateMineTrain(mineFleet[0],mineOpen());
+      mineServiceEnabled=rideEnabled("coaster");
+    }
+    function layoutMineTrain(capacity,thrill,theme){
+      const key=capacity+"|"+thrill;
+      if(ridingCoaster&&mineFleetKey!==key)leaveCoaster(true);
+      selectMineLayout(thrill);coasterThrillLevel=thrill;mineThemeLevel=theme;
+      mineFleetCount=UPGRADE_RIDES.coaster.trains[capacity-1];
+      if(mineFleetKey!==key){
+        if(!mineFleetKey)mineFleet[0].cars.forEach(mergeCartParts);
+        while(mineFleet.length<mineFleetCount){
+          const cars=mineFleet[0].cars.map(c=>{const copy=new THREE.Group();for(const part of c.children)if(!part.userData.fleetPassenger&&!part.userData.ride)copy.add(part.clone());coasterZone.add(copy);return copy;});
+          const links=new THREE.InstancedMesh(mineFleet[0].links.geometry,mineFleet[0].links.material,1);
+          links.frustumCulled=false;coasterZone.add(links);
+          mineFleet.push({id:mineFleet.length+1,cars,links,s:0,v:0,state:"reserve",wait:0,npcs:[]});
+        }
+        for(const t of mineFleet)if(!t.npcs.length){
+          for(const [i,cart,x] of [[0,t.cars[0],.30],[1,t.cars[1],-.30]]){
+            const npc=new THREE.Mesh(passengerGeometries[(t.id+i)%passengerGeometries.length][0],passengerMaterial);
+            npc.userData.fleetPassenger=true;npc.position.set(x,.765,-.26);npc.scale.setScalar(.68);npc.visible=false;cart.add(npc);t.npcs.push(npc);
+          }
+        }
+        setupMineBlocks(capacity);mineFleetKey=key;resetMineFleet();
+      }
       if(theme>1&&!mineThemeGroups[theme])mineThemeGroups[theme]=makeMineTheme(theme);
       for(let i=2;i<=5;i++)if(mineThemeGroups[i]){const g=mineThemeGroups[i];g.visible=i===theme;if(g.visible){if(!g.parent)coasterZone.add(g);}else g.parent?.remove(g);}
       const d=mineThemeColors[theme-1],colors=d?[d.cart,d.trim,d.roof,d.rail,d.wood,...d.rock]:mineBaseColors;
@@ -7761,7 +7957,7 @@
       }
       batchStaticBoxes(root,"tower-extension-"+level);skyfallStructure.add(root);return root;
     }
-    // v0.18.1.2.1: themed cabin shells and real seat modules; same seat anchors/capacity.
+    // v0.18.1.3: themed cabin shells and real seat modules; same seat anchors/capacity.
     const towerCabinShells=[],towerWestThemes=[],towerThemeMotion=[];
     function towerMesh(group,geo,material,x,y,z){
       const mesh=new THREE.Mesh(geo,material);mesh.position.set(x,y,z);mesh.castShadow=false;mesh.receiveShadow=true;group.add(mesh);return mesh;
@@ -8284,7 +8480,7 @@
     const starterButtons={carousel:wp("starterCarousel"),ferris:wp("starterFerris"),pirate:wp("starterPirate")};
     let newChoices=["carousel","ferris"],newMode="management",lastCareerDay=1,careerUIKey="";
     const careerRoots={
-      carousel:[carousel],ferris:[ferris],pirate:[pirateZone],coaster:[amberEntrance,coasterZone,mineTrain,mineRear,caveLight,stationLight],
+      carousel:[carousel],ferris:[ferris],pirate:[pirateZone],coaster:[amberEntrance,coasterZone,caveLight,stationLight],
       boat:[lostEntrance,boatZone,lostBoat,dockLight,...torchLightPool],dark:[starEntrance,darkShell,...facadeSpotlights],skyfall:[skyfallStructure,skyfallWalkway,skyfallCarriage]
     };
     const buildOutline=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints([
@@ -8578,6 +8774,7 @@
         for(const root of roots)root.visible=visible;
       }
       applyRideUpgrades();
+      if(mineServiceEnabled!==rideEnabled("coaster"))resetMineFleet();
       // These visibility flags are animation/light controlled and must be restored consistently.
       darkInterior.visible=false;darkCar.visible=false;splashMesh.visible=false;castleInterior.visible=false;
       setParkLighting(parkHour);
@@ -8610,7 +8807,7 @@
     }
     function canChangeSession(){
       if(isRiding()||insideCastle){showToast("請先下車或離開城堡，再切換模式。");return false;}
-      if(ferrisWaiting){ferrisWaiting=false;ferrisExitRequested=false;syncRideControls();}
+      if(ferrisWaiting||coasterWaiting){ferrisWaiting=false;coasterWaiting=false;ferrisExitRequested=false;syncRideControls();}
       return true;
     }
     function stopSessionInputs(){
@@ -8624,7 +8821,7 @@
       parkHour=careerState.hour;parkDayNumber=careerState.day;timeModeIndex=0;closedClockSpeed=careerState.closedSpeed;
       careerPaused=careerState.paused;careerClockRate=careerState.clockRate;lastCareerDay=parkDayNumber;careerAutosave=0;
       manualNightShowAge=0;manualParadeAge=0;nightShowKey="";insideCastle=false;
-      applyCareerWorld();recoverExperiencePose();
+      applyCareerWorld();resetMineFleet();recoverExperiencePose();
       managerAnchor.set(0,0,5);managerYaw=Math.PI/4;managerZoom=42;
       if(isManagement()){cameraMode="third";cameraAngle=managerYaw;cameraDistance=managerZoom;refreshViewUI();}
       resetVisitorSchedule(careerState.started?parkHour:0);lastOperatingOpen=null;lastRideAccess=null;syncParkOperations();
@@ -8636,7 +8833,7 @@
       if(isCareer())saveCareer();
       stopSessionInputs();sessionKind="demo";parkMode="experience";gameScreen="play";parkHour=8;parkDayNumber=1;
       timeModeIndex=0;closedClockSpeed=2;manualNightShowAge=manualParadeAge=0;nightShowKey="";goalOpen=false;
-      insideCastle=false;applyCareerWorld();player.position.set(0,0,8);player.rotation.set(0,0,0);
+      insideCastle=false;applyCareerWorld();resetMineFleet();player.position.set(0,0,8);player.rotation.set(0,0,0);
       cameraMode="third";cameraAngle=Math.PI/4;cameraDistance=24;cameraPitch=-.12;refreshViewUI();
       resetVisitorSchedule(parkHour);lastOperatingOpen=null;lastRideAccess=null;syncParkOperations();updateParade(0,0);updateNightShows(0,0);
       refreshSessionUI();lastFrameTime=null;resetPerf();return true;
@@ -8782,7 +8979,7 @@
       careerState=original?.state??null;careerHasStoredData=original?.has??false;careerSaveError=original?.error??"";
       sessionKind="demo";parkMode="experience";parkHour=8;parkDayNumber=1;timeModeIndex=0;
       manualNightShowAge=manualParadeAge=0;nightShowKey="";
-      applyCareerWorld();updateNightShows(0,0);updateParade(0,0);
+      applyCareerWorld();resetMineFleet();updateNightShows(0,0);updateParade(0,0);
       wp("devOverlay").hidden=true;wp("devPin").value="";
     }
     function devFeedback(message){
@@ -8824,7 +9021,7 @@
       devOpen=false;wp("devOverlay").hidden=true;wp("devToggle").setAttribute("aria-expanded","false");clearHeldInputs();return true;
     }
     function canDevEdit(){
-      return isTestSession()&&devOpen&&!isRiding()&&!insideCastle&&!ferrisWaiting;
+      return isTestSession()&&devOpen&&!isRiding()&&!insideCastle&&!ferrisWaiting&&!coasterWaiting;
     }
     function devCommit(message){
       refreshSessionUI();const saved=saveCareer();refreshDevPanel();
