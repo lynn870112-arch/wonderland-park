@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Wonderland Park｜奇幻樂園 v0.18.1</title>
+  <title>Wonderland Park｜奇幻樂園 v0.18.1.1</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -449,7 +449,7 @@
     @media (orientation:landscape) and (max-height:520px){
       #rideExitPanel{right:calc(var(--dock-right) + 88px);bottom:max(14px,calc(env(safe-area-inset-bottom,0px) + 10px));}
     }
-    /* v0.18.1: shared career / experience and independent demo. */
+    /* v0.18.1.1: shared career / experience and independent demo. */
     [hidden]{display:none!important}
     .wp-button{font-size:13px;font-weight:700;line-height:1.35;font-family:inherit;color:#fff0c4;background:#354c5c;border:1px solid #d4ba83;border-radius:2px;min-height:40px;padding:8px 10px;cursor:pointer;touch-action:manipulation;box-shadow:2px 2px 0 #17293799}
     .wp-button:disabled{opacity:.42;cursor:not-allowed;box-shadow:none}
@@ -493,7 +493,7 @@
     .time-options .career-hidden[hidden]{display:none!important}
     @media(max-width:560px){.wp-start-card{padding:16px}.wp-menu-actions button{min-height:48px;padding:7px 10px}.wp-start-card .menu-sub{margin-bottom:12px}#sessionControls{gap:3px;margin-top:5px}#sessionControls .wp-button{min-height:34px;padding:4px 6px;font-size:10px}#careerStats{font-size:10px}#careerGoalPanel{width:min(240px,calc(100vw - 24px));top:50%;max-height:calc(100dvh - 40px)}}
     @media(orientation:landscape) and (max-height:520px){#mainMenu{place-items:start center;padding:10px}.wp-start-card{margin:0 auto;width:min(470px,100%);padding:13px}.wp-start-card .menu-sub{margin:4px 0 9px}.wp-menu-actions{grid-template-columns:1fr 1fr}.wp-menu-actions button{font-size:14px;min-height:45px;padding:7px}.wp-start-card h1{font-size:22px}#careerGoalPanel{width:220px;max-height:calc(100dvh - 24px)}}
-    /* v0.18.1: compact session header, three separate stats and vertical icon rail. */
+    /* v0.18.1.1: compact session header, three separate stats and vertical icon rail. */
     :root{
       --hud-left:max(14px,calc(env(safe-area-inset-left,0px) + 8px));
       --hud-width: min(310px,calc(100vw - var(--hud-left) - var(--dock-right) - var(--dock-width) - 10px));
@@ -608,7 +608,7 @@
       .touch-controls #joystick{left:calc(var(--hud-left) + var(--hud-icon) + 12px);width:96px;height:96px}
       .touch-controls #joystickKnob{width:38px;height:38px}
     }
-    /* v0.18.1 - aligned interaction notice, destination-aware mode icon, icon-only controls. */
+    /* v0.18.1.1 - aligned interaction notice, destination-aware mode icon, icon-only controls. */
     #sessionMode[data-target-mode="experience"] .mode-management,
     #sessionMode[data-target-mode="management"] .mode-experience,
     #careerPause[data-action="play"] .career-pause,
@@ -641,7 +641,7 @@
         left:calc(var(--hud-left) + var(--hud-icon) + 12px);
       }
     }
-    /* v0.18.1: balanced park header and on-demand financial panel. */
+    /* v0.18.1.1: balanced park header and on-demand financial panel. */
     .wp-start-card h1,#hud #careerNameLine,.touch-controls #hud #careerNameLine{
       font-family:"Arial Black","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;font-weight:900;
     }
@@ -697,7 +697,7 @@
       #careerHeader{padding:4px 8px;gap:7px}
       #careerFinancePanel{top:var(--hud-rail-top);left:calc(var(--hud-left) + var(--hud-icon) + 9px);max-height:calc(100dvh - var(--hud-rail-top) - max(14px,env(safe-area-inset-bottom,0px)))}
     }
-    /* v0.18.1 — passive overview, upper gameplay controls, lower business actions. */
+    /* v0.18.1.1 — passive overview, upper gameplay controls, lower business actions. */
     :root{
       --hud-stats-h:48px;
       --top-dock-stack:140px;
@@ -899,7 +899,7 @@
       body.wp-management,body[data-wp-mode="demo"]{--nav-cols:2;--nav-rows:2}
     }
 
-    /* v0.18.1 — aligned overview, non-blocking tool rail and facility catalogue. */
+    /* v0.18.1.1 — aligned overview, non-blocking tool rail and facility catalogue. */
     body.wp-management{
       --nav-start:var(--hud-rail-top);
       --top-dock-stack:calc(var(--hud-head-h) + var(--hud-stats-h) + 2 * var(--hud-gap) + var(--nav-height));
@@ -965,7 +965,7 @@
       .build-catalog-grid{grid-template-columns:minmax(0,1fr)}
     }
 
-    /* v0.18.1 — consistent clock bars, close icon, two-step construction catalogue. */
+    /* v0.18.1.1 — consistent clock bars, close icon, two-step construction catalogue. */
     body:not(.wp-management){
       --nav-start:var(--hud-rail-top);
       --top-dock-stack:calc(var(--hud-head-h) + var(--hud-gap) + var(--nav-height));
@@ -976,7 +976,7 @@
     #uiDock #sessionControls #viewToggle{gap:2px;padding:2px 0}
     #uiDock #sessionControls #viewToggle svg{width:21px;height:21px}
     body.wp-management #rideStatus{display:none!important}
-    /* v0.18.1: half-size close square, anchored at the upper right without enlarging the header. */
+    /* v0.18.1.1: half-size close square, anchored at the upper right without enlarging the header. */
     #uiPanels .dock-panel .dock-heading,#careerBuildPanel .build-head,
     #careerFinancePanel .finance-head,#careerGoalPanel .goal-head,
     #rideExitPanel .dock-heading,#panel .dock-heading{
@@ -1054,7 +1054,7 @@
     #carouselDeckPanel p{margin:4px 0 10px;font-size:12px;color:#d0e0d3}
     #carouselDeckPanel .deck-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
     #carouselDeckPanel .deck-grid button{min-height:48px;line-height:1.3}
-    /* v0.18.1: private-by-convention test workspace, no extra controls in the ordinary park. */
+    /* v0.18.1.1: private-by-convention test workspace, no extra controls in the ordinary park. */
     #menuDevEntry{display:block;margin:6px auto 0;padding:6px 12px;min-height:32px;border:0;background:none;color:#a8c1b8;font:inherit;font-size:11px;cursor:pointer;touch-action:manipulation}
     #menuDevEntry:focus-visible{outline:2px solid #c3f3e3}
     #menuDevPin input,#devPanel input,#devPanel select{width:100%;min-width:0;min-height:40px;border:1px solid #aabca4;border-radius:2px;background:#172d3b;color:#fff0c4;font:inherit;font-size:16px;padding:6px 8px;box-sizing:border-box}
@@ -1079,7 +1079,7 @@
     #devPanel .dev-wide{grid-column:1/-1}
     #devPanel #devReset{border-color:#b99d85;color:#f6d9bf;background:#594c43}
     #devPanel .dev-summary{color:#f6e4b4;font-weight:700}
-    /* v0.18.1 — one low, balanced management toolbar, with safe-area spacing. */
+    /* v0.18.1.1 — one low, balanced management toolbar, with safe-area spacing. */
     body.wp-management{
       --op-height:56px;
       --op-bottom:env(safe-area-inset-bottom,0px);
@@ -1130,7 +1130,7 @@
       <div class="career-stat rating"><span class="stat-label">評分</span><strong id="careerRating" aria-label="樂園評分 70">70分</strong></div>
     </div>
   </header>
-  <div id="gameSignature" aria-label="Wonderland Park 版本 0.18.1">✦ WONDERLAND PARK · v0.18.1</div>
+  <div id="gameSignature" aria-label="Wonderland Park 版本 0.18.1.1">✦ WONDERLAND PARK · v0.18.1.1</div>
 
   <div id="help">
     移動：WASD 或方向鍵／點擊地面<br>
@@ -1233,7 +1233,7 @@
   <canvas id="game"></canvas>
   <div id="mainMenu" role="dialog" aria-modal="true" aria-label="Wonderland Park 主選單">
     <div class="wp-start-card">
-      <h1>✦ WONDERLAND PARK</h1><p class="menu-sub">奇幻樂園 · 像素版 0.18.1</p>
+      <h1>✦ WONDERLAND PARK</h1><p class="menu-sub">奇幻樂園 · 像素版 0.18.1.1</p>
       <section id="menuHome">
         <div class="wp-menu-actions">
           <button id="menuManage" class="wp-button primary" type="button">營運模式<small id="menuManageDesc">建立自己的夢想樂園</small></button>
@@ -1489,7 +1489,7 @@
     }
   </script>
 
-  <div id="startupStatus" style="position:fixed;top:125px;left:20px;right:20px;z-index:100;background:#26364b;color:white;padding:16px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere">正在載入遊戲引擎…（像素樂園 v0.18.1）</div>
+  <div id="startupStatus" style="position:fixed;top:125px;left:20px;right:20px;z-index:100;background:#26364b;color:white;padding:16px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere">正在載入遊戲引擎…（像素樂園 v0.18.1.1）</div>
   <script>
     window.addEventListener('error', function(e) { document.getElementById('startupStatus').style.display='block'; document.getElementById('startupStatus').textContent='遊戲錯誤：'+(e.message || '資源載入失敗')+' '+(e.lineno || ''); });
     window.addEventListener('unhandledrejection', function(e) { document.getElementById('startupStatus').style.display='block'; document.getElementById('startupStatus').textContent='遊戲錯誤：'+String(e.reason); });
@@ -1499,7 +1499,7 @@
     try {
     const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
     status.textContent = '引擎載入成功，正在建立樂園…';
-    // v0.18.1: data model is separate from the existing render/ride simulation.
+    // v0.18.1.1: data model is separate from the existing render/ride simulation.
     // Roadmap: v0.18.2 adds boat/dark upgrades; then autonomous cycles/boarding for the five currently idle rides; then build show infrastructure (fireworks plaza, fountain,
     // parade base and stage); upgrade production quality independently; manage schedules
     // and show operating costs in a dedicated activity panel. Upgrade spending is an optional v1 ledger field; older saves migrate without changes.
@@ -1520,7 +1520,7 @@
       ferris:{seats:[20,22,24,26,28],speed:[1,44/40,44/36,44/32,44/28],themes:["經典彩艙","翡翠觀景電車","琥珀寶石纜艙","極光太空艙","珍珠水晶球艙"]},
       pirate:{seats:[8,10,12,14,16],speed:[1.06,1.22,1.43,Math.PI/2,2*Math.PI],themes:["經典帆船","藏寶港口","浪花航道","海戰波浪劇場","暴風海戰・巨浪"]},
       coaster:{seats:[4,6,8,10,12],speed:[1,1.15,1.30,1.46,1.64],themes:["琥珀礦山","蒸汽採礦站","翡翠水晶洞窟","熔岩礦脈","極光秘晶王國"]},
-      skyfall:{seats:[3,6,8,10,12],speed:[24.2,30,36,44,52],themes:["星能觀測塔","黃銅蒸汽塔","極地星光塔","次元引力塔","天界星冠塔"]},
+      skyfall:{seats:[3,6,8,10,12],speed:[30,45,60,80,100],themes:["天穹觀測塔","蒸汽機械塔","浮空神殿","UFO 引力塔","星際母艦"]},
     });
     const UPGRADE_AXES={capacity:"容客量",thrill:"刺激度",theme:"主題度"};
     const UPGRADE_MULTIPLIERS=[.40,.65,.95,1.35];
@@ -1550,7 +1550,7 @@
       if(id==="carousel")return (d.speed[i]*60/(2*Math.PI)).toFixed(1)+" 圈／分鐘"+(level>=3?"・柔和起伏":"");
       if(id==="ferris")return (44/d.speed[i]).toFixed(1)+" 秒／圈";
       if(id==="coaster")return ["經典鏈條升坡","加強牽引・快速俯衝","高速推進・低阻力","礦道高速・強力煞車","極限推進・重力速降"][i];
-      if(id==="skyfall")return (d.speed[i]-.55).toFixed(1)+" m 最高升程・"+(level>=4?3:2)+" 次落下";
+      if(id==="skyfall")return d.speed[i]+" m 最高位置・"+(level>=3?3:2)+" 次落下";
       return level===5?"漸增擺幅・360° 翻轉":level===4?"90° 垂直擺盪":"目標擺幅 "+Math.round(d.speed[i]*180/Math.PI)+"°";
     }
     const STARTERS=["carousel","ferris","pirate"];
@@ -3461,7 +3461,7 @@
     const skyfallStation=new THREE.Vector3(36.05,0,17.4);
     const skyfallBounds={minX:37.70,maxX:43.06,minZ:15.34,maxZ:19.46};
     const skyfallBoardingBounds={minX:34.65,maxX:37.43,minZ:15.45,maxZ:19.35};
-    const skyfallBaseY=.55, skyfallTopY=24.2;
+    const skyfallBaseY=.55, skyfallTopY=30, skyfallMastTopY=24.2;
     const skyfallHeading=-Math.PI/2;
     const skyfallStructure=new THREE.Group();
     skyfallStructure.position.copy(skyfallCenter);scene.add(skyfallStructure);
@@ -3521,6 +3521,8 @@
     sfBox(-.63,.33,0,4.72,.10,3.72,skyfallBronze);
     sfBox(0,.85,0,2.80,1.62,2.90,skyfallMetal);
     sfBox(0,1.72,0,2.95,.22,2.95,skyfallGold);
+    const skyfallFoundationParts=new Set(skyfallStructure.children);
+    const skyfallMastBase=new THREE.Group();skyfallStructure.add(skyfallMastBase);
     sfBox(0,13.80,0,1.10,24.5,1.10,skyfallInk);
     for(const x of [-1.12,1.12])for(const z of [-1.12,1.12]){
       sfBox(x,14.02,z,.31,25.2,.31,skyfallMetal);
@@ -3542,6 +3544,7 @@
       }
       for(const z of [-1.12,1.12])sfBox(1.34,y,z,.38,.26,.38,skyfallGlow);
     }
+    for(const child of skyfallStructure.children.slice())if(child!==skyfallMastBase&&!skyfallFoundationParts.has(child))skyfallMastBase.add(child);
     // 站牌在東側柱的南面，不進入升降車廂運動包絡。
     sfBox(.25,2.83,1.55,2.25,.86,.13,[skyfallMetal,skyfallMetal,skyfallMetal,skyfallMetal,skyfallSignMat,skyfallSignMat]);
     // 塔冠獨立成組：刺激度只增高塔身，不改變月台/座椅尺寸。
@@ -3560,63 +3563,54 @@
     sfCyl(0,28.0,0,.79,.98,.18,skyfallGold);
     const skyfallCrystal=new THREE.Mesh(new THREE.OctahedronGeometry(1.0,0),skyfallBeacon);
     skyfallCrystal.position.set(0,29.0,0);skyfallCrystal.scale.set(.92,1.25,.92);skyfallStructure.add(skyfallCrystal);
-    for(const part of skyfallStructure.children.slice())if(part!==skyfallCrown&&!towerBaseParts.has(part))skyfallCrown.add(part);
+    const skyfallCrownBase=new THREE.Group();skyfallCrown.add(skyfallCrownBase);
+    for(const part of skyfallStructure.children.slice())if(part!==skyfallCrown&&!towerBaseParts.has(part))skyfallCrownBase.add(part);
+    const skyfallWestBase=new THREE.Group();skyfallCarriage.add(skyfallWestBase);
     // 西向三座露天座椅，朝向中央園區；第一人稱眼睛在扶手上方。
-    sfBox(-2.37,.0,0,1.92,.22,3.45,skyfallMetal,skyfallCarriage);
-    sfBox(-2.39,.16,0,1.94,.10,3.43,skyfallGold,skyfallCarriage);
-    sfBox(-1.55,1.04,0,.23,1.84,3.39,skyfallMetal,skyfallCarriage);
+    sfBox(-2.37,.0,0,1.92,.22,3.45,skyfallMetal,skyfallWestBase);
+    sfBox(-2.39,.16,0,1.94,.10,3.43,skyfallGold,skyfallWestBase);
+    sfBox(-1.55,1.04,0,.23,1.84,3.39,skyfallMetal,skyfallWestBase);
     for(const z of [-1.11,0,1.11]){
-      sfBox(-2.14,.48,z,.80,.23,.82,skyfallSeat,skyfallCarriage);
-      sfBox(-1.79,1.13,z,.28,1.23,.80,skyfallSoft,skyfallCarriage);
-      sfBox(-1.78,1.78,z,.30,.24,.76,skyfallGold,skyfallCarriage);
+      sfBox(-2.14,.48,z,.80,.23,.82,skyfallSeat,skyfallWestBase);
+      sfBox(-1.79,1.13,z,.28,1.23,.80,skyfallSoft,skyfallWestBase);
+      sfBox(-1.78,1.78,z,.30,.24,.76,skyfallGold,skyfallWestBase);
       for(const dz of [-.44,.44]){
-        sfBox(-2.28,.87,z+dz,.96,.18,.10,skyfallBronze,skyfallCarriage);
+        sfBox(-2.28,.87,z+dz,.96,.18,.10,skyfallBronze,skyfallWestBase);
       }
-      sfBox(-2.91,1.02,z,.13,.13,.80,skyfallGold,skyfallCarriage);
-      sfBox(-2.63,.22,z,.55,.11,.70,skyfallInk,skyfallCarriage);
+      sfBox(-2.91,1.02,z,.13,.13,.80,skyfallGold,skyfallWestBase);
+      sfBox(-2.63,.22,z,.55,.11,.70,skyfallInk,skyfallWestBase);
     }
     for(const z of [-1.74,1.74]){
-      sfBox(-2.40,.70,z,1.80,1.16,.13,skyfallTeal,skyfallCarriage);
-      sfBox(-2.40,1.32,z,1.84,.10,.18,skyfallGold,skyfallCarriage);
+      sfBox(-2.40,.70,z,1.80,1.16,.13,skyfallTeal,skyfallWestBase);
+      sfBox(-2.40,1.32,z,1.84,.10,.18,skyfallGold,skyfallWestBase);
     }
-    sfBox(-3.30,.16,0,.09,.11,3.40,skyfallGlow,skyfallCarriage);
-    sfBox(-1.44,1.85,0,.23,.19,3.37,skyfallWarn,skyfallCarriage);
-    const skyfallBaseSegments=[
-      {label:"升向天穹",line:"星能引擎啟動・欣賞逐漸展開的樂園",kind:"lift",seconds:10.5,from:skyfallBaseY,to:skyfallTopY},
-      {label:"天穹觀景",line:"高空停留・自由轉頭欣賞園區",kind:"hold",seconds:4,from:skyfallTopY,to:skyfallTopY},
-      {label:"引力釋放",line:"星能失衡・第一次自由落體",kind:"drop",seconds:2.7,from:skyfallTopY,to:3.5},
-      {label:"星能反推",line:"能量重新注入・再次升高",kind:"lift",seconds:3.8,from:3.5,to:13.0},
-      {label:"懸空蓄力",line:"第二次釋放即將開始",kind:"hold",seconds:1.6,from:13.0,to:13.0},
-      {label:"星墜俯衝",line:"第二次自由落體・接近地面",kind:"drop",seconds:1.9,from:13.0,to:2.2},
-      {label:"緩衝返站",line:"回到月台・準備下車",kind:"return",seconds:2.2,from:2.2,to:skyfallBaseY}
-    ];
+    sfBox(-3.30,.16,0,.09,.11,3.40,skyfallGlow,skyfallWestBase);
+    sfBox(-1.44,1.85,0,.23,.19,3.37,skyfallWarn,skyfallWestBase);
     let skyfallDuration=0,skyfallSegments=[];
     let skyfallExtension=0;
     function setSkyfallProgram(level){
-      const top=UPGRADE_RIDES.skyfall.speed[level-1];
-      const segments=level===1?skyfallBaseSegments.map(seg=>({...seg})):[];
-      if(level>1){
-        const mid=[0,17,22,26,34][level-1],last=[0,0,0,15,20][level-1];
-        const liftSpeed=[0,2.85,3.3,3.85,4.45][level-1],brake=[0,12.5,14,16,18][level-1];
-        let from=skyfallBaseY;
-        const add=(kind,to,seconds,label,line)=>{segments.push({kind,from,to,seconds,label,line});from=to;};
-        const lift=(to,label,line)=>add("lift",to,(to-from)/liftSpeed+1.18,label,line);
-        const hold=(seconds,label,line)=>add("hold",from,seconds,label,line);
-        // Mechanical profile: free acceleration at g, then finite linear braking. No path or speed keyframes.
-        const drop=(to,label,line)=>add("drop",to,Math.sqrt(2*(from-to)*(1/rideGravity+1/brake)),label,line);
-        lift(top,"升向天穹","星能引擎提升・園區全景");
-        hold(level>=4?2.4:3.2,"天穹觀景","高空停留・自由轉頭欣賞園區");
-        drop(3.5,"引力釋放","星能失衡・第一次自由落體");
-        lift(mid,"星能反推","能量重新注入・再次升高");
-        hold(level>=4?1.1:1.5,"懸空蓄力","準備再次落下");
-        drop(level>=4?4:2.2,"星墜俯衝","第二次自由落體");
-        if(level>=4){
-          lift(last,"終極反推","引力引擎最後一次升高");
-          hold(level===5?.85:1.1,"懸空蓄力","第三次釋放即將開始");
-          drop(2.2,"天穹終章","第三次自由落體・接近月台");
-        }
-        add("return",skyfallBaseY,2.2,"緩衝返站","回到月台・準備下車");
+      const i=level-1,top=UPGRADE_RIDES.skyfall.speed[i],segments=[];
+      const speed=[3.0,3.6,4.6,5.15,5.3][i],brake=[12.5,14,15.5,17,18][i];
+      const rebound=[15,22,22,30,35][i],first=[0,0,35,50,60][i],fakeEnd=[0,0,25,37,48][i];
+      let from=skyfallBaseY;
+      const add=(kind,to,seconds,label,line)=>{segments.push({kind,from,to,seconds,label,line});from=to;};
+      const lift=(to,label,line)=>add("lift",to,(to-from)/speed+1.22,label,line);
+      const hold=(seconds,label,line)=>add("hold",from,seconds,label,line);
+      const drop=(to,label,line)=>add("drop",to,Math.sqrt(2*(from-to)*(1/rideGravity+1/brake)),label,line);
+      if(level>=3){
+        lift(first,"第一次升空","引擎加速・逐漸攀升");
+        hold(level===4?.7:.8,"中段懸停","能量異常……");
+        drop(fakeEnd,"假落下","突然釋放・短程自由落體");
+        hold(level===4?.5:.6,"引力重啟","再次蓄力、向更高處攀升");
       }
+      lift(top,level>=3?"極限升空":"升向天穹",level===5?"朝 100 公尺制高點前進":"星能引擎提升・園區全景");
+      hold(level===1?3.1:level===4?2.2:3.0,"天穹觀景","高空停留・欣賞園區");
+      drop(level===5?7:3.5,"主自由落體","引力釋放・長距離直落");
+      if(level===5)hold(.55,"引力制動","接近地面、重新注入能量");
+      lift(rebound,"星能反推","動力反推・再次升高");
+      hold(level===4?.8:level>=3?.9:1.25,"懸空蓄力","準備最後一次落下");
+      drop(2.2,"星墜俯衝","最後一次自由落體");
+      add("return",skyfallBaseY,2.2,"緩衝返站","回到月台・準備下車");
       skyfallDuration=0;skyfallSegments=segments;
       skyfallSegments.forEach(seg=>{seg.start=skyfallDuration;skyfallDuration+=seg.seconds;seg.end=skyfallDuration;});
     }
@@ -5491,7 +5485,7 @@
       if(ridingPirate){writeRideStatus("風暴海盜船｜"+(pirateDispatch>0?"準備啟航 · "+Math.ceil(pirateDispatch)+" 秒":"乘坐中 · "+Math.floor(pirateTime/pirateDuration*100)+"%"));}
       else if(ridingSkyfall){
         const p=skyfallPoseAt(skyfallTime);
-        writeRideStatus("天穹之塔｜"+(skyfallDispatch>0?"星能蓄力・"+Math.ceil(skyfallDispatch)+" 秒":p.segment.label+" · "+"離站 "+Math.round(p.y-skyfallBaseY)+" m\n"+p.segment.line));
+        writeRideStatus("天穹之塔｜"+(skyfallDispatch>0?"星能蓄力・"+Math.ceil(skyfallDispatch)+" 秒":p.segment.label+" · "+"高度 "+Math.round(p.y)+" m\n"+p.segment.line));
       }else if(ridingDark){
         const active=darkPoseAt(darkTime).segment;
         writeRideStatus("極光奇航｜"+(darkDispatch>0?"即將出發 · "+Math.ceil(darkDispatch)+" 秒":active.label+" · "+Math.floor(darkTime/darkDuration*100)+"%\n"+active.line));
@@ -5867,7 +5861,7 @@
       if(!allowRideBoarding())return false;
       if(isRiding()||ferrisWaiting||!nearSkyfallStation())return false;
       ridingSkyfall=true;skyfallTime=0;skyfallDispatch=2.5;skyfallPriorMode=cameraMode;
-      skyfallLookYaw=-.34;skyfallLookPitch=-.30;skyfallOrbitYaw=0;skyfallOrbitDistance=7.6;
+      skyfallLookYaw=-.34;skyfallLookPitch=-.30;skyfallOrbitYaw=0;skyfallOrbitDistance=rideLevel("skyfall","theme")>=3?9.2:7.6;
       poseSkyfall(0);stopRideMovement();setCameraMode("first");placeSkyfallRider();syncRideControls();
       showToast("天穹之塔｜星能引擎即將啟動，向天際出發！");updateRideStatus();return true;
     }
@@ -5908,7 +5902,8 @@
       // 接近地面時限制跟拍橫向偏移，避免進入鄰近礦山飛車或跨過園區圍欄。
       if(target.y<6)desired.z=THREE.MathUtils.clamp(desired.z,14.1,20.7);
       // Keep the view on the west of the tower rather than inside its structure or adjacent modules.
-      if(rideLevel("skyfall","capacity")>1||rideLevel("skyfall","thrill")>1)desired.x=Math.min(desired.x,skyfallCenter.x-1.82);
+      if(rideLevel("skyfall","theme")>=3)desired.x=Math.min(desired.x,skyfallCenter.x-4.05);
+      else if(rideLevel("skyfall","capacity")>1||rideLevel("skyfall","thrill")>1||rideLevel("skyfall","theme")===2)desired.x=Math.min(desired.x,skyfallCenter.x-1.82);
       return desired;
     }
 
@@ -6557,7 +6552,7 @@
     // 場景根節點直接方塊是固定圍欄、花草、路燈、地面；不遞迴處理任何角色或設施。
     for(const [parent,name] of [[scene,"central"],[amberLand,"amber-land"],[lostLand,"lost-land"],
       [starLand,"star-land"],[castle,"castle"],[coasterZone,"mine"],[boatZone,"river"],
-      [skyfallStructure,"skyfall-tower"],[skyfallCrown,"skyfall-crown"],[skyfallWalkway,"skyfall-walkway"],[skyfallCarriage,"skyfall-carriage"],
+      [skyfallStructure,"skyfall-tower"],[skyfallMastBase,"skyfall-mast"],[skyfallCrownBase,"skyfall-crown"],[skyfallWalkway,"skyfall-walkway"],[skyfallWestBase,"skyfall-carriage"],
       [wishGarden,"wish-garden"],[southLand,"arrival"],[ticketGroup,"tickets"],[restroomGroup,"restrooms"],[parkingGroup,"parking"],[torchGroup,"river-torches"],[pirateZone,"pirate"],[pirateShip,"pirate-ship"],[castleInterior,"castle-interior"],...paradeFloats.map((f,i)=>[f.root,"parade-"+i])]){
       batchStaticBoxes(parent,name);
     }
@@ -6585,12 +6580,30 @@
     const clock = new THREE.Clock();
     let lastFrameTime = null;
 
+    let highTowerView=0;
+    function syncTowerAtmosphere(){
+      const relevant=gameScreen==="play"&&(ridingSkyfall||isManagement()&&towerManagerFocus()>.02);
+      const blend=relevant?THREE.MathUtils.smoothstep(camera.position.y,34,74):0;
+      if(blend===0&&highTowerView===0)return;
+      highTowerView=blend;
+      const far=200+150*blend;
+      if(Math.abs(camera.far-far)>.05||blend===0&&camera.far!==200){camera.far=far;camera.updateProjectionMatrix();}
+      scene.fog.near=48+60*blend;scene.fog.far=110+118*blend;
+      const offset=camera.position.clone().multiplyScalar(blend);
+      skyDome.position.copy(offset);stars.position.copy(offset);
+      const a=(parkHour-6)/24*Math.PI*2,sy=Math.sin(a);
+      sunDisc.position.set(94*Math.cos(a),94*sy,-21).add(offset);sunDisc.lookAt(offset);
+      moonDisc.position.set(-80*Math.cos(a),-48*sy,-66).add(offset);moonDisc.lookAt(offset);
+      // The sky shell remains around a high camera; no horizon/sky clipping.
+      skyDome.scale.setScalar(1+.75*blend);stars.scale.setScalar(1+.60*blend);
+      if(blend===0){skyDome.position.set(0,0,0);stars.position.set(0,0,0);}
+    }
     function syncRideFov(){
       // Vertical field-of-view: wider in portrait so horizontal view does not collapse.
       const target=ridingDark?(cameraMode==="first"?(camera.aspect<1?100:78):(camera.aspect<1?94:72)):(ridingPirate||insideCastle)?(camera.aspect<1?70:55):isManagement()?38+27*towerManagerFocus():38;
       if(camera.fov!==target){camera.fov=target;camera.updateProjectionMatrix();}
     }
-    // v0.18.1：同乘遊客是低多邊形、可重用的視覺代表，不會改變營運客流或收入。
+    // v0.18.1.1：同乘遊客是低多邊形、可重用的視覺代表，不會改變營運客流或收入。
     // 座位座標以座面為原點；合併所有方塊與頂點色，每位乘客只需一個 mesh。
     const passengerPalette=[0xa86583,0x648b9d,0xc99b56,0x779774,0x8876ad,0xb86c57,0x568d88];
     function makePassengerGeometry(color,index,onHorse=false){
@@ -7339,7 +7352,7 @@
       if(theme>=3&&!pirateFx)pirateFx=makePirateEffects();
       if(pirateFx)for(const m of [pirateFx.water,pirateFx.smoke,pirateFx.flash,pirateFx.rain])m.visible=false;
     }
-    // ---------- v0.18.1：礦山與天穹獨立升級 ----------
+    // ---------- v0.18.1.1：礦山與天穹獨立升級 ----------
     // Allocate only when a level is purchased/previewed. Each prototype remains cached.
     const mineThemeGroups=[],mineThemeGlow=[],mineThemeColors=[
       null,
@@ -7461,9 +7474,9 @@
     const towerPalettes=[
       null,
       {metal:0x6c5350,bronze:0xb27b48,gold:0xe8bc70,ink:0x573d37,teal:0x99704f,seat:0x6d5342,soft:0xc19465,light:0xffca78,second:0xffe3a4},
-      {metal:0x416782,bronze:0x82a4bc,gold:0xd6e8e9,ink:0x273f65,teal:0x4d9fb1,seat:0x477694,soft:0x81b5c7,light:0x7ce5ff,second:0xd6f9ff},
-      {metal:0x434779,bronze:0x8666ac,gold:0xcab8ed,ink:0x262d51,teal:0x536fc5,seat:0x574a86,soft:0x8f83cf,light:0xa9b9ff,second:0xf6a7ff},
-      {metal:0xa1b5c4,bronze:0xc6a66b,gold:0xf1d997,ink:0x4b637b,teal:0x9ad7df,seat:0x6c8fa8,soft:0xc9e6e9,light:0xd9f7ff,second:0xffe2a0}
+      {metal:0xd4cabc,bronze:0xbe9564,gold:0xe4bf70,ink:0x65758c,teal:0x91b9c5,seat:0x576ca0,soft:0x9a95bc,light:0x9ff4ed,second:0xffd98d},
+      {metal:0x92b7bd,bronze:0x426b80,gold:0xd8dfe8,ink:0x2f4b66,teal:0x4e839a,seat:0x426c90,soft:0x96c1ca,light:0x7deeff,second:0xb4ffcf},
+      {metal:0xbfcad9,bronze:0x7e85ab,gold:0xe9d2a1,ink:0x394058,teal:0x7086af,seat:0x505c90,soft:0xb8b8d5,light:0x94d7ff,second:0xf0b8ff}
     ];
     const towerMaterials=[skyfallMetal,skyfallBronze,skyfallGold,skyfallInk,skyfallTeal,skyfallSeat,skyfallSoft];
     const towerBaseColors=towerMaterials.map(m=>m.color.getHex());
@@ -7473,7 +7486,8 @@
     function buildTowerSide(index,count){
       const root=new THREE.Group(),yaw=towerSideAngles[index];
       root.rotation.y=yaw;root.userData.seats=count;root.name="天穹額外座椅 "+index+"-"+count;
-      const add=(x,y,z,w,h,d,m)=>sfBox(x,y,z,w,h,d,m,root);
+      const base=new THREE.Group();root.add(base);
+      const add=(x,y,z,w,h,d,m)=>sfBox(x,y,z,w,h,d,m,base);
       // Inner deck edge -1.63, half-width 1.28: corner modules never overlap the west deck.
       add(-2.47,0,0,1.68,.22,2.56,skyfallMetal);
       add(-2.47,.16,0,1.68,.10,2.56,skyfallGold);
@@ -7489,7 +7503,7 @@
       }
       for(const z of [-1.24,1.24])add(-2.40,.64,z,1.67,.98,.08,skyfallTeal);
       add(-3.30,.16,0,.09,.11,2.56,skyfallGlow);
-      batchStaticBoxes(root,"tower-extra-seat");skyfallCarriage.add(root);
+      batchStaticBoxes(base,"tower-extra-seat");skyfallCarriage.add(root);
       const guides=new THREE.Group();guides.rotation.y=yaw;
       for(const z of [-.74,.74])sfBox(-1.43,13.25,z,.13,25.3,.14,skyfallGold,guides);
       sfBox(-2.41,.11,0,1.78,.22,2.56,skyfallStone,guides);
@@ -7497,10 +7511,10 @@
       const upper=new THREE.Group();upper.position.y=25.90;guides.add(upper);
       for(const z of [-.74,.74])sfBox(-1.43,.5,z,.13,1,.14,skyfallGold,upper);
       skyfallStructure.add(guides);
-      return {root,guides,upper};
+      return {root,guides,upper,base,themes:[]};
     }
     function makeTowerExtension(level){
-      const h=UPGRADE_RIDES.skyfall.speed[level-1]-skyfallTopY;
+      const h=UPGRADE_RIDES.skyfall.speed[level-1]-skyfallMastTopY;
       const root=new THREE.Group();root.position.y=25.90;
       const bx=(x,y,z,w,ht,d,m)=>sfBox(x,y,z,w,ht,d,m,root);
       bx(0,h/2,0,1.10,h,1.10,skyfallInk);
@@ -7522,68 +7536,238 @@
       }
       batchStaticBoxes(root,"tower-extension-"+level);skyfallStructure.add(root);return root;
     }
+    // v0.18.1.1: themed cabin shells and real seat modules; same seat anchors/capacity.
+    const towerCabinShells=[],towerWestThemes=[],towerThemeMotion=[];
+    function towerMesh(group,geo,material,x,y,z){
+      const mesh=new THREE.Mesh(geo,material);mesh.position.set(x,y,z);mesh.castShadow=false;mesh.receiveShadow=true;group.add(mesh);return mesh;
+    }
+    function towerRing(group,r,y,t,m,radial=24){
+      const ring=towerMesh(group,new THREE.TorusGeometry(r,t,5,radial),m,0,y,0);ring.rotation.x=Math.PI/2;return ring;
+    }
+    function towerLathe(group,points,m,n=20){
+      return towerMesh(group,new THREE.LatheGeometry(points.map(p=>new THREE.Vector2(...p)),n),m,0,0,0);
+    }
+    // Small repeated accents share one draw call even on the high-capacity ring.
+    function towerStampRing(g,geometry,material,r,y,count,configure=null){
+      const mesh=new THREE.InstancedMesh(geometry,material,count),dummy=new THREE.Object3D();
+      mesh.castShadow=false;mesh.receiveShadow=true;
+      for(let i=0;i<count;i++){
+        const a=(i+.5)*Math.PI*2/count;dummy.position.set(Math.cos(a)*r,y,Math.sin(a)*r);dummy.rotation.set(0,0,0);dummy.scale.setScalar(1);
+        if(configure)configure(dummy,a);dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix);
+      }
+      mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere();g.add(mesh);return mesh;
+    }
+    function makeTowerSideTheme(level,count,west=false){
+      const g=new THREE.Group(),width=west?3.43:2.56,seatZ=west?[-1.11,0,1.11]:count===3?[-.84,0,.84]:[-.57,.57];
+      g.name="主題座椅 Lv."+level;g.userData.seats=count;
+      const b=(x,y,z,w,h,d,m)=>sfBox(x,y,z,w,h,d,m,g);
+      // Preserve the previously measured seat and player eye offsets; change the actual seat geometry.
+      const padW=west?.79:count===3?.68:.83,x=west?-2.14:-2.18;
+      for(const z of seatZ){
+        if(level===2){
+          b(x,.48,z,.80,.25,padW,skyfallSeat);
+          b(-1.80,1.12,z,.28,1.22,padW,skyfallSoft);
+          b(-1.76,1.78,z,.32,.23,padW,skyfallBronze);
+          for(const dz of [-padW*.47,padW*.47]){
+            b(-2.28,.91,z+dz,.98,.13,.09,skyfallGold);
+            b(-2.72,.66,z+dz,.10,.5,.10,skyfallBronze);
+          }
+        }else if(level===3){
+          // Royal throne seats: tall fluted back, golden finials and sculpted padded arms.
+          b(x,.48,z,.83,.25,padW,skyfallSeat);
+          b(-1.77,1.17,z,.25,1.35,padW,skyfallSoft);
+          b(-1.73,1.90,z,.32,.13,padW,skyfallGold);
+          for(const dz of [-padW*.46,padW*.46]){
+            b(-1.72,1.18,z+dz,.18,1.38,.10,skyfallGold);
+            b(-2.26,.92,z+dz,.87,.14,.13,skyfallGold);
+          }
+        }else{
+          // Sculpted space seats with individual headrests and restrained illuminated armrests.
+          b(x,.48,z,.78,.24,padW,skyfallSeat);
+          b(-1.80,1.15,z,.24,1.31,padW*.91,skyfallSoft);
+          b(-1.78,1.78,z,.30,.27,padW*.69,skyfallMetal);
+          for(const dz of [-padW*.46,padW*.46]){
+            b(-2.22,.89,z+dz,.91,.13,.095,skyfallMetal);
+            b(-2.45,.97,z+dz,.24,.04,.10,skyfallGlow);
+          }
+        }
+        b(-2.88,1.01,z,.11,.12,padW*.94,skyfallGold);
+        b(-2.68,.22,z,.54,.11,padW*.78,skyfallInk);
+      }
+      if(level===2){
+        // Industrial suspended gondolas: open front window, chamfered roof and copper cage.
+        b(-2.43,0,0,1.72,.28,width,skyfallMetal);
+        b(-2.48,.18,0,1.64,.10,width,skyfallGold);
+        b(-2.43,2.63,0,1.75,.19,width,skyfallBronze);
+        b(-2.35,2.79,0,1.33,.16,width*.87,skyfallGold);
+        b(-1.69,1.13,0,.14,2.20,width,skyfallMetal);
+        for(const z of [-width*.48,width*.48]){
+          b(-2.47,1.36,z,.14,2.51,.14,skyfallBronze);
+          b(-1.70,1.42,z,.13,2.51,.14,skyfallBronze);
+          b(-3.25,1.36,z,.10,2.51,.12,skyfallGold);
+          b(-2.52,.56,z,1.56,.57,.11,skyfallMetal);
+          b(-2.45,1.03,z,1.40,.10,.10,skyfallGold);
+        }
+        b(-3.25,.31,0,.12,.20,width,skyfallGlow);
+      }
+      batchStaticBoxes(g,"tower-seat-theme-"+level);return g;
+    }
+    function makeTowerCabinShell(level){
+      const g=new THREE.Group();g.name="天穹升降艙外殼 Lv."+level;
+      const [glow,second]=towerThemeGlow[level];
+      const plate=skyfallMetal,trim=skyfallGold,ink=skyfallInk;
+      if(level===2){
+        // The visible gondolas are constructed per occupied side; central turbine rotates separately.
+        return g;
+      }
+      if(level===3){
+        // Open annular floating temple with a stepped stone platform and gold filigree.
+        towerLathe(g,[[1.86,-.11],[2.45,-.24],[3.05,-.24],[3.48,-.04],[3.53,.16],[3.31,.28],[1.86,.28],[1.86,-.11]],plate,16);
+        towerRing(g,3.37,.20,.075,trim,16);
+        towerRing(g,2.90,-.16,.07,second,16);
+        towerStampRing(g,new THREE.OctahedronGeometry(.33,0),glow,3.30,.52,8,o=>o.scale.set(.65,1.2,.65));
+        towerStampRing(g,new THREE.CylinderGeometry(.16,.25,.23,6),trim,3.30,.23,8);
+      }else if(level===4){
+        // A genuinely rounded, low-profile flying saucer. The glass band spans eye height.
+        towerLathe(g,[[1.89,-.12],[2.55,-.25],[3.02,-.07],[3.61,.40],[3.65,.76],[3.49,1.11],[3.16,1.28],[3.06,1.28],[3.12,.28],[1.89,.28],[1.89,-.12]],plate,24);
+        towerRing(g,3.57,.72,.08,glow);
+        towerRing(g,3.29,1.25,.08,trim);
+        towerLathe(g,[[1.91,2.70],[2.28,2.88],[2.78,2.76],[3.28,2.38],[3.28,2.30],[1.91,2.39],[1.91,2.70]],trim,24);
+        const glass=new THREE.MeshStandardMaterial({color:0x9ce4f4,transparent:true,opacity:.16,depthWrite:false,side:THREE.DoubleSide,roughness:.2});
+        towerLathe(g,[[3.16,1.28],[3.28,2.30]],glass,24);
+        towerStampRing(g,new THREE.CylinderGeometry(.12,.16,.08,6),second,3.54,.53,12,(o,a)=>{o.rotation.set(Math.PI/2,0,Math.PI/2-a);});
+        towerRing(g,2.72,-.17,.10,second);
+        const beamMat=new THREE.MeshBasicMaterial({color:0x8aefff,transparent:true,opacity:.12,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending});
+        const beam=towerStampRing(g,new THREE.CylinderGeometry(.13,.43,1.4,8,1,true),beamMat,2.72,-.88,6);
+        beam.visible=false;towerThemeMotion[level]={beam};
+      }else{
+        // Broad angular mothership: separate outer engine ring, inner observation deck and panoramic glass.
+        towerLathe(g,[[1.89,-.08],[2.35,-.20],[3.18,-.20],[3.58,.10],[3.66,.40],[3.55,.68],[3.31,.88],[3.20,.88],[3.15,.28],[1.89,.28],[1.89,-.08]],ink,12);
+        towerRing(g,3.57,.43,.09,glow,12);
+        towerLathe(g,[[1.90,2.62],[2.25,2.88],[3.05,2.88],[3.48,2.59],[3.36,2.40],[1.90,2.40],[1.90,2.62]],plate,12);
+        towerRing(g,3.40,2.56,.065,second,12);
+        const glass=new THREE.MeshStandardMaterial({color:0xb8e9ff,transparent:true,opacity:.12,depthWrite:false,side:THREE.DoubleSide,roughness:.18});
+        towerLathe(g,[[3.32,.89],[3.36,2.40]],glass,24);
+        // Thruster pods below the cabin, aligned between windows, no upward view obstruction.
+        towerStampRing(g,new THREE.BoxGeometry(.40,.26,.56),trim,3.23,.10,12,(o,a)=>o.rotation.y=-a);
+        towerStampRing(g,new THREE.CylinderGeometry(.15,.21,.11,6),second,3.23,-.09,12);
+        towerRing(g,2.15,-.14,.11,glow,18);
+        towerRing(g,2.65,-.18,.065,second,18);
+        const beamMat=new THREE.MeshBasicMaterial({color:0xb5c5ff,transparent:true,opacity:.13,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending});
+        const beam=towerStampRing(g,new THREE.CylinderGeometry(.10,.29,1.7,6,1,true),beamMat,3.23,-.96,12);
+        beam.visible=false;towerThemeMotion[level].beam=beam;
+      }
+      return g;
+    }
     function makeTowerTheme(level){
       const d=towerPalettes[level-1],root=new THREE.Group(),mast=new THREE.Group();
-      const glow=rideGlow(d.light,.65),second=rideGlow(d.second,.80);
-      const metal=new THREE.MeshStandardMaterial({color:d.metal,roughness:.60}),trim=new THREE.MeshStandardMaterial({color:d.gold,roughness:.52});
+      root.name="主題塔冠 Lv."+level;mast.name="主題塔身 Lv."+level;
+      const glow=rideGlow(d.light,.65),second=rideGlow(d.second,.80),metal=skyfallMetal,trim=skyfallGold,ink=skyfallInk;
       towerThemeGlow[level]=[glow,second];
-      const box=(x,y,z,w,h,d,m)=>sfBox(x,y,z,w,h,d,m,root);
-      const ring=(r,y,t,color)=>{
-        const m=new THREE.Mesh(new THREE.TorusGeometry(r,t,5,36),color);m.rotation.x=Math.PI/2;m.position.y=y;root.add(m);return m;
-      };
-      for(const x of [-1.29,1.29])for(const z of [-1.29,1.29]){
-        const strip=sfBox(x,.5,z,.075,1,.075,glow,mast);strip.castShadow=false;
-      }
-      mast.position.y=2.1;skyfallStructure.add(mast);
+      const b=(x,y,z,w,h,d,m)=>sfBox(x,y,z,w,h,d,m,root);
+      const cylinder=(g,r0,r1,y,h,m,n=12)=>towerMesh(g,new THREE.CylinderGeometry(r0,r1,h,n),m,0,y,0);
+      // mast normalized to 0..1 in Y; themes change the shaft silhouette, not only the palette.
       if(level===2){
-        ring(1.58,27.48,.13,trim);ring(1.16,29.10,.09,glow);
-        for(let i=0;i<6;i++){const a=i*Math.PI/3;box(Math.sin(a)*1.27,28.10,Math.cos(a)*1.27,.19,1.15,.19,trim);}
-      }else if(level===3){
-        ring(1.9,28.15,.07,glow);ring(1.64,28.85,.08,second);
-        for(let i=0;i<8;i++){const a=i*Math.PI/4;box(Math.sin(a)*1.7,28.30,Math.cos(a)*1.7,.14,.54,.14,glow);}
-      }else if(level===4){
-        ring(2.05,28.10,.12,trim);ring(2.03,28.28,.07,glow);
-        ring(1.71,29.65,.08,second);
-        for(let i=0;i<8;i++){const a=i*Math.PI/4;box(Math.sin(a)*1.85,28.95,Math.cos(a)*1.85,.18,1.23,.18,metal);}
-      }else{
-        ring(2.20,28.48,.13,trim);ring(2.20,28.62,.06,glow);ring(1.73,30.2,.08,second);
-        for(let i=0;i<8;i++){
-          const a=i*Math.PI/4,m=new THREE.Mesh(new THREE.OctahedronGeometry(1,0),i%2?glow:second);
-          m.position.set(Math.sin(a)*1.95,29.32,Math.cos(a)*1.95);m.scale.set(.22,.65,.22);root.add(m);
+        cylinder(mast,.92,1.06,.5,1,metal,12);
+        for(const x of [-.90,.90])for(const z of [-.90,.90])
+          sfBox(x,.5,z,.24,1,.24,skyfallBronze,mast);
+        for(let i=1;i<=9;i++)cylinder(mast,1.29,1.29,i/10,.009,trim,12);
+        cylinder(root,1.45,1.62,28.2,.45,metal);
+        cylinder(root,1.66,1.66,28.55,.24,trim);
+        for(const side of [-1,1]){
+          towerMesh(root,new THREE.CylinderGeometry(.40,.49,1.72,8),skyfallBronze,side*.93,29.62,0);
+          towerMesh(root,new THREE.CylinderGeometry(.54,.54,.18,8),trim,side*.93,30.53,0);
         }
-        const jewel=new THREE.Mesh(new THREE.OctahedronGeometry(1,0),second);jewel.position.y=30.68;jewel.scale.set(.53,1.0,.53);root.add(jewel);
+        const cog=new THREE.Group();cog.position.set(0,29.25,1.35);root.add(cog);
+        const gear=towerMesh(cog,new THREE.CylinderGeometry(.70,.70,.18,12),trim,0,0,0);gear.rotation.x=Math.PI/2;
+        for(let i=0;i<12;i++){const a=i*Math.PI/6,m=towerMesh(cog,new THREE.BoxGeometry(.26,.24,.20),metal,Math.cos(a)*.76,Math.sin(a)*.76,0);m.rotation.z=a;}
+        towerThemeMotion[level]={gear:cog};
+        // Compact reusable low-poly vapor at the crown, animated without extra lights.
+        const vapor=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.33,0),new THREE.MeshBasicMaterial({color:0xe9ddd1,transparent:true,opacity:.28,depthWrite:false}),10);
+        vapor.frustumCulled=false;root.add(vapor);towerThemeMotion[level].vapor=vapor;towerThemeMotion[level].dummy=new THREE.Object3D();
+      }else if(level===3){
+        cylinder(mast,.78,1.19,.5,1,metal,8);
+        for(let i=0;i<6;i++){const a=i*Math.PI/3;sfBox(Math.cos(a)*1.02,.5,Math.sin(a)*1.02,.115,1,.115,glow,mast);}
+        for(let i=1;i<=6;i++)cylinder(mast,1.32,1.17,i/7,.014,trim,8);
+        cylinder(root,1.80,1.50,28.15,.45,metal,8);
+        cylinder(root,1.92,1.92,28.48,.19,trim,8);
+        for(let i=0;i<8;i++){
+          const a=i*Math.PI/4,x=Math.cos(a)*1.44,z=Math.sin(a)*1.44;
+          b(x,29.22,z,.26,1.36,.26,metal);b(x,29.92,z,.39,.17,.39,trim);
+        }
+        cylinder(root,.80,1.98,30.30,.62,metal,8);
+        const crystal=towerMesh(root,new THREE.OctahedronGeometry(.72,0),second,0,31.3,0);crystal.scale.y=1.35;
+        const floaters=new THREE.Group();floaters.position.y=29.55;root.add(floaters);
+        for(let i=0;i<6;i++){const a=i*Math.PI/3,t=towerMesh(floaters,new THREE.OctahedronGeometry(.26,0),glow,Math.cos(a)*2.11,Math.sin(a*2)*.21,Math.sin(a)*2.11);t.scale.y=1.4;}
+        towerThemeMotion[level]={gear:floaters};
+      }else if(level===4){
+        cylinder(mast,.75,.92,.5,1,ink,6);
+        for(let i=0;i<6;i++){const a=i*Math.PI/3;sfBox(Math.cos(a)*.85,.5,Math.sin(a)*.85,.14,1,.14,glow,mast);}
+        for(let i=1;i<=7;i++)cylinder(mast,1.08,1.08,i/8,.009,trim,6);
+        cylinder(root,1.70,1.03,28.25,.45,metal,16);
+        cylinder(root,1.55,2.15,28.78,.58,metal,16);
+        towerRing(root,1.98,28.64,.08,glow,24);
+        const orb=towerMesh(root,new THREE.IcosahedronGeometry(.70,0),second,0,29.42,0);orb.scale.y=.68;
+      }else{
+        cylinder(mast,.94,.94,.5,1,ink,8);
+        for(let i=0;i<8;i++){const a=i*Math.PI/4;sfBox(Math.cos(a)*1.13,.5,Math.sin(a)*1.13,.15,1,.15,i%2?glow:second,mast);}
+        for(let i=1;i<=9;i++)cylinder(mast,1.30,1.30,i/10,.008,metal,8);
+        cylinder(root,1.60,1.20,28.15,.50,metal,12);
+        towerRing(root,2.30,29.2,.22,metal,18);
+        towerRing(root,2.30,29.36,.10,glow,18);
+        towerRing(root,1.56,30.34,.08,second,18);
+        const core=towerMesh(root,new THREE.OctahedronGeometry(.82,0),second,0,30.0,0);core.scale.y=1.38;
+        for(let i=0;i<6;i++){const a=i*Math.PI/3,m=b(Math.cos(a)*1.81,29.64,Math.sin(a)*1.81,.26,.76,.28,trim);m.rotation.y=-a;}
+        towerThemeMotion[level]={gear:core};
       }
-      batchStaticBoxes(root,"tower-theme-"+level);batchStaticBoxes(mast,"tower-light-strips");
-      skyfallCrown.add(root);return {root,mast};
+      // A single pair of full-length west guides; other active side modules keep their own guides.
+      for(const z of [-.76,.76]){
+        sfBox(-1.47,.5,z,.13,1,.14,trim,mast);
+        const strip=sfBox(-1.55,.5,z,.055,1,.065,glow,mast);strip.castShadow=false;
+      }
+      mast.position.y=1.80;batchStaticBoxes(root,"tower-theme-"+level);batchStaticBoxes(mast,"tower-theme-mast-"+level);
+      skyfallCrown.add(root);skyfallStructure.add(mast);return {root,mast};
     }
+
     function layoutSkyfall(capacity,thrill,theme){
       const counts=[[0,0,0],[3,0,0],[3,2,0],[3,2,2],[3,3,3]][capacity-1];
-      skyfallExtension=UPGRADE_RIDES.skyfall.speed[thrill-1]-skyfallTopY;
-      if(thrill>1&&!towerExtensions[thrill])towerExtensions[thrill]=makeTowerExtension(thrill);
-      for(let i=2;i<=5;i++)if(towerExtensions[i])towerExtensions[i].visible=i===thrill;
-      skyfallCrown.position.y=skyfallExtension;setSkyfallProgram(thrill);
+      skyfallExtension=UPGRADE_RIDES.skyfall.speed[thrill-1]-skyfallMastTopY;
+      // Level 1 also gets its 5.8m extension. Higher themes replace the lattice with their own mast.
+      if(theme===1&&!towerExtensions[thrill])towerExtensions[thrill]=makeTowerExtension(thrill);
+      for(let i=1;i<=5;i++)if(towerExtensions[i])towerExtensions[i].visible=i===thrill&&theme===1;
+      skyfallCrown.position.y=skyfallExtension;skyfallCrownBase.visible=skyfallMastBase.visible=theme===1;setSkyfallProgram(thrill);
       activeTowerSides.length=0;
       for(let i=0;i<3;i++){
         const count=counts[i];if(!count)continue;
         const key=i+"-"+count;if(!towerSideModels.has(key))towerSideModels.set(key,buildTowerSide(i,count));
         activeTowerSides.push(towerSideModels.get(key).root);
       }
-      for(const {root,guides,upper} of towerSideModels.values()){
-        root.visible=guides.visible=activeTowerSides.includes(root);
-        upper.visible=skyfallExtension>.001;upper.scale.y=Math.max(.001,skyfallExtension);
-      }
-      skyfallBounds.maxX=capacity>=2?44.4:43.06;
-      skyfallBounds.minZ=capacity>=3?14.02:15.34;
-      skyfallBounds.maxZ=capacity>=4?20.78:19.46;
       if(theme>1&&!towerThemeGroups[theme]){
         const model=makeTowerTheme(theme);towerThemeGroups[theme]=model.root;towerThemeMast[theme]=model.mast;
+        towerCabinShells[theme]=makeTowerCabinShell(theme);skyfallCarriage.add(towerCabinShells[theme]);
+        towerWestThemes[theme]=makeTowerSideTheme(theme,3,true);skyfallCarriage.add(towerWestThemes[theme]);
       }
+      skyfallWestBase.visible=theme===1;
+      for(const {root,guides,upper,base,themes} of towerSideModels.values()){
+        root.visible=guides.visible=activeTowerSides.includes(root);
+        upper.visible=skyfallExtension>.001;upper.scale.y=Math.max(.001,skyfallExtension);base.visible=theme===1;
+        if(root.visible&&theme>1&&!themes[theme]){themes[theme]=makeTowerSideTheme(theme,root.userData.seats);root.add(themes[theme]);}
+        for(let i=2;i<=5;i++)if(themes[i])themes[i].visible=i===theme;
+      }
+      // The full saucer/ring occupies the whole circular footprint even when only three seats are purchased.
+      const fullRing=theme>=3;
+      skyfallBounds.minX=fullRing?37.31:37.70;
+      skyfallBounds.maxX=fullRing?44.69:capacity>=2?44.4:43.06;
+      skyfallBounds.minZ=fullRing?13.71:capacity>=3?14.02:15.34;
+      skyfallBounds.maxZ=fullRing?21.09:capacity>=4?20.78:19.46;
       for(let i=2;i<=5;i++)if(towerThemeGroups[i]){
-        towerThemeGroups[i].visible=towerThemeMast[i].visible=i===theme;
-        towerThemeMast[i].scale.y=23.8+skyfallExtension;
+        const active=i===theme;
+        towerThemeGroups[i].visible=towerThemeMast[i].visible=towerCabinShells[i].visible=towerWestThemes[i].visible=active;
+        // Keep exactly the same total guide height for all themes.
+        towerThemeMast[i].scale.y=24.10+skyfallExtension;
+        if(towerThemeMotion[i]?.beam)towerThemeMotion[i].beam.visible=false;
       }
-      const d=towerPalettes[theme-1];
-      const colors=d?[d.metal,d.bronze,d.gold,d.ink,d.teal,d.seat,d.soft]:towerBaseColors;
+      const d=towerPalettes[theme-1],colors=d?[d.metal,d.bronze,d.gold,d.ink,d.teal,d.seat,d.soft]:towerBaseColors;
       towerMaterials.forEach((m,i)=>m.color.setHex(colors[i]));
       skyfallGlow.color.setHex(d?d.light:towerBaseGlow[0]);skyfallGlow.emissive.setHex(d?d.light:towerBaseGlow[1]);
       skyfallBeacon.color.setHex(d?d.second:towerBaseGlow[2]);skyfallBeacon.emissive.setHex(d?d.second:towerBaseGlow[3]);
@@ -7597,6 +7781,21 @@
       if(towerThemeLevel>1&&rideEnabled("skyfall")){
         const dropping=ridingSkyfall&&skyfallDispatch<=0&&skyfallPoseAt(skyfallTime).segment.kind==="drop";
         for(const [i,m] of towerThemeGlow[towerThemeLevel].entries())m.emissiveIntensity=.45+parkNight*1.35+(dropping?.50:.12)*(.75+.25*Math.sin(elapsed*2.1+i));
+        const motion=towerThemeMotion[towerThemeLevel];
+        if(motion?.gear){if(towerThemeLevel===2)motion.gear.rotation.z=elapsed*.52;else motion.gear.rotation.y=elapsed*.34;}
+        if(motion?.beam){
+          motion.beam.visible=ridingSkyfall&&skyfallDispatch===0&&skyfallCarriage.position.y>2.7;
+          motion.beam.material.opacity=.10+.06*(.5+.5*Math.sin(elapsed*2.5))+(dropping?.025:0);
+        }
+        if(motion?.vapor){
+          const dummy=motion.dummy;motion.vapor.count=qualityTier===0?6:10;
+          for(let i=0;i<motion.vapor.count;i++){
+            const t=(elapsed*.8+i*.23)%1.65,side=i%2===0?-1:1;
+            dummy.position.set(side*.93+.17*Math.sin(i+t),30.55+t*.85,.10*Math.sin(i));
+            dummy.scale.setScalar(.42+t*.38);dummy.rotation.y=i;dummy.updateMatrix();motion.vapor.setMatrixAt(i,dummy.matrix);
+          }
+          motion.vapor.instanceMatrix.needsUpdate=true;
+        }
       }
     }
 
@@ -7671,7 +7870,7 @@
       camera.up.set(0,1,0);
       if(gameScreen!=="play"){
         // The background is a frozen scene; no economic, visitor, or ride time elapses.
-        if(menuNeedsRender){camera.position.set(26,38,36);camera.lookAt(0,0,0);renderer.render(scene,camera);menuNeedsRender=false;}return;
+        if(menuNeedsRender){camera.position.set(26,38,36);camera.lookAt(0,0,0);if(camera.fov!==38){camera.fov=38;camera.updateProjectionMatrix();}syncTowerAtmosphere();renderer.render(scene,camera);menuNeedsRender=false;}return;
       }
       updateParkTime(dt,true);
       updateCareerAutosave(dt);
@@ -7849,7 +8048,7 @@
         }
       }
 
-      camera.updateMatrixWorld();
+      syncTowerAtmosphere();camera.updateMatrixWorld();
       refreshMap(false,elapsed);
       if(autoDestination){
         const p=autoDestination.clone().project(camera);
@@ -8260,12 +8459,13 @@
     }
     function applyManagerView(){
       player.visible=false;
-      const dist=THREE.MathUtils.clamp(cameraDistance,20,75);
+      const focus=towerManagerFocus(),top=skyfallMastTopY+skyfallExtension+8.3;
+      const baseDist=THREE.MathUtils.clamp(cameraDistance,20,75),dist=baseDist+Math.max(0,top*1.15-baseDist)*focus;
       camera.position.set(managerAnchor.x+Math.sin(cameraAngle)*dist*.56,dist*.94,managerAnchor.z+Math.cos(cameraAngle)*dist*.56);
-      const h=dist*.56,cy=camera.position.y,top=skyfallTopY+skyfallExtension+7.7;
+      const h=dist*.56,cy=camera.position.y;
       const middleAngle=(Math.atan2(cy,h)+Math.atan2(cy-top,h))*.5;
       const centerY=THREE.MathUtils.clamp(cy-h*Math.tan(middleAngle),0,top);
-      camera.lookAt(managerAnchor.x,centerY*towerManagerFocus(),managerAnchor.z);
+      camera.lookAt(managerAnchor.x,centerY*focus,managerAnchor.z);
     }
     function updateCareerAutosave(dt){
       if(!isCareer()||gameScreen!=="play")return;
