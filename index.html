@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Wonderland Park｜奇幻樂園 v0.18.1.3</title>
+  <title>Wonderland Park｜奇幻樂園 v0.18.1.4</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -449,7 +449,7 @@
     @media (orientation:landscape) and (max-height:520px){
       #rideExitPanel{right:calc(var(--dock-right) + 88px);bottom:max(14px,calc(env(safe-area-inset-bottom,0px) + 10px));}
     }
-    /* v0.18.1.3: shared career / experience and independent demo. */
+    /* v0.18.1.4: shared career / experience and independent demo. */
     [hidden]{display:none!important}
     .wp-button{font-size:13px;font-weight:700;line-height:1.35;font-family:inherit;color:#fff0c4;background:#354c5c;border:1px solid #d4ba83;border-radius:2px;min-height:40px;padding:8px 10px;cursor:pointer;touch-action:manipulation;box-shadow:2px 2px 0 #17293799}
     .wp-button:disabled{opacity:.42;cursor:not-allowed;box-shadow:none}
@@ -493,7 +493,7 @@
     .time-options .career-hidden[hidden]{display:none!important}
     @media(max-width:560px){.wp-start-card{padding:16px}.wp-menu-actions button{min-height:48px;padding:7px 10px}.wp-start-card .menu-sub{margin-bottom:12px}#sessionControls{gap:3px;margin-top:5px}#sessionControls .wp-button{min-height:34px;padding:4px 6px;font-size:10px}#careerStats{font-size:10px}#careerGoalPanel{width:min(240px,calc(100vw - 24px));top:50%;max-height:calc(100dvh - 40px)}}
     @media(orientation:landscape) and (max-height:520px){#mainMenu{place-items:start center;padding:10px}.wp-start-card{margin:0 auto;width:min(470px,100%);padding:13px}.wp-start-card .menu-sub{margin:4px 0 9px}.wp-menu-actions{grid-template-columns:1fr 1fr}.wp-menu-actions button{font-size:14px;min-height:45px;padding:7px}.wp-start-card h1{font-size:22px}#careerGoalPanel{width:220px;max-height:calc(100dvh - 24px)}}
-    /* v0.18.1.3: compact session header, three separate stats and vertical icon rail. */
+    /* v0.18.1.4: compact session header, three separate stats and vertical icon rail. */
     :root{
       --hud-left:max(14px,calc(env(safe-area-inset-left,0px) + 8px));
       --hud-width: min(310px,calc(100vw - var(--hud-left) - var(--dock-right) - var(--dock-width) - 10px));
@@ -608,7 +608,7 @@
       .touch-controls #joystick{left:calc(var(--hud-left) + var(--hud-icon) + 12px);width:96px;height:96px}
       .touch-controls #joystickKnob{width:38px;height:38px}
     }
-    /* v0.18.1.3 - aligned interaction notice, destination-aware mode icon, icon-only controls. */
+    /* v0.18.1.4 - aligned interaction notice, destination-aware mode icon, icon-only controls. */
     #sessionMode[data-target-mode="experience"] .mode-management,
     #sessionMode[data-target-mode="management"] .mode-experience,
     #careerPause[data-action="play"] .career-pause,
@@ -641,7 +641,7 @@
         left:calc(var(--hud-left) + var(--hud-icon) + 12px);
       }
     }
-    /* v0.18.1.3: balanced park header and on-demand financial panel. */
+    /* v0.18.1.4: balanced park header and on-demand financial panel. */
     .wp-start-card h1,#hud #careerNameLine,.touch-controls #hud #careerNameLine{
       font-family:"Arial Black","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;font-weight:900;
     }
@@ -697,7 +697,7 @@
       #careerHeader{padding:4px 8px;gap:7px}
       #careerFinancePanel{top:var(--hud-rail-top);left:calc(var(--hud-left) + var(--hud-icon) + 9px);max-height:calc(100dvh - var(--hud-rail-top) - max(14px,env(safe-area-inset-bottom,0px)))}
     }
-    /* v0.18.1.3 — passive overview, upper gameplay controls, lower business actions. */
+    /* v0.18.1.4 — passive overview, upper gameplay controls, lower business actions. */
     :root{
       --hud-stats-h:48px;
       --top-dock-stack:140px;
@@ -899,7 +899,7 @@
       body.wp-management,body[data-wp-mode="demo"]{--nav-cols:2;--nav-rows:2}
     }
 
-    /* v0.18.1.3 — aligned overview, non-blocking tool rail and facility catalogue. */
+    /* v0.18.1.4 — aligned overview, non-blocking tool rail and facility catalogue. */
     body.wp-management{
       --nav-start:var(--hud-rail-top);
       --top-dock-stack:calc(var(--hud-head-h) + var(--hud-stats-h) + 2 * var(--hud-gap) + var(--nav-height));
@@ -965,7 +965,7 @@
       .build-catalog-grid{grid-template-columns:minmax(0,1fr)}
     }
 
-    /* v0.18.1.3 — consistent clock bars, close icon, two-step construction catalogue. */
+    /* v0.18.1.4 — consistent clock bars, close icon, two-step construction catalogue. */
     body:not(.wp-management){
       --nav-start:var(--hud-rail-top);
       --top-dock-stack:calc(var(--hud-head-h) + var(--hud-gap) + var(--nav-height));
@@ -976,7 +976,7 @@
     #uiDock #sessionControls #viewToggle{gap:2px;padding:2px 0}
     #uiDock #sessionControls #viewToggle svg{width:21px;height:21px}
     body.wp-management #rideStatus{display:none!important}
-    /* v0.18.1.3: half-size close square, anchored at the upper right without enlarging the header. */
+    /* v0.18.1.4: half-size close square, anchored at the upper right without enlarging the header. */
     #uiPanels .dock-panel .dock-heading,#careerBuildPanel .build-head,
     #careerFinancePanel .finance-head,#careerGoalPanel .goal-head,
     #rideExitPanel .dock-heading,#panel .dock-heading{
@@ -1054,7 +1054,7 @@
     #carouselDeckPanel p{margin:4px 0 10px;font-size:12px;color:#d0e0d3}
     #carouselDeckPanel .deck-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
     #carouselDeckPanel .deck-grid button{min-height:48px;line-height:1.3}
-    /* v0.18.1.3: private-by-convention test workspace, no extra controls in the ordinary park. */
+    /* v0.18.1.4: private-by-convention test workspace, no extra controls in the ordinary park. */
     #menuDevEntry{display:block;margin:6px auto 0;padding:6px 12px;min-height:32px;border:0;background:none;color:#a8c1b8;font:inherit;font-size:11px;cursor:pointer;touch-action:manipulation}
     #menuDevEntry:focus-visible{outline:2px solid #c3f3e3}
     #menuDevPin input,#devPanel input,#devPanel select{width:100%;min-width:0;min-height:40px;border:1px solid #aabca4;border-radius:2px;background:#172d3b;color:#fff0c4;font:inherit;font-size:16px;padding:6px 8px;box-sizing:border-box}
@@ -1079,7 +1079,7 @@
     #devPanel .dev-wide{grid-column:1/-1}
     #devPanel #devReset{border-color:#b99d85;color:#f6d9bf;background:#594c43}
     #devPanel .dev-summary{color:#f6e4b4;font-weight:700}
-    /* v0.18.1.3 — one low, balanced management toolbar, with safe-area spacing. */
+    /* v0.18.1.4 — one low, balanced management toolbar, with safe-area spacing. */
     body.wp-management{
       --op-height:56px;
       --op-bottom:env(safe-area-inset-bottom,0px);
@@ -1130,7 +1130,7 @@
       <div class="career-stat rating"><span class="stat-label">評分</span><strong id="careerRating" aria-label="樂園評分 70">70分</strong></div>
     </div>
   </header>
-  <div id="gameSignature" aria-label="Wonderland Park 版本 0.18.1.3">✦ WONDERLAND PARK · v0.18.1.3</div>
+  <div id="gameSignature" aria-label="Wonderland Park 版本 0.18.1.4">✦ WONDERLAND PARK · v0.18.1.4</div>
 
   <div id="help">
     移動：WASD 或方向鍵／點擊地面<br>
@@ -1233,7 +1233,7 @@
   <canvas id="game"></canvas>
   <div id="mainMenu" role="dialog" aria-modal="true" aria-label="Wonderland Park 主選單">
     <div class="wp-start-card">
-      <h1>✦ WONDERLAND PARK</h1><p class="menu-sub">奇幻樂園 · 像素版 0.18.1.3</p>
+      <h1>✦ WONDERLAND PARK</h1><p class="menu-sub">奇幻樂園 · 像素版 0.18.1.4</p>
       <section id="menuHome">
         <div class="wp-menu-actions">
           <button id="menuManage" class="wp-button primary" type="button">營運模式<small id="menuManageDesc">建立自己的夢想樂園</small></button>
@@ -1489,7 +1489,7 @@
     }
   </script>
 
-  <div id="startupStatus" style="position:fixed;top:125px;left:20px;right:20px;z-index:100;background:#26364b;color:white;padding:16px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere">正在載入遊戲引擎…（像素樂園 v0.18.1.3）</div>
+  <div id="startupStatus" style="position:fixed;top:125px;left:20px;right:20px;z-index:100;background:#26364b;color:white;padding:16px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere">正在載入遊戲引擎…（像素樂園 v0.18.1.4）</div>
   <script>
     window.addEventListener('error', function(e) { document.getElementById('startupStatus').style.display='block'; document.getElementById('startupStatus').textContent='遊戲錯誤：'+(e.message || '資源載入失敗')+' '+(e.lineno || ''); });
     window.addEventListener('unhandledrejection', function(e) { document.getElementById('startupStatus').style.display='block'; document.getElementById('startupStatus').textContent='遊戲錯誤：'+String(e.reason); });
@@ -1499,7 +1499,7 @@
     try {
     const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
     status.textContent = '引擎載入成功，正在建立樂園…';
-    // v0.18.1.3: data model is separate from the existing render/ride simulation.
+    // v0.18.1.4: data model is separate from the existing render/ride simulation.
     // Roadmap: v0.18.2 adds boat/dark upgrades; then autonomous cycles/boarding for the five currently idle rides; then build show infrastructure (fireworks plaza, fountain,
     // parade base and stage); upgrade production quality independently; manage schedules
     // and show operating costs in a dedicated activity panel. Upgrade spending is an optional v1 ledger field; older saves migrate without changes.
@@ -1519,7 +1519,7 @@
       carousel:{seats:[8,10,12,20,24],speed:[.27,.31,.35,.39,.44],themes:["經典木馬","金色古典","歐式宮廷","皇家御庭","帝國金殿"]},
       ferris:{seats:[20,22,24,26,28],speed:[1,44/40,44/36,44/32,44/28],themes:["經典彩艙","翡翠觀景電車","琥珀寶石纜艙","極光太空艙","珍珠水晶球艙"]},
       pirate:{seats:[8,10,12,14,16],speed:[1.06,1.22,1.43,Math.PI/2,2*Math.PI],themes:["經典帆船","藏寶港口","浪花航道","海戰波浪劇場","暴風海戰・巨浪"]},
-      coaster:{seats:[4,8,12,12,16],trains:[1,2,3,3,4],speed:[1,1.15,1.30,1.46,1.64],themes:["琥珀礦山","蒸汽採礦站","翡翠水晶洞窟","熔岩礦脈","極光秘晶王國"]},
+      coaster:{seats:[4,8,12,12,16],trains:[1,2,3,3,4],speed:[1,1.15,1.30,1.46,1.64],themes:["琥珀礦山","蒸汽機械城","翡翠神殿","熔岩領域","星際裂隙"]},
       skyfall:{seats:[3,6,8,10,12],speed:[30,45,60,80,100],themes:["天穹觀測塔","蒸汽機械塔","浮空神殿","UFO 引力塔","星際母艦"]},
     });
     const UPGRADE_AXES={capacity:"容客量",thrill:"刺激度",theme:"主題度"};
@@ -1546,6 +1546,7 @@
       if(axis==="capacity"&&id==="coaster")return d.trains[i]+" 列車・每列 4 席"+(level>=4?"・上下車分流":"")+"（依軌道分區調度）";
       if(axis==="capacity"&&id==="skyfall")return d.seats[i]+" 席・"+["單面座椅","雙面座椅","三面座椅","四面座椅","四面滿載"][i];
       if(axis==="capacity")return d.seats[i]+" 席"+(id==="carousel"&&level>=4?"・雙層":id==="ferris"&&level>=3?"・"+["","","加大輪體","巨型輪體","超大型輪體"][i]:id==="pirate"&&level>=3?"・"+["","","加長船身","大型戰船","巨型戰船"][i]:"");
+      if(axis==="theme"&&id==="coaster")return d.themes[i]+"・"+["經典晶礦","齒輪蒸汽","守護石像與瀑布","火山熔岩","星核與探測器"][i];
       if(axis==="theme")return d.themes[i];
       if(id==="carousel")return (d.speed[i]*60/(2*Math.PI)).toFixed(1)+" 圈／分鐘"+(level>=3?"・柔和起伏":"");
       if(id==="ferris")return (44/d.speed[i]).toFixed(1)+" 秒／圈";
@@ -2569,6 +2570,8 @@
       coasterLayouts.set(level,layout);return layout;
     }
     let coasterLayout=prepareCoasterLayout(1),coasterCurve=coasterLayout.curve,coasterLength=coasterLayout.length;
+    let mineThemeLevel=1;
+    function coasterDisplayName(){return UPGRADE_RIDES.coaster.themes[mineThemeLevel-1];}
     function layoutFrame(layout,u){
       const v=THREE.MathUtils.clamp(u,0,1)*layout.n,i=Math.min(layout.n-1,Math.floor(v)),t=v-i;
       const p=layout.ps[i].clone().lerp(layout.ps[i+1],t),q=layout.qs[i].clone().slerp(layout.qs[i+1],t);
@@ -5042,7 +5045,7 @@
       if(nearDarkStation())return target("board-dark","搭乘極光",touchControls?"極光奇航｜已抵達登車區，按「搭乘極光」":"極光奇航｜已抵達登車區，按 E 搭乘");
       if(nearDarkPlaza())return target("guide-dark","前往入口",touchControls?"極光奇航｜沿青色標記到左側入口，或按「前往入口」":"極光奇航｜沿青色標記到入口，或按 E 自動前往");
       if(nearBoatStation())return target("board-boat","搭乘遊船",boardHint("遠古失落世界","搭乘遊船"));
-      if(nearCoasterStation())return target("board-coaster","搭乘飛車",boardHint("琥珀礦山","搭乘飛車"));
+      if(nearCoasterStation())return target("board-coaster","搭乘飛車",boardHint(coasterDisplayName(),"搭乘飛車"));
       if(nearSkyfallStation())return target("board-skyfall","搭乘天穹",touchControls?"天穹之塔｜已抵達登車區，按「搭乘天穹」":"天穹之塔｜已抵達登車區，按 E 搭乘");
       if(nearSkyfallPlaza())return target("guide-skyfall","前往天穹",touchControls?"天穹之塔｜沿金色箭頭，或按「前往天穹」":"天穹之塔｜沿金色箭頭，或按 E 自動前往");
       const service=nearParkService();
@@ -5053,7 +5056,7 @@
       if(rideEnabled("dark")&&z<-18&&z>-25.5&&Math.abs(x+7)<2.3)return target("","互動","極光奇航｜沿北側入口前進");
       if(rideEnabled("boat")&&x<-16&&x>-26&&Math.abs(z+12)<2.3)return target("","互動","遠古失落世界 ← 西側雨林入口");
       if(x>17&&x<26&&Math.abs(z-5)<2.4){
-        const dirs=[];if(rideEnabled("coaster"))dirs.push("琥珀礦山直走");if(rideEnabled("skyfall"))dirs.push("天穹之塔往南");
+        const dirs=[];if(rideEnabled("coaster"))dirs.push(coasterDisplayName()+"直走");if(rideEnabled("skyfall"))dirs.push("天穹之塔往南");
         if(dirs.length)return target("","互動","東側探險區｜"+dirs.join("・"));
       }
       return target("","互動","");
@@ -5677,9 +5680,9 @@
       }else if(ridingBoat){
         writeRideStatus("遠古失落世界｜"+(boatDispatch>0?"即將啟航 · "+Math.ceil(boatDispatch)+" 秒":boatStage(boatU)+" · "+Math.floor(boatU*100)+"%"));
       }else if(ridingCoaster) {
-        writeRideStatus("琥珀礦山｜"+(minePlayerTrain?.state==="loading"?((minePlayerTrain?.wait??0)>.001?"即將出發 · "+Math.ceil(minePlayerTrain.wait)+" 秒":"等候列車調度"):coasterStage(coasterU)+" · "+Math.floor(coasterU*100)+"%"));
+        writeRideStatus(coasterDisplayName()+"｜"+(minePlayerTrain?.state==="loading"?((minePlayerTrain?.wait??0)>.001?"即將出發 · "+Math.ceil(minePlayerTrain.wait)+" 秒":"等候列車調度"):coasterThemeStage(coasterU)+" · "+Math.floor(coasterU*100)+"%"));
       } else if(coasterWaiting){
-        writeRideStatus("琥珀礦山｜等候下一列車到站");
+        writeRideStatus(coasterDisplayName()+"｜等候下一列車到站");
       } else if(ridingFerris && currentFerrisCabin){
         const secs=Math.ceil(cabinArrival(currentFerrisCabin));
         const progress=secs===0?"座艙位於月台":("回到月台約 "+secs+" 秒");
@@ -5911,7 +5914,7 @@
       ridingCoaster=false;coasterWaiting=false;minePlayerTrain=null;coasterDispatch=0;coasterU=0;coasterVelocity=0;coasterDroneReady=false;
       player.position.copy(coasterStation);player.rotation.set(0,-Math.PI/2,0);playerLegs.forEach(leg=>leg.rotation.x=0);
       stopRideMovement();setCameraMode(prior);syncRideControls();updateRideStatus();
-      showToast("已回到琥珀礦山月台，歡迎繼續探索！");return true;
+      showToast("已回到"+coasterDisplayName()+"月台，歡迎繼續探索！");return true;
     }
     function mineClearanceAhead(t){
       // Entire coupled train owns all blocks touched by its nose/tail.
@@ -6756,7 +6759,8 @@
       circle(13.9,-5,3.0,"#b0b8ad","#f2d294");
       }
       if(rideEnabled("coaster")){
-      rect(41.5,-1.5,19.2,29.6,"#ad8a69","#d0b18b");
+      const colors=mineThemeLevel===1?["#ad8a69","#d0b18b"]:mineWorldArt[mineThemeLevel].map;
+      rect(41.5,-1.5,19.2,29.6,colors[0],colors[1]);
       route(coasterCurve.getSpacedPoints(Math.ceil(coasterLength/1.3)).map(p=>[p.x,p.z]),"#4d4d63",.70);
       }
       if(rideEnabled("boat")){
@@ -6784,7 +6788,7 @@
       // 北方與主區地標，密集區用短名，長名稱在目前位置列顯示。
       if(rideEnabled("dark"))label(0,-42,"極光奇航",25);
       if(rideEnabled("boat"))label(-41,-1,"遠古世界",24);
-      if(rideEnabled("coaster"))label(37.5,-2,"琥珀礦山",24);
+      if(rideEnabled("coaster"))label(37.5,-2,coasterDisplayName(),24);
       if(rideEnabled("skyfall"))label(38.5,21.0,"天穹之塔",19);
       label(0,-20.1,"城堡",21);
       if(rideEnabled("carousel"))label(-12,8.2,"木馬",20);
@@ -6807,7 +6811,8 @@
       if(ridingSkyfall)return "天穹之塔・搭乘中";
       if(ridingDark)return "極光奇航・搭乘中";
       if(ridingBoat)return "遠古失落世界・搭乘中";
-      if(ridingCoaster)return "琥珀礦山・搭乘中";
+      if(ridingCoaster)return coasterDisplayName()+"・搭乘中";
+      if(nearCoasterStation())return coasterDisplayName();
       if(ridingFerris)return "星光摩天輪・搭乘中";
       if(ridingCarousel)return "夢幻旋轉木馬・搭乘中";
       const service=nearParkService();
@@ -6929,10 +6934,10 @@
     }
     function syncRideFov(){
       // Vertical field-of-view: wider in portrait so horizontal view does not collapse.
-      const target=ridingCoaster?(cameraMode==="third"?(camera.aspect<1?72:54):coasterThrillLevel>=2?(camera.aspect<1?72:58):38):ridingDark?(cameraMode==="first"?(camera.aspect<1?100:78):(camera.aspect<1?94:72)):(ridingPirate||insideCastle)?(camera.aspect<1?70:55):isManagement()?38+27*towerManagerFocus():38;
+      const target=ridingCoaster?(cameraMode==="third"?(camera.aspect<1?72:54):(coasterThrillLevel>=2||mineThemeLevel>1)?(camera.aspect<1?72:58):38):ridingDark?(cameraMode==="first"?(camera.aspect<1?100:78):(camera.aspect<1?94:72)):(ridingPirate||insideCastle)?(camera.aspect<1?70:55):isManagement()?38+27*towerManagerFocus():38;
       if(camera.fov!==target){camera.fov=target;camera.updateProjectionMatrix();}
     }
-    // v0.18.1.3：同乘遊客是低多邊形、可重用的視覺代表，不會改變營運客流或收入。
+    // v0.18.1.4：同乘遊客是低多邊形、可重用的視覺代表，不會改變營運客流或收入。
     // 座位座標以座面為原點；合併所有方塊與頂點色，每位乘客只需一個 mesh。
     const passengerPalette=[0xa86583,0x648b9d,0xc99b56,0x779774,0x8876ad,0xb86c57,0x568d88];
     function makePassengerGeometry(color,index,onHorse=false){
@@ -7681,83 +7686,664 @@
       if(theme>=3&&!pirateFx)pirateFx=makePirateEffects();
       if(pirateFx)for(const m of [pirateFx.water,pirateFx.smoke,pirateFx.flash,pirateFx.rain])m.visible=false;
     }
-    // ---------- v0.18.1.3：礦山與天穹獨立升級 ----------
-    // Allocate only when a level is purchased/previewed. Each prototype remains cached.
+    // ---------- v0.18.1.4：礦山與天穹獨立升級 ----------
+    // Each world is rebuilt only when the selected theme or track changes. Shared primitives,
+    // a handful of instanced batches and bounded motion effects keep mobile draw calls low.
     let mineThemeGroups=[],mineThemeGlow=[];
-    const mineThemeCache=new Map(),mineThemeColors=[
+    const mineThemeColors=[
       null,
       {cart:0x436b65,trim:0xd2ad6d,roof:0x44636b,rail:0xb9c9bd,wood:0x735746,rock:[0x9d7d61,0xc79f73,0x776350,0xa68d72],light:0xffc27b,accent:0xffc16e},
-      {cart:0x287c74,trim:0xb7e6b3,roof:0x397d72,rail:0xbde5cb,wood:0x426965,rock:[0x557d73,0x779a87,0x3a5c61,0x95b2a2],light:0x88ffe1,accent:0x87ffd4},
+      {cart:0x446e45,trim:0xd4cf9a,roof:0x397d72,rail:0xbde5cb,wood:0x426965,rock:[0x557d73,0x779a87,0x3a5c61,0x95b2a2],light:0x88ffe1,accent:0x87ffd4},
       {cart:0x9d4335,trim:0xffb64d,roof:0x6c3943,rail:0xd0a899,wood:0x5c3a3f,rock:[0x52404a,0x805147,0x382e39,0x94674e],light:0xff8541,accent:0xff893a},
       {cart:0x394481,trim:0xe3ddfb,roof:0x505480,rail:0xc2d8f2,wood:0x515276,rock:[0x53618e,0x877eae,0x39466c,0xaca2ce],light:0x9ee5ff,accent:0x95e8ff}
     ];
     const mineBaseMaterials=[cartPaint,cartTrim,stationRoofMat,railSteel,mineSupport,...rockMat];
     const mineBaseColors=mineBaseMaterials.map(m=>m.color.getHex());
     const baseMineCrystal=[crystalMat.color.getHex(),crystalMat.emissive.getHex(),tealCrystal.color.getHex(),tealCrystal.emissive.getHex(),caveLight.color.getHex()];
-    let mineThemeLevel=1;
     function rideGlow(color,intensity=.8){return new THREE.MeshStandardMaterial({color,emissive:color,emissiveIntensity:intensity,roughness:.64,flatShading:true});}
-    // Build visible changes both outside the attraction and in the cave. Track envelope is kept clear.
-    function makeMineTheme(level){
-      const g=new THREE.Group();g.name="礦山主題 Lv."+level;
-      const data=mineThemeColors[level-1],glow=rideGlow(data.accent,.75),accent2=rideGlow(level===5?0xf2b5ff:level===3?0xb8f4ff:0xffd28c,.7);
-      const stone=new THREE.MeshStandardMaterial({color:data.rock[2],roughness:.86,flatShading:true});
-      const trim=new THREE.MeshStandardMaterial({color:data.trim,roughness:.61});
-      mineThemeGlow[level]=[glow,accent2];
-      function crystal(x,y,z,r,h,color=glow){const m=new THREE.Mesh(new THREE.OctahedronGeometry(1,0),color);m.position.set(x,y,z);m.scale.set(r,h,r);m.rotation.z=.17*Math.sin(x+z);g.add(m);return m;}
-      // Decorations stay above existing rock stacks, away from the rail corridors.
-      const peaks=coasterLayout.level===1?[[39.5,4.6,-5.8],[40.1,5.1,1],[40,2.8,6],[36.3,5.6,-15.2],[45.2,5.5,-15.4]]:[];
+    const mineWorldArt={
+      2:{floor:0x697476,main:0x344e51,side:0x927157,trim:0xd7aa68,accent:0xffb954,second:0x9bd6d0,detail:0x243f44,sign:["STEAM","WORKS"],map:["#63797b","#d4b47a"],cue:["機械巨輪","蒸汽活塞","壓力工坊"]},
+      3:{floor:0x527253,main:0x8d9b7f,side:0x466b49,trim:0xe3c789,accent:0x9debc0,second:0x87dfff,detail:0x254d3d,sign:["JADE","TEMPLE"],map:["#507c56","#c6d6a2"],cue:["神殿守護者","翡翠瀑布","藤蔓之門"]},
+      4:{floor:0x49404b,main:0x453844,side:0x75514c,trim:0xba7659,accent:0xff7138,second:0xffd682,detail:0x302a35,sign:["MOLTEN","REALM"],map:["#543e48","#e8a16a"],cue:["火山爆發","岩漿噴口","熔岩裂谷"]},
+      5:{floor:0x333e5e,main:0x586c99,side:0x8998c0,trim:0xe0dcef,accent:0x8ce7ff,second:0xe0a2ff,detail:0x283553,sign:["STAR","RIFT"],map:["#465277","#afdbf1"],cue:["環形星核","星際探測器","次元星門"]}
+    };
+    const mineUnit={
+      box:new THREE.BoxGeometry(1,1,1),cyl:new THREE.CylinderGeometry(.5,.5,1,10),
+      cone:new THREE.CylinderGeometry(.29,.5,1,8),gem:new THREE.OctahedronGeometry(.5,0),
+      ball:new THREE.IcosahedronGeometry(.5,1),ring:new THREE.TorusGeometry(.5,.055,5,24)
+    };
+    const mineWorldMaterials=new Map(),mineSignTextures=new Map();
+    const baseAmberSignMap=amberSignMat.map;
+    const mineCartSkins=new WeakMap(),mineSkinPrototypes=new Map(),mineGearModels=new Map();
+    function worldThemeMaterials(level){
+      if(mineWorldMaterials.has(level))return mineWorldMaterials.get(level);
+      const a=mineWorldArt[level],m={};
+      for(const k of ["floor","main","side","trim","detail"])
+        m[k]=new THREE.MeshStandardMaterial({color:a[k],roughness:k==="trim"?.58:.90,flatShading:true});
+      // Native low-resolution tile textures: deterministic, nearest-neighbor, no external assets.
+      const hex=n=>"#"+n.toString(16).padStart(6,"0");
+      m.floor.map=pixelTexture((c,n)=>{
+        c.fillStyle=hex(a.floor);c.fillRect(0,0,n,n);
+        for(let y=0;y<n;y+=8)for(let x=0;x<n;x+=8){
+          const v=(x*13+y*7+level*17)%37;
+          c.fillStyle=hex(v<10?a.side:v<16?a.main:a.floor);c.fillRect(x,y,7,7);
+          if(level===2||level===5){
+            c.fillStyle=hex(a.detail);c.fillRect(x,y,8,1);c.fillRect(x,y,1,8);
+            if(v<11){c.fillStyle=hex(a.trim);c.fillRect(x+2,y+2,1,1);}
+          }else if(level===3){
+            c.fillStyle=hex(v<14?a.trim:a.detail);c.fillRect(x+((v+2)%5),y+2,2,2);
+          }else{
+            c.fillStyle=hex(a.detail);c.fillRect(x+1,y+1,4,1);c.fillRect(x+4,y+1,1,4);
+            if(v<8){c.fillStyle=hex(a.accent);c.fillRect(x+4,y+4,2,1);}
+          }
+        }
+      },5,8,64);
+      m.floor.color.setHex(0xffffff);
+      m.glow=rideGlow(a.accent,.68);m.second=rideGlow(a.second,.67);
+      m.white=new THREE.MeshStandardMaterial({color:level===2?0xcbd9cf:level===3?0x95b6b3:level===4?0xb6776b:0xe0e9f8,roughness:.92,flatShading:true});
+      mineWorldMaterials.set(level,m);return m;
+    }
+    function updateMineSign(level){
+      if(level===1)amberSignMat.map=baseAmberSignMap;
+      else{
+        if(!mineSignTextures.has(level)){
+          const a=mineWorldArt[level];
+          mineSignTextures.set(level,pixelTexture((c,n)=>{
+            c.fillStyle="#"+a.detail.toString(16).padStart(6,"0");c.fillRect(0,0,n,n);
+            c.fillStyle="#"+a.trim.toString(16).padStart(6,"0");c.fillRect(4,5,n-8,4);c.fillRect(4,n-9,n-8,4);
+            c.font="bold 22px monospace";c.textAlign="center";c.textBaseline="middle";
+            c.fillText?.(a.sign[0],n/2,44);c.fillText?.(a.sign[1],n/2,83);
+          },1,1,128));
+        }
+        amberSignMat.map=mineSignTextures.get(level);
+      }
+      amberSignMat.needsUpdate=true;
+    }
+    function mineModelPart(parent,shape,material,x,y,z,w,h,d,rx=0,ry=0,rz=0){
+      const o=new THREE.Mesh(mineUnit[shape],material);
+      o.position.set(x,y,z);o.scale.set(w,h,d);o.rotation.set(rx,ry,rz);
+      o.castShadow=false;o.receiveShadow=true;parent.add(o);return o;
+    }
+    function mineSolid(parent,m,x,y,z,w,h,d,rx=0,ry=0,rz=0){return mineModelPart(parent,"box",m,x,y,z,w,h,d,rx,ry,rz);}
+    function mineCluster(parent,x=0,y=0,z=0,scale=1){
+      const o=new THREE.Group();o.position.set(x,y,z);o.scale.setScalar(scale);parent.add(o);return o;
+    }
+    // Merge static instances without changing transforms of moving subgroups.
+    function batchMineParts(parent){
+      const batches=new Map();
+      for(const mesh of parent.children.slice()){
+        if(!mesh.isMesh||mesh.isInstancedMesh)continue;
+        const key=mesh.geometry.id+"|"+mesh.material.id;
+        if(!batches.has(key))batches.set(key,[]);
+        batches.get(key).push(mesh);
+      }
+      for(const parts of batches.values()){
+        if(parts.length<2)continue;
+        const batch=new THREE.InstancedMesh(parts[0].geometry,parts[0].material,parts.length);
+        batch.castShadow=false;batch.receiveShadow=true;
+        parts.forEach((mesh,i)=>{mesh.updateMatrix();batch.setMatrixAt(i,mesh.matrix);parent.remove(mesh);});
+        batch.instanceMatrix.needsUpdate=true;batch.computeBoundingSphere();parent.add(batch);
+      }
+    }
+    function disposeMineWorld(){
+      for(const g of mineThemeGroups)if(g){
+        g.parent?.remove(g);g.visible=false;
+        g.traverse(o=>{if(o.isInstancedMesh)o.dispose();});
+      }
+      mineThemeGroups=[];mineThemeGlow=[];
+    }
+    // Unoccupied ground sites must fit the existing plot, station, exit and every layer of the
+    // actual track. A conservative 1.95m swept rail envelope bounds seats, eyes and inverted cars.
+    function mineRailSamples(){
+      if(!coasterLayout.scenicSamples){
+        const n=Math.ceil(coasterLength/.38),samples=[];
+        for(let k=0;k<n;k++)samples.push({u:k/n,p:coasterFrame(k/n).p});
+        coasterLayout.scenicSamples=samples;
+      }
+      return coasterLayout.scenicSamples;
+    }
+    function mineClearAABB(box,samples=mineRailSamples()){
+      let nearest=Infinity;
+      for(const {p} of samples){
+        const dx=Math.max(box.minX-p.x,0,p.x-box.maxX),dy=Math.max(box.minY-p.y,0,p.y-box.maxY),dz=Math.max(box.minZ-p.z,0,p.z-box.maxZ);
+        nearest=Math.min(nearest,dx*dx+dy*dy+dz*dz);
+        if(nearest<1.95*1.95)return false;
+      }
+      return true;
+    }
+    function mineAabb(x,z,w,d,h,y=0){return {minX:x-w/2,maxX:x+w/2,minZ:z-d/2,maxZ:z+d/2,minY:y,maxY:y+h};}
+    function mineOverlapXZ(a,b,m=.35){return a.minX<b.maxX+m&&a.maxX>b.minX-m&&a.minZ<b.maxZ+m&&a.maxZ>b.minZ-m;}
+    function pickMineSceneSite(root,preferred,w,d,h){
+      const occupied=root.userData.sites,samples=mineRailSamples();
+      const restricted=[mineAabb(34.05,5.4,5.5,7.4,8),mineAabb(38.0,10.45,8.3,4.7,7)];
+      for(const scale of [1,.86,.72,.60,.48]){
+        const ww=w*scale,dd=d*scale,hh=h*scale;
+        let best=null,score=Infinity;
+        for(let x=coasterBounds.minX+ww/2+.18;x<=coasterBounds.maxX-ww/2-.18;x+=.66)
+          for(let z=coasterBounds.minZ+dd/2+.18;z<=coasterBounds.maxZ-dd/2-.18;z+=.66){
+            const box=mineAabb(x,z,ww,dd,hh);
+            if(restricted.some(b=>mineOverlapXZ(box,b))||occupied.some(b=>mineOverlapXZ(box,b)))continue;
+            const distance2=(x-preferred[0])**2+(z-preferred[1])**2;
+            if(distance2>=score||!mineClearAABB(box,samples))continue;
+            best={x,z,scale,box};score=distance2;
+          }
+        if(best){occupied.push(best.box);return best;}
+      }
+      return null;
+    }
+    function mineCue(root,name,x,y,z,range=8){
+      const p=new THREE.Vector3(x,y,z),samples=mineRailSamples();let nearest=Infinity,u=0;
+      for(const sample of samples){const d=sample.p.distanceToSquared(p);if(d<nearest){nearest=d;u=sample.u;}}
+      const cue={name,u,range,near:0,rigs:[],particles:[],holograms:[]};
+      root.userData.cues.push(cue);return cue;
+    }
+    function mineMotion(cue,node,kind,params={}){
+      node.userData.mineMoving=true;cue.rigs.push({node,kind,base:node.position.clone(),rot:node.rotation.clone(),...params});
+    }
+    function mineParticles(parent,cue,shape,material,count,kind,x,y,z,spread,height){
+      const mesh=new THREE.InstancedMesh(mineUnit[shape],material,count);
+      mesh.count=0;mesh.castShadow=false;mesh.frustumCulled=false;parent.add(mesh);
+      cue.particles.push({mesh,count,kind,x,y,z,spread,height});return mesh;
+    }
+    const mineParticleDummy=new THREE.Object3D();
+    function mineGear(parent,m,r,teeth=10){
+      const key=r+"|"+teeth;
+      if(mineGearModels.has(key)){const copy=mineGearModels.get(key).clone(true);parent.add(copy);return copy;}
+      const wheel=new THREE.Group();
+      mineModelPart(wheel,"ring",m.trim,0,0,0,r*1.70,r*1.70,Math.max(.15,r*.46));
+      mineModelPart(wheel,"cyl",m.detail,0,0,0,r*.52,r*.28,r*.52,Math.PI/2);
+      for(let i=0;i<teeth;i++){const a=i*Math.PI*2/teeth;
+        mineSolid(wheel,m.trim,Math.cos(a)*r*.90,Math.sin(a)*r*.90,0,r*.24,r*.35,.23,0,0,a-Math.PI/2);
+      }
+      for(let i=0;i<3;i++){const a=i*Math.PI/3;mineSolid(wheel,m.side,0,0,0,r*1.55,r*.12,.15,0,0,a);}
+      mineModelPart(wheel,"cyl",m.glow,0,0,.17,r*.21,.15,r*.21,Math.PI/2);
+      mergeCartParts(wheel);mineGearModels.set(key,wheel.clone(true));parent.add(wheel);return wheel;
+    }
+    function makeMineHero(root,level,m,site){
+      const {x,z,scale,box}=site,g=mineCluster(root,x,0,z,scale);
+      g.userData.scenicBounds=box;g.name=mineWorldArt[level].cue[0];const cue=mineCue(root,g.name,x,Math.min(5,box.maxY*.60),z,10);
+      const approach=coasterFrame(mineWrap(cue.u-7/coasterLength)).p;
+      g.rotation.y=Math.round(Math.atan2(approach.x-x,approach.z-z)/(Math.PI/2))*Math.PI/2;
       if(level===2){
-        // Industrial mine: copper turbine on the station roof; repeat portal timber beams.
-        addBox(34.05,5.31,5.4,1.92,.43,1.48,trim,g);
-        addCylinder(34.05,5.78,5.4,.52,.67,.54,stone,g);
-        addCylinder(34.05,6.08,5.4,.62,.62,.14,trim,g);
-        addCylinder(34.05,6.20,5.4,.38,.38,.22,glow,g);
-        for(const z of [3.0,7.75])addBox(31.91,3.87,z,.18,.24,.36,glow,g);
-        for(let i=0;i<(caveEnd>caveStart?5:0);i++){
-          const u=caveStart+(caveEnd-caveStart)*(i+.5)/5;
-          for(const side of [-1,1])trackPart(u,side*1.71,1.95,0,.13,1.55,.18,trim,g);
-          trackPart(u,0,2.70,0,3.45,.12,.19,trim,g);
+        // Tall brass machine house, visible turbine, paired exhaust stacks.
+        mineSolid(g,m.detail,0,.30,0,4.9,.60,4.6);
+        mineSolid(g,m.main,0,2.28,.10,4.45,3.95,3.40);
+        mineSolid(g,m.trim,0,4.35,.10,4.8,.25,3.72);
+        for(const xx of [-1.7,1.7]){
+          mineModelPart(g,"cyl",m.side,xx,5.18,-.88,.84,1.45,.84);
+          mineModelPart(g,"cyl",m.trim,xx,5.95,-.88,1.05,.24,1.05);
+          mineParticles(g,cue,"ball",m.white,8,"steam",xx,6.10,-.88,.40,1.15);
+          mineSolid(g,m.detail,xx,1.02,1.82,.45,1.15,.12);
+          mineSolid(g,m.glow,xx,1.45,1.92,.30,.50,.12);
         }
+        const a=mineGear(g,m,1.40,12);a.position.set(-.78,3.05,1.93);mineMotion(cue,a,"spinZ",{speed:.85});
+        const b=mineGear(g,m,.84,9);b.position.set(1.18,2.37,2.03);mineMotion(cue,b,"spinZ",{speed:-1.30});
+        for(const xx of [-1.68,1.68])mineSolid(g,m.side,xx,2.72,-1.68,.12,2.55,.12);
+        mineSolid(g,m.second,0,1.03,1.90,1.15,.24,.10);
+      }else if(level===3){
+        // Overgrown stepped temple. A giant carved guardian turns its face toward the passing train.
+        for(let i=0;i<3;i++){
+          const w=4.9-i*.75;
+          mineSolid(g,i===1?m.side:m.main,0,.36+i*.58,0,w,.64,w*.94);
+          mineSolid(g,m.trim,0,.69+i*.58,0,w+.07,.11,w*.94);
+        }
+        mineSolid(g,m.main,0,2.25,-.05,3.10,1.45,2.8);
+        mineSolid(g,m.detail,0,2.28,1.40,1.45,1.6,.14);
+        mineSolid(g,m.second,0,2.5,1.51,.67,1.07,.08);
+        for(const xx of [-1.34,1.34]){
+          mineSolid(g,m.side,xx,2.60,1.43,.37,2.12,.44);
+          mineSolid(g,m.trim,xx,3.67,1.43,.54,.19,.60);
+        }
+        const head=mineCluster(g,0,4.33,-.10);
+        mineSolid(head,m.main,0,0,0,2.35,1.67,1.62);
+        mineSolid(head,m.side,0,.92,0,2.63,.35,1.82);
+        mineSolid(head,m.trim,0,1.3,0,1.55,.40,1.3);
+        mineModelPart(head,"gem",m.glow,0,1.72,0,.7,.60,.70);
+        for(const xx of [-.59,.59]){
+          mineSolid(head,m.detail,xx,.19,.86,.48,.34,.11);
+          mineSolid(head,m.glow,xx,.19,.94,.30,.13,.08);
+          mineSolid(head,m.side,xx,.53,.86,.59,.14,.18);
+        }
+        mineSolid(head,m.trim,0,-.09,.99,.48,.55,.28);
+        mineSolid(head,m.detail,0,-.53,.86,.72,.15,.09);
+        batchMineParts(head);mineMotion(cue,head,"turn",{speed:.8,amp:.28});
+        for(const [xx,zz] of [[-1.85,-1.6],[1.85,1.65],[-1.9,.9],[1.8,-1.7]]){
+          mineSolid(g,m.side,xx,1.03,zz,.34,1.92,.34);
+          mineSolid(g,m.side,xx,1.94,zz,.93,.46,.90,0,.36,0);
+          mineSolid(g,m.glow,xx,2.22,zz,.24,.13,.24);
+        }
+        mineParticles(g,cue,"gem",m.glow,10,"motes",0,2.0,1.7,1.25,2.2);
+      }else if(level===4){
+        // Broad stepped basalt volcano, crater, hot veins and a train-activated eruption.
+        for(let i=0;i<4;i++){
+          const r=4.8-i*.83;
+          mineModelPart(g,"cone",i%2?m.side:m.main,0,.72+i*1.08,0,r,1.46,r*.92,0,i*.19,0);
+        }
+        mineModelPart(g,"cyl",m.detail,0,4.79,0,1.68,.24,1.68);
+        mineModelPart(g,"cyl",m.glow,0,4.92,0,1.39,.12,1.39);
+        for(const side of [-1,1]){
+          mineSolid(g,m.glow,side*.69,3.75,.74,.17,1.1,.22,0,0,side*.28);
+          mineSolid(g,m.second,side*1.16,2.62,1.03,.16,1.00,.18,0,0,side*.36);
+          mineSolid(g,m.glow,side*1.61,1.38,1.48,.22,1.03,.15,0,0,side*.43);
+        }
+        const plume=mineCluster(g,0,5.0,0);
+        mineModelPart(plume,"gem",m.glow,0,.36,0,.70,1.07,.70);
+        mineModelPart(plume,"gem",m.second,0,1.03,0,.30,.75,.30);
+        mineMotion(cue,plume,"eruption",{amp:1.20});
+        mineParticles(g,cue,"gem",m.second,16,"embers",0,4.96,0,1.25,2.25);
       }else{
-        // Upgraded station skyline: large geode/spire above the roof, plus differentiated materials.
-        addBox(34.05,5.30,5.4,2.4,.33,2.0,trim,g);
-        if(level===3){
-          crystal(34.05,6.25,5.4,.63,1.0,glow);
-          for(const [x,y,z] of peaks)for(const [dx,dz,r,h] of [[0,0,.44,.95],[-.43,.25,.29,.60],[.49,-.24,.28,.53]])crystal(x+dx,y+h*.68,z+dz,r,h,(dx===0?glow:accent2));
-        }else if(level===4){
-          // Basalt vents and lava seams: warm glowing ribbons, not screen flashes.
-          for(const [x,y,z] of peaks){
-            addCylinder(x,y+.38,z,.30,.65,.76,stone,g);
-            addCylinder(x,y+.80,z,.36,.36,.12,glow,g);
-            crystal(x,y+1.02,z,.30,.36,accent2);
-          }
-          addCylinder(34.05,5.82,5.4,.70,.85,.74,stone,g);
-          addCylinder(34.05,6.25,5.4,.78,.78,.13,glow,g);
-        }else{
-          // Celestial cavern: oversized angular crystal clusters and crown facets.
-          crystal(34.05,6.80,5.4,.80,1.45,accent2);
-          for(const [x,y,z] of peaks){
-            crystal(x,y+1.45,z,.72,1.85,glow);
-            crystal(x-.54,y+.69,z+.28,.39,1.02,accent2);
-            crystal(x+.56,y+.69,z-.22,.46,.97,accent2);
+        // An orbital observatory: clearly spherical planet and independently turning rings.
+        mineModelPart(g,"cyl",m.detail,0,.27,0,4.8,.54,4.8);
+        mineModelPart(g,"cyl",m.trim,0,.66,0,3.95,.27,3.95);
+        for(const xx of [-1.6,1.6]){
+          mineSolid(g,m.main,xx,2.05,0,.60,2.45,.65,0,0,xx>0?-.10:.10);
+          mineSolid(g,m.glow,xx,2.28,.35,.12,1.7,.12);
+          mineModelPart(g,"gem",m.second,xx,3.44,0,.63,.65,.63);
+        }
+        const planet=mineCluster(g,0,4.55,0);
+        mineModelPart(planet,"ball",m.main,0,0,0,2.12,2.12,2.12);
+        mineModelPart(planet,"ring",m.glow,0,0,0,2.50,2.5,1.3,Math.PI/2.8,0,.40);
+        mineModelPart(planet,"ring",m.second,0,0,0,3.52,3.52,1.65,Math.PI/2.4,0,-.45);
+        mineModelPart(planet,"gem",m.second,1.62,0,0,.32,.44,.32);
+        for(const a of [0,Math.PI/2,Math.PI,Math.PI*1.5])
+          mineSolid(planet,m.trim,Math.cos(a)*1.04,.22,Math.sin(a)*1.04,.22,.37,.22);
+        batchMineParts(planet);mineMotion(cue,planet,"spinY",{speed:.38});
+        mineParticles(g,cue,"gem",m.second,14,"stars",0,4.5,0,1.90,2.0);
+      }
+      batchMineParts(g);return g;
+    }
+    function makeMineSecondary(root,level,m,site){
+      const {x,z,scale,box}=site,g=mineCluster(root,x,0,z,scale);
+      const cue=mineCue(root,mineWorldArt[level].cue[1],x,box.maxY*.60,z,8);
+      g.userData.scenicBounds=box;g.name=cue.name;
+      const approach=coasterFrame(mineWrap(cue.u-6/coasterLength)).p;
+      g.rotation.y=Math.round(Math.atan2(approach.x-x,approach.z-z)/(Math.PI/2))*Math.PI/2;
+      if(level===2){
+        mineSolid(g,m.detail,0,.29,0,2.95,.58,2.85);
+        for(const xx of [-.72,.72]){
+          mineModelPart(g,"cyl",m.side,xx,1.54,0,.77,2.05,.77);
+          mineModelPart(g,"cyl",m.trim,xx,2.59,0,.94,.19,.94);
+          const piston=mineCluster(g,xx,2.60,0);
+          mineModelPart(piston,"cyl",m.detail,0,.35,0,.33,.70,.33);
+          mineModelPart(piston,"cyl",m.trim,0,.79,0,1.0,.19,1.0);
+          mineMotion(cue,piston,"piston",{amp:.79,phase:xx>0?Math.PI:0});
+          mineParticles(g,cue,"ball",m.white,5,"steam",xx,2.77,0,.45,1.4);
+        }
+        mineSolid(g,m.glow,0,.82,1.22,1.7,.13,.12);
+      }else if(level===3){
+        mineSolid(g,m.side,0,.26,0,3.0,.50,2.65);
+        mineSolid(g,m.detail,0,.55,.20,2.65,.08,1.95);
+        mineSolid(g,m.second,0,.61,.20,2.50,.04,1.82);
+        mineSolid(g,m.main,0,1.82,-.67,2.65,2.58,1.25);
+        mineSolid(g,m.side,0,3.16,-.67,2.90,.21,1.45);
+        for(const xx of [-.92,.92]){
+          mineSolid(g,m.trim,xx,2.20,.04,.15,1.9,.18);
+          mineModelPart(g,"gem",m.glow,xx,3.41,-.52,.45,.60,.45);
+        }
+        mineSolid(g,m.second,0,1.81,.05,1.40,2.57,.11);
+        mineParticles(g,cue,"box",m.white,12,"water",0,.64,.30,.61,2.54);
+      }else if(level===4){
+        mineModelPart(g,"cyl",m.main,0,.53,0,2.95,1.06,2.95);
+        mineModelPart(g,"cyl",m.glow,0,1.10,0,2.30,.13,2.30);
+        for(const a of [0,2*Math.PI/3,4*Math.PI/3]){
+          const xx=Math.cos(a)*1.05,zz=Math.sin(a)*1.05;
+          mineModelPart(g,"cone",m.side,xx,1.44,zz,.69,1.68,.72,0,a,.05);
+        }
+        mineParticles(g,cue,"gem",m.second,12,"embers",0,1.16,0,.95,2.60);
+      }else{
+        mineModelPart(g,"cyl",m.detail,0,.25,0,2.85,.50,2.85);
+        mineModelPart(g,"cyl",m.glow,0,.55,0,2.45,.14,2.45);
+        const probe=mineCluster(g,0,2.16,0);
+        mineModelPart(probe,"ball",m.side,0,0,0,1.18,1.18,1.18);
+        mineModelPart(probe,"cyl",m.trim,0,-.14,0,2.50,.19,2.50);
+        mineModelPart(probe,"ring",m.glow,0,-.28,0,2.30,2.30,1.3,Math.PI/2);
+        mineModelPart(probe,"gem",m.second,0,.50,0,.52,.66,.52);
+        for(const xx of [-.95,.95])mineSolid(probe,m.detail,xx,.10,0,.28,.35,.75);
+        batchMineParts(probe);mineMotion(cue,probe,"hover",{speed:1.2,amp:.34});
+        mineParticles(g,cue,"gem",m.glow,7,"stars",0,1.40,0,1.10,1.4);
+      }
+      batchMineParts(g);return g;
+    }
+    function mineTrackFrameGroup(parent,u){
+      const f=coasterFrame(u),g=mineCluster(parent,f.p.x,f.p.y,f.p.z);
+      g.quaternion.copy(f.q);return g;
+    }
+    function makeMinePassage(root,level,m){
+      if(caveEnd<=caveStart)return;
+      const n=coasterLayout.level===1?12:8,depth=coasterLength*(caveEnd-caveStart)/n+.13;
+      const cue={name:mineWorldArt[level].cue[2],u:(caveStart+caveEnd)/2,range:Math.max(7,coasterLength*(caveEnd-caveStart)/2+3),near:0,rigs:[],particles:[],holograms:[]};
+      root.userData.cues.push(cue);
+      const passageStatic=mineCluster(root);
+      // Stay inside the tested cave envelope, including curved and inclined passages.
+      for(let i=0;i<n;i++){
+        const u=caveStart+(caveEnd-caveStart)*(i+.5)/n,g=mineTrackFrameGroup(root,u);g.name=cue.name;
+        for(const side of [-1,1]){
+          if(level===2){
+            mineSolid(g,m.main,side*2.16,1.45,0,.57,3.4,depth);
+            mineSolid(g,m.trim,side*1.82,1.49,0,.13,2.75,depth*.26);
+            mineSolid(g,m.glow,side*1.72,.31,0,.10,.21,depth*.57);
+            if(i===2||i===n-2){
+              const wheel=mineGear(g,m,.57,9);wheel.position.set(side*1.80,1.78,0);wheel.rotation.y=side*Math.PI/2;
+              mineMotion(cue,wheel,"spinZ",{speed:side*1.7});
+            }
+          }else if(level===3){
+            if(i%2===0){
+              mineSolid(g,m.main,side*2.11,1.42,0,.61,3.40,depth*.74);
+              mineSolid(g,m.trim,side*1.86,2.25,0,.12,.18,depth*.70);
+              mineSolid(g,m.side,side*1.92,2.69,0,.41,.46,depth*.83);
+              mineModelPart(g,"gem",m.glow,side*1.75,1.64,0,.23,.50,.25);
+            }else{
+              mineSolid(g,m.side,side*2.12,.46,0,.55,1.15,depth);
+              mineSolid(g,m.side,side*2.26,2.47,0,.37,.89,depth*.67,0,0,side*.13);
+            }
+          }else if(level===4){
+            mineSolid(g,i%2?m.main:m.side,side*2.16,1.43,0,.61,3.55,depth);
+            mineSolid(g,m.glow,side*1.79,.38,0,.10,.32,depth*.82,0,0,side*.09);
+            mineSolid(g,m.second,side*1.80,1.48,0,.10,.48,depth*.39,0,0,-side*.20);
+            if(i%3===0)mineModelPart(g,"gem",m.side,side*1.90,2.50,0,.33,.55,.45);
+          }else{
+            // Open, octagonal energy ribs; no transparent wall obscuring the player's view.
+            mineSolid(g,m.detail,side*2.02,1.34,0,.26,2.50,depth*.35);
+            mineSolid(g,i%2?m.glow:m.second,side*1.87,1.35,0,.10,1.98,depth*.18);
+            mineSolid(g,m.trim,side*1.65,2.65,0,.86,.24,depth*.35,0,0,side*-.72);
+            const pulse=mineSolid(g,m.glow,side*1.84,.39,0,.10,.25,depth*.32);
+            if(i===0||i===n-1)mineMotion(cue,pulse,"pulse",{phase:i*.65});
           }
         }
-        for(let i=0;i<(caveEnd>caveStart?12:0);i++){
-          const u=caveStart+(caveEnd-caveStart)*(i+.5)/12;
-          for(const side of [-1,1]){
-            if(level===4){
-              const seam=trackPart(u,side*1.68,.16+(i%3)*.12,0,.10,.22,cavePanelDepth*.91,glow,g);
-              seam.rotateZ(side*.13);
-              if(i%3===0)trackPart(u,side*1.80,2.32,0,.12,.55,.20,accent2,g);
-            }else{
-              const m=trackPart(u,side*1.70,1.26+(i%4)*.22,0,.23,level===5?.83:.61,.29,i%2?glow:accent2,g);
-              m.rotateZ(side*.29);
-              if(level===5)trackPart(u,side*1.18,2.68,0,.48,.09,cavePanelDepth*.73,i%2?glow:accent2,g);
-            }
+        if(level===2||level===4||i%2===0)
+          mineSolid(g,level===3?m.main:level===4?m.main:m.detail,0,3.16,0,4.05,level===2?.40:.27,depth*(level===5?.26:.94));
+        if(level===2||level===5||i%2===0){
+          mineSolid(g,level===5?m.second:m.glow,0,2.96,0,2.76,.09,depth*.28);
+        }
+        // A narrow lower band is underneath the rail; no change to the train envelope.
+        mineSolid(g,level===4?m.glow:m.detail,0,-.32,0,3.75,.15,depth);
+        // One world-space instance batch per material/shape across all track-frame groups.
+        g.updateMatrix();
+        for(const mesh of g.children.slice()){
+          if(!mesh.isMesh||mesh.userData.mineMoving)continue;
+          mesh.updateMatrix();mesh.matrix.premultiply(g.matrix);mesh.matrix.decompose(mesh.position,mesh.quaternion,mesh.scale);
+          passageStatic.add(mesh);
+        }
+        if(!g.children.length)root.remove(g);
+      }
+      batchMineParts(passageStatic);
+    }
+    // Later high-track setpiece: select a free volume next to the latter half of the
+    // route, not above the passenger envelope. Its whole moving assembly stays in the box.
+    function makeMineHighScene(root,level,m){
+      if(coasterLayout.level<3)return;
+      const names={2:"高空飛輪",3:"浮空聖石",4:"熔岩飛岩",5:"躍遷星環"};
+      const samples=mineRailSamples();let best=null,bestScore=Infinity;
+      for(let u=.51;u<.88;u+=Math.max(.006,.8/coasterLength)){
+        const f=coasterFrame(u);if(f.p.y<7.2||Math.abs(f.forward.y)>.78)continue;
+        const side=new THREE.Vector3().crossVectors(new THREE.Vector3(0,1,0),f.forward).normalize();
+        for(const sign of [-1,1])for(const dist of [4.2,5.0,5.9]){
+          for(const rise of [0,1.2,-.8]){
+            const center=f.p.clone().addScaledVector(side,sign*dist).add(new THREE.Vector3(0,rise,0));
+            const box=mineAabb(center.x,center.z,4.40,4.40,4.40,center.y-2.20);
+            if(box.minX<coasterBounds.minX||box.maxX>coasterBounds.maxX||box.minZ<coasterBounds.minZ||box.maxZ>coasterBounds.maxZ||box.minY<4.5)continue;
+            if(!mineClearAABB(box,samples)||root.userData.sites.some(b=>mineOverlapXZ(box,b,.18)&&box.minY<b.maxY+.18))continue;
+            const before=coasterFrame(mineWrap(u-7/coasterLength)),dir=center.clone().sub(before.p).normalize();
+            const forwardVisibility=before.forward.dot(dir);
+            if(forwardVisibility<.44)continue;
+            const score=Math.abs(u-.73)*10+(dist-4.2)*.28+(1-forwardVisibility);
+            if(score<bestScore){bestScore=score;best={box,center,u};}
           }
         }
       }
-      batchStaticBoxes(g,"mine-theme-"+level);coasterZone.add(g);return g;
+      if(!best)return;
+      root.userData.highSite=best.box;
+      const {center,u}=best,g=mineCluster(root,center.x,center.y,center.z);
+      g.userData.scenicBounds=best.box;g.name=names[level];const cue={name:g.name,u,range:9,near:0,rigs:[],particles:[],holograms:[]};root.userData.cues.push(cue);
+      if(level===2){
+        const gear=mineGear(g,m,1.37,12);gear.rotation.y=Math.PI/3;
+        mineMotion(cue,gear,"spinZ",{speed:1.25});
+        mineModelPart(g,"cyl",m.side,0,-.89,0,1.58,.38,1.58);
+        mineModelPart(g,"gem",m.glow,0,-1.38,0,.46,.65,.46);
+      }else if(level===3){
+        const stone=mineCluster(g);
+        mineModelPart(stone,"gem",m.side,0,-.31,0,2.43,2.44,2.43);
+        mineSolid(stone,m.trim,0,.69,0,1.89,.22,1.89,0,.78,0);
+        mineModelPart(stone,"gem",m.glow,0,1.09,0,.80,.93,.80);
+        for(const x of [-.77,.77])mineSolid(stone,m.main,x,.85,0,.25,.83,.25);
+        mineMotion(cue,stone,"spinY",{speed:.28});batchMineParts(stone);
+        mineParticles(g,cue,"gem",m.second,8,"stars",0,.06,0,1.35,1.7);
+      }else if(level===4){
+        const stone=mineCluster(g,0,0,0,.86);
+        mineModelPart(stone,"ball",m.main,0,0,0,2.45,2.45,2.45);
+        for(const a of [0,Math.PI/2,Math.PI,Math.PI*1.5])mineSolid(stone,m.glow,Math.cos(a)*.93,0,Math.sin(a)*.93,.32,1.42,.32,0,-a,.40);
+        mineModelPart(stone,"ring",m.second,0,0,0,2.94,2.94,1.55,.6,0,.8);
+        mineMotion(cue,stone,"spinY",{speed:.35});batchMineParts(stone);
+        mineParticles(g,cue,"gem",m.second,10,"stars",0,0,0,1.42,2.6);
+      }else{
+        const ring=mineCluster(g,0,0,0,.86);
+        mineModelPart(ring,"ring",m.glow,0,0,0,2.90,2.90,1.5);
+        mineModelPart(ring,"ring",m.second,0,0,0,2.32,2.32,1.5,Math.PI/2,0,.5);
+        mineModelPart(ring,"gem",m.trim,0,0,0,.84,.84,.84);
+        for(let i=0;i<6;i++){
+          const a=i*Math.PI/3;
+          mineSolid(ring,m.main,Math.cos(a)*1.36,Math.sin(a)*1.36,0,.36,.31,.39,0,0,a);
+        }
+        mineMotion(cue,ring,"spinY",{speed:.56});batchMineParts(ring);
+        mineParticles(g,cue,"gem",m.second,8,"stars",0,0,0,1.40,2.4);
+      }
+      batchMineParts(g);
+    }
+    function makeMineStationLook(root,level,m){
+      // The existing canopy is retained so the boarding clearance and dual-side platform are unchanged.
+      const g=mineCluster(root,34.05,5.22,5.4);
+      const cue=mineCue(root,"車站主題",34.05,5.5,5.4,5);
+      if(level===2){
+        mineSolid(g,m.trim,0,.10,0,2.52,.25,2.05);
+        const gear=mineGear(g,m,.80,10);gear.position.set(0,.89,.15);gear.rotation.y=Math.PI/2;
+        mineMotion(cue,gear,"spinZ",{speed:.65});
+      }else if(level===3){
+        for(let i=0;i<3;i++)mineSolid(g,i===1?m.side:m.main,0,.18+i*.27,0,2.7-i*.60,.36,2.30-i*.52);
+        mineModelPart(g,"gem",m.glow,0,1.06,0,.61,.73,.61);
+      }else if(level===4){
+        mineModelPart(g,"cone",m.main,0,.48,0,2.16,.96,2.16);
+        mineModelPart(g,"cyl",m.glow,0,1.03,0,1.27,.19,1.27);
+        mineParticles(g,cue,"gem",m.second,5,"embers",0,1.16,0,.49,.60);
+      }else{
+        mineModelPart(g,"cyl",m.side,0,.25,0,2.66,.50,2.66);
+        mineModelPart(g,"ball",m.main,0,.77,0,1.35,1.35,1.35);
+        const ring=mineModelPart(g,"ring",m.glow,0,.86,0,2.10,2.1,1.0,1.1,0,.25);
+        mineMotion(cue,ring,"spinY",{speed:.50});
+      }
+      batchMineParts(g);
+    }
+    function makeMineTheme(level){
+      const g=new THREE.Group();g.name="主題世界・"+UPGRADE_RIDES.coaster.themes[level-1];g.userData.sites=[];g.userData.cues=[];
+      const m=worldThemeMaterials(level);
+      mineThemeGlow[level]=[m.glow,m.second];
+      // Entire attraction gains a coherent world palette; paths outside the occupied plot stay original.
+      const ground=mineCluster(g);
+      mineSolid(ground,m.floor,41.525,-.064,-1.50,19.18,.025,29.48);
+      for(let j=0;j<20;j++)for(const side of [-1,1]){
+        const z=-15.0+j*1.4,x=41.525+side*9.30;
+        mineSolid(ground,j%3?m.side:m.trim,x,-.025,z,.27,.07,.78);
+      }
+      // A central landmark, then a second independently triggered scene.
+      const hero=pickMineSceneSite(g,[42.1,-10.8],6.10,6.10,level===2?7.85:level===3?7.25:level===4?7.75:7.15);
+      if(hero)makeMineHero(g,level,m,hero);
+      const second=pickMineSceneSite(g,[44.1,5.1],3.76,3.76,4.80);
+      if(second)makeMineSecondary(g,level,m,second);
+      // Batch the many stationary edge pieces together across their site transforms.
+      const perimeter=mineCluster(g);
+      function finishPerimeter(o){
+        o.updateMatrix();
+        for(const mesh of o.children.slice()){
+          mesh.updateMatrix();mesh.matrix.premultiply(o.matrix);mesh.matrix.decompose(mesh.position,mesh.quaternion,mesh.scale);
+          perimeter.add(mesh);
+        }
+        g.remove(o);
+      }
+      // Several smaller, sparse perimeter ornaments fill the other sightline; all are clearance tested.
+      for(const pref of [[49.4,-5.2],[36.9,-7],[45.4,-13.8],[48.4,8.8]]){
+        const site=pickMineSceneSite(g,pref,1.78,1.78,2.55);
+        if(!site)continue;
+        const o=mineCluster(g,site.x,0,site.z,site.scale);o.userData.scenicBounds=site.box;
+        if(level===2){
+          mineModelPart(o,"cyl",m.detail,0,.72,0,1.15,1.44,1.15);mineModelPart(o,"cyl",m.trim,0,1.53,0,1.36,.19,1.36);
+          mineSolid(o,m.glow,0,1.87,0,.45,.40,.45);
+        }else if(level===3){
+          mineSolid(o,m.main,0,.32,0,1.38,.65,1.38);
+          mineSolid(o,m.side,0,1.12,0,.35,1.65,.38);
+          mineSolid(o,m.side,0,1.91,0,1.32,.64,1.32,0,.20,0);
+          mineModelPart(o,"gem",m.glow,0,2.30,0,.45,.35,.45);
+        }else if(level===4){
+          mineModelPart(o,"cone",m.main,0,.82,0,1.34,1.64,1.34);
+          mineModelPart(o,"gem",m.glow,0,1.74,0,.56,1.03,.56);
+        }else{
+          mineSolid(o,m.main,0,.82,0,.55,1.65,.55);
+          mineSolid(o,m.glow,0,1.18,.31,.16,.74,.11);
+          mineModelPart(o,"gem",m.second,0,2.00,0,.86,.75,.86);
+        }
+        finishPerimeter(o);
+      }
+      // Extend the perimeter silhouette with low-cost static set dressing. Each
+      // module is selected against the rail envelope before being combined.
+      for(const pref of [[34.0,-14.0],[48.9,-14.3],[50.0,0],[34.0,-3.1],[44.0,10.8],[49.0,5.2]]){
+        const site=pickMineSceneSite(g,pref,2.75,2.75,4.05);if(!site)continue;
+        const o=mineCluster(g,site.x,0,site.z,site.scale);o.userData.scenicBounds=site.box;
+        if(level===2){
+          mineSolid(o,m.main,0,.42,0,2.12,.84,2.12);
+          for(const x of [-.63,.63]){
+            mineModelPart(o,"cyl",m.side,x,2.12,0,.67,2.60,.67);
+            mineModelPart(o,"cyl",m.trim,x,3.47,0,.88,.22,.88);
+            mineSolid(o,m.detail,x,1.12,.42,.36,.44,.24);
+          }
+          mineSolid(o,m.glow,0,.67,1.04,.9,.16,.12);
+        }else if(level===3){
+          mineSolid(o,m.side,0,1.37,0,.51,2.74,.51);
+          mineSolid(o,m.side,0,2.46,0,2.0,.79,1.95);
+          mineSolid(o,m.main,0,3.08,0,1.65,.82,1.65);
+          mineSolid(o,m.trim,0,3.61,0,.80,.38,.80);
+          for(const x of [-.66,.66])mineSolid(o,m.side,x,1.97,.50,.13,1.15,.15);
+        }else if(level===4){
+          mineModelPart(o,"cone",m.main,-.47,1.82,0,1.28,3.40,1.29,0,.2,0);
+          mineModelPart(o,"cone",m.side,.46,1.20,.16,1.28,2.35,1.28,0,.5,0);
+          mineModelPart(o,"gem",m.glow,-.48,3.38,0,.41,.86,.41);
+          mineSolid(o,m.glow,.39,.8,.74,.12,1.10,.17,0,0,.18);
+        }else{
+          mineModelPart(o,"cyl",m.detail,0,.30,0,2.09,.57,2.09);
+          mineModelPart(o,"cyl",m.main,0,1.77,0,.70,2.58,.70);
+          mineModelPart(o,"ring",m.glow,0,2.46,0,1.93,1.93,1.05,Math.PI/2);
+          mineModelPart(o,"gem",m.second,0,3.27,0,.74,1.1,.74);
+        }
+        finishPerimeter(o);
+      }
+      batchMineParts(perimeter);
+      // Low relief themed lines. They stay below the track and inside the occupied plot.
+      if(level===3||level===4){
+        const path=level===3?[[33.8,-13.9],[38.2,-10.4],[40.0,-4.5],[44.4,-1],[47.8,5.0],[49.5,10.3]]:
+          [[34.4,-14.6],[39,-11.6],[37.5,-6.5],[43,-3.5],[45,1.8],[48.9,5.7],[46.1,11.7]];
+        for(let i=1;i<path.length;i++){
+          const [x,z]=path[i-1],[xx,zz]=path[i],dx=xx-x,dz=zz-z,len=Math.hypot(dx,dz);
+          mineSolid(ground,m.main,(x+xx)/2,-.028,(z+zz)/2,1.16,.06,len+.11,0,Math.atan2(dx,dz),0);
+          mineSolid(ground,level===3?m.second:m.glow,(x+xx)/2,.008,(z+zz)/2,.63,.027,len+.14,0,Math.atan2(dx,dz),0);
+        }
+      }else for(const z of [-13.0,-7.1,-1.2,4.7,10.6]){
+        for(const x of [38.2,45.1,49.0])mineSolid(ground,level===5?m.glow:m.trim,x,-.018,z,.10,.032,1.55,0,0,0);
+      }
+      // A few ground patches with thematic geometry, no changing collision shapes.
+      for(let i=0;i<26;i++){
+        const x=32.7+(i*3.71)%17.6,z=-15.2+(i*7.13)%27.5;
+        if(x<37&&z>1.7&&z<9.4)continue;
+        mineSolid(ground,i%4===0?m.glow:i%3===0?m.side:m.main,x,-.017,z,.26+(i%3)*.28,.022,.33+(i%4)*.28,0,i*.33,0);
+      }
+      batchMineParts(ground);makeMinePassage(g,level,m);makeMineHighScene(g,level,m);makeMineStationLook(g,level,m);
+      coasterZone.add(g);return g;
+    }
+    function updateMineScene(elapsed){
+      const root=mineThemeGroups[mineThemeLevel];if(!root?.visible||!root.parent)return;
+      const trains=activeMineFleet(),L=coasterLength;
+      for(const cue of root.userData.cues){
+        let distance=Infinity;
+        for(const t of trains){
+          if(t.state==="reserve")continue;
+          const d=Math.abs(t.s-cue.u*L);distance=Math.min(distance,d,L-d);
+        }
+        const near=1-THREE.MathUtils.smoothstep(distance,cue.range*.30,cue.range);
+        cue.near=near;
+        for(const r of cue.rigs){
+          const o=r.node,amp=r.amp??1,phase=r.phase??0,speed=r.speed??1;
+          if(r.kind==="spinZ")o.rotation.z=r.rot.z+elapsed*speed+.35*near*Math.sin(elapsed*1.9);
+          else if(r.kind==="spinY")o.rotation.y=r.rot.y+elapsed*speed;
+          else if(r.kind==="turn")o.rotation.y=r.rot.y+Math.sin(elapsed*speed)*amp*(.18+.82*near);
+          else if(r.kind==="piston")o.position.y=r.base.y+(Math.sin(elapsed*2.6+phase)*.5+.5)*amp*(.20+.80*near);
+          else if(r.kind==="eruption")o.scale.y=.35+(.20+.80*near)*amp*(.65+.35*Math.sin(elapsed*3));
+          else if(r.kind==="hover"){o.position.y=r.base.y+Math.sin(elapsed*speed)*amp*(.60+.40*near);o.rotation.y=r.rot.y+elapsed*.44;}
+          else if(r.kind==="pulse")o.scale.y=.17+.20*near*(.5+.5*Math.sin(elapsed*2.6+phase));
+        }
+        for(const p of cue.particles){
+          const max=qualityTier===0?Math.ceil(p.count*.55):p.count;
+          const count=Math.min(max,Math.max(2,Math.round(max*(.30+.70*near))));
+          p.mesh.count=count;
+          for(let i=0;i<count;i++){
+            const phase=(elapsed*(p.kind==="water"?1.3:p.kind==="embers"?.87:.48)+i*.61803398875)%1;
+            const a=i*2.399963+elapsed*(p.kind==="stars"?.34:.10),rad=p.spread*(.24+.70*((i*.37)%1));
+            let x=p.x+Math.cos(a)*rad,z=p.z+Math.sin(a)*rad,y=p.y;
+            let size=.15;
+            if(p.kind==="steam"){y+=phase*p.height;size=.18+phase*.30;}
+            else if(p.kind==="water"){x=p.x+Math.cos(a)*p.spread;y+=p.height*(1-phase);z=p.z+.11*Math.sin(a);size=.11;}
+            else if(p.kind==="embers"){y+=Math.sin(phase*Math.PI)*p.height*(.26+.74*near);size=.09+.15*Math.sin(phase*Math.PI);}
+            else if(p.kind==="motes"){y+=phase*p.height;size=.08+.07*Math.sin(phase*Math.PI);}
+            else {y+=Math.sin(a)*p.height*.45;size=.08+.13*(.5+.5*Math.sin(a*2));}
+            mineParticleDummy.position.set(x,y,z);
+            mineParticleDummy.rotation.set(a*.2,a,phase*2);
+            mineParticleDummy.scale.set(size,p.kind==="water"?size*2.5:size,size);
+            mineParticleDummy.updateMatrix();p.mesh.setMatrixAt(i,mineParticleDummy.matrix);
+          }
+          p.mesh.instanceMatrix.needsUpdate=true;
+        }
+      }
+    }
+    function coasterThemeStage(u){
+      const basic=coasterStage(u);
+      if(mineThemeLevel===1)return basic;
+      const root=mineThemeGroups[mineThemeLevel];
+      // Preserve the actual ride stage, while surfacing nearby show events.
+      const neutral=basic.replace("晶礦隧道","主題隧道").replace("晶礦洞穴","主題隧道").replace("爬升礦山","鏈條爬升").replace("晶礦駝峰","連續駝峰");
+      if(u<.045||u>.94)return neutral;
+      let closest=null,d=Infinity;
+      for(const cue of root?.userData.cues??[]){
+        if(cue.name==="車站主題")continue;
+        const dist=Math.abs(u-cue.u)*coasterLength;
+        if(dist<cue.range*.82&&dist<d){d=dist;closest=cue;}
+      }
+      return closest?neutral+"・"+closest.name:neutral;
+    }
+    function mineSkinPrototype(level){
+      if(mineSkinPrototypes.has(level))return mineSkinPrototypes.get(level);
+      const m=worldThemeMaterials(level),g=new THREE.Group();
+      for(const side of [-1,1]){
+        if(level===2){
+          mineModelPart(g,"cyl",m.trim,side*.704,.66,0,.37,.08,.37,0,0,Math.PI/2);
+          mineSolid(g,m.side,side*.704,.42,0,.07,.16,1.41);
+        }else if(level===3){
+          mineModelPart(g,"gem",m.glow,side*.704,.65,0,.09,.31,.44,0,0,.24);
+          mineSolid(g,m.trim,side*.705,.46,0,.07,.11,1.45);
+        }else if(level===4){
+          for(const z of [-.48,0,.48])mineModelPart(g,"gem",m.glow,side*.705,.58,z,.08,.19,.28);
+          mineSolid(g,m.side,side*.701,.41,0,.08,.16,1.5);
+        }else{
+          mineSolid(g,m.side,side*.706,.56,0,.068,.30,1.60);
+          mineSolid(g,m.glow,side*.745,.66,0,.035,.075,1.30);
+          mineSolid(g,m.second,side*.745,.47,0,.035,.058,.85);
+        }
+      }
+      if(level===5)mineSolid(g,m.trim,0,.58,.855,1.14,.23,.07);
+      else mineModelPart(g,"gem",m.glow,0,.59,.855,.22,.21,.08);
+      batchMineParts(g);mineSkinPrototypes.set(level,g);return g;
+    }
+    function setMineCartSkin(cart,theme){
+      const prior=mineCartSkins.get(cart);
+      if(prior?.theme===theme)return;
+      if(prior?.group){cart.remove(prior.group);prior.group.traverse(o=>{if(o.isInstancedMesh)o.dispose();});}
+      if(theme===1){mineCartSkins.set(cart,{theme,group:null});return;}
+      const group=mineSkinPrototype(theme).clone(true);
+      group.userData.mineBodyTheme=true;cart.add(group);mineCartSkins.set(cart,{theme,group});
     }
     function mergeCartParts(cart){
       const groups=new Map();
@@ -7781,8 +8367,7 @@
     }
     function selectMineLayout(thrill){
       if(coasterLayout.level===thrill)return;
-      for(const g of mineThemeGroups)if(g){g.visible=false;g.parent?.remove(g);}
-      mineThemeCache.set(coasterLayout.level,{groups:mineThemeGroups,glow:mineThemeGlow});
+      disposeMineWorld();
       coasterLayout=prepareCoasterLayout(thrill);coasterCurve=coasterLayout.curve;coasterLength=coasterLayout.length;
       coasterPhysics=coasterLayout.physics??(coasterLayout.physics=makeTrackPhysics(coasterCurve,coasterLength));
       if(!coasterTrackGroups.has(thrill))makeCoasterTrack(coasterLayout);
@@ -7795,7 +8380,7 @@
       cavePanelDepth=caveGroups.get(thrill).userData.depth;
       if(caveEnd>caveStart){const f=coasterFrame((caveStart+caveEnd)/2);caveLight.position.copy(f.p).addScaledVector(f.up,2.45);}
       else caveLight.position.set(34,3.2,5.4);
-      const cache=mineThemeCache.get(thrill);mineThemeGroups=cache?.groups??[];mineThemeGlow=cache?.glow??[];
+
       if(coasterLayout.gaps)mineGapOffsets.set(coasterLayout.gaps);
       else{rebuildMineGaps();coasterLayout.gaps=new Float32Array(mineGapOffsets);}
       mapDrawn=false;mapLabels.replaceChildren();mapLastUpdate=-Infinity;
@@ -7863,12 +8448,15 @@
     function layoutMineTrain(capacity,thrill,theme){
       const key=capacity+"|"+thrill;
       if(ridingCoaster&&mineFleetKey!==key)leaveCoaster(true);
-      selectMineLayout(thrill);coasterThrillLevel=thrill;mineThemeLevel=theme;
+      const themeChanged=mineThemeLevel!==theme||coasterLayout.level!==thrill;
+      selectMineLayout(thrill);coasterThrillLevel=thrill;
+      if(mineThemeLevel!==theme)disposeMineWorld();
+      mineThemeLevel=theme;
       mineFleetCount=UPGRADE_RIDES.coaster.trains[capacity-1];
       if(mineFleetKey!==key){
         if(!mineFleetKey)mineFleet[0].cars.forEach(mergeCartParts);
         while(mineFleet.length<mineFleetCount){
-          const cars=mineFleet[0].cars.map(c=>{const copy=new THREE.Group();for(const part of c.children)if(!part.userData.fleetPassenger&&!part.userData.ride)copy.add(part.clone());coasterZone.add(copy);return copy;});
+          const cars=mineFleet[0].cars.map(c=>{const copy=new THREE.Group();for(const part of c.children)if(!part.userData.fleetPassenger&&!part.userData.ride&&!part.userData.mineBodyTheme)copy.add(part.clone());coasterZone.add(copy);return copy;});
           const links=new THREE.InstancedMesh(mineFleet[0].links.geometry,mineFleet[0].links.material,1);
           links.frustumCulled=false;coasterZone.add(links);
           mineFleet.push({id:mineFleet.length+1,cars,links,s:0,v:0,state:"reserve",wait:0,npcs:[]});
@@ -7882,7 +8470,14 @@
         setupMineBlocks(capacity);mineFleetKey=key;resetMineFleet();
       }
       if(theme>1&&!mineThemeGroups[theme])mineThemeGroups[theme]=makeMineTheme(theme);
-      for(let i=2;i<=5;i++)if(mineThemeGroups[i]){const g=mineThemeGroups[i];g.visible=i===theme;if(g.visible){if(!g.parent)coasterZone.add(g);}else g.parent?.remove(g);}
+      // Replace original rocks and cave, not merely recolor them. Preserve the rail, station
+      // geometry and physics; the same tested tunnel envelope now holds custom scenes.
+      mineRockGroup.visible=theme===1&&thrill===1;
+      mineEdgeRocks.visible=theme===1&&thrill>=2;
+      for(const [lv,g] of caveGroups){const visible=lv===thrill&&theme===1;g.visible=visible;if(visible){if(!g.parent)coasterZone.add(g);}else g.parent?.remove(g);}
+      for(const t of mineFleet)for(const cart of t.cars)setMineCartSkin(cart,theme);
+      if(themeChanged){updateMineSign(theme);mapDrawn=false;mapLabels.replaceChildren();mapLastUpdate=-Infinity;}
+      if(theme>1&&themeChanged)updateMineScene(0);
       const d=mineThemeColors[theme-1],colors=d?[d.cart,d.trim,d.roof,d.rail,d.wood,...d.rock]:mineBaseColors;
       mineBaseMaterials.forEach((m,i)=>m.color.setHex(colors[i]));
       crystalMat.color.setHex(d?d.accent:baseMineCrystal[0]);crystalMat.emissive.setHex(d?d.accent:baseMineCrystal[1]);
@@ -7957,7 +8552,7 @@
       }
       batchStaticBoxes(root,"tower-extension-"+level);skyfallStructure.add(root);return root;
     }
-    // v0.18.1.3: themed cabin shells and real seat modules; same seat anchors/capacity.
+    // v0.18.1.4: themed cabin shells and real seat modules; same seat anchors/capacity.
     const towerCabinShells=[],towerWestThemes=[],towerThemeMotion=[];
     function towerMesh(group,geo,material,x,y,z){
       const mesh=new THREE.Mesh(geo,material);mesh.position.set(x,y,z);mesh.castShadow=false;mesh.receiveShadow=true;group.add(mesh);return mesh;
@@ -8197,7 +8792,8 @@
     function updateThrillRideThemes(elapsed){
       // Shared emissive materials keep mobile costs low. No extra real-time point lights, no camera flashes.
       if(mineThemeLevel>1&&rideEnabled("coaster")){
-        for(const [i,m] of mineThemeGlow[mineThemeLevel].entries())m.emissiveIntensity=.56+parkNight*1.25+(mineThemeLevel>=4?.20*Math.sin(elapsed*1.25+i):0);
+        for(const [i,m] of (mineThemeGlow[mineThemeLevel]??[]).entries())m.emissiveIntensity=.56+parkNight*1.25+(mineThemeLevel>=4?.20*Math.sin(elapsed*1.25+i):0);
+        updateMineScene(elapsed);
       }
       if(towerThemeLevel>1&&rideEnabled("skyfall")){
         const dropping=ridingSkyfall&&skyfallDispatch<=0&&skyfallPoseAt(skyfallTime).segment.kind==="drop";
@@ -8687,7 +9283,7 @@
       }
       if(!detail)return;
       const id=upgradeSelected,ride=r.rides.find(x=>x.id===id);
-      writeChanged(wp("upgradeName"),RIDE_CATALOG[id].name);
+      writeChanged(wp("upgradeName"),id==="coaster"?coasterDisplayName()+"・主題飛車":RIDE_CATALOG[id].name);
       for(const axis of Object.keys(UPGRADE_AXES)){
         const level=ride[axis],state=upgradeEligibility(r,id,axis),next=level<5?level+1:level,price=level<5?upgradePrice(id,level):0;
         writeChanged(wp("upgradeLevel-"+axis),"Lv."+level+(level<5?" → "+next:" ・滿級"));
