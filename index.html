@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Wonderland Park｜奇幻樂園 v0.18.1.4</title>
+  <title>Wonderland Park｜奇幻樂園 v0.18.2.1</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -449,7 +449,7 @@
     @media (orientation:landscape) and (max-height:520px){
       #rideExitPanel{right:calc(var(--dock-right) + 88px);bottom:max(14px,calc(env(safe-area-inset-bottom,0px) + 10px));}
     }
-    /* v0.18.1.4: shared career / experience and independent demo. */
+    /* v0.18.2.1: shared career / experience and independent demo. */
     [hidden]{display:none!important}
     .wp-button{font-size:13px;font-weight:700;line-height:1.35;font-family:inherit;color:#fff0c4;background:#354c5c;border:1px solid #d4ba83;border-radius:2px;min-height:40px;padding:8px 10px;cursor:pointer;touch-action:manipulation;box-shadow:2px 2px 0 #17293799}
     .wp-button:disabled{opacity:.42;cursor:not-allowed;box-shadow:none}
@@ -493,7 +493,7 @@
     .time-options .career-hidden[hidden]{display:none!important}
     @media(max-width:560px){.wp-start-card{padding:16px}.wp-menu-actions button{min-height:48px;padding:7px 10px}.wp-start-card .menu-sub{margin-bottom:12px}#sessionControls{gap:3px;margin-top:5px}#sessionControls .wp-button{min-height:34px;padding:4px 6px;font-size:10px}#careerStats{font-size:10px}#careerGoalPanel{width:min(240px,calc(100vw - 24px));top:50%;max-height:calc(100dvh - 40px)}}
     @media(orientation:landscape) and (max-height:520px){#mainMenu{place-items:start center;padding:10px}.wp-start-card{margin:0 auto;width:min(470px,100%);padding:13px}.wp-start-card .menu-sub{margin:4px 0 9px}.wp-menu-actions{grid-template-columns:1fr 1fr}.wp-menu-actions button{font-size:14px;min-height:45px;padding:7px}.wp-start-card h1{font-size:22px}#careerGoalPanel{width:220px;max-height:calc(100dvh - 24px)}}
-    /* v0.18.1.4: compact session header, three separate stats and vertical icon rail. */
+    /* v0.18.2.1: compact session header, three separate stats and vertical icon rail. */
     :root{
       --hud-left:max(14px,calc(env(safe-area-inset-left,0px) + 8px));
       --hud-width: min(310px,calc(100vw - var(--hud-left) - var(--dock-right) - var(--dock-width) - 10px));
@@ -608,7 +608,7 @@
       .touch-controls #joystick{left:calc(var(--hud-left) + var(--hud-icon) + 12px);width:96px;height:96px}
       .touch-controls #joystickKnob{width:38px;height:38px}
     }
-    /* v0.18.1.4 - aligned interaction notice, destination-aware mode icon, icon-only controls. */
+    /* v0.18.2.1 - aligned interaction notice, destination-aware mode icon, icon-only controls. */
     #sessionMode[data-target-mode="experience"] .mode-management,
     #sessionMode[data-target-mode="management"] .mode-experience,
     #careerPause[data-action="play"] .career-pause,
@@ -641,7 +641,7 @@
         left:calc(var(--hud-left) + var(--hud-icon) + 12px);
       }
     }
-    /* v0.18.1.4: balanced park header and on-demand financial panel. */
+    /* v0.18.2.1: balanced park header and on-demand financial panel. */
     .wp-start-card h1,#hud #careerNameLine,.touch-controls #hud #careerNameLine{
       font-family:"Arial Black","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;font-weight:900;
     }
@@ -697,7 +697,7 @@
       #careerHeader{padding:4px 8px;gap:7px}
       #careerFinancePanel{top:var(--hud-rail-top);left:calc(var(--hud-left) + var(--hud-icon) + 9px);max-height:calc(100dvh - var(--hud-rail-top) - max(14px,env(safe-area-inset-bottom,0px)))}
     }
-    /* v0.18.1.4 — passive overview, upper gameplay controls, lower business actions. */
+    /* v0.18.2.1 — passive overview, upper gameplay controls, lower business actions. */
     :root{
       --hud-stats-h:48px;
       --top-dock-stack:140px;
@@ -899,7 +899,7 @@
       body.wp-management,body[data-wp-mode="demo"]{--nav-cols:2;--nav-rows:2}
     }
 
-    /* v0.18.1.4 — aligned overview, non-blocking tool rail and facility catalogue. */
+    /* v0.18.2.1 — aligned overview, non-blocking tool rail and facility catalogue. */
     body.wp-management{
       --nav-start:var(--hud-rail-top);
       --top-dock-stack:calc(var(--hud-head-h) + var(--hud-stats-h) + 2 * var(--hud-gap) + var(--nav-height));
@@ -965,7 +965,7 @@
       .build-catalog-grid{grid-template-columns:minmax(0,1fr)}
     }
 
-    /* v0.18.1.4 — consistent clock bars, close icon, two-step construction catalogue. */
+    /* v0.18.2.1 — consistent clock bars, close icon, two-step construction catalogue. */
     body:not(.wp-management){
       --nav-start:var(--hud-rail-top);
       --top-dock-stack:calc(var(--hud-head-h) + var(--hud-gap) + var(--nav-height));
@@ -976,7 +976,7 @@
     #uiDock #sessionControls #viewToggle{gap:2px;padding:2px 0}
     #uiDock #sessionControls #viewToggle svg{width:21px;height:21px}
     body.wp-management #rideStatus{display:none!important}
-    /* v0.18.1.4: half-size close square, anchored at the upper right without enlarging the header. */
+    /* v0.18.2.1: half-size close square, anchored at the upper right without enlarging the header. */
     #uiPanels .dock-panel .dock-heading,#careerBuildPanel .build-head,
     #careerFinancePanel .finance-head,#careerGoalPanel .goal-head,
     #rideExitPanel .dock-heading,#panel .dock-heading{
@@ -1054,7 +1054,7 @@
     #carouselDeckPanel p{margin:4px 0 10px;font-size:12px;color:#d0e0d3}
     #carouselDeckPanel .deck-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
     #carouselDeckPanel .deck-grid button{min-height:48px;line-height:1.3}
-    /* v0.18.1.4: private-by-convention test workspace, no extra controls in the ordinary park. */
+    /* v0.18.2.1: private-by-convention test workspace, no extra controls in the ordinary park. */
     #menuDevEntry{display:block;margin:6px auto 0;padding:6px 12px;min-height:32px;border:0;background:none;color:#a8c1b8;font:inherit;font-size:11px;cursor:pointer;touch-action:manipulation}
     #menuDevEntry:focus-visible{outline:2px solid #c3f3e3}
     #menuDevPin input,#devPanel input,#devPanel select{width:100%;min-width:0;min-height:40px;border:1px solid #aabca4;border-radius:2px;background:#172d3b;color:#fff0c4;font:inherit;font-size:16px;padding:6px 8px;box-sizing:border-box}
@@ -1079,7 +1079,7 @@
     #devPanel .dev-wide{grid-column:1/-1}
     #devPanel #devReset{border-color:#b99d85;color:#f6d9bf;background:#594c43}
     #devPanel .dev-summary{color:#f6e4b4;font-weight:700}
-    /* v0.18.1.4 — one low, balanced management toolbar, with safe-area spacing. */
+    /* v0.18.2.1 — one low, balanced management toolbar, with safe-area spacing. */
     body.wp-management{
       --op-height:56px;
       --op-bottom:env(safe-area-inset-bottom,0px);
@@ -1130,7 +1130,7 @@
       <div class="career-stat rating"><span class="stat-label">評分</span><strong id="careerRating" aria-label="樂園評分 70">70分</strong></div>
     </div>
   </header>
-  <div id="gameSignature" aria-label="Wonderland Park 版本 0.18.1.4">✦ WONDERLAND PARK · v0.18.1.4</div>
+  <div id="gameSignature" aria-label="Wonderland Park 版本 0.18.2.1">✦ WONDERLAND PARK · v0.18.2.1</div>
 
   <div id="help">
     移動：WASD 或方向鍵／點擊地面<br>
@@ -1233,7 +1233,7 @@
   <canvas id="game"></canvas>
   <div id="mainMenu" role="dialog" aria-modal="true" aria-label="Wonderland Park 主選單">
     <div class="wp-start-card">
-      <h1>✦ WONDERLAND PARK</h1><p class="menu-sub">奇幻樂園 · 像素版 0.18.1.4</p>
+      <h1>✦ WONDERLAND PARK</h1><p class="menu-sub">奇幻樂園 · 像素版 0.18.2.1</p>
       <section id="menuHome">
         <div class="wp-menu-actions">
           <button id="menuManage" class="wp-button primary" type="button">營運模式<small id="menuManageDesc">建立自己的夢想樂園</small></button>
@@ -1489,7 +1489,7 @@
     }
   </script>
 
-  <div id="startupStatus" style="position:fixed;top:125px;left:20px;right:20px;z-index:100;background:#26364b;color:white;padding:16px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere">正在載入遊戲引擎…（像素樂園 v0.18.1.4）</div>
+  <div id="startupStatus" style="position:fixed;top:125px;left:20px;right:20px;z-index:100;background:#26364b;color:white;padding:16px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere">正在載入遊戲引擎…（像素樂園 v0.18.2.1）</div>
   <script>
     window.addEventListener('error', function(e) { document.getElementById('startupStatus').style.display='block'; document.getElementById('startupStatus').textContent='遊戲錯誤：'+(e.message || '資源載入失敗')+' '+(e.lineno || ''); });
     window.addEventListener('unhandledrejection', function(e) { document.getElementById('startupStatus').style.display='block'; document.getElementById('startupStatus').textContent='遊戲錯誤：'+String(e.reason); });
@@ -1499,7 +1499,7 @@
     try {
     const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
     status.textContent = '引擎載入成功，正在建立樂園…';
-    // v0.18.1.4: data model is separate from the existing render/ride simulation.
+    // v0.18.2.1: data model is separate from the existing render/ride simulation.
     // Roadmap: v0.18.2 adds boat/dark upgrades; then autonomous cycles/boarding for the five currently idle rides; then build show infrastructure (fireworks plaza, fountain,
     // parade base and stage); upgrade production quality independently; manage schedules
     // and show operating costs in a dedicated activity panel. Upgrade spending is an optional v1 ledger field; older saves migrate without changes.
@@ -1520,6 +1520,7 @@
       ferris:{seats:[20,22,24,26,28],speed:[1,44/40,44/36,44/32,44/28],themes:["經典彩艙","翡翠觀景電車","琥珀寶石纜艙","極光太空艙","珍珠水晶球艙"]},
       pirate:{seats:[8,10,12,14,16],speed:[1.06,1.22,1.43,Math.PI/2,2*Math.PI],themes:["經典帆船","藏寶港口","浪花航道","海戰波浪劇場","暴風海戰・巨浪"]},
       coaster:{seats:[4,8,12,12,16],trains:[1,2,3,3,4],speed:[1,1.15,1.30,1.46,1.64],themes:["琥珀礦山","蒸汽機械城","翡翠神殿","熔岩領域","星際裂隙"]},
+      boat:{seats:[4,8,12,16,20],boats:[1,2,3,4,5],speed:[6,9,12,13.5,17],themes:["遠古失落世界","巨獸雨林","水晶秘境","火山巨獸島","失落海神國"]},
       skyfall:{seats:[3,6,8,10,12],speed:[30,45,60,80,100],themes:["天穹觀測塔","蒸汽機械塔","浮空神殿","UFO 引力塔","星際母艦"]},
     });
     const UPGRADE_AXES={capacity:"容客量",thrill:"刺激度",theme:"主題度"};
@@ -1543,14 +1544,17 @@
     function upgradeCostFactor(ride){return Object.hasOwn(UPGRADE_RIDES,ride.id)?1+.05*(ride.capacity-1)+.08*(ride.thrill-1)+.06*(ride.theme-1):1;}
     function upgradeEffect(id,axis,level){
       const d=UPGRADE_RIDES[id],i=level-1;
+      if(axis==="capacity"&&id==="boat")return d.boats[i]+" 艘船・每艘 4 席（循環發船）";
       if(axis==="capacity"&&id==="coaster")return d.trains[i]+" 列車・每列 4 席"+(level>=4?"・上下車分流":"")+"（依軌道分區調度）";
       if(axis==="capacity"&&id==="skyfall")return d.seats[i]+" 席・"+["單面座椅","雙面座椅","三面座椅","四面座椅","四面滿載"][i];
       if(axis==="capacity")return d.seats[i]+" 席"+(id==="carousel"&&level>=4?"・雙層":id==="ferris"&&level>=3?"・"+["","","加大輪體","巨型輪體","超大型輪體"][i]:id==="pirate"&&level>=3?"・"+["","","加長船身","大型戰船","巨型戰船"][i]:"");
+      if(axis==="theme"&&id==="boat")return d.themes[i]+"・"+["史前河流","巨蕨與翼龍","晶洞瀑布","熔岩巨獸","海神殿與巨型海龍"][i];
       if(axis==="theme"&&id==="coaster")return d.themes[i]+"・"+["經典晶礦","齒輪蒸汽","守護石像與瀑布","火山熔岩","星核與探測器"][i];
       if(axis==="theme")return d.themes[i];
       if(id==="carousel")return (d.speed[i]*60/(2*Math.PI)).toFixed(1)+" 圈／分鐘"+(level>=3?"・柔和起伏":"");
       if(id==="ferris")return (44/d.speed[i]).toFixed(1)+" 秒／圈";
       if(id==="coaster")return ["71m・經典礦山","115m・高空駝峰","157m・垂直迴旋","177m・迴旋＋螺旋翻滾","268m・雙迴旋＋高空陡降"][i];
+      if(id==="boat")return "約 "+d.speed[i]+" m 落差・"+(level>=4?"雙段俯衝":"單段俯衝")+"・"+[84,87,91,100,110][i]+"m 水道";
       if(id==="skyfall")return d.speed[i]+" m 最高位置・"+(level>=3?3:2)+" 次落下";
       return level===5?"漸增擺幅・360° 翻轉":level===4?"90° 垂直擺盪":"目標擺幅 "+Math.round(d.speed[i]*180/Math.PI)+"°";
     }
@@ -2815,12 +2819,38 @@
     const boatZone=new THREE.Group();scene.add(boatZone);
     const boatStation=new THREE.Vector3(-28.4,0,-12);
     const boatBounds={minX:-56.6,maxX:-30.0,minZ:-19.2,maxZ:19.1};
-    const boatCurve=new THREE.CatmullRomCurve3([
+    const boatControlPoints=[
       [-32,.25,-12],[-32,.25,-6],[-34,.25,0],[-37,.25,6],[-42,.25,12],[-48,.25,14],
       [-53,.25,9],[-53,.7,2],[-51,3.3,-4],[-48,6.15,-8],[-44,6.15,-11],[-41,3.7,-15],[-39.3,1.05,-16],[-37.7,.30,-16],[-35.5,.25,-15.7],[-34,.25,-15]
-    ].map(v=>new THREE.Vector3(...v)),true,"centripetal");
-    boatCurve.arcLengthDivisions=1800;boatCurve.updateArcLengths();
-    const boatLength=boatCurve.getLength();
+    ];
+    function createBoatCurve(level){
+      const pts=boatControlPoints.map(v=>new THREE.Vector3(...v));
+      // Leave the dock and the low prehistoric show scenes unchanged. At Lv4/5 a
+      // second crest and splash valley appear in the back half of the channel.
+      const profile=[
+        null,null,[.7,4.1,8.75,8.75,4.8,1.2,.30],
+        [.7,5.6,11.75,11.75,6.0,1.5,.30],
+        [6.8,1.45,5.10,13.75,7.8,1.2,.30],
+        [9.4,1.25,5.80,17.25,9.6,1.4,.30]
+      ][level];
+      if(profile)for(let i=0;i<profile.length;i++)pts[7+i].y=profile[i];
+      if(level>=4)pts[6].y=level===4?.95:1.35;
+      const c=new THREE.CatmullRomCurve3(pts,true,"centripetal");
+      c.arcLengthDivisions=1800;c.updateArcLengths();return c;
+    }
+    const boatBaseCurve=createBoatCurve(1);
+    let boatCurve=boatBaseCurve,boatLength=boatCurve.getLength(),boatThrillLevel=1,boatThemeLevel=1;
+    function boatArcAtT(curve,t){
+      const a=curve.getLengths(),x=THREE.MathUtils.clamp(t,0,1)*(a.length-1),i=Math.min(a.length-2,Math.floor(x));
+      return lerp(a[i],a[i+1],x-i)/a.at(-1);
+    }
+    function boatBaseU(u){return boatCurve===boatBaseCurve?u:boatArcAtT(boatBaseCurve,boatCurve.getUtoTmapping(u));}
+    function boatNewU(u){return boatCurve===boatBaseCurve?u:boatArcAtT(boatCurve,boatBaseCurve.getUtoTmapping(u));}
+    const boatChannel=new THREE.Group(),boatArchGroup=new THREE.Group(),boatForest=new THREE.Group();
+    boatZone.add(boatChannel,boatArchGroup,boatForest);
+    let boatRapidRanges=[];
+    function boatDisplayName(){return UPGRADE_RIDES.boat.themes[boatThemeLevel-1];}
+
     const riverHalfWidth=1.95;
     function boatFrame(u){
       const p=boatCurve.getPointAt(THREE.MathUtils.clamp(u,0,1));
@@ -2842,7 +2872,7 @@
       }
       const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));
       g.setAttribute("uv",new THREE.Float32BufferAttribute(uv,2));g.setIndex(indices);g.computeVertexNormals();
-      const m=new THREE.Mesh(g,material);m.receiveShadow=true;boatZone.add(m);return m;
+      const m=new THREE.Mesh(g,material);m.receiveShadow=true;boatChannel.add(m);return m;
     }
     const riverSeed=seed;
     const riverMat=textured((c,n)=>{
@@ -2855,19 +2885,6 @@
     riverMat.roughness=.65;riverMat.side=THREE.DoubleSide;
     const riverStone=textured(brickDraw,1,21);riverStone.color.setHex(0x98886d);riverStone.side=THREE.DoubleSide;
     const riverCap=mat(0x9d9275);
-    const riverWater=riverStrip(-riverHalfWidth,riverHalfWidth,0,riverMat);
-    for(const side of [-1,1]){
-      riverStrip(side*riverHalfWidth,side*2.34,.11,riverStone);
-      const pos=[],uv=[],idx=[];
-      for(let i=0;i<=240;i++){
-        const f=boatFrame(i/240),x=f.p.x+f.right.x*side*2.34,z=f.p.z+f.right.z*side*2.34;
-        pos.push(x,Math.max(-.05,f.p.y+.13),z,x,-.06,z);
-        uv.push(0,i/240,1,i/240);
-        if(i<240){const j=2*i;idx.push(j,j+1,j+2,j+2,j+1,j+3);}
-      }
-      const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));g.setAttribute("uv",new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();
-      const wall=new THREE.Mesh(g,riverStone);wall.castShadow=true;wall.receiveShadow=true;boatZone.add(wall);
-    }
     const foamTexture=pixelTexture((c,n)=>{
       for(let i=0;i<90;i++){
         c.fillStyle=["rgba(222,250,235,.78)","rgba(175,229,223,.55)","rgba(246,253,240,.85)"][i%3];
@@ -2875,7 +2892,56 @@
       }
     },2,42);
     const rapidMat=new THREE.MeshStandardMaterial({map:foamTexture,transparent:true,opacity:.84,depthWrite:false,side:THREE.DoubleSide,roughness:.65});
-    riverStrip(-1.80,1.80,.023,rapidMat,.802,.93,64);
+    const riverSupport=mat(0x797c73);
+    const boatRailLamp=new THREE.MeshStandardMaterial({color:0xffd69e,emissive:0xffcc80,emissiveIntensity:.55,roughness:.62});
+    function rebuildBoatChannel(){
+      for(const m of boatChannel.children.slice()){boatChannel.remove(m);if(m.isInstancedMesh)m.dispose();if(m.isMesh)m.geometry.dispose();}
+      const steps=Math.max(240,Math.ceil(boatLength/.32));
+      riverStrip(-riverHalfWidth,riverHalfWidth,0,riverMat,0,1,steps);
+      for(const side of [-1,1]){
+        riverStrip(side*riverHalfWidth,side*2.34,.11,riverStone,0,1,steps);
+        const pos=[],uv=[],idx=[];
+        for(let i=0;i<=steps;i++){
+          const f=boatFrame(i/steps),x=f.p.x+f.right.x*side*2.34,z=f.p.z+f.right.z*side*2.34;
+          pos.push(x,Math.max(.11,f.p.y+.13),z,x,Math.max(-.06,f.p.y-.75),z);
+          uv.push(0,i/steps,1,i/steps);
+          if(i<steps){const j=2*i;idx.push(j,j+1,j+2,j+2,j+1,j+3);}
+        }
+        const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));g.setAttribute("uv",new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();
+        const wall=new THREE.Mesh(g,riverStone);wall.castShadow=true;wall.receiveShadow=true;boatChannel.add(wall);
+      }
+      const supportGeo=new THREE.BoxGeometry(1,1,1),poses=[];
+      for(let ds=4;ds<boatLength;ds+=3.1){
+        const f=boatFrame(ds/boatLength),h=f.p.y-.65;
+        if(h<.65)continue;
+        for(const side of [-1,1])poses.push({p:f.p.clone().addScaledVector(f.right,side*1.60).setY(h/2),s:new THREE.Vector3(.42,h,.42)});
+        poses.push({p:f.p.clone().setY(h+.02),s:new THREE.Vector3(4.5,.22,.55),q:new THREE.Quaternion().setFromAxisAngle(trackUp,Math.atan2(f.forward.x,f.forward.z))});
+      }
+      if(poses.length){
+        const m=new THREE.InstancedMesh(supportGeo,riverSupport,poses.length);
+        poses.forEach((p,i)=>m.setMatrixAt(i,new THREE.Matrix4().compose(p.p,p.q??new THREE.Quaternion(),p.s)));
+        m.instanceMatrix.needsUpdate=true;m.computeBoundingSphere();m.receiveShadow=true;boatChannel.add(m);
+      }else supportGeo.dispose();
+      const lamps=[];
+      for(let ds=5;ds<boatLength-5;ds+=3.8){
+        const f=boatFrame(ds/boatLength);if(f.p.y<1.25)continue;
+        for(const side of [-1,1]){const p=f.p.clone().addScaledVector(f.right,side*2.29);p.y+=.30;lamps.push(p);}
+      }
+      if(lamps.length){
+        const g=new THREE.InstancedMesh(new THREE.BoxGeometry(.22,.42,.22),boatRailLamp,lamps.length);
+        lamps.forEach((p,i)=>g.setMatrixAt(i,new THREE.Matrix4().makeTranslation(p.x,p.y,p.z)));
+        g.instanceMatrix.needsUpdate=true;g.computeBoundingSphere();boatChannel.add(g);
+      }
+      // Identify water chutes by the real tangent, not by progress keyframes.
+      boatRapidRanges=[];let start=null;
+      for(let i=0;i<=500;i++){
+        const u=i/500,rapid=i<500&&boatCurve.getTangentAt(u).y<-.23;
+        if(rapid&&start===null)start=u;
+        if(!rapid&&start!==null){if((u-start)*boatLength>1.5)boatRapidRanges.push([start,Math.min(.985,u+.019)]);start=null;}
+      }
+      for(const [a,b] of boatRapidRanges)riverStrip(-1.80,1.80,.023,rapidMat,a,b,Math.max(32,Math.ceil((b-a)*steps)));
+    }
+    rebuildBoatChannel();
     seed=riverSeed;
 
     function boatPart(u,x,y,z,w,h,d,material,parent=boatZone){
@@ -2898,15 +2964,20 @@
 
     // 原創遺跡石柱：拱門淨高大於乘客高度，水面可持續穿過。
     const ruinStone=mat(0xa8a58b),ruinMoss=mat(0x56785a),ruinDark=mat(0x827f69);
-    for(const u of [.48,.70]){
+    function rebuildBoatArches(){
+      boatArchGroup.clear();
+      for(const base of [.48,.70]){
+      const u=boatNewU(base);
       for(const side of [-1,1]){
-        boatPart(u,side*2.53,1.28,0,.72,2.75,.77,ruinStone);
-        boatPart(u,side*2.53,2.83,0,.98,.43,.98,ruinMoss);
-        boatPart(u,side*2.53,.12,0,1.0,.40,1.0,ruinDark);
+        boatPart(u,side*2.53,1.28,0,.72,2.75,.77,ruinStone,boatArchGroup);
+        boatPart(u,side*2.53,2.83,0,.98,.43,.98,ruinMoss,boatArchGroup);
+        boatPart(u,side*2.53,.12,0,1.0,.40,1.0,ruinDark,boatArchGroup);
       }
-      boatPart(u,0,3.11,0,6.0,.40,.75,ruinStone);
-      boatPart(u,0,3.40,0,5.65,.18,.68,ruinMoss);
+      boatPart(u,0,3.11,0,6.0,.40,.75,ruinStone,boatArchGroup);
+      boatPart(u,0,3.40,0,5.65,.18,.68,ruinMoss,boatArchGroup);
     }
+    }
+    rebuildBoatArches();
     // 小型像素棕櫚與蕨叢，使用 instancing 降低手機 draw calls。
     const jungleTrunk=mat(0x7f6147),jungleLeaf=mat(0x467c52),jungleLeafBright=mat(0x78a75c);
     const treeSpots=[[-35,-9,1.0],[-38,-11,1.1],[-40,-13,1.0],[-42,-16,.9],[-47,-15,1.15],[-50,-17,1.0],
@@ -2948,14 +3019,14 @@
       if(!matrixList.length)return;
       const m=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),material,matrixList.length);
       matrixList.forEach((matrix,i)=>m.setMatrixAt(i,matrix));m.instanceMatrix.needsUpdate=true;
-      m.computeBoundingSphere();m.castShadow=true;m.receiveShadow=true;boatZone.add(m);
+      m.computeBoundingSphere();m.castShadow=true;m.receiveShadow=true;boatForest.add(m);
     }
     stampBoxes(trunks,jungleTrunk);stampBoxes(leaves,jungleLeaf);stampBoxes(leafTips,jungleLeafBright);
     // 高架水道沿途的山崖與遺跡脊柱，均在河道淨空之外。
     for(const [x,z,w,d,h] of [[-55,-.9,1.8,3.4,3.1],[-54,-6.1,1.9,2.1,4.8],[-50,-13.9,2,2.1,5.2],
       [-46.6,-15.7,2.5,2,5.8],[-38.2,-11.2,1.8,1.7,2.8],[-40.5,-7.7,2.6,2,3.0]]){
       if(!clearOfRiver(x,z,Math.max(w,d)/2+2.25))continue;
-      for(let k=0;k<3;k++)addBox(x,h*(k+.5)/3,z,w*(1-k*.21),h/3+.02,d*(1-k*.21),[ruinDark,ruinStone,ruinMoss][k],boatZone);
+      for(let k=0;k<3;k++)addBox(x,h*(k+.5)/3,z,w*(1-k*.21),h/3+.02,d*(1-k*.21),[ruinDark,ruinStone,ruinMoss][k],boatForest);
     }
 
     // ---------- 原創方塊恐龍模型：可活動的頭頸、尾巴與下顎 ----------
@@ -3058,7 +3129,8 @@
     makePredator(-47.3,1.3,-Math.PI/2,1.15);
 
     // ---------- 船隻、船尾水花與瀑布水霧 ----------
-    const lostBoat=new THREE.Group();scene.add(lostBoat);
+    let lostBoat=new THREE.Group();boatZone.add(lostBoat);
+    const boatFleet=[];let boatFleetKey="",boatFleetCount=1,boatPlayerVessel=null,boatServiceEnabled=true,boatCarry=0,boatSinceDispatch=Infinity,boatDispatchInterval=15;
     const boatHull=mat(0x8a6949),boatEdge=mat(0xd5b177),boatDark=mat(0x405f57);
     addBox(0,.16,0,1.55,.34,2.78,boatHull,lostBoat);
     addBox(0,.22,1.43,1.09,.30,.42,boatHull,lostBoat);
@@ -3071,9 +3143,17 @@
     for(const z of [-1.43,1.43])addBox(0,.58,z,1.40,.36,.19,boatHull,lostBoat);
     for(const z of [-.72,.43]){addBox(0,.59,z,1.26,.19,.47,boatDark,lostBoat);addBox(0,.79,z-.21,1.25,.38,.13,boatEdge,lostBoat);}
     const boatNose=addBox(0,.74,1.5,.26,.23,.19,lostLampMat,lostBoat);
-    function poseLostBoat(u){
-      const f=boatFrame(u);lostBoat.position.copy(f.p).addScaledVector(f.up,.08);lostBoat.quaternion.copy(f.q);
+    function poseBoatModel(group,u){
+      const f=boatFrame(u),half=1.36/boatLength;
+      const bow=boatCurve.getPointAt((u+half)%1),stern=boatCurve.getPointAt((u-half+1)%1);
+      // The rigid hull rests across its fore and aft supports, not on one instantaneous
+      // tangent. This softens crest/valley pitch and keeps the seat from dipping into water.
+      const forward=bow.clone().sub(stern).normalize(),right=new THREE.Vector3().crossVectors(trackUp,forward).normalize();
+      const up=new THREE.Vector3().crossVectors(forward,right).normalize();
+      group.position.copy(f.p);group.position.y=Math.max(f.p.y,(bow.y+stern.y)*.5)+.08;
+      group.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(right,up,forward));
     }
+    function poseLostBoat(u){poseBoatModel(lostBoat,u);}
     poseLostBoat(0);
     // 低解析度透明紋理：柔霧而非整個園區突然變霧。
     const mistPixels=new Uint8Array(32*32*4);
@@ -3085,22 +3165,36 @@
     mistMap.colorSpace=THREE.SRGBColorSpace;mistMap.magFilter=THREE.LinearFilter;
     const mistMaterial=new THREE.SpriteMaterial({map:mistMap,transparent:true,opacity:.46,depthWrite:false,fog:true});
     const riverMist=[];
-    for(let i=0;i<7;i++){
-      const f=boatFrame(.881+i*.009);
+    for(let i=0;i<12;i++){
+      const f=boatFrame(.881+(i%7)*.009);
       const spr=new THREE.Sprite(mistMaterial);
       spr.position.copy(f.p).addScaledVector(f.right,(i%2===0?-1:1)*(1.1+(i%3)*.18));
       spr.position.y+=.45+(i%3)*.18;spr.scale.set(2.5,1.55,1);
       boatZone.add(spr);riverMist.push({spr,base:spr.position.clone(),phase:i});
     }
+    function relocateBoatMist(){
+      const ranges=boatRapidRanges,per=Math.floor(riverMist.length/Math.max(1,ranges.length));
+      riverMist.forEach((m,i)=>{
+        const index=Math.min(ranges.length-1,Math.floor(i/per)),range=ranges[index];
+        m.spr.visible=!!range;if(!range)return;
+        const t=((i%per)+.5)/per,u=range[0]+(range[1]-range[0])*(.58+.42*t);
+        const f=boatFrame(u);
+        m.base.copy(f.p).addScaledVector(f.right,(i%2===0?-1:1)*(1.0+(i%3)*.18));m.base.y+=.45+(i%3)*.18;
+        m.spr.position.copy(m.base);
+      });
+    }
+    relocateBoatMist();
     const splashCount=32;
     const splashMat=new THREE.MeshBasicMaterial({color:0xe4fff6,transparent:true,opacity:.8,depthWrite:false});
     const splashMesh=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),splashMat,splashCount);
     splashMesh.frustumCulled=false;splashMesh.visible=false;scene.add(splashMesh);
     const splashDummy=new THREE.Object3D();
     function updateSplash(u,active){
-      const on=active&&u>=.875&&u<=.945;
+      const range=boatRapidRanges.find(([a,b])=>u>=a+(b-a)*.63&&u<=b);
+      const on=active&&!!range;
       splashMesh.visible=on;if(!on)return;
-      const t=THREE.MathUtils.clamp((u-.875)/.070,0,1);
+      const start=range[0]+(range[1]-range[0])*.63;
+      const t=THREE.MathUtils.clamp((u-start)/(range[1]-start),0,1);
       const f=boatFrame(u);
       const envelope=Math.sin(t*Math.PI);
       for(let i=0;i<splashCount;i++){
@@ -3130,7 +3224,11 @@
         d.neck.rotation.x=Math.sin(t*.88)*.038;
         // 遭遇事件僅在船靠近時啟動，頭部轉向及張嘴會平滑回復。
         if(d.kind==="predator"){
-          const encounter=ridingBoat?THREE.MathUtils.smoothstep(boatU,.43,.49)*(1-THREE.MathUtils.smoothstep(boatU,.56,.61)):0;
+          let encounter=0;
+          for(const t of boatFleet)if(t.state==="running"){
+            const u=boatBaseU(t.s/boatLength);
+            encounter=Math.max(encounter,THREE.MathUtils.smoothstep(u,.43,.49)*(1-THREE.MathUtils.smoothstep(u,.56,.61)));
+          }
           const k=1-Math.exp(-Math.min(.15,dt)*4);
           d.jaw.rotation.x=lerp(d.jaw.rotation.x,.08+encounter*(.34+.12*Math.sin(elapsed*5)),k);
           d.neck.rotation.y=lerp(d.neck.rotation.y,encounter*.45,k);
@@ -3140,7 +3238,9 @@
           d.legs.forEach((leg,i)=>leg.rotation.x=Math.sin(t*.85+i)*.025);
         }
       }
-      updateSplash(boatU,ridingBoat&&boatDispatch===0);
+      const splashVessel=boatFleet.filter(t=>t.state==="running"&&boatRapidRanges.some(([a,b])=>t.s/boatLength>=a+(b-a)*.63&&t.s/boatLength<=b)).sort((a,b)=>(a===boatPlayerVessel?-1:b===boatPlayerVessel?1:a.group.position.distanceToSquared(camera.position)-b.group.position.distanceToSquared(camera.position)))[0];
+      updateSplash(splashVessel?splashVessel.s/boatLength:0,!!splashVessel);
+      updateBoatWorld(elapsed);
     }
 
     // ---------- 極光奇航：原創室內無軌道場景劇場 ----------
@@ -4081,7 +4181,12 @@
         torchLast=elapsed;
         const p=ridingBoat?lostBoat.position:player.position;
         const nearest=boatTorches.slice().sort((a,b)=>Math.hypot(a.x-p.x,a.z-p.z)-Math.hypot(b.x-p.x,b.z-p.z));
-        torchLightPool.forEach((l,i)=>{const t=nearest[i];if(t)l.position.set(t.x,t.y,t.z);l.intensity=t?parkNight*95:0;});
+        torchLightPool.forEach((l,i)=>{
+          if(ridingBoat&&lostBoat.position.y>2.5){
+            const f=boatFrame(boatU);l.position.copy(f.p).addScaledVector(f.right,i===0?-2.3:2.3);l.position.y+=1.1;l.intensity=parkNight*80;
+          }else{const t=nearest[i];if(t)l.position.set(t.x,t.y,t.z);l.intensity=t?parkNight*95:0;}
+        });
+        boatRailLamp.emissiveIntensity=.4+parkNight*1.5;
       }
       if(parkNight>.05){
         torchOrange.emissiveIntensity=.45+parkNight*1.35+Math.sin(elapsed*8)*.12;
@@ -4875,7 +4980,7 @@
         coasterDroneFocus.y+height,coasterDroneFocus.z+Math.cos(coasterDroneYaw)*horizontal);
       camera.lookAt(coasterDroneFocus);
     }
-    let ridingBoat=false,boatU=0,boatVelocity=0,boatDispatch=0,boatPriorMode="third";
+    let boatWaiting=false,ridingBoat=false,boatU=0,boatVelocity=0,boatDispatch=0,boatPriorMode="third";
     let boatLookYaw=0,boatLookPitch=0,boatOrbitYaw=0,boatOrbitDistance=7.8,boatGuideEnabled=true;
     let ridingDark=false,darkTime=0,darkDispatch=0,darkPriorMode="third";
     let darkLookYaw=0,darkLookPitch=0,darkOrbitYaw=0,darkOrbitDistance=6.6;
@@ -5044,7 +5149,7 @@
       if(nearFerrisStation())return target("board-ferris","搭乘摩天輪",boardHint("星光摩天輪","搭乘摩天輪"));
       if(nearDarkStation())return target("board-dark","搭乘極光",touchControls?"極光奇航｜已抵達登車區，按「搭乘極光」":"極光奇航｜已抵達登車區，按 E 搭乘");
       if(nearDarkPlaza())return target("guide-dark","前往入口",touchControls?"極光奇航｜沿青色標記到左側入口，或按「前往入口」":"極光奇航｜沿青色標記到入口，或按 E 自動前往");
-      if(nearBoatStation())return target("board-boat","搭乘遊船",boardHint("遠古失落世界","搭乘遊船"));
+      if(nearBoatStation())return target("board-boat","搭乘遊船",boardHint(boatDisplayName(),"搭乘遊船"));
       if(nearCoasterStation())return target("board-coaster","搭乘飛車",boardHint(coasterDisplayName(),"搭乘飛車"));
       if(nearSkyfallStation())return target("board-skyfall","搭乘天穹",touchControls?"天穹之塔｜已抵達登車區，按「搭乘天穹」":"天穹之塔｜已抵達登車區，按 E 搭乘");
       if(nearSkyfallPlaza())return target("guide-skyfall","前往天穹",touchControls?"天穹之塔｜沿金色箭頭，或按「前往天穹」":"天穹之塔｜沿金色箭頭，或按 E 自動前往");
@@ -5054,7 +5159,7 @@
       // Optional wayfinding is informational only, not a boarding action.
       const {x,z}=player.position;
       if(rideEnabled("dark")&&z<-18&&z>-25.5&&Math.abs(x+7)<2.3)return target("","互動","極光奇航｜沿北側入口前進");
-      if(rideEnabled("boat")&&x<-16&&x>-26&&Math.abs(z+12)<2.3)return target("","互動","遠古失落世界 ← 西側雨林入口");
+      if(rideEnabled("boat")&&x<-16&&x>-26&&Math.abs(z+12)<2.3)return target("","互動",boatDisplayName()+" ← 西側入口");
       if(x>17&&x<26&&Math.abs(z-5)<2.4){
         const dirs=[];if(rideEnabled("coaster"))dirs.push(coasterDisplayName()+"直走");if(rideEnabled("skyfall"))dirs.push("天穹之塔往南");
         if(dirs.length)return target("","互動","東側探險區｜"+dirs.join("・"));
@@ -5066,7 +5171,7 @@
       if(gameScreen==="play"&&!isManagement()){
         if(ridingPirate&&pirateDispatch>0||ridingSkyfall&&skyfallDispatch>0||ridingDark&&darkDispatch>0||ridingBoat&&boatDispatch>0||ridingCoaster&&coasterDispatch>0){label="取消搭乘";action="cancel-boarding";}
         else if(isRiding()){label=rideExitPending()?"已預約":"下車選單";action="ride-exit";}
-        else if(ferrisWaiting||coasterWaiting){label="取消等候";action="cancel-wait";}
+        else if(ferrisWaiting||coasterWaiting||boatWaiting){label="取消等候";action="cancel-wait";}
         else{const target=nearby??nearbyInteraction();label=target.label;action=target.action;}
       }
       const text=touchControls?label:label+" E";
@@ -5668,7 +5773,7 @@
     }
     function updateRideStatus() {
       if(gameScreen!=="play"||isManagement()){writeRideStatus("");refreshInteractLabel();return;}
-      const target=!isRiding()&&!ferrisWaiting&&!coasterWaiting?nearbyInteraction():null;
+      const target=!isRiding()&&!ferrisWaiting&&!coasterWaiting&&!boatWaiting?nearbyInteraction():null;
       refreshInteractLabel(target);
       if(ridingPirate){writeRideStatus("風暴海盜船｜"+(pirateDispatch>0?"準備啟航 · "+Math.ceil(pirateDispatch)+" 秒":"乘坐中 · "+Math.floor(pirateTime/pirateDuration*100)+"%"));}
       else if(ridingSkyfall){
@@ -5678,7 +5783,9 @@
         const active=darkPoseAt(darkTime).segment;
         writeRideStatus("極光奇航｜"+(darkDispatch>0?"即將出發 · "+Math.ceil(darkDispatch)+" 秒":active.label+" · "+Math.floor(darkTime/darkDuration*100)+"%\n"+active.line));
       }else if(ridingBoat){
-        writeRideStatus("遠古失落世界｜"+(boatDispatch>0?"即將啟航 · "+Math.ceil(boatDispatch)+" 秒":boatStage(boatU)+" · "+Math.floor(boatU*100)+"%"));
+        writeRideStatus(boatDisplayName()+"｜"+(boatDispatch>0?(boatPlayerVessel?.wait>.001?"即將啟航 · "+Math.ceil(boatDispatch)+" 秒":"等待前船通過"):boatStage(boatU)+" · "+Math.floor(boatU*100)+"%"));
+      }else if(boatWaiting){
+        writeRideStatus(boatDisplayName()+"｜等候下一艘船到站");
       }else if(ridingCoaster) {
         writeRideStatus(coasterDisplayName()+"｜"+(minePlayerTrain?.state==="loading"?((minePlayerTrain?.wait??0)>.001?"即將出發 · "+Math.ceil(minePlayerTrain.wait)+" 秒":"等候列車調度"):coasterThemeStage(coasterU)+" · "+Math.floor(coasterU*100)+"%"));
       } else if(coasterWaiting){
@@ -5749,7 +5856,7 @@
     }
     let coasterPhysics=makeTrackPhysics(coasterCurve,coasterLength);
     let coasterThrillLevel=1;
-    const boatPhysics=makeTrackPhysics(boatCurve,boatLength);
+    let boatPhysics=makeTrackPhysics(boatCurve,boatLength);
     function trackGrade(track,u){
       const a=THREE.MathUtils.clamp(u,0,1)*track.n,i=Math.min(track.n-1,Math.floor(a));
       return track.grade[i]+(track.grade[i+1]-track.grade[i])*(a-i);
@@ -5818,20 +5925,16 @@
       return external;
     }
     function boatAcceleration(u,v){
-      const grade=trackGrade(boatPhysics,u);
-      // Buoyancy/current drag on horizontal show scenes. Chain drive on the lift.
-      const gravity=-rideGravity*grade;
-      if(u<.80){
-        const lift=u>=.51&&grade>.045;
-        if(lift)return governedAcceleration(v,1.38,gravity-.11-.12*v*v,1.1,3.3);
-        // Current and boat drag oppose relative water speed, not an authored speed keyframe.
-        const relative=1.78-v;
-        return gravity+.72*relative*Math.abs(relative)-.055*v;
+      const grade=trackGrade(boatPhysics,u),g=-rideGravity*grade,base=boatBaseU(u);
+      const relative=1.78-v,drag=.70*relative*Math.abs(relative)-.055*v;
+      if((1-u)*boatLength<6.2)return stationAcceleration(boatPhysics,u,v,g+drag,1.65,1.25,8.5,1.2);
+      // Lift conveyor climbs against gravity; water resistance varies with relative velocity.
+      if(grade>.07&&base>.35)return governedAcceleration(v,1.65,g-.11-.11*v*v,2.2,5);
+      if(grade<-.12&&base>.48){
+        const external=g-.16-.060*v*v;
+        return v>10?Math.min(external,governedAcceleration(v,10,external,2,9)):external+(v<.65?.75:0);
       }
-      // Steep channel is driven by gravity; hydraulic/water resistance limits the top speed.
-      const external=gravity-.18-(u>=.885?.30:.078)*v*v;
-      if(u<.915)return external+(v<.65?.7:0);
-      return stationAcceleration(boatPhysics,u,v,external,1.6,.78,5.2,1.0);
+      return g+drag;
     }
     function advanceTrack(track,state,seconds,acceleration){
       let u=state.u,v=Math.max(0,state.v),remaining=Math.max(0,seconds),a=0;
@@ -6019,7 +6122,7 @@
     ];
     function boatGuideAngle(u){
       if(!boatGuideEnabled)return 0;
-      const f=boatFrame(u),heading=Math.atan2(f.forward.x,f.forward.z);
+      const f=boatFrame(u);u=boatBaseU(u);const heading=Math.atan2(f.forward.x,f.forward.z);
       let sum=0,weight=0;
       for(const [a,b,x,z] of boatSceneFocus){
         if(u<a||u>b)continue;
@@ -6031,6 +6134,14 @@
       return sum/Math.max(1,weight);
     }
     function boatStage(u){
+      const base=boatBaseU(u),grade=trackGrade(boatPhysics,u);
+      if(base>.35&&base<.94&&grade>.12)return "攀升水道";
+      if(base>.47&&base<.94&&grade<-.16)return "激流俯衝";
+      u=base;
+      if(boatThemeLevel>1&&u<.59){
+        const cues=[null,null,["巨蕨叢林","恐龍孵化谷","翼龍掠過河谷"],["晶石峽谷","水晶瀑布","遠古寶石洞窟"],["黑岩山谷","火山蒸氣","熔岩巨獸現身"],["珊瑚海岸","海神殿","遠古海龍現身"]][boatThemeLevel];
+        return cues[u<.19?0:u<.39?1:2];
+      }
       if(u<.06)return "啟航進入雨林";
       if(u<.19)return "長頸龍河畔";
       if(u<.31)return "劍龍谷";
@@ -6046,37 +6157,112 @@
       if(!rideEnabled("boat"))return false;
       return Math.hypot(player.position.x-boatStation.x,player.position.z-boatStation.z)<2.2;
     }
+    // Boat traffic is continuous, with four reserved seats per vessel and one dock.
+    let boatHeadway=9.0;
+    function activeBoatFleet(){return boatFleet.slice(0,boatFleetCount).filter(t=>t.state!=="reserve");}
+    function boatOpen(){return gameScreen==="play"&&rideEnabled("boat")&&(!isCareer()||careerState.started)&&isParkOpenAt();}
+    function boatDistance(a,b){return ((b-a)%boatLength+boatLength)%boatLength;}
+    function boatAtStation(){return activeBoatFleet().find(t=>t.state==="loading");}
+    function boatClearance(t){
+      let d=Infinity;
+      for(const q of activeBoatFleet())if(q!==t)d=Math.min(d,Math.max(0,boatDistance(t.s,q.s)-boatHeadway));
+      return d;
+    }
+    function activateBoat(t,open){
+      t.s=0;t.v=0;t.wait=open?3.6:0;t.state="loading";t.publicPassengers=open;t.group.visible=true;poseBoatModel(t.group,0);
+    }
+    function reserveBoat(t){
+      t.state="reserve";t.s=0;t.v=0;t.publicPassengers=false;t.group.visible=false;
+      for(const n of t.npcs)n.visible=false;
+    }
+    function attachBoatPlayer(t){
+      if(!t||t.state!=="loading"||isRiding()||!nearBoatStation()||!allowRideBoarding())return false;
+      boatPlayerVessel=t;lostBoat=t.group;boatWaiting=false;ridingBoat=true;boatU=0;boatVelocity=0;
+      t.wait=Math.max(t.wait,2.5);boatDispatch=t.wait;boatPriorMode=cameraMode;
+      boatLookYaw=0;boatLookPitch=-.06;boatOrbitYaw=0;boatOrbitDistance=8.6;boatGuideEnabled=true;
+      stopRideMovement();setCameraMode("first");syncRideControls();
+      showToast("已登上第 "+t.id+" 艘遊船！拖曳觀看四周。");updateRideStatus();return true;
+    }
     function boardBoat(){
-      if(!allowRideBoarding())return false;
-      if(isRiding()||ferrisWaiting||!nearBoatStation())return false;
-      ridingBoat=true;boatU=0;boatVelocity=0;boatDispatch=2.5;boatPriorMode=cameraMode;
-      boatLookYaw=0;boatLookPitch=-.06;boatOrbitYaw=0;boatOrbitDistance=7.8;boatGuideEnabled=true;
-      poseLostBoat(0);stopRideMovement();setCameraMode("first");syncRideControls();
-      showToast("遠古失落世界即將啟航！拖曳觀看雨林與恐龍。");
-      updateRideStatus();return true;
+      if(!allowRideBoarding()||isRiding()||ferrisWaiting||coasterWaiting||!nearBoatStation())return false;
+      if(!boatFleetKey)layoutBoat(rideLevel("boat","capacity"),rideLevel("boat","thrill"),rideLevel("boat","theme"));
+      const t=boatAtStation();if(t)return attachBoatPlayer(t);
+      boatWaiting=true;syncRideControls();updateRideStatus();showToast("請在碼頭旁等候下一艘遊船。");return true;
     }
     function leaveBoat(force=false){
-      if(!ridingBoat||!(force||boatU>=1||boatDispatch>0&&boatU===0))return false;
+      if(!ridingBoat||!(force||boatU>=1||boatPlayerVessel?.state==="loading"))return false;
       const prior=boatPriorMode;
-      ridingBoat=false;boatDispatch=0;boatU=0;boatVelocity=0;poseLostBoat(0);updateSplash(0,false);
+      ridingBoat=false;boatPlayerVessel=null;boatWaiting=false;boatDispatch=0;boatU=0;boatVelocity=0;
       player.position.copy(boatStation);player.rotation.set(0,Math.PI/2,0);
-      playerLegs.forEach(leg=>leg.rotation.x=0);
-      stopRideMovement();setCameraMode(prior);syncRideControls();updateRideStatus();
-      showToast("已安全返抵碼頭，歡迎再來遠古失落世界！");return true;
+      playerLegs.forEach(leg=>leg.rotation.x=0);stopRideMovement();setCameraMode(prior);syncRideControls();updateRideStatus();
+      showToast("已安全返抵碼頭，歡迎繼續探索！");return true;
+    }
+    function boatStep(h,open){
+      boatSinceDispatch+=h;
+      const active=activeBoatFleet();
+      for(const t of active){
+        if(t.state==="loading"){
+          t.publicPassengers=open;
+          if(!open&&boatPlayerVessel!==t){
+            if(active.some(q=>q!==t&&q.state==="running")&&!boatWaiting)reserveBoat(t);
+            continue;
+          }
+          t.wait=Math.max(0,t.wait-h);
+          if(t.wait<=1e-8&&boatClearance(t)>=3.2&&boatSinceDispatch>=boatDispatchInterval){
+            t.state="running";t.v=0;boatSinceDispatch=0;
+          }
+          continue;
+        }
+        const remaining=boatLength-t.s,clear=boatClearance(t),room=Math.min(remaining,clear);
+        let a=boatAcceleration(t.s/boatLength,t.v);
+        // The following boat slows using the available stopping distance, then restarts
+        // once the preceding boat has cleared the channel. No overtaking or teleporting.
+        if(clear<remaining){
+          const limit=Math.sqrt(2*3.2*Math.max(0,clear));
+          const required=t.v*t.v/(2*Math.max(.001,clear));
+          if(t.v>.015&&required>=3.0)a=Math.min(a,-Math.min(12,required));
+          else if(t.v>limit-.15)a=Math.min(a,(limit-t.v)*3.2);
+          else if(t.v<.60&&clear>.55)a=Math.max(a,1.0);
+        }
+        const nv=Math.max(0,t.v+a*h),ds=(t.v+nv)*.5*h;
+        if(ds>=room-1e-9||(room<.003&&t.v<.15)){
+          t.s+=room;t.v=0;
+          if(remaining<=clear+1e-7){
+            if(boatPlayerVessel===t){boatU=1;leaveBoat();}
+            t.s=0;t.state="loading";t.wait=open?3.6:0;t.publicPassengers=open;
+            if(!open&&activeBoatFleet().some(q=>q!==t&&q.state==="running")&&!boatWaiting)reserveBoat(t);
+          }
+        }else{t.s+=ds;t.v=nv;}
+      }
+      // Spawn from the service dock only between sufficiently separated boats.
+      const live=activeBoatFleet();
+      if(!boatAtStation()&&live.length<boatFleetCount){
+        const clear=live.every(t=>t.s>boatHeadway+1.2&&boatLength-t.s>boatHeadway+4);
+        const spare=boatFleet.slice(0,boatFleetCount).find(t=>t.state==="reserve");
+        if(clear&&spare&&(open||boatWaiting||!live.length)&&boatSinceDispatch>=Math.max(0,boatDispatchInterval-3.6))activateBoat(spare,open);
+      }
+      if(boatWaiting&&boatAtStation())attachBoatPlayer(boatAtStation());
     }
     function updateBoat(dt){
-      if(!ridingBoat)return;
-      let step=Math.max(0,Math.min(.15,dt));
-      if(boatDispatch>0){
-        const used=Math.min(boatDispatch,step);
-        boatDispatch-=used;step-=used;
-        if(boatDispatch<=1e-9){boatDispatch=0;syncRideControls();}
+      if(!boatFleetKey||!rideEnabled("boat")||gameScreen!=="play")return;
+      if(boatWaiting&&(!nearBoatStation()||!allowRideBoarding()||isManagement()||isRiding())){
+        boatWaiting=false;syncRideControls();updateRideStatus();
       }
-      if(boatDispatch===0&&step>0){
-        const motion=advanceTrack(boatPhysics,{u:boatU,v:boatVelocity},step,boatAcceleration);
-        boatU=motion.u;boatVelocity=motion.v;
-        poseLostBoat(boatU);
-        if(boatU>=1)leaveBoat();
+      const open=boatOpen();
+      boatCarry+=Math.max(0,Math.min(.15,dt));
+      while(boatCarry>=maxPhysicsStep-1e-9){boatStep(maxPhysicsStep,open);boatCarry-=maxPhysicsStep;}
+      for(const t of boatFleet){
+        if(t.state!=="reserve")poseBoatModel(t.group,t.s/boatLength);
+        for(let i=0;i<t.npcs.length;i++){
+          const accompanying=t===boatPlayerVessel;
+          // Every public boat has visible guests, with one seat kept for the player.
+          t.npcs[i].visible=t.state!=="reserve"&&t.publicPassengers&&(!accompanying||i!==0)&&(qualityTier!==0||i===1||i===2);
+        }
+      }
+      if(boatPlayerVessel){
+        const t=boatPlayerVessel,old=boatDispatch;
+        boatU=t.s/boatLength;boatVelocity=t.v;boatDispatch=t.state==="loading"?Math.max(.001,t.wait):0;
+        if(old>0&&boatDispatch===0)syncRideControls();
       }
     }
 
@@ -6292,6 +6478,7 @@
       if(ridingBoat&&boatDispatch>0)return leaveBoat();
       if(ridingCoaster&&coasterDispatch>0)return leaveCoaster();
       if(isRiding()){setRideExitPanel(rideExitPanel.hidden);return true;}
+      if(boatWaiting){boatWaiting=false;syncRideControls();updateRideStatus();showToast("已取消等候遊船。");return true;}
       if(coasterWaiting){coasterWaiting=false;syncRideControls();updateRideStatus();showToast("已取消等候列車。");return true;}
       if(ferrisWaiting){
         ferrisWaiting=false;syncRideControls();updateRideStatus();showToast("已取消等候摩天輪。");return true;
@@ -6558,7 +6745,7 @@
       if(!changed)return;
       lastOperatingOpen=open;lastRideAccess=rideAccess;
       if(!rideAccess){
-        if(ferrisWaiting||coasterWaiting){ferrisWaiting=false;coasterWaiting=false;syncRideControls();}
+        if(ferrisWaiting||coasterWaiting||boatWaiting){ferrisWaiting=false;coasterWaiting=false;boatWaiting=false;syncRideControls();}
         if(ridingFerris)ferrisExitRequested=true;
         if(ridingCarousel)rideExitReserved=true;
       }
@@ -6764,7 +6951,7 @@
       route(coasterCurve.getSpacedPoints(Math.ceil(coasterLength/1.3)).map(p=>[p.x,p.z]),"#4d4d63",.70);
       }
       if(rideEnabled("boat")){
-      rect(-43.3,0,26.6,38.3,"#557658","#9bb18b");
+      rect(-43.3,0,26.6,38.3,boatWorldArt[boatThemeLevel].map,"#9bb18b");
       route(boatCurve.getPoints(36).map(p=>[p.x,p.z]),"#8dc7cc",2.0);
       }
       if(rideEnabled("skyfall")){
@@ -6787,7 +6974,7 @@
       for(const slot of parkingSlots)rect(slot.x,slot.z,2.8,4.0,slot.showCar?"#9cb7bb":"#73828d","#d3c7ac");
       // 北方與主區地標，密集區用短名，長名稱在目前位置列顯示。
       if(rideEnabled("dark"))label(0,-42,"極光奇航",25);
-      if(rideEnabled("boat"))label(-41,-1,"遠古世界",24);
+      if(rideEnabled("boat"))label(-41,-1,boatDisplayName(),23);
       if(rideEnabled("coaster"))label(37.5,-2,coasterDisplayName(),24);
       if(rideEnabled("skyfall"))label(38.5,21.0,"天穹之塔",19);
       label(0,-20.1,"城堡",21);
@@ -6810,7 +6997,8 @@
       if(nearCastleEntrance())return "星願城堡・廣場";
       if(ridingSkyfall)return "天穹之塔・搭乘中";
       if(ridingDark)return "極光奇航・搭乘中";
-      if(ridingBoat)return "遠古失落世界・搭乘中";
+      if(ridingBoat)return boatDisplayName()+"・搭乘中";
+      if(nearBoatStation())return boatDisplayName();
       if(ridingCoaster)return coasterDisplayName()+"・搭乘中";
       if(nearCoasterStation())return coasterDisplayName();
       if(ridingFerris)return "星光摩天輪・搭乘中";
@@ -6934,10 +7122,10 @@
     }
     function syncRideFov(){
       // Vertical field-of-view: wider in portrait so horizontal view does not collapse.
-      const target=ridingCoaster?(cameraMode==="third"?(camera.aspect<1?72:54):(coasterThrillLevel>=2||mineThemeLevel>1)?(camera.aspect<1?72:58):38):ridingDark?(cameraMode==="first"?(camera.aspect<1?100:78):(camera.aspect<1?94:72)):(ridingPirate||insideCastle)?(camera.aspect<1?70:55):isManagement()?38+27*towerManagerFocus():38;
+      const target=ridingCoaster?(cameraMode==="third"?(camera.aspect<1?72:54):(coasterThrillLevel>=2||mineThemeLevel>1)?(camera.aspect<1?72:58):38):ridingBoat?(cameraMode==="first"?(camera.aspect<1?78:62):(camera.aspect<1?72:56)):ridingDark?(cameraMode==="first"?(camera.aspect<1?100:78):(camera.aspect<1?94:72)):(ridingPirate||insideCastle)?(camera.aspect<1?70:55):isManagement()?38+27*towerManagerFocus():38;
       if(camera.fov!==target){camera.fov=target;camera.updateProjectionMatrix();}
     }
-    // v0.18.1.4：同乘遊客是低多邊形、可重用的視覺代表，不會改變營運客流或收入。
+    // v0.18.2.1：同乘遊客是低多邊形、可重用的視覺代表，不會改變營運客流或收入。
     // 座位座標以座面為原點；合併所有方塊與頂點色，每位乘客只需一個 mesh。
     const passengerPalette=[0xa86583,0x648b9d,0xc99b56,0x779774,0x8876ad,0xb86c57,0x568d88];
     function makePassengerGeometry(color,index,onHorse=false){
@@ -7021,8 +7209,7 @@
           seat(active,mineRear,.30,.765,-.26,0,.77,true);
           seat(active,mineRear,-.30,.765,-.26,0,.70,true);
         }else if(active==="boat"){
-          seat(active,lostBoat,.46,.685,.43,0,.68,true);
-          for(const x of [-.33,.33])seat(active,lostBoat,x,.685,-.72,0,.78,true);
+          // 船上的乘客由船班本身管理，避免共用乘客池與同船遊客重疊。
         }else if(active==="dark"){
           seat(active,darkCar,.47,.575,-.35,0,.69,true);
         }else if(active==="skyfall"){
@@ -7686,7 +7873,7 @@
       if(theme>=3&&!pirateFx)pirateFx=makePirateEffects();
       if(pirateFx)for(const m of [pirateFx.water,pirateFx.smoke,pirateFx.flash,pirateFx.rain])m.visible=false;
     }
-    // ---------- v0.18.1.4：礦山與天穹獨立升級 ----------
+    // ---------- v0.18.2.1：礦山與天穹獨立升級 ----------
     // Each world is rebuilt only when the selected theme or track changes. Shared primitives,
     // a handful of instanced batches and bounded motion effects keep mobile draw calls low.
     let mineThemeGroups=[],mineThemeGlow=[];
@@ -8552,7 +8739,7 @@
       }
       batchStaticBoxes(root,"tower-extension-"+level);skyfallStructure.add(root);return root;
     }
-    // v0.18.1.4: themed cabin shells and real seat modules; same seat anchors/capacity.
+    // v0.18.2.1: themed cabin shells and real seat modules; same seat anchors/capacity.
     const towerCabinShells=[],towerWestThemes=[],towerThemeMotion=[];
     function towerMesh(group,geo,material,x,y,z){
       const mesh=new THREE.Mesh(geo,material);mesh.position.set(x,y,z);mesh.castShadow=false;mesh.receiveShadow=true;group.add(mesh);return mesh;
@@ -8816,6 +9003,343 @@
       }
     }
 
+    // ---------- v0.18.2.1: boat theme scenery, channel and fleet are independently upgraded ----------
+    const boatWorldArt=[
+      null,
+      {map:"#557658",floor:0x50714e,main:0x8a6949,trim:0xd5b177,accent:0xffd597,second:0x83bb95,water:0xffffff,sign:["LOST","WORLD"]},
+      {map:"#3c8059",floor:0x466b49,main:0x526445,trim:0xe2b765,accent:0xffd564,second:0x85df88,water:0x8ad5a2,sign:["GIANT","JUNGLE"]},
+      {map:"#456b80",floor:0x465b69,main:0x576a81,trim:0xb8e8ef,accent:0x82e9ff,second:0xc2a4ff,water:0x9bcaff,sign:["CRYSTAL","CAVERN"]},
+      {map:"#75504d",floor:0x5a4545,main:0x5c4945,trim:0xc4915c,accent:0xff7037,second:0xffd073,water:0xadc5b5,sign:["VOLCANIC","ISLAND"]},
+      {map:"#376e85",floor:0x477b84,main:0x44778b,trim:0xe1c690,accent:0x9af5ec,second:0xc7acfd,water:0x8ae4ec,sign:["TIDAL","KINGDOM"]}
+    ];
+    const boatWorldMats=new Map(),boatSigns=new Map(),boatBaseSign=lostSignMat.map;
+    let boatWorld=null,boatWorldMotion=[],boatWorldGlows=[];
+    const boatHullBase=[boatHull.color.getHex(),boatEdge.color.getHex(),boatDark.color.getHex()];
+    function boatWorldMaterials(lv){
+      if(boatWorldMats.has(lv))return boatWorldMats.get(lv);
+      const a=boatWorldArt[lv],m={};
+      for(const k of ["floor","main","trim"])m[k]=mat(a[k]);
+      m.accent=rideGlow(a.accent,.62);m.second=rideGlow(a.second,.58);
+      m.dark=mat(lv===4?0x342e32:lv===5?0x315b69:0x364f49);
+      m.light=mat(lv===4?0xaa795c:lv===5?0xd6d3b3:0xc6d6c4);
+      m.green=mat(0x538e64);m.gold=mat(0xd4ac65);m.white=mat(0xe4e2ca);
+      // A deliberately chunky painted terrain tile, kept beneath the channel.
+      m.floor.map=pixelTexture((c,n)=>{
+        c.fillStyle="#"+a.floor.toString(16).padStart(6,"0");c.fillRect(0,0,n,n);
+        for(let y=0;y<n;y+=4)for(let x=0;x<n;x+=4){
+          const v=(x*13+y*7+lv*23)%31;
+          c.fillStyle="#"+(v<8?a.main:v<11?a.trim:a.floor).toString(16).padStart(6,"0");
+          c.fillRect(x,y,v<8?4:2,v<8?3:2);
+        }
+      },12,17,64);
+      m.floor.color.setHex(0xffffff);
+      boatWorldMats.set(lv,m);return m;
+    }
+    function updateBoatSign(lv){
+      if(lv===1)lostSignMat.map=boatBaseSign;
+      else{
+        if(!boatSigns.has(lv)){
+          const a=boatWorldArt[lv];
+          boatSigns.set(lv,pixelTexture((c,n)=>{
+            c.fillStyle="#"+a.main.toString(16).padStart(6,"0");c.fillRect(0,0,n,n);
+            c.fillStyle="#"+a.trim.toString(16).padStart(6,"0");c.fillRect(4,5,n-8,4);c.fillRect(4,n-9,n-8,4);
+            c.font="bold 19px monospace";c.textAlign="center";c.textBaseline="middle";
+            c.fillText?.(a.sign[0],n/2,43);c.fillText?.(a.sign[1],n/2,83);
+          },1,1,128));
+        }
+        lostSignMat.map=boatSigns.get(lv);
+      }
+      lostSignMat.needsUpdate=true;
+    }
+    function disposeBoatWorld(){
+      if(boatWorld){boatWorld.parent?.remove(boatWorld);boatWorld.traverse(o=>{if(o.isInstancedMesh)o.dispose();});}
+      boatWorld=null;boatWorldMotion=[];boatWorldGlows=[];
+    }
+    // Pick actual clear sites beside the river; the entire footprint, not just its centre,
+    // must be outside the moving boat envelope and original dinosaur actors.
+    function boatScenicSite(preferred,w,d,occupied,samples){
+      const radius=Math.hypot(w,d)/2,options=[];
+      for(let x=-56+w/2;x<=-30.35-w/2;x+=.5)for(let z=-19+d/2;z<=19-d/2;z+=.5){
+        if(x>-35&&z<-8&&z>-16)continue; // dock and initial turning channel
+        if(dinosaurSites.some(p=>Math.hypot(x-p[0],z-p[1])<radius+2.5))continue;
+        if(occupied.some(p=>Math.abs(x-p.x)<(w+p.w)/2+.25&&Math.abs(z-p.z)<(d+p.d)/2+.25))continue;
+        if(samples.some(p=>Math.hypot(Math.max(0,Math.abs(x-p.x)-w/2),Math.max(0,Math.abs(z-p.z)-d/2))<2.42))continue;
+        const dist=Math.hypot(x-preferred[0],z-preferred[1]);
+        options.push({x,z,w,d,dist});
+      }
+      options.sort((a,b)=>a.dist-b.dist);
+      if(!options.length)return null;
+      const p=options[0];occupied.push(p);return p;
+    }
+    function makeBoatWorld(lv){
+      const root=new THREE.Group();root.name="遊船主題・"+boatDisplayName();boatZone.add(root);
+      const m=boatWorldMaterials(lv),occupied=[],samples=Array.from({length:321},(_,i)=>boatCurve.getPointAt(i/320));
+      boatWorldGlows=[m.accent,m.second];
+      const box=(g,mat,x,y,z,w,h,d,rx=0,ry=0,rz=0)=>mineSolid(g,mat,x,y,z,w,h,d,rx,ry,rz);
+      const shape=(g,kind,mat,x,y,z,w,h,d,rx=0,ry=0,rz=0)=>mineModelPart(g,kind,mat,x,y,z,w,h,d,rx,ry,rz);
+      function site(pref,w,d,build){
+        const p=boatScenicSite(pref,w,d,occupied,samples);if(!p)return false;
+        const g=mineCluster(root,p.x,0,p.z);g.userData.site=p;build(g);return true;
+      }
+      // Ground is different themed terrain, not a recolor of the dinosaur meshes.
+      box(root,m.floor,-43.4,-.047,0,26.1,.045,37.9);
+      // An unmistakable ride-through landmark in every upgraded theme. The bases sit
+      // beyond the channel rim, the lintel is 3.9m above the water, and rails stay open.
+      const portalUs=lv===3?[.30,.328,.356]:lv===5?[.32,.35]:[.33];
+      for(const [idx,u0] of portalUs.entries()){
+        const f=boatFrame(boatNewU(u0)),arch=mineCluster(root,f.p.x,f.p.y,f.p.z);
+        arch.rotation.y=Math.atan2(f.forward.x,f.forward.z);arch.name="主題水道門";
+        for(const side of [-1,1]){
+          const x=side*3.02;
+          const p=new THREE.Vector3(x,0,0).applyAxisAngle(trackUp,arch.rotation.y).add(f.p);
+          occupied.push({x:p.x,z:p.z,w:1.4,d:1.4,portal:true});
+          if(lv===2){
+            box(arch,m.dark,x,2.06,0,.60,4.12,.75);
+            for(let i=0;i<4;i++)box(arch,m.green,side*(2.7-i*.53),4.25+.08*i,0,1.29,.36,.90,0,0,side*.13);
+            shape(arch,"ball",m.accent,x,4.52,0,.66,.54,.66);
+          }else if(lv===3){
+            box(arch,m.dark,x,1.97,0,.76,3.94,.94);
+            shape(arch,"gem",m.accent,x,2.58,.34,.77,2.2,.73,0,0,side*.12);
+            shape(arch,"gem",m.second,x,4.22,0,1.25,1.23,1.25);
+          }else if(lv===4){
+            for(let i=0;i<4;i++)box(arch,i%2?m.main:m.dark,x,.48+i*.94,0,.89,1.0,1.06);
+            box(arch,m.accent,x,2.95,.54,.16,2.0,.08);
+            shape(arch,"cone",m.trim,x,4.42,0,.94,1.12,.94);
+          }else{
+            shape(arch,"cyl",m.light,x,1.92,0,.78,3.84,.78);
+            shape(arch,"cyl",m.trim,x,3.66,0,1.14,.30,1.14);
+            shape(arch,"ball",m.accent,x,4.30,0,.68,.68,.68);
+          }
+        }
+        box(arch,lv===2?m.green:lv===3?m.dark:lv===4?m.main:m.trim,0,4.14,0,6.35,.45,lv===3?1.4:1.05);
+        if(lv===3){
+          for(let i=-2;i<=2;i++)shape(arch,"gem",i%2?m.accent:m.second,i*1.08,4.10,.66,.63,.59,.45);
+        }else if(lv>=4){
+          const crest=shape(arch,lv===5?"ball":"gem",m.accent,0,4.83,0,1.10,1.10,.72);crest.userData.boatMotion=true;
+          boatWorldMotion.push(t=>{crest.rotation.y=t*.73+idx;});
+          for(let i=-2;i<=2;i++)box(arch,m.second,i*.94,4.13,.56,.45,.15,.07);
+        }
+      }
+      if(lv===2){
+        // Giant ferns, blooms and a real nest of hatching eggs.
+        for(const [i,pos] of [[0,[-36,3]],[1,[-48,17]],[2,[-54,0]],[3,[-43,-4]],[4,[-42,-17]],[5,[-35,15]]]){
+          site(pos,2.1,2.1,g=>{
+            box(g,m.dark,0,1.18,0,.37,2.36,.42);
+            for(let j=0;j<7;j++){
+              const a=j*Math.PI*2/7;
+              box(g,j%2?m.green:m.main,Math.cos(a)*.51,2.48,Math.sin(a)*.51,1.22,.24,.47,0,-a,-.18);
+              box(g,m.green,Math.cos(a)*.83,2.25,Math.sin(a)*.83,.58,.21,.35,0,-a,-.34);
+            }
+            shape(g,"ball",i%2?m.accent:m.second,0,2.56,0,.8,.54,.8);
+            if(i===1||i===3){
+              shape(g,"cyl",m.trim,0,.12,0,1.8,.24,1.8);
+              for(let j=0;j<3;j++)shape(g,"ball",m.white,(j-1)*.48,.53,.14,.43,.78,.43,0,0,(j-1)*.21);
+            }
+          });
+        }
+        // Pterosaur glides over the low show section (never over a lift).
+        const bird=mineCluster(root,-41,7.0,4);
+        shape(bird,"ball",m.dark,0,0,0,.63,.40,1.24);box(bird,m.trim,0,0,.76,.23,.16,.65);
+        const wings=[];
+        for(const side of [-1,1]){
+          const wing=mineCluster(bird,side*.24,0,-.10);wings.push(wing);
+          box(wing,m.main,side*1.04,0,0,2.14,.12,.77,0,side*.18);
+          box(wing,m.trim,side*1.81,-.015,-.12,.78,.10,.35,0,side*.27);
+        }
+        boatWorldMotion.push(t=>{bird.position.set(-41+Math.sin(t*.48)*3.0,7.1+Math.sin(t*.9)*.40,4+Math.cos(t*.48)*2.3);bird.rotation.y=t*.48+Math.PI/2;wings.forEach((g,i)=>g.rotation.z=(i?1:-1)*Math.sin(t*2.1)*.26);});
+      }else if(lv===3){
+        // Crystal outcrops and a flowing luminous waterfall between twin rock spires.
+        for(const pos of [[-36,2],[-44,-5],[-49,16],[-55,0],[-42,-17],[-35,14]]){
+          site(pos,2.5,2.5,g=>{
+            shape(g,"cyl",m.dark,0,.19,0,2.4,.38,2.4);
+            for(let i=0;i<6;i++){
+              const a=i*2.4,h=i===0?3.3:1.0+(i%3)*.65;
+              shape(g,"gem",i%2?m.accent:m.second,Math.cos(a)*.62,h*.54,Math.sin(a)*.68,.66,h,.66,.09*Math.sin(a),a,.18*Math.cos(a));
+            }
+          });
+        }
+        site([-43,-7],3.1,2.7,g=>{
+          for(const side of [-1,1])for(let y=0;y<4;y++)box(g,y%2?m.main:m.dark,side*.97, .55+y*.89,0,.94,1.0,1.3);
+          box(g,m.main,0,4.0,0,2.7,.45,1.35);
+          const pool=shape(g,"cyl",m.second,0,.13,.32,2.3,.26,1.8);pool.userData.boatMotion=true;
+          const falls=[];
+          for(let i=0;i<7;i++){const b=box(g,i%2?m.accent:m.light,(i-3)*.18,1.95,.70,.12,3.4,.09);b.userData.boatMotion=true;falls.push(b);}
+          boatWorldMotion.push(t=>{falls.forEach((b,i)=>{b.scale.y=3.05+.30*Math.sin(t*4+i);b.position.y=1.9+.12*Math.sin(t*4+i);});pool.scale.z=1.8+.17*Math.sin(t*2);});
+        });
+      }else if(lv===4){
+        // A volcano with a pulsing crater, lava streams, hot vents and rising ash.
+        const volcano=site([-44,-6],4.8,4.5,g=>{
+          shape(g,"cone",m.dark,0,2.25,0,4.65,4.5,4.4);
+          shape(g,"cone",m.main,0,4.97,0,2.85,2.6,2.7);
+          shape(g,"cyl",m.accent,0,6.31,0,1.5,.24,1.5);
+          for(let i=0;i<9;i++){
+            const a=i*Math.PI*2/9;
+            box(g,m.accent,Math.cos(a)*1.48,2.25,Math.sin(a)*1.35,.28,3.45,.20,0,-a,-.43);
+          }
+          const plumes=[];
+          for(let i=0;i<7;i++){const p=shape(g,"ball",i%2?m.dark:m.light,0,6.55,0,.72,.72,.72);p.userData.boatMotion=true;plumes.push(p);}
+          boatWorldMotion.push(t=>{plumes.forEach((p,i)=>{const q=(t*.67+i*.33)%2.3;p.position.set(Math.sin(q*1.3+i)*.47,6.35+q,Math.cos(q+i)*.4);p.scale.setScalar(.46+q*.38);});});
+        });
+        for(const pos of [[-36,3],[-43,16],[-54,5],[-50,-15],[-35,13],[-40,-8]]){
+          site(pos,2.3,2.3,g=>{
+            shape(g,"cyl",m.dark,0,.18,0,2.15,.36,2.15);
+            shape(g,"cyl",m.accent,0,.39,0,1.68,.1,1.68);
+            for(let i=0;i<5;i++){const a=i*2*Math.PI/5;shape(g,"cone",m.main,Math.cos(a)*.87,.75,Math.sin(a)*.87,.53,1.5,.53,0,a,.2);}
+            const jet=shape(g,"gem",m.second,0,.65,0,.30,1.5,.30),phase=occupied.length*.71;jet.userData.boatMotion=true;
+            boatWorldMotion.push(t=>{const a=Math.max(.06,Math.sin(t*1.4+phase))**2;jet.scale.y=.18+2.0*a;jet.position.y=.46+jet.scale.y*.5;});
+          });
+        }
+      }else if(lv===5){
+        // Original oceanic mythology: golden sea temple, moving giant sea dragon,
+        // corals and glowing pearl pools. The ancient creatures remain elsewhere.
+        site([-43,-5],4.2,3.8,g=>{
+          shape(g,"cyl",m.main,0,.2,0,4.15,.4,3.65);
+          box(g,m.dark,0,.55,0,3.8,.35,3.1);
+          for(const x of [-1.4,1.4])for(const z of [-1.08,1.08]){
+            shape(g,"cyl",m.light,x,2.08,z,.53,2.95,.53);
+            shape(g,"cyl",m.trim,x,3.48,z,.77,.20,.77);
+          }
+          box(g,m.trim,0,3.62,0,3.85,.35,3.05);
+          shape(g,"cone",m.main,0,4.48,0,3.55,1.4,2.9);
+          const pearl=shape(g,"ball",m.accent,0,5.32,0,.85,.85,.85);pearl.userData.boatMotion=true;
+          box(g,m.second,0,2.08,-1.4,.94,1.9,.12);
+          boatWorldMotion.push(t=>{pearl.position.y=5.32+Math.sin(t*1.3)*.18;pearl.rotation.y=t*.5;});
+        });
+        site([-44,8],3.6,3.7,g=>{
+          shape(g,"cyl",m.main,0,.16,0,3.4,.28,3.4);
+          shape(g,"cyl",m.accent,0,.34,0,3.02,.08,3.02);
+          const serpent=mineCluster(g,0,.36,0),segments=[];
+          for(let i=0;i<10;i++){
+            const seg=mineCluster(serpent,0,i*.49,0);segments.push(seg);
+            shape(seg,"ball",i%2?m.main:m.dark,0,0,0,1.18-i*.039,.80,.98-i*.034);
+            shape(seg,"gem",m.trim,0,.20,-.44,.40,.65,.39,.2);
+          }
+          const head=mineCluster(serpent,0,4.72,0);
+          box(head,m.main,0,0,.20,1.24,.69,1.55);box(head,m.light,0,-.23,.73,1.08,.21,.78);
+          for(const side of [-1,1]){
+            box(head,m.accent,side*.60,.10,.55,.13,.20,.25);
+            shape(head,"cone",m.trim,side*.55,.41,-.16,.28,.82,.28,0,0,-side*.25);
+            shape(head,"gem",m.second,side*.70,.08,-.13,.60,.46,.65,0,0,-side*.22);
+          }
+          boatWorldMotion.push(t=>{for(let i=0;i<segments.length;i++){segments[i].position.x=Math.sin(t*.85+i*.65)*(.09+i*.050);segments[i].position.z=Math.cos(t*.63+i*.45)*.26;}head.position.x=segments.at(-1).position.x;head.position.z=segments.at(-1).position.z;head.rotation.y=Math.sin(t*.82)*.50;});
+        });
+        for(const pos of [[-36,3],[-54,2],[-45,16],[-35,15],[-41,-17],[-48,-7]]){
+          site(pos,2.0,2.0,g=>{
+            shape(g,"cyl",m.main,0,.15,0,1.92,.3,1.92);
+            for(let i=0;i<5;i++){
+              const a=i*2.4,h=.6+(i%3)*.55;
+              box(g,i%2?m.second:m.trim,Math.cos(a)*.46,h*.5,Math.sin(a)*.46,.25,h,.25,0,a,.28);
+              shape(g,"ball",m.accent,Math.cos(a)*.49,h,Math.sin(a)*.49,.36,.36,.36);
+            }
+          });
+        }
+      }
+      // Dense thematic ground props tie the broad scenes together, while static geometry
+      // is instanced by shape/material. They never occupy the moving channel.
+      let scatter=0;
+      for(let z=-17.8;z<=17.8;z+=2.4)for(let x=-55.1;x<=-31.5;x+=2.3){
+        if(scatter>=42)break;
+        const hash=Math.abs(Math.round((x*181+z*131+lv*43)*10));
+        if(hash%5>=2||occupied.some(p=>Math.abs(p.x-x)<p.w/2+.7&&Math.abs(p.z-z)<p.d/2+.7))continue;
+        if(samples.some(p=>Math.hypot(p.x-x,p.z-z)<3.2)||dinosaurSites.some(p=>Math.hypot(x-p[0],z-p[1])<2.5))continue;
+        if(x>-35&&z<-8&&z>-16)continue;
+        const a=hash%18*.35,h=.26+(hash%7)*.07;
+        if(lv===2){
+          box(root,m.green,x,h/2,z,.32,h,.32,0,a,.30);
+          shape(root,"ball",hash%2?m.accent:m.second,x,h+.12,z,.31,.28,.32);
+        }else if(lv===3){
+          shape(root,"gem",hash%2?m.accent:m.second,x,h/2,z,.32,h,.34,.16,a,.19);
+          shape(root,"gem",m.dark,x+.25,.16,z+.18,.38,.32,.35,.1,a);
+        }else if(lv===4){
+          shape(root,"gem",m.dark,x,.22,z,.69,.48,.55,.12,a);
+          box(root,m.accent,x,.025,z+.43,.62,.04,.12,0,a);
+        }else{
+          shape(root,"ball",m.main,x,.19,z,.55,.38,.55);
+          for(const sign of [-1,1])box(root,sign===1?m.second:m.trim,x+sign*.14,h/2+.10,z,.15,h,.15,0,a,sign*.35);
+        }
+        scatter++;
+      }
+      // The channel gains actual illuminated wayfinding rails at elevated levels.
+      // Place small lamps on the outer rim; never across the airspace above the boat.
+      for(let ds=7;ds<boatLength-7;ds+=4.0){
+        const f=boatFrame(ds/boatLength);
+        if(f.p.y>1.25||f.p.y<.6&&ds%8<3)continue;
+        for(const side of [-1,1]){
+          const p=f.p.clone().addScaledVector(f.right,side*2.32);
+          box(root,m.dark,p.x,p.y+.30,p.z,.19,.52,.19);
+          box(root,m.accent,p.x,p.y+.59,p.z,.29,.22,.29);
+        }
+      }
+      const groups=[];root.traverse(g=>{if(g.isGroup)groups.push(g);});
+      for(const g of groups){
+        const moving=g.children.filter(o=>o.userData.boatMotion);
+        moving.forEach(o=>g.remove(o));batchMineParts(g);moving.forEach(o=>g.add(o));
+      }
+      // Animated components must retain individual transforms, so dynamic groups above
+      // use unique shapes/materials or child groups; do not batch animated direct meshes.
+      root.userData.sites=occupied.filter(p=>!p.portal);
+      return root;
+    }
+    function updateBoatWorld(t){
+      if(!boatWorld)return;
+      for(const [i,m] of boatWorldGlows.entries())m.emissiveIntensity=.48+parkNight*1.15+(boatThemeLevel>=4?.14*Math.sin(t*1.6+i):0);
+      for(const fn of boatWorldMotion)fn(t);
+    }
+    function resetBoatFleet(){
+      if(ridingBoat)leaveBoat(true);
+      boatWaiting=false;boatPlayerVessel=null;boatCarry=0;boatSinceDispatch=Infinity;
+      for(const t of boatFleet)reserveBoat(t);
+      if(boatFleet.length){lostBoat=boatFleet[0].group;if(rideEnabled("boat"))activateBoat(boatFleet[0],boatOpen());}
+      boatServiceEnabled=rideEnabled("boat");
+    }
+    function layoutBoat(cap,thrill,theme){
+      const key=cap+"|"+thrill,routeChanged=thrill!==boatThrillLevel,themeChanged=theme!==boatThemeLevel||routeChanged;
+      if(ridingBoat&&key!==boatFleetKey)leaveBoat(true);
+      if(routeChanged){
+        // One live channel only: dispose obsolete geometry and rebuild the actual water/
+        // stone walls, lift supports, arch positions, foam and mist for the new curve.
+        boatCurve=thrill===1?boatBaseCurve:createBoatCurve(thrill);boatLength=boatCurve.getLength();
+        boatPhysics=makeTrackPhysics(boatCurve,boatLength);boatThrillLevel=thrill;boatHeadway=9.0;
+        rebuildBoatChannel();rebuildBoatArches();relocateBoatMist();
+      }
+      if(!boatFleet.length){
+        mergeCartParts(lostBoat);
+        boatFleet.push({id:1,group:lostBoat,state:"reserve",s:0,v:0,wait:0,npcs:[]});
+      }
+      boatFleetCount=UPGRADE_RIDES.boat.boats[cap-1];
+      while(boatFleet.length<boatFleetCount){
+        const g=new THREE.Group();
+        for(const part of boatFleet[0].group.children)if(!part.userData.boatPassenger)g.add(part.clone());
+        boatZone.add(g);boatFleet.push({id:boatFleet.length+1,group:g,state:"reserve",s:0,v:0,wait:0,npcs:[]});
+      }
+      for(const t of boatFleet)if(!t.npcs.length){
+        const seats=[[-.34,.43],[.34,.43],[-.34,-.72],[.34,-.72]];
+        seats.forEach(([x,z],i)=>{
+          const n=new THREE.Mesh(passengerGeometries[(t.id+i)%passengerGeometries.length][0],passengerMaterial);
+          n.userData.boatPassenger=true;n.position.set(x,.685,z);n.scale.setScalar(.68);n.visible=false;t.group.add(n);t.npcs.push(n);
+        });
+      }
+      if(boatFleetKey!==key){
+        let state={u:0,v:0},duration=0;
+        while(state.u<1&&duration<200){state=advanceTrack(boatPhysics,state,.25,boatAcceleration);duration+=.25;}
+        boatDispatchInterval=Math.max(3.6,(duration+4.2)/boatFleetCount);
+        boatFleetKey=key;resetBoatFleet();
+      }
+      if(themeChanged){
+        disposeBoatWorld();boatThemeLevel=theme;
+        boatForest.visible=theme===1||theme===2;
+        boatArchGroup.visible=theme<=2;
+        const art=boatWorldArt[theme];
+        riverMat.color.setHex(art.water);
+        boatHull.color.setHex(theme===1?boatHullBase[0]:art.main);boatEdge.color.setHex(theme===1?boatHullBase[1]:art.trim);
+        boatDark.color.setHex(theme===1?boatHullBase[2]:art.main);
+        updateBoatSign(theme);
+        if(theme>1)boatWorld=makeBoatWorld(theme);
+        mapDrawn=false;mapLabels.replaceChildren();mapLastUpdate=-Infinity;
+      }
+    }
+
+
     function applyRideUpgrades(){
       if(!ridePassengersReady)return;
       const key=Object.keys(UPGRADE_RIDES).map(id=>["capacity","thrill","theme"].map(axis=>rideLevel(id,axis)).join("")).join("|");
@@ -8825,6 +9349,7 @@
       layoutFerris(rideLevel("ferris","capacity"),rideLevel("ferris","theme"));
       layoutPirate(rideLevel("pirate","capacity"));updatePirateVisuals(rideLevel("pirate","theme"));
       layoutMineTrain(rideLevel("coaster","capacity"),rideLevel("coaster","thrill"),rideLevel("coaster","theme"));
+      layoutBoat(rideLevel("boat","capacity"),rideLevel("boat","thrill"),rideLevel("boat","theme"));
       layoutSkyfall(rideLevel("skyfall","capacity"),rideLevel("skyfall","thrill"),rideLevel("skyfall","theme"));
       batchReport.reduction=batchReport.source-batchReport.batches;
       renderer.shadowMap.needsUpdate=qualityTiers[qualityTier].shadows;
@@ -8927,7 +9452,7 @@
         player.position.copy(darkCar.localToWorld(new THREE.Vector3(0,.43,-.16)));
         player.quaternion.copy(darkCar.quaternion);playerLegs.forEach(leg=>leg.rotation.x=-1.35);
       }else if(ridingBoat){
-        player.position.copy(lostBoat.localToWorld(new THREE.Vector3(0,.46,.28)));
+        player.position.copy(lostBoat.localToWorld(new THREE.Vector3(-.34,.46,.28)));
         player.quaternion.copy(lostBoat.quaternion);playerLegs.forEach(leg=>leg.rotation.x=-1.35);
       }else if(ridingCoaster){
         player.position.copy(mineTrain.localToWorld(new THREE.Vector3(-.27,.50,-.20)));
@@ -8964,10 +9489,10 @@
           eye=darkCar.localToWorld(new THREE.Vector3(0,1.34,-.10));
           yaw=darkCar.rotation.y+darkLookYaw;pitch=THREE.MathUtils.clamp(darkLookPitch+darkPoseAt(darkTime).pitch,-1.05,1.05);
         }else if(ridingBoat){
-          const f=boatFrame(boatU);
-          eye=lostBoat.localToWorld(new THREE.Vector3(0,1.40,.30));
-          yaw=Math.atan2(f.forward.x,f.forward.z)+boatLookYaw+boatGuideAngle(boatU);
-          pitch=THREE.MathUtils.clamp(Math.asin(f.forward.y)*.90+boatLookPitch,-1.15,1.05);
+          const forward=new THREE.Vector3(0,0,1).applyQuaternion(lostBoat.quaternion);
+          eye=lostBoat.localToWorld(new THREE.Vector3(-.34,1.40,.30));
+          yaw=Math.atan2(forward.x,forward.z)+boatLookYaw+boatGuideAngle(boatU);
+          pitch=THREE.MathUtils.clamp(Math.asin(forward.y)*.66+boatLookPitch,-.96,.86);
         }else if(ridingCoaster){
           const f=coasterFrame(coasterU);
           eye=mineTrain.localToWorld(new THREE.Vector3(-.27,1.30,-.05));
@@ -9019,9 +9544,10 @@
           const forward=new THREE.Vector3(Math.sin(darkCar.rotation.y),0,Math.cos(darkCar.rotation.y));
           camera.lookAt(target.clone().addScaledVector(forward,1.05).add(new THREE.Vector3(0,.72,0)));
         }else if(ridingBoat){
-          const f=boatFrame(boatU),target=lostBoat.localToWorld(new THREE.Vector3(0,1.18,0));
-          const yaw=Math.atan2(f.forward.x,f.forward.z)+Math.PI+boatOrbitYaw;
-          camera.position.copy(target).add(new THREE.Vector3(Math.sin(yaw)*boatOrbitDistance,3.0,Math.cos(yaw)*boatOrbitDistance));
+          const target=lostBoat.localToWorld(new THREE.Vector3(0,1.18,0));
+          // Stable world-oriented overhead follow. Turning the boat does not spin the camera.
+          const yaw=Math.PI/4+boatOrbitYaw;
+          camera.position.copy(target).add(new THREE.Vector3(Math.sin(yaw)*boatOrbitDistance,4.1+boatOrbitDistance*.25,Math.cos(yaw)*boatOrbitDistance));
           camera.lookAt(target);
         }else if(ridingCoaster){
           updateCoasterDrone(dt);
@@ -9077,7 +9603,7 @@
     let newChoices=["carousel","ferris"],newMode="management",lastCareerDay=1,careerUIKey="";
     const careerRoots={
       carousel:[carousel],ferris:[ferris],pirate:[pirateZone],coaster:[amberEntrance,coasterZone,caveLight,stationLight],
-      boat:[lostEntrance,boatZone,lostBoat,dockLight,...torchLightPool],dark:[starEntrance,darkShell,...facadeSpotlights],skyfall:[skyfallStructure,skyfallWalkway,skyfallCarriage]
+      boat:[lostEntrance,boatZone,dockLight,...torchLightPool],dark:[starEntrance,darkShell,...facadeSpotlights],skyfall:[skyfallStructure,skyfallWalkway,skyfallCarriage]
     };
     const buildOutline=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints([
       new THREE.Vector3(-.5,0,-.5),new THREE.Vector3(.5,0,-.5),new THREE.Vector3(.5,0,.5),new THREE.Vector3(-.5,0,.5)
@@ -9283,7 +9809,7 @@
       }
       if(!detail)return;
       const id=upgradeSelected,ride=r.rides.find(x=>x.id===id);
-      writeChanged(wp("upgradeName"),id==="coaster"?coasterDisplayName()+"・主題飛車":RIDE_CATALOG[id].name);
+      writeChanged(wp("upgradeName"),id==="coaster"?coasterDisplayName()+"・主題飛車":id==="boat"?boatDisplayName()+"・乘船遊":RIDE_CATALOG[id].name);
       for(const axis of Object.keys(UPGRADE_AXES)){
         const level=ride[axis],state=upgradeEligibility(r,id,axis),next=level<5?level+1:level,price=level<5?upgradePrice(id,level):0;
         writeChanged(wp("upgradeLevel-"+axis),"Lv."+level+(level<5?" → "+next:" ・滿級"));
@@ -9371,6 +9897,7 @@
       }
       applyRideUpgrades();
       if(mineServiceEnabled!==rideEnabled("coaster"))resetMineFleet();
+      if(boatServiceEnabled!==rideEnabled("boat"))resetBoatFleet();
       // These visibility flags are animation/light controlled and must be restored consistently.
       darkInterior.visible=false;darkCar.visible=false;splashMesh.visible=false;castleInterior.visible=false;
       setParkLighting(parkHour);
@@ -9403,7 +9930,7 @@
     }
     function canChangeSession(){
       if(isRiding()||insideCastle){showToast("請先下車或離開城堡，再切換模式。");return false;}
-      if(ferrisWaiting||coasterWaiting){ferrisWaiting=false;coasterWaiting=false;ferrisExitRequested=false;syncRideControls();}
+      if(ferrisWaiting||coasterWaiting||boatWaiting){ferrisWaiting=false;coasterWaiting=false;boatWaiting=false;ferrisExitRequested=false;syncRideControls();}
       return true;
     }
     function stopSessionInputs(){
@@ -9417,7 +9944,7 @@
       parkHour=careerState.hour;parkDayNumber=careerState.day;timeModeIndex=0;closedClockSpeed=careerState.closedSpeed;
       careerPaused=careerState.paused;careerClockRate=careerState.clockRate;lastCareerDay=parkDayNumber;careerAutosave=0;
       manualNightShowAge=0;manualParadeAge=0;nightShowKey="";insideCastle=false;
-      applyCareerWorld();resetMineFleet();recoverExperiencePose();
+      applyCareerWorld();resetMineFleet();resetBoatFleet();recoverExperiencePose();
       managerAnchor.set(0,0,5);managerYaw=Math.PI/4;managerZoom=42;
       if(isManagement()){cameraMode="third";cameraAngle=managerYaw;cameraDistance=managerZoom;refreshViewUI();}
       resetVisitorSchedule(careerState.started?parkHour:0);lastOperatingOpen=null;lastRideAccess=null;syncParkOperations();
@@ -9429,7 +9956,7 @@
       if(isCareer())saveCareer();
       stopSessionInputs();sessionKind="demo";parkMode="experience";gameScreen="play";parkHour=8;parkDayNumber=1;
       timeModeIndex=0;closedClockSpeed=2;manualNightShowAge=manualParadeAge=0;nightShowKey="";goalOpen=false;
-      insideCastle=false;applyCareerWorld();resetMineFleet();player.position.set(0,0,8);player.rotation.set(0,0,0);
+      insideCastle=false;applyCareerWorld();resetMineFleet();resetBoatFleet();player.position.set(0,0,8);player.rotation.set(0,0,0);
       cameraMode="third";cameraAngle=Math.PI/4;cameraDistance=24;cameraPitch=-.12;refreshViewUI();
       resetVisitorSchedule(parkHour);lastOperatingOpen=null;lastRideAccess=null;syncParkOperations();updateParade(0,0);updateNightShows(0,0);
       refreshSessionUI();lastFrameTime=null;resetPerf();return true;
@@ -9575,7 +10102,7 @@
       careerState=original?.state??null;careerHasStoredData=original?.has??false;careerSaveError=original?.error??"";
       sessionKind="demo";parkMode="experience";parkHour=8;parkDayNumber=1;timeModeIndex=0;
       manualNightShowAge=manualParadeAge=0;nightShowKey="";
-      applyCareerWorld();resetMineFleet();updateNightShows(0,0);updateParade(0,0);
+      applyCareerWorld();resetMineFleet();resetBoatFleet();updateNightShows(0,0);updateParade(0,0);
       wp("devOverlay").hidden=true;wp("devPin").value="";
     }
     function devFeedback(message){
@@ -9617,7 +10144,7 @@
       devOpen=false;wp("devOverlay").hidden=true;wp("devToggle").setAttribute("aria-expanded","false");clearHeldInputs();return true;
     }
     function canDevEdit(){
-      return isTestSession()&&devOpen&&!isRiding()&&!insideCastle&&!ferrisWaiting&&!coasterWaiting;
+      return isTestSession()&&devOpen&&!isRiding()&&!insideCastle&&!ferrisWaiting&&!coasterWaiting&&!boatWaiting;
     }
     function devCommit(message){
       refreshSessionUI();const saved=saveCareer();refreshDevPanel();
