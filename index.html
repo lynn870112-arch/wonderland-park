@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Wonderland Park｜奇幻樂園 v0.18.1.1</title>
+  <title>Wonderland Park｜奇幻樂園 v0.18.1.2</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -449,7 +449,7 @@
     @media (orientation:landscape) and (max-height:520px){
       #rideExitPanel{right:calc(var(--dock-right) + 88px);bottom:max(14px,calc(env(safe-area-inset-bottom,0px) + 10px));}
     }
-    /* v0.18.1.1: shared career / experience and independent demo. */
+    /* v0.18.1.2: shared career / experience and independent demo. */
     [hidden]{display:none!important}
     .wp-button{font-size:13px;font-weight:700;line-height:1.35;font-family:inherit;color:#fff0c4;background:#354c5c;border:1px solid #d4ba83;border-radius:2px;min-height:40px;padding:8px 10px;cursor:pointer;touch-action:manipulation;box-shadow:2px 2px 0 #17293799}
     .wp-button:disabled{opacity:.42;cursor:not-allowed;box-shadow:none}
@@ -493,7 +493,7 @@
     .time-options .career-hidden[hidden]{display:none!important}
     @media(max-width:560px){.wp-start-card{padding:16px}.wp-menu-actions button{min-height:48px;padding:7px 10px}.wp-start-card .menu-sub{margin-bottom:12px}#sessionControls{gap:3px;margin-top:5px}#sessionControls .wp-button{min-height:34px;padding:4px 6px;font-size:10px}#careerStats{font-size:10px}#careerGoalPanel{width:min(240px,calc(100vw - 24px));top:50%;max-height:calc(100dvh - 40px)}}
     @media(orientation:landscape) and (max-height:520px){#mainMenu{place-items:start center;padding:10px}.wp-start-card{margin:0 auto;width:min(470px,100%);padding:13px}.wp-start-card .menu-sub{margin:4px 0 9px}.wp-menu-actions{grid-template-columns:1fr 1fr}.wp-menu-actions button{font-size:14px;min-height:45px;padding:7px}.wp-start-card h1{font-size:22px}#careerGoalPanel{width:220px;max-height:calc(100dvh - 24px)}}
-    /* v0.18.1.1: compact session header, three separate stats and vertical icon rail. */
+    /* v0.18.1.2: compact session header, three separate stats and vertical icon rail. */
     :root{
       --hud-left:max(14px,calc(env(safe-area-inset-left,0px) + 8px));
       --hud-width: min(310px,calc(100vw - var(--hud-left) - var(--dock-right) - var(--dock-width) - 10px));
@@ -608,7 +608,7 @@
       .touch-controls #joystick{left:calc(var(--hud-left) + var(--hud-icon) + 12px);width:96px;height:96px}
       .touch-controls #joystickKnob{width:38px;height:38px}
     }
-    /* v0.18.1.1 - aligned interaction notice, destination-aware mode icon, icon-only controls. */
+    /* v0.18.1.2 - aligned interaction notice, destination-aware mode icon, icon-only controls. */
     #sessionMode[data-target-mode="experience"] .mode-management,
     #sessionMode[data-target-mode="management"] .mode-experience,
     #careerPause[data-action="play"] .career-pause,
@@ -641,7 +641,7 @@
         left:calc(var(--hud-left) + var(--hud-icon) + 12px);
       }
     }
-    /* v0.18.1.1: balanced park header and on-demand financial panel. */
+    /* v0.18.1.2: balanced park header and on-demand financial panel. */
     .wp-start-card h1,#hud #careerNameLine,.touch-controls #hud #careerNameLine{
       font-family:"Arial Black","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;font-weight:900;
     }
@@ -697,7 +697,7 @@
       #careerHeader{padding:4px 8px;gap:7px}
       #careerFinancePanel{top:var(--hud-rail-top);left:calc(var(--hud-left) + var(--hud-icon) + 9px);max-height:calc(100dvh - var(--hud-rail-top) - max(14px,env(safe-area-inset-bottom,0px)))}
     }
-    /* v0.18.1.1 — passive overview, upper gameplay controls, lower business actions. */
+    /* v0.18.1.2 — passive overview, upper gameplay controls, lower business actions. */
     :root{
       --hud-stats-h:48px;
       --top-dock-stack:140px;
@@ -899,7 +899,7 @@
       body.wp-management,body[data-wp-mode="demo"]{--nav-cols:2;--nav-rows:2}
     }
 
-    /* v0.18.1.1 — aligned overview, non-blocking tool rail and facility catalogue. */
+    /* v0.18.1.2 — aligned overview, non-blocking tool rail and facility catalogue. */
     body.wp-management{
       --nav-start:var(--hud-rail-top);
       --top-dock-stack:calc(var(--hud-head-h) + var(--hud-stats-h) + 2 * var(--hud-gap) + var(--nav-height));
@@ -965,7 +965,7 @@
       .build-catalog-grid{grid-template-columns:minmax(0,1fr)}
     }
 
-    /* v0.18.1.1 — consistent clock bars, close icon, two-step construction catalogue. */
+    /* v0.18.1.2 — consistent clock bars, close icon, two-step construction catalogue. */
     body:not(.wp-management){
       --nav-start:var(--hud-rail-top);
       --top-dock-stack:calc(var(--hud-head-h) + var(--hud-gap) + var(--nav-height));
@@ -976,7 +976,7 @@
     #uiDock #sessionControls #viewToggle{gap:2px;padding:2px 0}
     #uiDock #sessionControls #viewToggle svg{width:21px;height:21px}
     body.wp-management #rideStatus{display:none!important}
-    /* v0.18.1.1: half-size close square, anchored at the upper right without enlarging the header. */
+    /* v0.18.1.2: half-size close square, anchored at the upper right without enlarging the header. */
     #uiPanels .dock-panel .dock-heading,#careerBuildPanel .build-head,
     #careerFinancePanel .finance-head,#careerGoalPanel .goal-head,
     #rideExitPanel .dock-heading,#panel .dock-heading{
@@ -1054,7 +1054,7 @@
     #carouselDeckPanel p{margin:4px 0 10px;font-size:12px;color:#d0e0d3}
     #carouselDeckPanel .deck-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
     #carouselDeckPanel .deck-grid button{min-height:48px;line-height:1.3}
-    /* v0.18.1.1: private-by-convention test workspace, no extra controls in the ordinary park. */
+    /* v0.18.1.2: private-by-convention test workspace, no extra controls in the ordinary park. */
     #menuDevEntry{display:block;margin:6px auto 0;padding:6px 12px;min-height:32px;border:0;background:none;color:#a8c1b8;font:inherit;font-size:11px;cursor:pointer;touch-action:manipulation}
     #menuDevEntry:focus-visible{outline:2px solid #c3f3e3}
     #menuDevPin input,#devPanel input,#devPanel select{width:100%;min-width:0;min-height:40px;border:1px solid #aabca4;border-radius:2px;background:#172d3b;color:#fff0c4;font:inherit;font-size:16px;padding:6px 8px;box-sizing:border-box}
@@ -1079,7 +1079,7 @@
     #devPanel .dev-wide{grid-column:1/-1}
     #devPanel #devReset{border-color:#b99d85;color:#f6d9bf;background:#594c43}
     #devPanel .dev-summary{color:#f6e4b4;font-weight:700}
-    /* v0.18.1.1 — one low, balanced management toolbar, with safe-area spacing. */
+    /* v0.18.1.2 — one low, balanced management toolbar, with safe-area spacing. */
     body.wp-management{
       --op-height:56px;
       --op-bottom:env(safe-area-inset-bottom,0px);
@@ -1130,7 +1130,7 @@
       <div class="career-stat rating"><span class="stat-label">評分</span><strong id="careerRating" aria-label="樂園評分 70">70分</strong></div>
     </div>
   </header>
-  <div id="gameSignature" aria-label="Wonderland Park 版本 0.18.1.1">✦ WONDERLAND PARK · v0.18.1.1</div>
+  <div id="gameSignature" aria-label="Wonderland Park 版本 0.18.1.2">✦ WONDERLAND PARK · v0.18.1.2</div>
 
   <div id="help">
     移動：WASD 或方向鍵／點擊地面<br>
@@ -1233,7 +1233,7 @@
   <canvas id="game"></canvas>
   <div id="mainMenu" role="dialog" aria-modal="true" aria-label="Wonderland Park 主選單">
     <div class="wp-start-card">
-      <h1>✦ WONDERLAND PARK</h1><p class="menu-sub">奇幻樂園 · 像素版 0.18.1.1</p>
+      <h1>✦ WONDERLAND PARK</h1><p class="menu-sub">奇幻樂園 · 像素版 0.18.1.2</p>
       <section id="menuHome">
         <div class="wp-menu-actions">
           <button id="menuManage" class="wp-button primary" type="button">營運模式<small id="menuManageDesc">建立自己的夢想樂園</small></button>
@@ -1489,7 +1489,7 @@
     }
   </script>
 
-  <div id="startupStatus" style="position:fixed;top:125px;left:20px;right:20px;z-index:100;background:#26364b;color:white;padding:16px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere">正在載入遊戲引擎…（像素樂園 v0.18.1.1）</div>
+  <div id="startupStatus" style="position:fixed;top:125px;left:20px;right:20px;z-index:100;background:#26364b;color:white;padding:16px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere">正在載入遊戲引擎…（像素樂園 v0.18.1.2）</div>
   <script>
     window.addEventListener('error', function(e) { document.getElementById('startupStatus').style.display='block'; document.getElementById('startupStatus').textContent='遊戲錯誤：'+(e.message || '資源載入失敗')+' '+(e.lineno || ''); });
     window.addEventListener('unhandledrejection', function(e) { document.getElementById('startupStatus').style.display='block'; document.getElementById('startupStatus').textContent='遊戲錯誤：'+String(e.reason); });
@@ -1499,7 +1499,7 @@
     try {
     const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
     status.textContent = '引擎載入成功，正在建立樂園…';
-    // v0.18.1.1: data model is separate from the existing render/ride simulation.
+    // v0.18.1.2: data model is separate from the existing render/ride simulation.
     // Roadmap: v0.18.2 adds boat/dark upgrades; then autonomous cycles/boarding for the five currently idle rides; then build show infrastructure (fireworks plaza, fountain,
     // parade base and stage); upgrade production quality independently; manage schedules
     // and show operating costs in a dedicated activity panel. Upgrade spending is an optional v1 ledger field; older saves migrate without changes.
@@ -1549,7 +1549,7 @@
       if(axis==="theme")return d.themes[i];
       if(id==="carousel")return (d.speed[i]*60/(2*Math.PI)).toFixed(1)+" 圈／分鐘"+(level>=3?"・柔和起伏":"");
       if(id==="ferris")return (44/d.speed[i]).toFixed(1)+" 秒／圈";
-      if(id==="coaster")return ["經典鏈條升坡","加強牽引・快速俯衝","高速推進・低阻力","礦道高速・強力煞車","極限推進・重力速降"][i];
+      if(id==="coaster")return ["71m・經典礦山","115m・高空駝峰","157m・垂直迴旋","177m・迴旋＋螺旋翻滾","268m・雙迴旋＋高空陡降"][i];
       if(id==="skyfall")return d.speed[i]+" m 最高位置・"+(level>=3?3:2)+" 次落下";
       return level===5?"漸增擺幅・360° 翻轉":level===4?"90° 垂直擺盪":"目標擺幅 "+Math.round(d.speed[i]*180/Math.PI)+"°";
     }
@@ -1574,7 +1574,7 @@
     let upgradeOpen=false,upgradeSelected=null,carouselDeckOpen=false;
     let careerSaveError="",careerHasStoredData=false,careerAutosave=0,goalOpen=false,financeOpen=false,financeView="ticket",buildOpen=false,buildPage="catalog",buildSelected=null,buildPreviewActive=false,buildPanelScroll=0,buildListScroll=0;
     const managerAnchor=new THREE.Vector3(0,0,5);
-    let managerYaw=Math.PI/4,managerZoom=42;
+    let managerYaw=Math.PI/4,managerZoom=42,managerTowerOverview=false;
     function isCareer(){return sessionKind==="career"&&careerState!==null;}
     function isManagement(){return isCareer()&&parkMode==="management";}
     function rideEnabled(id){return !isCareer()||careerState.rides.some(ride=>ride.id===id);}
@@ -2475,59 +2475,165 @@
     const coasterZone=new THREE.Group();scene.add(coasterZone);
     const coasterStation=new THREE.Vector3(30.4,0,5);
     const coasterBounds={minX:31.9,maxX:51.15,minZ:-16.3,maxZ:13.3};
-    const coasterCurve=new THREE.CatmullRomCurve3([
-      [34,1.2,5],[34,1.2,1.5],[34.5,3.2,-3.5],[35.8,7.1,-8.5],
-      [39.1,9.0,-12.8],[44,8.0,-13],[48.4,4.5,-9],[48.7,1.45,-4.3],
-      [46.8,1.65,.3],[46.5,3.0,5.9],[43.0,5.1,10],[38.5,3.7,11.5],
-      [34.3,1.2,10],[34,1.2,8]
-    ].map(v=>new THREE.Vector3(...v)),true,"centripetal");
-    coasterCurve.arcLengthDivisions=1600;coasterCurve.updateArcLengths();
-    const coasterLength=coasterCurve.getLength();
-    const trackUp=new THREE.Vector3(0,1,0);
-    // 以世界向上計算正交座標系，車體隨坡度傾斜、不突兀翻滾。
-    function coasterFrame(u){
-      const p=coasterCurve.getPointAt(THREE.MathUtils.clamp(u,0,1));
-      const forward=coasterCurve.getTangentAt(THREE.MathUtils.clamp(u,0,1)).normalize();
-      const right=new THREE.Vector3().crossVectors(trackUp,forward).normalize();
-      const up=new THREE.Vector3().crossVectors(forward,right).normalize();
-      const q=new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(right,up,forward));
+    function designCoaster(level){
+ const points=[],sections=[];
+ const add=(kind,label,list,extra={})=>{sections.push({kind,label,index:points.length-1<0?0:points.length-1,...extra});for(const p of list)points.push(new THREE.Vector3(...p));};
+ const loop=(x,y,z,r,drift,dir=1)=>Array.from({length:24},(_,i)=>{const t=(i+1)*Math.PI/12;return [x+drift*t/(Math.PI*2),y+r*(1-Math.cos(t)),z+dir*r*Math.sin(t)];});
+ add('drive','離開車站',[[34,1.2,5],[34,1.2,1.5]]);
+ if(level===1){
+  add('lift','爬升礦山',[[34.5,3.2,-3.5],[35.8,7.1,-8.5],[39.1,9,-12.8],[44,8,-13]]);
+  add('drop','俯衝山谷',[[48.4,4.5,-9],[48.7,1.45,-4.3]]);
+  add('cave','探索晶礦洞穴',[[46.8,1.65,.3],[46.5,3,5.9]]);
+  add('lift2','穿越山谷',[[43,5.1,10],[38.5,3.7,11.5]]);
+  add('brake','減速返站',[[34.3,1.2,10],[34,1.2,8]]);
+ }else if(level===2){
+  add('lift','鏈條爬升',[[34.6,5,-4],[35.6,10,-9],[39,14,-13],[44,14,-13]]);
+  add('drop','高空俯衝',[[48.2,13,-9],[48.6,10,-3],[48.2,7,4],[46,5,10],[41.6,5,11]]);
+  add('drive','螺旋轉向',[[38.8,5,8],[38.5,5,2],[39.5,5,-4],[42,5,-8],[45,5,-7]]);
+  add('drop','連續駝峰',[[44.4,2.4,-2],[43.5,3.6,3],[42,2.2,7]]);
+  add('brake','減速返站',[[38,1.5,10.5],[34.6,1.2,10],[34,1.2,8]]);
+ }else{
+   add('lift','鏈條爬升',[[34.6,5,-4],[35.6,12,-9],[38.8,18+(level-3)*5,-13],[41.8,18+(level-3)*5,-12]]);
+   const loopX=42.7;
+   add('drop','高空俯衝',[[loopX-.1,15+(level-3)*4,-10],[loopX-.1,8,-7.5],[loopX-.1,3,-4.8],[loopX,2.8,-3]]);
+   add('loop','360° 垂直迴旋',loop(loopX,2.8,-3,5.0,47.9-loopX,1),{axis:[1,0,0]});
+   add('drive','高速出環',[[48.2,3,1],[47.6,4.4,5],[44.5,6,7],[41.5,6.5,7]]);
+   if(level===3){
+     add('lift','二段升坡',[[38,9,5],[38,12,1],[39,16,-4],[42,17,-5.5]]);
+     add('drop','晶礦駝峰',[[46,16.5,-3],[46.5,13,3],[44.3,10.5,9.5],[41,5.2,11.8]]);
+   }else {
+     add('lift','二段爬升',[[38,9,5],[38,15,2],[39,20,-4],[40.0,21,-5.5],[44,21,-5.5]]);
+     add('drop','俯衝至螺旋',[[47.4,20,-4],[47.2,19,0]]);
+     add('roll','360° 螺旋翻滾',[[46.6,18.6,2],[45.2,19.8,3.7],[44.0,20,5.2],[43.2,18.8,7],[42.2,level===5?18.2:17.2,9],[41,level===5?18.4:16,10]]);
+     if(level===5){
+       add('lift','三段爬升',[[39,21,11],[37,26,8],[37.5,27,4]]);
+       add('loop','磁力助推迴旋',loop(37.5,27,4,4.7,6.0,-1),{axis:[-1,0,0]});
+       add('drive','高空轉向',[[44,27,-1],[45.3,27,-2.5],[46.7,27,-3.0],[48.2,26.7,-2.0],[49,26,0],[49,26,5],[48.8,25,9]]);
+       add('drop','高空陡降',[[48.7,21,11.4],[48,12,11.7],[47,5,11.8],[44,2.7,11.8],[40,2,12]]);
+
+     }
+
+   }
+   add('brake','減速返站',[[38,1.5,11.8],[34.6,1.2,10],[34,1.2,8]]);
+ }
+ const curve=new THREE.CatmullRomCurve3(points,true,'centripetal');
+ curve.arcLengthDivisions=points.length*80;curve.updateArcLengths();
+ const lengths=curve.getLengths(),length=curve.getLength();
+ for(let i=0;i<sections.length;i++){
+   sections[i].start=lengths[sections[i].index*80]/length;
+   sections[i].end=i===sections.length-1?1:lengths[sections[i+1].index*80]/length;
+ }
+ return {curve,length,sections,points};
+}
+
+    const coasterLayouts=new Map(),coasterTrackGroups=new Map();
+    const trackUp=new THREE.Vector3(0,1,0),trackBasis=new THREE.Matrix4();
+    const railSteel=mat(0xbac3b6,.52).clone(),railTie=mat(0x795343),mineSupport=mat(0x68493a).clone();
+    const coasterSectionLabels=["經典礦山","高空駝峰","垂直迴旋","迴旋・螺旋翻滾","雙迴旋・高空陡降"];
+    // Cache one rotation-minimizing frame along the entire track. Loop lateral axis is explicitly
+    // fixed through the inversion, so the track rails never swap sides at vertical tangents.
+    function prepareCoasterLayout(level){
+      if(coasterLayouts.has(level))return coasterLayouts.get(level);
+      const layout=designCoaster(level),{curve,length,sections}=layout;
+      const n=Math.ceil(length*12),qs=[],ps=[],fw=[];
+      let j=0;
+      for(let i=0;i<=n;i++){
+        const u=i/n;
+        while(j<sections.length-1&&u>sections[j].end)j++;
+        const seg=sections[j],t=THREE.MathUtils.clamp((u-seg.start)/(seg.end-seg.start),0,1);
+        const p=curve.getPointAt(u),f=curve.getTangentAt(u).normalize();
+        let r=new THREE.Vector3().crossVectors(trackUp,f);
+        if(r.lengthSq()<1e-6&&i>0){r.set(1,0,0).applyQuaternion(qs[i-1]);r.addScaledVector(f,-r.dot(f));}
+        r.normalize();
+        if(seg.kind==="loop"){
+          const axis=new THREE.Vector3(...seg.axis);
+          axis.addScaledVector(f,-axis.dot(f)).normalize();
+          const edge=THREE.MathUtils.smoothstep(t,0,.07)*THREE.MathUtils.smoothstep(1-t,0,.07);
+          r.lerp(axis,edge).normalize();
+        }else if(seg.kind==="roll"){
+          // Continuous barrel roll: the twin rails themselves twist around the route center.
+          r.applyAxisAngle(f,Math.PI*2*THREE.MathUtils.smoothstep(t,0,1));
+        }else if(level>=2&&seg.kind!=="brake"&&seg.kind!=="lift"&&seg.kind!=="drive"){
+          // Gentle fixed bank follows signed horizontal curvature, taper to zero at section boundaries.
+          const f2=curve.getTangentAt(Math.min(1,u+.0025)),turn=new THREE.Vector3().crossVectors(f,f2).y;
+          const bank=THREE.MathUtils.clamp(turn*4,-.22,.22)*THREE.MathUtils.smoothstep(t,0,.12)*THREE.MathUtils.smoothstep(1-t,0,.12);
+          r.applyAxisAngle(f,bank);
+        }
+        const up=new THREE.Vector3().crossVectors(f,r).normalize();
+        const q=new THREE.Quaternion().setFromRotationMatrix(trackBasis.makeBasis(r,up,f)).normalize();
+        if(i&&q.dot(qs[i-1])<0)q.set(-q.x,-q.y,-q.z,-q.w);
+        ps.push(p);qs.push(q);fw.push(f);
+      }
+      ps[n].copy(ps[0]);qs[n].copy(qs[0]);fw[n].copy(fw[0]);
+      Object.assign(layout,{level,n,ps,qs,fw});
+      coasterLayouts.set(level,layout);return layout;
+    }
+    let coasterLayout=prepareCoasterLayout(1),coasterCurve=coasterLayout.curve,coasterLength=coasterLayout.length;
+    function layoutFrame(layout,u){
+      const v=THREE.MathUtils.clamp(u,0,1)*layout.n,i=Math.min(layout.n-1,Math.floor(v)),t=v-i;
+      const p=layout.ps[i].clone().lerp(layout.ps[i+1],t),q=layout.qs[i].clone().slerp(layout.qs[i+1],t);
+      const right=new THREE.Vector3(1,0,0).applyQuaternion(q),up=new THREE.Vector3(0,1,0).applyQuaternion(q),forward=new THREE.Vector3(0,0,1).applyQuaternion(q);
       return {p,forward,right,up,q};
     }
+    function coasterFrame(u){return layoutFrame(coasterLayout,u);}
     function trackPart(u,x,y,z,w,h,d,material,parent=coasterZone){
       const f=coasterFrame(u),p=f.p.clone().addScaledVector(f.right,x).addScaledVector(f.up,y).addScaledVector(f.forward,z);
       const m=addBox(p.x,p.y,p.z,w,h,d,material,parent);
       m.quaternion.copy(f.q);return m;
     }
-    // 兩條連續金屬軌與低面數枕木，均由同一個曲線生成。
-    const railSteel=mat(0xbac3b6,.52).clone(), railTie=mat(0x795343), mineSupport=mat(0x68493a).clone();
-    for(const side of [-1,1]){
-      const offsetPoints=[];
-      for(let i=0;i<240;i++){
-        const f=coasterFrame(i/240);
-        offsetPoints.push(f.p.clone().addScaledVector(f.right,side*.55));
-      }
-      const railPath=new THREE.CatmullRomCurve3(offsetPoints,true,"centripetal");
-      const rail=new THREE.Mesh(new THREE.TubeGeometry(railPath,300,.083,5,true),railSteel);
-      rail.castShadow=true;rail.receiveShadow=true;coasterZone.add(rail);
-    }
-    const tieCount=Math.ceil(coasterLength/.53);
-    const ties=new THREE.InstancedMesh(new THREE.BoxGeometry(1.52,.12,.25),railTie,tieCount);
-    for(let i=0;i<tieCount;i++){
-      const f=coasterFrame(i/tieCount);
-      ties.setMatrixAt(i,new THREE.Matrix4().compose(f.p.clone().addScaledVector(f.up,-.12),f.q,new THREE.Vector3(1,1,1)));
-    }
-    ties.instanceMatrix.needsUpdate=true;ties.computeBoundingSphere();
-    ties.castShadow=true;ties.receiveShadow=true;coasterZone.add(ties);
-    for(let u=.075;u<.96;u+=.045){
-      const f=coasterFrame(u);
-      if(f.p.y<1.3||u>=.49&&u<=.63)continue;
+    // Build only one track geometry per level, keep it hidden until selected. All tracks share two
+    // rail materials and instanced sleepers and supports; there are no per-frame geometry rebuilds.
+    function makeCoasterTrack(layout){
+      const g=new THREE.Group();g.name="礦山軌道 Lv."+layout.level;
+      const samples=Math.ceil(layout.length*4),frames=Array.from({length:samples+1},(_,i)=>layoutFrame(layout,i/samples));
+      // Explicitly build tube vertices from the same quaternion as the train, including barrel rolls.
       for(const side of [-1,1]){
-        const p=f.p.clone().addScaledVector(f.right,side*.78);
-        const h=Math.max(.35,p.y-.12);
-        addBox(p.x,h/2,p.z,.23,h,.23,mineSupport,coasterZone);
+        const p=[],norm=[],idx=[],sides=6;
+        for(const f of frames){
+          const center=f.p.clone().addScaledVector(f.right,side*.55);
+          for(let k=0;k<sides;k++){
+            const a=k*2*Math.PI/sides,n=f.right.clone().multiplyScalar(Math.cos(a)).addScaledVector(f.up,Math.sin(a));
+            const v=center.clone().addScaledVector(n,.083);p.push(...v.toArray());norm.push(...n.toArray());
+          }
+        }
+        for(let i=0;i<samples;i++)for(let k=0;k<sides;k++){
+          const a=i*sides+k,b=i*sides+(k+1)%sides,c=a+sides,d=b+sides;idx.push(a,b,c,b,d,c);
+        }
+        const geo=new THREE.BufferGeometry();geo.setAttribute("position",new THREE.Float32BufferAttribute(p,3));geo.setAttribute("normal",new THREE.Float32BufferAttribute(norm,3));geo.setIndex(idx);geo.computeBoundingSphere();
+        const rail=new THREE.Mesh(geo,railSteel);rail.castShadow=true;rail.receiveShadow=true;g.add(rail);
       }
-      trackPart(u,0,-.26,0,1.85,.22,.26,amberRust);
+      const count=Math.ceil(layout.length/.53),matrix=new THREE.Matrix4(),one=new THREE.Vector3(1,1,1);
+      const ties=new THREE.InstancedMesh(new THREE.BoxGeometry(1.52,.12,.25),railTie,count);
+      for(let i=0;i<count;i++){const f=layoutFrame(layout,i/count);ties.setMatrixAt(i,matrix.compose(f.p.clone().addScaledVector(f.up,-.12),f.q,one));}
+      ties.instanceMatrix.needsUpdate=true;ties.computeBoundingSphere();ties.castShadow=true;ties.receiveShadow=true;g.add(ties);
+      const columns=[];
+      for(let ds=6;ds<layout.length-5;ds+=3.5){
+        const u=ds/layout.length,f=layoutFrame(layout,u);
+        if(f.p.y<1.8||f.up.y<.42||Math.abs(f.forward.y)>.85)continue;
+        // Tall pillars may not run through a different layer of track. Reject columns within the
+        // carriage envelope on any lower track; mount on the outside instead of through riders.
+        for(const side of [-1,1]){
+          const p=f.p.clone().addScaledVector(f.right,side*1.18);p.y-=.18;
+          let clear=true;
+          for(let k=0;k<frames.length-1;k+=2){
+            const other=frames[k],delta=Math.abs(k/samples-u)*layout.length;
+            if(Math.min(delta,layout.length-delta)<3.0)continue;
+            if(other.p.y<p.y+1.4&&Math.hypot(p.x-other.p.x,p.z-other.p.z)<1.48){clear=false;break;}
+          }
+          if(clear&&p.y>1.4)columns.push({x:p.x,z:p.z,h:p.y,join:f.p.clone().addScaledVector(f.up,-.25)});
+        }
+      }
+      if(columns.length){
+        const supports=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),mineSupport,columns.length);
+        for(let i=0;i<columns.length;i++){const c=columns[i];supports.setMatrixAt(i,matrix.compose(new THREE.Vector3(c.x,c.h/2,c.z),new THREE.Quaternion(),new THREE.Vector3(.27,c.h,.27)));}
+        supports.instanceMatrix.needsUpdate=true;supports.computeBoundingSphere();supports.castShadow=true;supports.receiveShadow=true;g.add(supports);
+        const braces=new THREE.InstancedMesh(new THREE.BoxGeometry(.20,.20,1),mineSupport,columns.length),axis=new THREE.Vector3(0,0,1);
+        columns.forEach((c,i)=>{const from=new THREE.Vector3(c.x,c.h,c.z),delta=c.join.clone().sub(from);braces.setMatrixAt(i,matrix.compose(from.lerp(c.join,.5),new THREE.Quaternion().setFromUnitVectors(axis,delta.clone().normalize()),new THREE.Vector3(1,1,delta.length()+.15)));});
+        braces.instanceMatrix.needsUpdate=true;braces.computeBoundingSphere();braces.castShadow=true;braces.receiveShadow=true;g.add(braces);
+      }
+      coasterZone.add(g);coasterTrackGroups.set(layout.level,g);return g;
     }
+    makeCoasterTrack(coasterLayout);
 
     // 車站、月台、仿木梁與暖色屋頂。玩家從西側步道搭乘。
     const stationRoofMat=mat(0x7f5960).clone(), stationFloor=mat(0xd2b088);
@@ -2546,10 +2652,11 @@
 
     // 堆疊岩柱與原創晶礦地形；不使用任何既有樂園的角色或關卡。
     const rockMat=[mat(0x9e765b),mat(0xc19468),mat(0x886c58),mat(0xb69b78)].map(m=>m.clone());
+    const mineRockGroup=new THREE.Group();coasterZone.add(mineRockGroup);
     function rockStack(x,z,w,d,h){
       for(let k=0;k<3;k++){
         const f=1-k*.24, bh=h/3;
-        addBox(x+(k%2)*w*.08,bh*(k+.5),z,w*f,bh+.025,d*f,rockMat[k%rockMat.length],coasterZone);
+        addBox(x+(k%2)*w*.08,bh*(k+.5),z,w*f,bh+.025,d*f,rockMat[k%rockMat.length],mineRockGroup);
       }
     }
     for(const rock of [[36.3,-15.2,3.0,1.8,5.6],[40.2,-15.5,3.7,1.5,6.8],[45.2,-15.4,2.4,1.5,5.5],
@@ -2557,24 +2664,57 @@
       [40.1,1.0,3.3,3.4,5.1],[40.0,6,2.8,2.2,2.8],[48.5,10.2,2,2.3,3.1]]){
       rockStack(...rock);
     }
+    const mineEdgeRocks=new THREE.Group();coasterZone.add(mineEdgeRocks);mineEdgeRocks.visible=false;
+    for(const [x,z,w,d,h] of [[35,-14.85,1.8,1.4,2.6],[41,-15,2.3,1.4,2.8],[47,-14.9,2.1,1.4,3.0],[50.35,-10.8,1.1,1.7,2.2]]){
+      for(let k=0;k<3;k++){const f=1-k*.24;addBox(x,h*(k+.5)/3,z,w*f,h/3+.025,d*f,rockMat[k%4],mineEdgeRocks);}
+    }
     // 礦洞以曲線局部座標生成，四周保留足夠的通車淨空。
-    const caveStart=.49,caveEnd=.63;
-    const caveSteps=12,cavePanelDepth=coasterLength*(caveEnd-caveStart)/caveSteps+ .23;
+    let caveStart=.49,caveEnd=.63,cavePanelDepth=coasterLength*(caveEnd-caveStart)/12+.23;
+    const caveGroups=new Map();
     const crystalMat=new THREE.MeshStandardMaterial({color:0xf6be6d,emissive:0xffa347,emissiveIntensity:1.15,roughness:.6,flatShading:true});
     const tealCrystal=new THREE.MeshStandardMaterial({color:0x84d2c5,emissive:0x5ebbb8,emissiveIntensity:.85,roughness:.65,flatShading:true});
-    for(let k=0;k<caveSteps;k++){
-      const u=caveStart+(k+.5)*(caveEnd-caveStart)/caveSteps;
-      for(const side of [-1,1]){
-        trackPart(u,side*2.16,1.43,0,.68,3.7,cavePanelDepth,rockMat[k%4]);
-        // 水晶固定於洞壁、遠離乘客視線中央和車體。
-        if(k%2===0){
-          const v=trackPart(u,side*1.72,.78+(k%3)*.28,0,.27,.85,.32,k%4===0?crystalMat:tealCrystal);
-          v.rotateZ(side*.34);
+    function chooseMineCave(layout){
+      if(layout.level===1)return [.49,.63];
+      // Locate a short tunnel on the chain climb, away from the station and all other layers.
+      const lift=layout.sections.find(x=>x.kind==="lift"),span=5.2/layout.length;
+      let best=null,score=0;
+      for(let u=lift.start+2/layout.length;u+span<lift.end-1.5/layout.length;u+=.7/layout.length){
+        let clear=Infinity;
+        for(let k=0;k<=4;k++){
+          const t=u+span*k/4,f=layoutFrame(layout,t);
+          if(f.p.y<5.4||f.up.y<.38){clear=0;break;}
+          for(let j=0;j<layout.n;j+=9){
+            const delta=Math.abs(j/layout.n-t)*layout.length;
+            if(Math.min(delta,layout.length-delta)<7.2)continue;
+            clear=Math.min(clear,f.p.distanceTo(layout.ps[j]));
+          }
+        }
+        if(clear>score){best=[u,u+span];score=clear;}
+      }
+      // For a compact layout a shorter tunnel with the same enclosed clearance is preferable.
+      if(best&&score>=4.1)return best;
+      return [-2,-2]; 
+    }
+    function makeMineCave(){
+      const g=new THREE.Group();g.name="礦山洞穴 Lv."+coasterLayout.level;
+      const active=caveEnd>caveStart;
+      if(active){
+        const count=coasterLayout.level===1?12:8;
+        cavePanelDepth=coasterLength*(caveEnd-caveStart)/count+.23;
+        for(let k=0;k<count;k++){
+          const u=caveStart+(k+.5)*(caveEnd-caveStart)/count;
+          for(const side of [-1,1]){
+            trackPart(u,side*2.16,1.43,0,.68,3.7,cavePanelDepth,rockMat[k%4],g);
+            if(k%2===0){const v=trackPart(u,side*1.72,.78+(k%3)*.28,0,.27,.85,.32,k%4===0?crystalMat:tealCrystal,g);v.rotateZ(side*.34);}
+          }
+          trackPart(u,0,3.18,0,4.45,.72,cavePanelDepth,rockMat[(k+1)%4],g);
+          trackPart(u,0,-.32,0,4.1,.20,cavePanelDepth,rockMat[2],g);
         }
       }
-      trackPart(u,0,3.18,0,4.45,.72,cavePanelDepth,rockMat[(k+1)%4]);
-      trackPart(u,0,-.32,0,4.1,.20,cavePanelDepth,rockMat[2]);
+      g.userData.depth=cavePanelDepth;
+      coasterZone.add(g);caveGroups.set(coasterLayout.level,g);return g;
     }
+    makeMineCave();
     // 礦洞內低負荷暖光，白天及夜晚都可欣賞晶礦。
     const caveLight=new THREE.PointLight(0xffb86a,16,8,2);
     caveLight.position.copy(coasterFrame(.55).p).add(new THREE.Vector3(0,2.5,0));
@@ -2613,15 +2753,25 @@
     const mineGapSamples=1024,mineGapOffsets=new Float32Array(mineGapSamples+1),mineClearance=2.80;
     const mineWrap=u=>(u%1+1)%1;
     function mineCenter(u){const f=coasterFrame(mineWrap(u));return f.p.addScaledVector(f.up,.56);}
+    function rebuildMineGaps(){
     for(let i=0;i<mineGapSamples;i++){
-      const u=i/mineGapSamples,p=mineCenter(u);
-      const distance=d=>p.distanceTo(mineCenter(u-d/coasterLength));
+      const u=i/mineGapSamples,f=coasterFrame(u),p=f.p.clone().addScaledVector(f.up,.13);
+      const test=d=>{
+        const b=coasterFrame(mineWrap(u-d/coasterLength)),q=b.p.clone().addScaledVector(b.up,.13);
+        const delta=p.clone().sub(q),dist=delta.length();if(dist<1e-8)return false;delta.multiplyScalar(1/dist);
+        const projection=a=>.82*Math.abs(delta.dot(a.right))+.48*Math.abs(delta.dot(a.up))+.99*Math.abs(delta.dot(a.forward));
+        const dc=p.clone().addScaledVector(f.up,.49).sub(q.clone().addScaledVector(b.up,.49)),len=dc.length();dc.normalize();
+        const full=a=>.76*Math.abs(dc.dot(a.right))+.73*Math.abs(dc.dot(a.up))+.94*Math.abs(dc.dot(a.forward));
+        return dist>=mineClearance&&dist-projection(f)-projection(b)>=.32&&len-full(f)-full(b)>=.18;
+      };
       let lo=0,hi=.25;
-      while(hi<8&&distance(hi)<mineClearance){lo=hi;hi+=.25;}
-      for(let j=0;j<10;j++){const mid=(lo+hi)/2;if(distance(mid)<mineClearance)lo=mid;else hi=mid;}
+      while(hi<10&&!test(hi)){lo=hi;hi+=.25;}
+      for(let j=0;j<11;j++){const mid=(lo+hi)/2;if(!test(mid))lo=mid;else hi=mid;}
       mineGapOffsets[i]=hi/coasterLength;
     }
     mineGapOffsets[mineGapSamples]=mineGapOffsets[0];
+    }
+    rebuildMineGaps();coasterLayout.gaps=new Float32Array(mineGapOffsets);
     function rearMineU(u){
       const t=mineWrap(u)*mineGapSamples,i=Math.floor(t);
       return mineWrap(u-THREE.MathUtils.lerp(mineGapOffsets[i],mineGapOffsets[i+1],t-i));
@@ -5024,7 +5174,7 @@
 
     function pinchZoom(ratio) {
       if (cameraMode !== "third" || !Number.isFinite(ratio) || ratio <= 0) return;
-      if(isManagement()){cameraDistance=THREE.MathUtils.clamp(cameraDistance/ratio,20,75);return;}
+      if(isManagement()){managerTowerOverview=false;cameraDistance=THREE.MathUtils.clamp(cameraDistance/ratio,20,75);return;}
       if(ridingPirate){pirateOrbitDistance=THREE.MathUtils.clamp(pirateOrbitDistance/ratio,6,15);}
       else if(insideCastle){cameraDistance=THREE.MathUtils.clamp(cameraDistance/ratio,6,12);}
       else if(ridingSkyfall){
@@ -5120,7 +5270,7 @@
 
     renderer.domElement.addEventListener("wheel", e => {
       if(gameScreen!=="play")return;
-      if(isManagement()){cameraDistance=THREE.MathUtils.clamp(cameraDistance+e.deltaY*.025,20,75);return;}
+      if(isManagement()){managerTowerOverview=false;cameraDistance=THREE.MathUtils.clamp(cameraDistance+e.deltaY*.025,20,75);return;}
       if (cameraMode !== "third") return;
       if(ridingPirate){pirateOrbitDistance=THREE.MathUtils.clamp(pirateOrbitDistance+e.deltaY*.015,6,15);return;}
       if(insideCastle){cameraDistance=THREE.MathUtils.clamp(cameraDistance+e.deltaY*.015,6,12);return;}
@@ -5557,7 +5707,7 @@
       for(let i=0;i<=n;i++)grade[i]=curve.getTangentAt(i/n).normalize().y;
       return {length,n,grade};
     }
-    const coasterPhysics=makeTrackPhysics(coasterCurve,coasterLength);
+    let coasterPhysics=makeTrackPhysics(coasterCurve,coasterLength);
     let coasterThrillLevel=1;
     const boatPhysics=makeTrackPhysics(boatCurve,boatLength);
     function trackGrade(track,u){
@@ -5582,6 +5732,25 @@
     }
     function coasterAcceleration(u,v){
       const grade=trackGrade(coasterPhysics,u),level=coasterThrillLevel;
+      if(level>=2){
+        const sections=coasterLayout.sections,seg=sections.find(x=>u<x.end)||sections.at(-1);
+        const progress=(u-seg.start)/(seg.end-seg.start),external=-rideGravity*grade-.12-.009*v*v;
+        const remaining=Math.max(.000001,(1-u)*coasterLength);
+        // Physical stopping-distance prediction starts on the final descent if the station is close.
+        if(seg.kind==="brake"||(u>=sections.at(-2).start&&v*v/(2*remaining)>2.0))
+          return stationAcceleration(coasterPhysics,u,v,external,2.5,2.2,12,1.8);
+        if(seg.kind==="lift")return governedAcceleration(v,[0,1.8,1.65,1.48,1.36][level-1],external,2.5,7);
+        if(seg.kind==="drive")return governedAcceleration(v,seg.label==="離開車站"?2.1:level===2?2.5:3.3,external,2.7,7);
+        if(seg.kind==="loop"){
+          // Powered anti-stall rail in the first half; gravity takes over beyond the crest.
+          if(progress<.56&&v<7.5)return governedAcceleration(v,7.8,external,5.5,10);
+          return v>17?Math.min(external,governedAcceleration(v,17,external,3,9)):external;
+        }
+        if(seg.kind==="roll")return governedAcceleration(v,4.5,external,3,8);
+        if(v>18)return Math.min(external,governedAcceleration(v,18,external,2.5,10));
+        if(v<1.8&&grade>-.03)return governedAcceleration(v,2.5,external,2.5,6);
+        return external;
+      }
       const m=UPGRADE_RIDES.coaster.speed[level-1];
       const external=-rideGravity*grade-.17/m-(.020/(m*m))*v*v;
       // Lift chain: powered ascent rather than gravity magically making uphill faster.
@@ -5634,6 +5803,10 @@
     }
 
     function coasterStage(u){
+      if(coasterThrillLevel>=2){
+        if(caveEnd>caveStart&&u>=caveStart&&u<caveEnd)return "穿越晶礦隧道";
+        return (coasterLayout.sections.find(x=>u<x.end)||coasterLayout.sections.at(-1)).label;
+      }
       if(u<.08)return "離開車站";
       if(u<.30)return "爬升礦山";
       if(u<.39)return "山頂觀景";
@@ -6428,7 +6601,7 @@
       }
       if(rideEnabled("coaster")){
       rect(41.5,-1.5,19.2,29.6,"#ad8a69","#d0b18b");
-      route(coasterCurve.getPoints(36).map(p=>[p.x,p.z]),"#4d4d63",.70);
+      route(coasterCurve.getSpacedPoints(Math.ceil(coasterLength/1.3)).map(p=>[p.x,p.z]),"#4d4d63",.70);
       }
       if(rideEnabled("boat")){
       rect(-43.3,0,26.6,38.3,"#557658","#9bb18b");
@@ -6551,7 +6724,7 @@
     }
     // 場景根節點直接方塊是固定圍欄、花草、路燈、地面；不遞迴處理任何角色或設施。
     for(const [parent,name] of [[scene,"central"],[amberLand,"amber-land"],[lostLand,"lost-land"],
-      [starLand,"star-land"],[castle,"castle"],[coasterZone,"mine"],[boatZone,"river"],
+      [starLand,"star-land"],[castle,"castle"],[coasterZone,"mine"],[mineRockGroup,"mine-rock"],[caveGroups.get(1),"mine-cave"],[boatZone,"river"],
       [skyfallStructure,"skyfall-tower"],[skyfallMastBase,"skyfall-mast"],[skyfallCrownBase,"skyfall-crown"],[skyfallWalkway,"skyfall-walkway"],[skyfallWestBase,"skyfall-carriage"],
       [wishGarden,"wish-garden"],[southLand,"arrival"],[ticketGroup,"tickets"],[restroomGroup,"restrooms"],[parkingGroup,"parking"],[torchGroup,"river-torches"],[pirateZone,"pirate"],[pirateShip,"pirate-ship"],[castleInterior,"castle-interior"],...paradeFloats.map((f,i)=>[f.root,"parade-"+i])]){
       batchStaticBoxes(parent,name);
@@ -6600,10 +6773,10 @@
     }
     function syncRideFov(){
       // Vertical field-of-view: wider in portrait so horizontal view does not collapse.
-      const target=ridingDark?(cameraMode==="first"?(camera.aspect<1?100:78):(camera.aspect<1?94:72)):(ridingPirate||insideCastle)?(camera.aspect<1?70:55):isManagement()?38+27*towerManagerFocus():38;
+      const target=ridingCoaster&&coasterThrillLevel>=2?(cameraMode==="first"?(camera.aspect<1?72:58):(camera.aspect<1?61:48)):ridingDark?(cameraMode==="first"?(camera.aspect<1?100:78):(camera.aspect<1?94:72)):(ridingPirate||insideCastle)?(camera.aspect<1?70:55):isManagement()?38+27*towerManagerFocus():38;
       if(camera.fov!==target){camera.fov=target;camera.updateProjectionMatrix();}
     }
-    // v0.18.1.1：同乘遊客是低多邊形、可重用的視覺代表，不會改變營運客流或收入。
+    // v0.18.1.2：同乘遊客是低多邊形、可重用的視覺代表，不會改變營運客流或收入。
     // 座位座標以座面為原點；合併所有方塊與頂點色，每位乘客只需一個 mesh。
     const passengerPalette=[0xa86583,0x648b9d,0xc99b56,0x779774,0x8876ad,0xb86c57,0x568d88];
     function makePassengerGeometry(color,index,onHorse=false){
@@ -7352,9 +7525,10 @@
       if(theme>=3&&!pirateFx)pirateFx=makePirateEffects();
       if(pirateFx)for(const m of [pirateFx.water,pirateFx.smoke,pirateFx.flash,pirateFx.rain])m.visible=false;
     }
-    // ---------- v0.18.1.1：礦山與天穹獨立升級 ----------
+    // ---------- v0.18.1.2：礦山與天穹獨立升級 ----------
     // Allocate only when a level is purchased/previewed. Each prototype remains cached.
-    const mineThemeGroups=[],mineThemeGlow=[],mineThemeColors=[
+    let mineThemeGroups=[],mineThemeGlow=[];
+    const mineThemeCache=new Map(),mineThemeColors=[
       null,
       {cart:0x436b65,trim:0xd2ad6d,roof:0x44636b,rail:0xb9c9bd,wood:0x735746,rock:[0x9d7d61,0xc79f73,0x776350,0xa68d72],light:0xffc27b,accent:0xffc16e},
       {cart:0x287c74,trim:0xb7e6b3,roof:0x397d72,rail:0xbde5cb,wood:0x426965,rock:[0x557d73,0x779a87,0x3a5c61,0x95b2a2],light:0x88ffe1,accent:0x87ffd4},
@@ -7375,7 +7549,7 @@
       mineThemeGlow[level]=[glow,accent2];
       function crystal(x,y,z,r,h,color=glow){const m=new THREE.Mesh(new THREE.OctahedronGeometry(1,0),color);m.position.set(x,y,z);m.scale.set(r,h,r);m.rotation.z=.17*Math.sin(x+z);g.add(m);return m;}
       // Decorations stay above existing rock stacks, away from the rail corridors.
-      const peaks=[[39.5,4.6,-5.8],[40.1,5.1,1],[40,2.8,6],[36.3,5.6,-15.2],[45.2,5.5,-15.4]];
+      const peaks=coasterLayout.level===1?[[39.5,4.6,-5.8],[40.1,5.1,1],[40,2.8,6],[36.3,5.6,-15.2],[45.2,5.5,-15.4]]:[];
       if(level===2){
         // Industrial mine: copper turbine on the station roof; repeat portal timber beams.
         addBox(34.05,5.31,5.4,1.92,.43,1.48,trim,g);
@@ -7383,7 +7557,7 @@
         addCylinder(34.05,6.08,5.4,.62,.62,.14,trim,g);
         addCylinder(34.05,6.20,5.4,.38,.38,.22,glow,g);
         for(const z of [3.0,7.75])addBox(31.91,3.87,z,.18,.24,.36,glow,g);
-        for(let i=0;i<5;i++){
+        for(let i=0;i<(caveEnd>caveStart?5:0);i++){
           const u=caveStart+(caveEnd-caveStart)*(i+.5)/5;
           for(const side of [-1,1])trackPart(u,side*1.71,1.95,0,.13,1.55,.18,trim,g);
           trackPart(u,0,2.70,0,3.45,.12,.19,trim,g);
@@ -7412,7 +7586,7 @@
             crystal(x+.56,y+.69,z-.22,.46,.97,accent2);
           }
         }
-        for(let i=0;i<12;i++){
+        for(let i=0;i<(caveEnd>caveStart?12:0);i++){
           const u=caveStart+(caveEnd-caveStart)*(i+.5)/12;
           for(const side of [-1,1]){
             if(level===4){
@@ -7449,8 +7623,30 @@
         const m=new THREE.Mesh(g,parts[0].material);m.castShadow=parts[0].castShadow;m.receiveShadow=parts[0].receiveShadow;cart.add(m);
       }
     }
+    function selectMineLayout(thrill){
+      if(coasterLayout.level===thrill)return;
+      for(const g of mineThemeGroups)if(g){g.visible=false;g.parent?.remove(g);}
+      mineThemeCache.set(coasterLayout.level,{groups:mineThemeGroups,glow:mineThemeGlow});
+      coasterLayout=prepareCoasterLayout(thrill);coasterCurve=coasterLayout.curve;coasterLength=coasterLayout.length;
+      coasterPhysics=coasterLayout.physics??(coasterLayout.physics=makeTrackPhysics(coasterCurve,coasterLength));
+      if(!coasterTrackGroups.has(thrill))makeCoasterTrack(coasterLayout);
+      for(const [lv,g] of coasterTrackGroups){g.visible=lv===thrill;if(g.visible)coasterZone.add(g);else g.parent?.remove(g);}
+      mineRockGroup.visible=thrill===1;
+      mineEdgeRocks.visible=thrill>=2;
+      [caveStart,caveEnd]=coasterLayout.cave??(coasterLayout.cave=chooseMineCave(coasterLayout));
+      if(!caveGroups.has(thrill)){const g=makeMineCave();batchStaticBoxes(g,"mine-cave-"+thrill);}
+      for(const [lv,g] of caveGroups){g.visible=lv===thrill;if(g.visible)coasterZone.add(g);else g.parent?.remove(g);}
+      cavePanelDepth=caveGroups.get(thrill).userData.depth;
+      if(caveEnd>caveStart){const f=coasterFrame((caveStart+caveEnd)/2);caveLight.position.copy(f.p).addScaledVector(f.up,2.45);}
+      else caveLight.position.set(34,3.2,5.4);
+      const cache=mineThemeCache.get(thrill);mineThemeGroups=cache?.groups??[];mineThemeGlow=cache?.glow??[];
+      if(coasterLayout.gaps)mineGapOffsets.set(coasterLayout.gaps);
+      else{rebuildMineGaps();coasterLayout.gaps=new Float32Array(mineGapOffsets);}
+      mapDrawn=false;mapLabels.replaceChildren();mapLastUpdate=-Infinity;
+    }
     function layoutMineTrain(capacity,thrill,theme){
-      coasterThrillLevel=thrill;mineThemeLevel=theme;
+      if(ridingCoaster&&coasterLayout.level!==thrill)leaveCoaster(true);
+      selectMineLayout(thrill);coasterThrillLevel=thrill;mineThemeLevel=theme;
       const count=UPGRADE_RIDES.coaster.seats[capacity-1]/2;
       while(mineCarts.length<count){
         const cart=new THREE.Group();cart.name="加掛礦車 "+(mineCarts.length+1);
@@ -7461,7 +7657,7 @@
       for(let i=2;i<mineCarts.length;i++)mineCarts[i].visible=i<count;
       poseMineTrain(ridingCoaster?coasterU:0);
       if(theme>1&&!mineThemeGroups[theme])mineThemeGroups[theme]=makeMineTheme(theme);
-      for(let i=2;i<=5;i++)if(mineThemeGroups[i])mineThemeGroups[i].visible=i===theme;
+      for(let i=2;i<=5;i++)if(mineThemeGroups[i]){const g=mineThemeGroups[i];g.visible=i===theme;if(g.visible){if(!g.parent)coasterZone.add(g);}else g.parent?.remove(g);}
       const d=mineThemeColors[theme-1],colors=d?[d.cart,d.trim,d.roof,d.rail,d.wood,...d.rock]:mineBaseColors;
       mineBaseMaterials.forEach((m,i)=>m.color.setHex(colors[i]));
       crystalMat.color.setHex(d?d.accent:baseMineCrystal[0]);crystalMat.emissive.setHex(d?d.accent:baseMineCrystal[1]);
@@ -7536,7 +7732,7 @@
       }
       batchStaticBoxes(root,"tower-extension-"+level);skyfallStructure.add(root);return root;
     }
-    // v0.18.1.1: themed cabin shells and real seat modules; same seat anchors/capacity.
+    // v0.18.1.2: themed cabin shells and real seat modules; same seat anchors/capacity.
     const towerCabinShells=[],towerWestThemes=[],towerThemeMotion=[];
     function towerMesh(group,geo,material,x,y,z){
       const mesh=new THREE.Mesh(geo,material);mesh.position.set(x,y,z);mesh.castShadow=false;mesh.receiveShadow=true;group.add(mesh);return mesh;
@@ -7954,8 +8150,8 @@
         }else if(ridingCoaster){
           const f=coasterFrame(coasterU);
           eye=mineTrain.localToWorld(new THREE.Vector3(-.27,1.30,-.05));
-          yaw=Math.atan2(f.forward.x,f.forward.z)+coasterLookYaw;
-          pitch=THREE.MathUtils.clamp(Math.asin(f.forward.y)*.88+coasterLookPitch,-1.15,1.15);
+          yaw=coasterLookYaw;pitch=coasterLookPitch;
+          pirateOrientation=f.q; // local up follows the rails through every inversion
         }else if(ridingFerris && currentFerrisCabin) {
           // 置於座艙窗內、腰牆上方；面向園區中央的高空景觀。
           eye=currentFerrisCabin.group.localToWorld(new THREE.Vector3(0,-.55,-.18));
@@ -8014,8 +8210,11 @@
             const back=coasterFrame(Math.max(0,coasterU-2.6/coasterLength));
             camera.position.copy(back.p).addScaledVector(back.up,1.9);
           }else{
-            const yaw=Math.atan2(f.forward.x,f.forward.z)+Math.PI+coasterOrbitYaw;
-            camera.position.copy(target).add(new THREE.Vector3(Math.sin(yaw)*coasterOrbitDistance,2.9,Math.cos(yaw)*coasterOrbitDistance));
+            // Chase from the track frame, not atan2 of an almost vertical tangent.
+            const offset=f.forward.clone().multiplyScalar(-Math.cos(coasterOrbitYaw)*coasterOrbitDistance)
+              .addScaledVector(f.right,Math.sin(coasterOrbitYaw)*coasterOrbitDistance).addScaledVector(f.up,2.9);
+            camera.position.copy(target).add(offset);camera.position.y=Math.max(.6,camera.position.y);
+            if(Math.abs(f.forward.y)>.94)camera.up.copy(f.up);
           }
           camera.lookAt(target);
         }else if(ridingFerris && currentFerrisCabin) {
@@ -8223,7 +8422,7 @@
     function locateBuildPlot(mark=true){
       if(!isManagement()||gameScreen!=="play"||!buildOpen||buildPage!=="detail"||!Object.hasOwn(BUILD_PLOTS,buildSelected))return false;
       const p=BUILD_PLOTS[buildSelected];
-      clearHeldInputs();managerAnchor.set(p.x,0,p.z);cameraAngle=Math.PI/4;cameraDistance=p.zoom;managerYaw=cameraAngle;managerZoom=cameraDistance;
+      clearHeldInputs();managerTowerOverview=buildSelected==="skyfall"&&rideEnabled("skyfall");managerAnchor.set(p.x,0,p.z);cameraAngle=Math.PI/4;cameraDistance=managerTowerOverview?65:p.zoom;managerYaw=cameraAngle;managerZoom=cameraDistance;
       if(mark)buildPanelScroll=wp("careerBuildPanel").scrollTop||0;
       buildPreviewActive=mark;refreshBuildPanel();return true;
     }
@@ -8410,7 +8609,7 @@
       careerPaused=careerState.paused;careerClockRate=careerState.clockRate;lastCareerDay=parkDayNumber;careerAutosave=0;
       manualNightShowAge=0;manualParadeAge=0;nightShowKey="";insideCastle=false;
       applyCareerWorld();recoverExperiencePose();
-      managerAnchor.set(0,0,5);managerYaw=Math.PI/4;managerZoom=42;
+      managerTowerOverview=false;managerAnchor.set(0,0,5);managerYaw=Math.PI/4;managerZoom=42;
       if(isManagement()){cameraMode="third";cameraAngle=managerYaw;cameraDistance=managerZoom;refreshViewUI();}
       resetVisitorSchedule(careerState.started?parkHour:0);lastOperatingOpen=null;lastRideAccess=null;syncParkOperations();
       updateParade(0,0);updateNightShows(0,0);goalOpen=false;refreshSessionUI();lastFrameTime=null;resetPerf();
@@ -8430,7 +8629,7 @@
       if(!isCareer()||gameScreen!=="play"||!canChangeSession())return false;
       const wasManagement=isManagement();captureCareerState();stopSessionInputs();goalOpen=false;
       if(wasManagement){managerYaw=cameraAngle;managerZoom=cameraDistance;parkMode="experience";recoverExperiencePose();}
-      else{parkMode="management";cameraMode="third";cameraAngle=managerYaw;cameraDistance=managerZoom;managerAnchor.copy(player.position);refreshViewUI();}
+      else{managerTowerOverview=false;parkMode="management";cameraMode="third";cameraAngle=managerYaw;cameraDistance=managerZoom;managerAnchor.copy(player.position);refreshViewUI();}
       lastOperatingOpen=null;lastRideAccess=null;syncParkOperations();refreshSessionUI();saveCareer();
       showToast(wasManagement?"已切換體驗模式，與營運使用同一座樂園。":"已切換營運模式。");return true;
     }
@@ -8447,13 +8646,14 @@
       let right=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0)+joystickX;
       const strength=Math.max(1,Math.hypot(forward,right));
       forward/=strength;right/=strength;
+      if(Math.hypot(forward,right)>.03)managerTowerOverview=false;
       const speed=.28*frameScale,sa=Math.sin(cameraAngle),ca=Math.cos(cameraAngle);
       managerAnchor.x=THREE.MathUtils.clamp(managerAnchor.x+speed*(-sa*forward+ca*right),-58,54);
       managerAnchor.z=THREE.MathUtils.clamp(managerAnchor.z+speed*(-ca*forward-sa*right),-57,49);
       managerYaw=cameraAngle;managerZoom=cameraDistance;
     }
     function towerManagerFocus(){
-      if(!isManagement()||!rideEnabled("skyfall")||rideLevel("skyfall","thrill")<2)return 0;
+      if(!managerTowerOverview||!isManagement()||!rideEnabled("skyfall")||rideLevel("skyfall","thrill")<2)return 0;
       const d=Math.hypot(managerAnchor.x-skyfallCenter.x,managerAnchor.z-skyfallCenter.z);
       return (1-THREE.MathUtils.smoothstep(d,2.5,12))*THREE.MathUtils.smoothstep(cameraDistance,30,47);
     }
@@ -8657,7 +8857,7 @@
       if(!canDevEdit())return false;
       const id=readDevRide(),p=BUILD_PLOTS[id];
       if(isManagement()){
-        managerAnchor.set(p.x,0,p.z);cameraAngle=Math.PI/4;cameraDistance=id==="skyfall"?Math.max(p.zoom,rideLevel("skyfall","thrill")>=4?65:rideLevel("skyfall","thrill")>=2?49:p.zoom):p.zoom;managerYaw=cameraAngle;managerZoom=cameraDistance;
+        managerTowerOverview=id==="skyfall";managerAnchor.set(p.x,0,p.z);cameraAngle=Math.PI/4;cameraDistance=id==="skyfall"?Math.max(p.zoom,rideLevel("skyfall","thrill")>=4?65:rideLevel("skyfall","thrill")>=2?49:p.zoom):id==="coaster"?Math.max(p.zoom,rideLevel("coaster","thrill")>=4?57:p.zoom):p.zoom;managerYaw=cameraAngle;managerZoom=cameraDistance;
       }else{
         if(!rideEnabled(id)){devFeedback("請先建造該設施。");return false;}
         const stations={carousel:new THREE.Vector3(-6.7,0,4),ferris:ferrisStation,pirate:pirateStation,skyfall:skyfallStation,coaster:coasterStation,boat:boatStation,dark:darkStation};
