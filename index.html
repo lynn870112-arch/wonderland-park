@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Wonderland Park｜奇幻樂園 v0.18.2.1</title>
+  <title>Wonderland Park｜奇幻樂園 v0.18.2.1.1</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -449,7 +449,7 @@
     @media (orientation:landscape) and (max-height:520px){
       #rideExitPanel{right:calc(var(--dock-right) + 88px);bottom:max(14px,calc(env(safe-area-inset-bottom,0px) + 10px));}
     }
-    /* v0.18.2.1: shared career / experience and independent demo. */
+    /* v0.18.2.1.1: shared career / experience and independent demo. */
     [hidden]{display:none!important}
     .wp-button{font-size:13px;font-weight:700;line-height:1.35;font-family:inherit;color:#fff0c4;background:#354c5c;border:1px solid #d4ba83;border-radius:2px;min-height:40px;padding:8px 10px;cursor:pointer;touch-action:manipulation;box-shadow:2px 2px 0 #17293799}
     .wp-button:disabled{opacity:.42;cursor:not-allowed;box-shadow:none}
@@ -493,7 +493,7 @@
     .time-options .career-hidden[hidden]{display:none!important}
     @media(max-width:560px){.wp-start-card{padding:16px}.wp-menu-actions button{min-height:48px;padding:7px 10px}.wp-start-card .menu-sub{margin-bottom:12px}#sessionControls{gap:3px;margin-top:5px}#sessionControls .wp-button{min-height:34px;padding:4px 6px;font-size:10px}#careerStats{font-size:10px}#careerGoalPanel{width:min(240px,calc(100vw - 24px));top:50%;max-height:calc(100dvh - 40px)}}
     @media(orientation:landscape) and (max-height:520px){#mainMenu{place-items:start center;padding:10px}.wp-start-card{margin:0 auto;width:min(470px,100%);padding:13px}.wp-start-card .menu-sub{margin:4px 0 9px}.wp-menu-actions{grid-template-columns:1fr 1fr}.wp-menu-actions button{font-size:14px;min-height:45px;padding:7px}.wp-start-card h1{font-size:22px}#careerGoalPanel{width:220px;max-height:calc(100dvh - 24px)}}
-    /* v0.18.2.1: compact session header, three separate stats and vertical icon rail. */
+    /* v0.18.2.1.1: compact session header, three separate stats and vertical icon rail. */
     :root{
       --hud-left:max(14px,calc(env(safe-area-inset-left,0px) + 8px));
       --hud-width: min(310px,calc(100vw - var(--hud-left) - var(--dock-right) - var(--dock-width) - 10px));
@@ -608,7 +608,7 @@
       .touch-controls #joystick{left:calc(var(--hud-left) + var(--hud-icon) + 12px);width:96px;height:96px}
       .touch-controls #joystickKnob{width:38px;height:38px}
     }
-    /* v0.18.2.1 - aligned interaction notice, destination-aware mode icon, icon-only controls. */
+    /* v0.18.2.1.1 - aligned interaction notice, destination-aware mode icon, icon-only controls. */
     #sessionMode[data-target-mode="experience"] .mode-management,
     #sessionMode[data-target-mode="management"] .mode-experience,
     #careerPause[data-action="play"] .career-pause,
@@ -641,7 +641,7 @@
         left:calc(var(--hud-left) + var(--hud-icon) + 12px);
       }
     }
-    /* v0.18.2.1: balanced park header and on-demand financial panel. */
+    /* v0.18.2.1.1: balanced park header and on-demand financial panel. */
     .wp-start-card h1,#hud #careerNameLine,.touch-controls #hud #careerNameLine{
       font-family:"Arial Black","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;font-weight:900;
     }
@@ -697,7 +697,7 @@
       #careerHeader{padding:4px 8px;gap:7px}
       #careerFinancePanel{top:var(--hud-rail-top);left:calc(var(--hud-left) + var(--hud-icon) + 9px);max-height:calc(100dvh - var(--hud-rail-top) - max(14px,env(safe-area-inset-bottom,0px)))}
     }
-    /* v0.18.2.1 — passive overview, upper gameplay controls, lower business actions. */
+    /* v0.18.2.1.1 — passive overview, upper gameplay controls, lower business actions. */
     :root{
       --hud-stats-h:48px;
       --top-dock-stack:140px;
@@ -899,7 +899,7 @@
       body.wp-management,body[data-wp-mode="demo"]{--nav-cols:2;--nav-rows:2}
     }
 
-    /* v0.18.2.1 — aligned overview, non-blocking tool rail and facility catalogue. */
+    /* v0.18.2.1.1 — aligned overview, non-blocking tool rail and facility catalogue. */
     body.wp-management{
       --nav-start:var(--hud-rail-top);
       --top-dock-stack:calc(var(--hud-head-h) + var(--hud-stats-h) + 2 * var(--hud-gap) + var(--nav-height));
@@ -965,7 +965,7 @@
       .build-catalog-grid{grid-template-columns:minmax(0,1fr)}
     }
 
-    /* v0.18.2.1 — consistent clock bars, close icon, two-step construction catalogue. */
+    /* v0.18.2.1.1 — consistent clock bars, close icon, two-step construction catalogue. */
     body:not(.wp-management){
       --nav-start:var(--hud-rail-top);
       --top-dock-stack:calc(var(--hud-head-h) + var(--hud-gap) + var(--nav-height));
@@ -976,7 +976,7 @@
     #uiDock #sessionControls #viewToggle{gap:2px;padding:2px 0}
     #uiDock #sessionControls #viewToggle svg{width:21px;height:21px}
     body.wp-management #rideStatus{display:none!important}
-    /* v0.18.2.1: half-size close square, anchored at the upper right without enlarging the header. */
+    /* v0.18.2.1.1: half-size close square, anchored at the upper right without enlarging the header. */
     #uiPanels .dock-panel .dock-heading,#careerBuildPanel .build-head,
     #careerFinancePanel .finance-head,#careerGoalPanel .goal-head,
     #rideExitPanel .dock-heading,#panel .dock-heading{
@@ -1054,7 +1054,7 @@
     #carouselDeckPanel p{margin:4px 0 10px;font-size:12px;color:#d0e0d3}
     #carouselDeckPanel .deck-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
     #carouselDeckPanel .deck-grid button{min-height:48px;line-height:1.3}
-    /* v0.18.2.1: private-by-convention test workspace, no extra controls in the ordinary park. */
+    /* v0.18.2.1.1: private-by-convention test workspace, no extra controls in the ordinary park. */
     #menuDevEntry{display:block;margin:6px auto 0;padding:6px 12px;min-height:32px;border:0;background:none;color:#a8c1b8;font:inherit;font-size:11px;cursor:pointer;touch-action:manipulation}
     #menuDevEntry:focus-visible{outline:2px solid #c3f3e3}
     #menuDevPin input,#devPanel input,#devPanel select{width:100%;min-width:0;min-height:40px;border:1px solid #aabca4;border-radius:2px;background:#172d3b;color:#fff0c4;font:inherit;font-size:16px;padding:6px 8px;box-sizing:border-box}
@@ -1079,7 +1079,7 @@
     #devPanel .dev-wide{grid-column:1/-1}
     #devPanel #devReset{border-color:#b99d85;color:#f6d9bf;background:#594c43}
     #devPanel .dev-summary{color:#f6e4b4;font-weight:700}
-    /* v0.18.2.1 — one low, balanced management toolbar, with safe-area spacing. */
+    /* v0.18.2.1.1 — one low, balanced management toolbar, with safe-area spacing. */
     body.wp-management{
       --op-height:56px;
       --op-bottom:env(safe-area-inset-bottom,0px);
@@ -1130,7 +1130,7 @@
       <div class="career-stat rating"><span class="stat-label">評分</span><strong id="careerRating" aria-label="樂園評分 70">70分</strong></div>
     </div>
   </header>
-  <div id="gameSignature" aria-label="Wonderland Park 版本 0.18.2.1">✦ WONDERLAND PARK · v0.18.2.1</div>
+  <div id="gameSignature" aria-label="Wonderland Park 版本 0.18.2.1.1">✦ WONDERLAND PARK · v0.18.2.1.1</div>
 
   <div id="help">
     移動：WASD 或方向鍵／點擊地面<br>
@@ -1233,7 +1233,7 @@
   <canvas id="game"></canvas>
   <div id="mainMenu" role="dialog" aria-modal="true" aria-label="Wonderland Park 主選單">
     <div class="wp-start-card">
-      <h1>✦ WONDERLAND PARK</h1><p class="menu-sub">奇幻樂園 · 像素版 0.18.2.1</p>
+      <h1>✦ WONDERLAND PARK</h1><p class="menu-sub">奇幻樂園 · 像素版 0.18.2.1.1</p>
       <section id="menuHome">
         <div class="wp-menu-actions">
           <button id="menuManage" class="wp-button primary" type="button">營運模式<small id="menuManageDesc">建立自己的夢想樂園</small></button>
@@ -1489,7 +1489,7 @@
     }
   </script>
 
-  <div id="startupStatus" style="position:fixed;top:125px;left:20px;right:20px;z-index:100;background:#26364b;color:white;padding:16px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere">正在載入遊戲引擎…（像素樂園 v0.18.2.1）</div>
+  <div id="startupStatus" style="position:fixed;top:125px;left:20px;right:20px;z-index:100;background:#26364b;color:white;padding:16px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere">正在載入遊戲引擎…（像素樂園 v0.18.2.1.1）</div>
   <script>
     window.addEventListener('error', function(e) { document.getElementById('startupStatus').style.display='block'; document.getElementById('startupStatus').textContent='遊戲錯誤：'+(e.message || '資源載入失敗')+' '+(e.lineno || ''); });
     window.addEventListener('unhandledrejection', function(e) { document.getElementById('startupStatus').style.display='block'; document.getElementById('startupStatus').textContent='遊戲錯誤：'+String(e.reason); });
@@ -1499,7 +1499,7 @@
     try {
     const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
     status.textContent = '引擎載入成功，正在建立樂園…';
-    // v0.18.2.1: data model is separate from the existing render/ride simulation.
+    // v0.18.2.1.1: data model is separate from the existing render/ride simulation.
     // Roadmap: v0.18.2 adds boat/dark upgrades; then autonomous cycles/boarding for the five currently idle rides; then build show infrastructure (fireworks plaza, fountain,
     // parade base and stage); upgrade production quality independently; manage schedules
     // and show operating costs in a dedicated activity panel. Upgrade spending is an optional v1 ledger field; older saves migrate without changes.
@@ -1520,7 +1520,7 @@
       ferris:{seats:[20,22,24,26,28],speed:[1,44/40,44/36,44/32,44/28],themes:["經典彩艙","翡翠觀景電車","琥珀寶石纜艙","極光太空艙","珍珠水晶球艙"]},
       pirate:{seats:[8,10,12,14,16],speed:[1.06,1.22,1.43,Math.PI/2,2*Math.PI],themes:["經典帆船","藏寶港口","浪花航道","海戰波浪劇場","暴風海戰・巨浪"]},
       coaster:{seats:[4,8,12,12,16],trains:[1,2,3,3,4],speed:[1,1.15,1.30,1.46,1.64],themes:["琥珀礦山","蒸汽機械城","翡翠神殿","熔岩領域","星際裂隙"]},
-      boat:{seats:[4,8,12,16,20],boats:[1,2,3,4,5],speed:[6,9,12,13.5,17],themes:["遠古失落世界","巨獸雨林","水晶秘境","火山巨獸島","失落海神國"]},
+      boat:{seats:[4,8,12,16,20],boats:[1,2,3,4,5],speed:[6,9,12,13.5,17],themes:["遠古失落世界","幻光花境","水晶秘境","幻影古堡","失落海神國"]},
       skyfall:{seats:[3,6,8,10,12],speed:[30,45,60,80,100],themes:["天穹觀測塔","蒸汽機械塔","浮空神殿","UFO 引力塔","星際母艦"]},
     });
     const UPGRADE_AXES={capacity:"容客量",thrill:"刺激度",theme:"主題度"};
@@ -1548,13 +1548,13 @@
       if(axis==="capacity"&&id==="coaster")return d.trains[i]+" 列車・每列 4 席"+(level>=4?"・上下車分流":"")+"（依軌道分區調度）";
       if(axis==="capacity"&&id==="skyfall")return d.seats[i]+" 席・"+["單面座椅","雙面座椅","三面座椅","四面座椅","四面滿載"][i];
       if(axis==="capacity")return d.seats[i]+" 席"+(id==="carousel"&&level>=4?"・雙層":id==="ferris"&&level>=3?"・"+["","","加大輪體","巨型輪體","超大型輪體"][i]:id==="pirate"&&level>=3?"・"+["","","加長船身","大型戰船","巨型戰船"][i]:"");
-      if(axis==="theme"&&id==="boat")return d.themes[i]+"・"+["史前河流","巨蕨與翼龍","晶洞瀑布","熔岩巨獸","海神殿與巨型海龍"][i];
+      if(axis==="theme"&&id==="boat")return d.themes[i]+"・"+["史前巨獸","開花機關與光蝶","發光晶洞與水晶瀑布","幽靈、機關城門","海神殿、貝殼珍珠與水柱"][i];
       if(axis==="theme"&&id==="coaster")return d.themes[i]+"・"+["經典晶礦","齒輪蒸汽","守護石像與瀑布","火山熔岩","星核與探測器"][i];
       if(axis==="theme")return d.themes[i];
       if(id==="carousel")return (d.speed[i]*60/(2*Math.PI)).toFixed(1)+" 圈／分鐘"+(level>=3?"・柔和起伏":"");
       if(id==="ferris")return (44/d.speed[i]).toFixed(1)+" 秒／圈";
       if(id==="coaster")return ["71m・經典礦山","115m・高空駝峰","157m・垂直迴旋","177m・迴旋＋螺旋翻滾","268m・雙迴旋＋高空陡降"][i];
-      if(id==="boat")return "約 "+d.speed[i]+" m 落差・"+(level>=4?"雙段俯衝":"單段俯衝")+"・"+[84,87,91,100,110][i]+"m 水道";
+      if(id==="boat")return "約 "+d.speed[i]+" m 落差・"+["正向單段俯衝","正向單段俯衝","短程倒退＋單段俯衝","長程倒退＋雙段正向俯衝","雙段倒退俯衝"][i];
       if(id==="skyfall")return d.speed[i]+" m 最高位置・"+(level>=3?3:2)+" 次落下";
       return level===5?"漸增擺幅・360° 翻轉":level===4?"90° 垂直擺盪":"目標擺幅 "+Math.round(d.speed[i]*180/Math.PI)+"°";
     }
@@ -2846,8 +2846,18 @@
     }
     function boatBaseU(u){return boatCurve===boatBaseCurve?u:boatArcAtT(boatBaseCurve,boatCurve.getUtoTmapping(u));}
     function boatNewU(u){return boatCurve===boatBaseCurve?u:boatArcAtT(boatCurve,boatBaseCurve.getUtoTmapping(u));}
-    const boatChannel=new THREE.Group(),boatArchGroup=new THREE.Group(),boatForest=new THREE.Group();
-    boatZone.add(boatChannel,boatArchGroup,boatForest);
+    const boatChannel=new THREE.Group(),boatArchGroup=new THREE.Group(),boatForest=new THREE.Group(),boatDinoGroup=new THREE.Group(),boatTurnPlatforms=new THREE.Group();
+    boatZone.add(boatChannel,boatArchGroup,boatForest,boatDinoGroup,boatTurnPlatforms);
+    // The boat follows the SAME forward-flowing channel. Two stopped, slow turntables
+    // turn its hull around; the water then carries it stern-first. No oncoming traffic.
+    const boatTurnSeconds=4.5;
+    let boatTurns=[],boatTurnRigs=[];
+    function makeBoatTurns(level){
+      const bases=level===3?[.14,.25]:level===4?[.165,.40]:level===5?[.31,.935]:[];
+      return bases.map((b,i)=>({base:b,u:boatNewU(b),s:boatNewU(b)*boatLength,from:i*Math.PI,to:(i+1)*Math.PI}));
+    }
+    function resetBoatFacing(t){t.turnIndex=0;t.turning=false;t.turnAge=0;t.facing=0;}
+
     let boatRapidRanges=[];
     function boatDisplayName(){return UPGRADE_RIDES.boat.themes[boatThemeLevel-1];}
 
@@ -3033,7 +3043,7 @@
     const dinosaurs=[];
     const dinoEye=mat(0x29382f),dinoEyeGold=mat(0xe4bd70),dinoHorn=mat(0xe7d7b1);
     function groupAt(x,z,yaw,scale){
-      const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=yaw;g.scale.setScalar(scale);boatZone.add(g);return g;
+      const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=yaw;g.scale.setScalar(scale);boatDinoGroup.add(g);return g;
     }
     function dinoEyes(parent,x,y,z){
       for(const side of [-1,1]){
@@ -3143,7 +3153,7 @@
     for(const z of [-1.43,1.43])addBox(0,.58,z,1.40,.36,.19,boatHull,lostBoat);
     for(const z of [-.72,.43]){addBox(0,.59,z,1.26,.19,.47,boatDark,lostBoat);addBox(0,.79,z-.21,1.25,.38,.13,boatEdge,lostBoat);}
     const boatNose=addBox(0,.74,1.5,.26,.23,.19,lostLampMat,lostBoat);
-    function poseBoatModel(group,u){
+    function poseBoatModel(group,u,facing=0){
       const f=boatFrame(u),half=1.36/boatLength;
       const bow=boatCurve.getPointAt((u+half)%1),stern=boatCurve.getPointAt((u-half+1)%1);
       // The rigid hull rests across its fore and aft supports, not on one instantaneous
@@ -3152,6 +3162,7 @@
       const up=new THREE.Vector3().crossVectors(forward,right).normalize();
       group.position.copy(f.p);group.position.y=Math.max(f.p.y,(bow.y+stern.y)*.5)+.08;
       group.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(right,up,forward));
+      if(facing)group.quaternion.multiply(new THREE.Quaternion().setFromAxisAngle(trackUp,facing));
     }
     function poseLostBoat(u){poseBoatModel(lostBoat,u);}
     poseLostBoat(0);
@@ -3217,7 +3228,7 @@
         spr.position.copy(base);spr.position.x+=Math.sin(elapsed*.85+phase)*.22;
         spr.position.y+=Math.sin(elapsed*.7+phase)*.12;
       }
-      for(const d of dinosaurs){
+      if(boatThemeLevel===1)for(const d of dinosaurs){
         const t=elapsed+d.phase;
         d.tail.rotation.y=Math.sin(t*1.2)*.13;
         d.neck.rotation.z=Math.sin(t*.75)*.045;
@@ -4182,7 +4193,7 @@
         const p=ridingBoat?lostBoat.position:player.position;
         const nearest=boatTorches.slice().sort((a,b)=>Math.hypot(a.x-p.x,a.z-p.z)-Math.hypot(b.x-p.x,b.z-p.z));
         torchLightPool.forEach((l,i)=>{
-          if(ridingBoat&&lostBoat.position.y>2.5){
+          if(ridingBoat&&(lostBoat.position.y>2.5||boatThemeLevel>1)){
             const f=boatFrame(boatU);l.position.copy(f.p).addScaledVector(f.right,i===0?-2.3:2.3);l.position.y+=1.1;l.intensity=parkNight*80;
           }else{const t=nearest[i];if(t)l.position.set(t.x,t.y,t.z);l.intensity=t?parkNight*95:0;}
         });
@@ -6122,36 +6133,47 @@
     ];
     function boatGuideAngle(u){
       if(!boatGuideEnabled)return 0;
-      const f=boatFrame(u);u=boatBaseU(u);const heading=Math.atan2(f.forward.x,f.forward.z);
+      const f=boatFrame(u),base=boatBaseU(u),vessel=boatPlayerVessel;
+      const heading=Math.atan2(f.forward.x,f.forward.z)+(vessel?.facing??0);
+      // Fade the auto-guide out smoothly when approaching the turning platform.
+      const distance=boatTurns.reduce((d,t)=>Math.min(d,Math.abs(t.s-u*boatLength)),Infinity);
+      const fade=THREE.MathUtils.smoothstep(distance,0,3.2);
+      if(vessel?.turning)return 0;
       let sum=0,weight=0;
-      for(const [a,b,x,z] of boatSceneFocus){
-        if(u<a||u>b)continue;
-        const envelope=THREE.MathUtils.smoothstep(u,a,a+.045)*(1-THREE.MathUtils.smoothstep(u,b-.04,b));
-        const target=Math.atan2(x-f.p.x,z-f.p.z);
-        const delta=Math.atan2(Math.sin(target-heading),Math.cos(target-heading));
-        sum+=THREE.MathUtils.clamp(delta,-1.14,1.14)*envelope;weight+=envelope;
+      const focus=boatThemeLevel===1?boatSceneFocus:boatWorldFocus;
+      for(const [a,b,x,z] of focus){
+        if(base<a||base>b)continue;
+        const edge=Math.min(.045,(b-a)*.35);
+        const envelope=THREE.MathUtils.smoothstep(base,a,a+edge)*(1-THREE.MathUtils.smoothstep(base,b-edge,b));
+        const target=Math.atan2(x-f.p.x,z-f.p.z),delta=Math.atan2(Math.sin(target-heading),Math.cos(target-heading));
+        // A backwards boat must not have its camera automatically yanked to the
+        // actual travel direction. Guide only toward visible nearby scenery.
+        if(Math.abs(delta)>Math.PI*.57)continue;
+        sum+=THREE.MathUtils.clamp(delta,-.72,.72)*envelope;weight+=envelope;
       }
-      return sum/Math.max(1,weight);
+      return fade*sum/Math.max(1,weight);
     }
     function boatStage(u){
-      const base=boatBaseU(u),grade=trackGrade(boatPhysics,u);
-      if(base>.35&&base<.94&&grade>.12)return "攀升水道";
-      if(base>.47&&base<.94&&grade<-.16)return "激流俯衝";
-      u=base;
-      if(boatThemeLevel>1&&u<.59){
-        const cues=[null,null,["巨蕨叢林","恐龍孵化谷","翼龍掠過河谷"],["晶石峽谷","水晶瀑布","遠古寶石洞窟"],["黑岩山谷","火山蒸氣","熔岩巨獸現身"],["珊瑚海岸","海神殿","遠古海龍現身"]][boatThemeLevel];
-        return cues[u<.19?0:u<.39?1:2];
+      const base=boatBaseU(u),grade=trackGrade(boatPhysics,u),vessel=boatPlayerVessel;
+      if(vessel?.turning)return vessel.turnIndex===0?"轉向平台・準備倒退":"轉回正向・準備返航";
+      const backwards=vessel?Math.cos(vessel.facing??0)<-.8:boatTurns.length===2&&u>boatTurns[0].u&&u<boatTurns[1].u;
+      if(base>.35&&base<.94&&grade>.12)return backwards?"倒退攀升水道":"攀升水道";
+      if(base>.47&&base<.94&&grade<-.16)return backwards?"倒退激流俯衝":"激流俯衝";
+      const prefix=backwards?"倒退航行・":"";
+      if(boatThemeLevel>1&&base<.60){
+        const cues=[null,null,["幻光花園","巨花綻放","光蝶之森"],["晶石峽谷","晶光洞窟","水晶瀑布"],["迷霧城郊","幻影城門","幽靈大廳"],["珊瑚海岸","海神之門","珍珠與深海守護者"]][boatThemeLevel];
+        return prefix+cues[base<.19?0:base<.40?1:2];
       }
-      if(u<.06)return "啟航進入雨林";
-      if(u<.19)return "長頸龍河畔";
-      if(u<.31)return "劍龍谷";
-      if(u<.44)return "三角龍棲息地";
-      if(u<.49)return "探索古老遺跡";
-      if(u<.59)return "掠食恐龍現身";
-      if(u<.77)return "攀升遺跡水道";
-      if(u<.81)return "瀑布頂端";
-      if(u<.92)return "激流俯衝";
-      return "平靜返航";
+      if(base<.06)return prefix+"啟航進入雨林";
+      if(base<.19)return prefix+"長頸龍河畔";
+      if(base<.31)return prefix+"劍龍谷";
+      if(base<.44)return prefix+"三角龍棲息地";
+      if(base<.49)return prefix+"探索古老遺跡";
+      if(base<.59)return prefix+"掠食恐龍現身";
+      if(base<.77)return prefix+"攀升水道";
+      if(base<.81)return prefix+"瀑布頂端";
+      if(base<.92)return prefix+"激流俯衝";
+      return prefix+"平靜返航";
     }
     function nearBoatStation(){
       if(!rideEnabled("boat"))return false;
@@ -6169,10 +6191,10 @@
       return d;
     }
     function activateBoat(t,open){
-      t.s=0;t.v=0;t.wait=open?3.6:0;t.state="loading";t.publicPassengers=open;t.group.visible=true;poseBoatModel(t.group,0);
+      resetBoatFacing(t);t.s=0;t.v=0;t.wait=open?3.6:0;t.state="loading";t.publicPassengers=open;t.group.visible=true;poseBoatModel(t.group,0);
     }
     function reserveBoat(t){
-      t.state="reserve";t.s=0;t.v=0;t.publicPassengers=false;t.group.visible=false;
+      resetBoatFacing(t);t.state="reserve";t.s=0;t.v=0;t.publicPassengers=false;t.group.visible=false;
       for(const n of t.npcs)n.visible=false;
     }
     function attachBoatPlayer(t){
@@ -6213,11 +6235,24 @@
           }
           continue;
         }
-        const remaining=boatLength-t.s,clear=boatClearance(t),room=Math.min(remaining,clear);
+        const turn=boatTurns[t.turnIndex];
+        if(t.turning&&turn){
+          t.turnAge=Math.min(boatTurnSeconds,t.turnAge+h);
+          const q=t.turnAge/boatTurnSeconds;
+          // Stop first, then ramp rotation smoothly up/down (no snap or drift).
+          t.facing=lerp(turn.from,turn.to,q*q*(3-2*q));
+          if(q>=1){t.turning=false;t.turnIndex++;t.turnAge=0;t.facing=turn.to;}
+          continue;
+        }
+        const remain=boatLength-t.s,clear=boatClearance(t),turnDist=turn?Math.max(0,turn.s-t.s):Infinity;
+        const room=Math.min(remain,clear,turnDist);
         let a=boatAcceleration(t.s/boatLength,t.v);
-        // The following boat slows using the available stopping distance, then restarts
-        // once the preceding boat has cleared the channel. No overtaking or teleporting.
-        if(clear<remaining){
+        if(turnDist<remain){
+          // Automatic braking at the turntable, using stopping distance, not a speed keyframe.
+          const target=Math.sqrt(2*1.20*turnDist);
+          if(t.v>target-.08)a=Math.min(a,Math.max(-8,(target-t.v)*5-1.15));
+        }
+        if(clear<remain&&clear<=turnDist){
           const limit=Math.sqrt(2*3.2*Math.max(0,clear));
           const required=t.v*t.v/(2*Math.max(.001,clear));
           if(t.v>.015&&required>=3.0)a=Math.min(a,-Math.min(12,required));
@@ -6227,19 +6262,20 @@
         const nv=Math.max(0,t.v+a*h),ds=(t.v+nv)*.5*h;
         if(ds>=room-1e-9||(room<.003&&t.v<.15)){
           t.s+=room;t.v=0;
-          if(remaining<=clear+1e-7){
+          if(turn&&turnDist<=remain+1e-7&&turnDist<=clear+1e-7){
+            t.s=turn.s;t.turning=true;t.turnAge=0;t.facing=turn.from;
+          }else if(remain<=clear+1e-7){
             if(boatPlayerVessel===t){boatU=1;leaveBoat();}
-            t.s=0;t.state="loading";t.wait=open?3.6:0;t.publicPassengers=open;
+            resetBoatFacing(t);t.s=0;t.state="loading";t.wait=open?3.6:0;t.publicPassengers=open;
             if(!open&&activeBoatFleet().some(q=>q!==t&&q.state==="running")&&!boatWaiting)reserveBoat(t);
           }
         }else{t.s+=ds;t.v=nv;}
       }
-      // Spawn from the service dock only between sufficiently separated boats.
       const live=activeBoatFleet();
       if(!boatAtStation()&&live.length<boatFleetCount){
-        const clear=live.every(t=>t.s>boatHeadway+1.2&&boatLength-t.s>boatHeadway+4);
+        const clear=live.every(t=>t.s>boatHeadway+1.2&&boatLength-t.s>boatHeadway+.8);
         const spare=boatFleet.slice(0,boatFleetCount).find(t=>t.state==="reserve");
-        if(clear&&spare&&(open||boatWaiting||!live.length)&&boatSinceDispatch>=Math.max(0,boatDispatchInterval-3.6))activateBoat(spare,open);
+        if(clear&&spare&&(open||boatWaiting||!live.length))activateBoat(spare,open);
       }
       if(boatWaiting&&boatAtStation())attachBoatPlayer(boatAtStation());
     }
@@ -6252,13 +6288,14 @@
       boatCarry+=Math.max(0,Math.min(.15,dt));
       while(boatCarry>=maxPhysicsStep-1e-9){boatStep(maxPhysicsStep,open);boatCarry-=maxPhysicsStep;}
       for(const t of boatFleet){
-        if(t.state!=="reserve")poseBoatModel(t.group,t.s/boatLength);
+        if(t.state!=="reserve")poseBoatModel(t.group,t.s/boatLength,t.facing??0);
         for(let i=0;i<t.npcs.length;i++){
           const accompanying=t===boatPlayerVessel;
           // Every public boat has visible guests, with one seat kept for the player.
           t.npcs[i].visible=t.state!=="reserve"&&t.publicPassengers&&(!accompanying||i!==0)&&(qualityTier!==0||i===1||i===2);
         }
       }
+      updateBoatTurnPlatforms(dt);
       if(boatPlayerVessel){
         const t=boatPlayerVessel,old=boatDispatch;
         boatU=t.s/boatLength;boatVelocity=t.v;boatDispatch=t.state==="loading"?Math.max(.001,t.wait):0;
@@ -7125,7 +7162,7 @@
       const target=ridingCoaster?(cameraMode==="third"?(camera.aspect<1?72:54):(coasterThrillLevel>=2||mineThemeLevel>1)?(camera.aspect<1?72:58):38):ridingBoat?(cameraMode==="first"?(camera.aspect<1?78:62):(camera.aspect<1?72:56)):ridingDark?(cameraMode==="first"?(camera.aspect<1?100:78):(camera.aspect<1?94:72)):(ridingPirate||insideCastle)?(camera.aspect<1?70:55):isManagement()?38+27*towerManagerFocus():38;
       if(camera.fov!==target){camera.fov=target;camera.updateProjectionMatrix();}
     }
-    // v0.18.2.1：同乘遊客是低多邊形、可重用的視覺代表，不會改變營運客流或收入。
+    // v0.18.2.1.1：同乘遊客是低多邊形、可重用的視覺代表，不會改變營運客流或收入。
     // 座位座標以座面為原點；合併所有方塊與頂點色，每位乘客只需一個 mesh。
     const passengerPalette=[0xa86583,0x648b9d,0xc99b56,0x779774,0x8876ad,0xb86c57,0x568d88];
     function makePassengerGeometry(color,index,onHorse=false){
@@ -7873,7 +7910,7 @@
       if(theme>=3&&!pirateFx)pirateFx=makePirateEffects();
       if(pirateFx)for(const m of [pirateFx.water,pirateFx.smoke,pirateFx.flash,pirateFx.rain])m.visible=false;
     }
-    // ---------- v0.18.2.1：礦山與天穹獨立升級 ----------
+    // ---------- v0.18.2.1.1：礦山與天穹獨立升級 ----------
     // Each world is rebuilt only when the selected theme or track changes. Shared primitives,
     // a handful of instanced batches and bounded motion effects keep mobile draw calls low.
     let mineThemeGroups=[],mineThemeGlow=[];
@@ -8739,7 +8776,7 @@
       }
       batchStaticBoxes(root,"tower-extension-"+level);skyfallStructure.add(root);return root;
     }
-    // v0.18.2.1: themed cabin shells and real seat modules; same seat anchors/capacity.
+    // v0.18.2.1.1: themed cabin shells and real seat modules; same seat anchors/capacity.
     const towerCabinShells=[],towerWestThemes=[],towerThemeMotion=[];
     function towerMesh(group,geo,material,x,y,z){
       const mesh=new THREE.Mesh(geo,material);mesh.position.set(x,y,z);mesh.castShadow=false;mesh.receiveShadow=true;group.add(mesh);return mesh;
@@ -9003,25 +9040,25 @@
       }
     }
 
-    // ---------- v0.18.2.1: boat theme scenery, channel and fleet are independently upgraded ----------
+    // ---------- v0.18.2.1.1: boat theme scenery, channel and fleet are independently upgraded ----------
     const boatWorldArt=[
       null,
       {map:"#557658",floor:0x50714e,main:0x8a6949,trim:0xd5b177,accent:0xffd597,second:0x83bb95,water:0xffffff,sign:["LOST","WORLD"]},
-      {map:"#3c8059",floor:0x466b49,main:0x526445,trim:0xe2b765,accent:0xffd564,second:0x85df88,water:0x8ad5a2,sign:["GIANT","JUNGLE"]},
-      {map:"#456b80",floor:0x465b69,main:0x576a81,trim:0xb8e8ef,accent:0x82e9ff,second:0xc2a4ff,water:0x9bcaff,sign:["CRYSTAL","CAVERN"]},
-      {map:"#75504d",floor:0x5a4545,main:0x5c4945,trim:0xc4915c,accent:0xff7037,second:0xffd073,water:0xadc5b5,sign:["VOLCANIC","ISLAND"]},
-      {map:"#376e85",floor:0x477b84,main:0x44778b,trim:0xe1c690,accent:0x9af5ec,second:0xc7acfd,water:0x8ae4ec,sign:["TIDAL","KINGDOM"]}
+      {map:"#80a88b",floor:0x8aaf92,main:0xb879b8,trim:0xf7d69c,accent:0xf7a4df,second:0xa4fbe1,water:0xbcdabb,sign:["LUMINOUS","GARDEN"]},
+      {map:"#566482",floor:0x424b70,main:0x53688c,trim:0xa5cfe5,accent:0x87eafa,second:0xcf9bff,water:0x9cafff,sign:["CRYSTAL","CAVERN"]},
+      {map:"#62556e",floor:0x4a445b,main:0x51415b,trim:0xbc9b70,accent:0xc6a7fa,second:0xeeb980,water:0x9ab5c7,sign:["PHANTOM","CASTLE"]},
+      {map:"#397b93",floor:0x43889e,main:0x317fa0,trim:0xf1cf9b,accent:0x98fff1,second:0xc9a5ff,water:0x9de9fa,sign:["TIDAL","KINGDOM"]}
     ];
     const boatWorldMats=new Map(),boatSigns=new Map(),boatBaseSign=lostSignMat.map;
-    let boatWorld=null,boatWorldMotion=[],boatWorldGlows=[];
+    let boatWorld=null,boatWorldMotion=[],boatWorldGlows=[],boatWorldFocus=[];
     const boatHullBase=[boatHull.color.getHex(),boatEdge.color.getHex(),boatDark.color.getHex()];
     function boatWorldMaterials(lv){
       if(boatWorldMats.has(lv))return boatWorldMats.get(lv);
       const a=boatWorldArt[lv],m={};
       for(const k of ["floor","main","trim"])m[k]=mat(a[k]);
       m.accent=rideGlow(a.accent,.62);m.second=rideGlow(a.second,.58);
-      m.dark=mat(lv===4?0x342e32:lv===5?0x315b69:0x364f49);
-      m.light=mat(lv===4?0xaa795c:lv===5?0xd6d3b3:0xc6d6c4);
+      m.dark=mat(lv===4?0x373348:lv===5?0x225164:lv===3?0x30334e:0x537b69);
+      m.light=mat(lv===4?0x77758e:lv===5?0xd6e9e4:lv===3?0xb3d8eb:0xf5d6eb);
       m.green=mat(0x538e64);m.gold=mat(0xd4ac65);m.white=mat(0xe4e2ca);
       // A deliberately chunky painted terrain tile, kept beneath the channel.
       m.floor.map=pixelTexture((c,n)=>{
@@ -9053,15 +9090,14 @@
     }
     function disposeBoatWorld(){
       if(boatWorld){boatWorld.parent?.remove(boatWorld);boatWorld.traverse(o=>{if(o.isInstancedMesh)o.dispose();});}
-      boatWorld=null;boatWorldMotion=[];boatWorldGlows=[];
+      boatWorld=null;boatWorldMotion=[];boatWorldGlows=[];boatWorldFocus=[];
     }
     // Pick actual clear sites beside the river; the entire footprint, not just its centre,
     // must be outside the moving boat envelope and original dinosaur actors.
     function boatScenicSite(preferred,w,d,occupied,samples){
-      const radius=Math.hypot(w,d)/2,options=[];
+      const options=[];
       for(let x=-56+w/2;x<=-30.35-w/2;x+=.5)for(let z=-19+d/2;z<=19-d/2;z+=.5){
         if(x>-35&&z<-8&&z>-16)continue; // dock and initial turning channel
-        if(dinosaurSites.some(p=>Math.hypot(x-p[0],z-p[1])<radius+2.5))continue;
         if(occupied.some(p=>Math.abs(x-p.x)<(w+p.w)/2+.25&&Math.abs(z-p.z)<(d+p.d)/2+.25))continue;
         if(samples.some(p=>Math.hypot(Math.max(0,Math.abs(x-p.x)-w/2),Math.max(0,Math.abs(z-p.z)-d/2))<2.42))continue;
         const dist=Math.hypot(x-preferred[0],z-preferred[1]);
@@ -9071,212 +9107,364 @@
       if(!options.length)return null;
       const p=options[0];occupied.push(p);return p;
     }
+    // Each world is a complete replacement for prehistoric scenery. Gates and show
+    // rigs are built around a measured clear waterway, independent of thrill level.
+    function boatNearPoint(u,near=4.5,far=10){
+      const s=u*boatLength;
+      let d=Infinity;
+      for(const t of activeBoatFleet())if(t.state==="running")
+        d=Math.min(d,Math.abs(t.s-s));
+      return 1-THREE.MathUtils.smoothstep(d,near,far);
+    }
+    function rebuildBoatTurnPlatforms(){
+      for(const g of boatTurnPlatforms.children.slice()){
+        boatTurnPlatforms.remove(g);g.traverse(o=>{if(o.isInstancedMesh)o.dispose();});
+      }
+      boatTurnRigs=[];
+      const metal=boatTurnMetal,trim=boatTurnTrim,light=boatTurnLight;
+      for(const turn of boatTurns){
+        const f=boatFrame(turn.u),g=mineCluster(boatTurnPlatforms,f.p.x,f.p.y,f.p.z);
+        g.name="水道轉向平台";
+        g.rotation.y=Math.atan2(f.forward.x,f.forward.z);
+        const disk=mineCluster(g,0,0,0);
+        mineModelPart(disk,"cyl",metal,0,-.10,0,3.56,.22,3.56);
+        mineModelPart(g,"ring",trim,0,.035,0,3.36,3.36,.13,Math.PI/2);
+        for(let i=0;i<8;i++){
+          const a=i*Math.PI/4;
+          mineSolid(disk,i%2?trim:light,Math.sin(a)*1.30,.028,Math.cos(a)*1.30,.16,.035,.49,0,a,0);
+        }
+        for(const side of [-1,1]){
+          mineSolid(g,metal,side*2.14,.27,0,.18,.34,.30);
+          mineSolid(g,light,side*2.14,.48,0,.24,.15,.36);
+        }
+        batchMineParts(disk);batchMineParts(g);
+        boatTurnRigs.push({disk,g,turn});
+      }
+    }
+    // Shared materials: avoid allocating every time thrill level is changed.
+    const boatTurnMetal=mat(0x435565),boatTurnTrim=mat(0xbfa56b),boatTurnLight=rideGlow(0xa9efe2,.7);
+    function updateBoatTurnPlatforms(dt){
+      boatTurnLight.emissiveIntensity=.55+parkNight*1.15;
+      for(const rig of boatTurnRigs){
+        const t=activeBoatFleet().find(t=>t.turning&&boatTurns[t.turnIndex]===rig.turn);
+        if(t)rig.disk.rotation.y=t.facing-rig.turn.from;
+        else if(!activeBoatFleet().some(t=>Math.abs(t.s-rig.turn.s)<2.2)){
+          // Slew the empty platform back for the next vessel after it has left.
+          const angle=rig.disk.rotation.y;
+          rig.disk.rotation.y=Math.max(0,angle-Math.min(.15,dt)*1.5);
+        }
+      }
+    }
     function makeBoatWorld(lv){
       const root=new THREE.Group();root.name="遊船主題・"+boatDisplayName();boatZone.add(root);
-      const m=boatWorldMaterials(lv),occupied=[],samples=Array.from({length:321},(_,i)=>boatCurve.getPointAt(i/320));
-      boatWorldGlows=[m.accent,m.second];
+      const m=boatWorldMaterials(lv),occupied=[],samples=Array.from({length:361},(_,i)=>boatCurve.getPointAt(i/360));
+      const move=(node,fn)=>{node.userData.boatMotion=true;boatWorldMotion.push(fn);return node;};
       const box=(g,mat,x,y,z,w,h,d,rx=0,ry=0,rz=0)=>mineSolid(g,mat,x,y,z,w,h,d,rx,ry,rz);
       const shape=(g,kind,mat,x,y,z,w,h,d,rx=0,ry=0,rz=0)=>mineModelPart(g,kind,mat,x,y,z,w,h,d,rx,ry,rz);
-      function site(pref,w,d,build){
+      boatWorldGlows=[m.accent,m.second];
+      const pink=mat(0xe9a5d0),peach=mat(0xf6cba1),lavender=mat(0xc1afe9);
+      function cueAt(x,z){
+        let best=0,dist=Infinity;
+        for(let i=0;i<samples.length;i++){
+          const d=Math.hypot(samples[i].x-x,samples[i].z-z);
+          if(d<dist){dist=d;best=i;}
+        }
+        return best/(samples.length-1);
+      }
+      function site(pref,w,d,build,hero=false){
         const p=boatScenicSite(pref,w,d,occupied,samples);if(!p)return false;
-        const g=mineCluster(root,p.x,0,p.z);g.userData.site=p;build(g);return true;
+        const g=mineCluster(root,p.x,0,p.z);g.userData.site=p;
+        const u=cueAt(p.x,p.z),b=boatBaseU(u);
+        // Aim the default first-person view gently at high-value landmarks.
+        if(hero&&b>.035&&b<.58)boatWorldFocus.push([Math.max(.015,b-.065),Math.min(.67,b+.065),p.x,p.z]);
+        build(g,u,p);return true;
       }
-      // Ground is different themed terrain, not a recolor of the dinosaur meshes.
+      function archAt(base,name,build){
+        const u=boatNewU(base),f=boatFrame(u),g=mineCluster(root,f.p.x,f.p.y,f.p.z);
+        g.name=name;g.rotation.y=Math.atan2(f.forward.x,f.forward.z);
+        for(const side of [-1,1]){
+          const v=new THREE.Vector3(side*3.1,0,0).applyAxisAngle(trackUp,g.rotation.y).add(f.p);
+          occupied.push({x:v.x,z:v.z,w:1.5,d:1.5,portal:true});
+        }
+        build(g,u);return g;
+      }
+      // A themed terrain base. The channel, supports, boarding deck and station remain real.
       box(root,m.floor,-43.4,-.047,0,26.1,.045,37.9);
-      // An unmistakable ride-through landmark in every upgraded theme. The bases sit
-      // beyond the channel rim, the lintel is 3.9m above the water, and rails stay open.
-      const portalUs=lv===3?[.30,.328,.356]:lv===5?[.32,.35]:[.33];
-      for(const [idx,u0] of portalUs.entries()){
-        const f=boatFrame(boatNewU(u0)),arch=mineCluster(root,f.p.x,f.p.y,f.p.z);
-        arch.rotation.y=Math.atan2(f.forward.x,f.forward.z);arch.name="主題水道門";
-        for(const side of [-1,1]){
-          const x=side*3.02;
-          const p=new THREE.Vector3(x,0,0).applyAxisAngle(trackUp,arch.rotation.y).add(f.p);
-          occupied.push({x:p.x,z:p.z,w:1.4,d:1.4,portal:true});
-          if(lv===2){
-            box(arch,m.dark,x,2.06,0,.60,4.12,.75);
-            for(let i=0;i<4;i++)box(arch,m.green,side*(2.7-i*.53),4.25+.08*i,0,1.29,.36,.90,0,0,side*.13);
-            shape(arch,"ball",m.accent,x,4.52,0,.66,.54,.66);
-          }else if(lv===3){
-            box(arch,m.dark,x,1.97,0,.76,3.94,.94);
-            shape(arch,"gem",m.accent,x,2.58,.34,.77,2.2,.73,0,0,side*.12);
-            shape(arch,"gem",m.second,x,4.22,0,1.25,1.23,1.25);
-          }else if(lv===4){
-            for(let i=0;i<4;i++)box(arch,i%2?m.main:m.dark,x,.48+i*.94,0,.89,1.0,1.06);
-            box(arch,m.accent,x,2.95,.54,.16,2.0,.08);
-            shape(arch,"cone",m.trim,x,4.42,0,.94,1.12,.94);
-          }else{
-            shape(arch,"cyl",m.light,x,1.92,0,.78,3.84,.78);
-            shape(arch,"cyl",m.trim,x,3.66,0,1.14,.30,1.14);
-            shape(arch,"ball",m.accent,x,4.30,0,.68,.68,.68);
-          }
-        }
-        box(arch,lv===2?m.green:lv===3?m.dark:lv===4?m.main:m.trim,0,4.14,0,6.35,.45,lv===3?1.4:1.05);
-        if(lv===3){
-          for(let i=-2;i<=2;i++)shape(arch,"gem",i%2?m.accent:m.second,i*1.08,4.10,.66,.63,.59,.45);
-        }else if(lv>=4){
-          const crest=shape(arch,lv===5?"ball":"gem",m.accent,0,4.83,0,1.10,1.10,.72);crest.userData.boatMotion=true;
-          boatWorldMotion.push(t=>{crest.rotation.y=t*.73+idx;});
-          for(let i=-2;i<=2;i++)box(arch,m.second,i*.94,4.13,.56,.45,.15,.07);
-        }
-      }
       if(lv===2){
-        // Giant ferns, blooms and a real nest of hatching eggs.
-        for(const [i,pos] of [[0,[-36,3]],[1,[-48,17]],[2,[-54,0]],[3,[-43,-4]],[4,[-42,-17]],[5,[-35,15]]]){
-          site(pos,2.1,2.1,g=>{
-            box(g,m.dark,0,1.18,0,.37,2.36,.42);
-            for(let j=0;j<7;j++){
-              const a=j*Math.PI*2/7;
-              box(g,j%2?m.green:m.main,Math.cos(a)*.51,2.48,Math.sin(a)*.51,1.22,.24,.47,0,-a,-.18);
-              box(g,m.green,Math.cos(a)*.83,2.25,Math.sin(a)*.83,.58,.21,.35,0,-a,-.34);
-            }
-            shape(g,"ball",i%2?m.accent:m.second,0,2.56,0,.8,.54,.8);
-            if(i===1||i===3){
-              shape(g,"cyl",m.trim,0,.12,0,1.8,.24,1.8);
-              for(let j=0;j<3;j++)shape(g,"ball",m.white,(j-1)*.48,.53,.14,.43,.78,.43,0,0,(j-1)*.21);
-            }
+        // A pastel fantasy botanical world, with an animated giant bloom and glowing butterflies.
+        function flower(g,u,height,radius,index){
+          shape(g,"cyl",m.green,0,height*.48,0,.32,height,.32);
+          for(const side of [-1,1])shape(g,"ball",m.green,side*.50,height*.58,0,1.18,.18,.57,0,0,side*.40);
+          const head=mineCluster(g,0,height,0),petals=[];
+          shape(head,"ball",m.second,0,.08,0,.72,.64,.72);
+          for(let i=0;i<6;i++){
+            const a=i*Math.PI/3,pivot=mineCluster(head,Math.cos(a)*.26,.04,Math.sin(a)*.26);
+            pivot.rotation.y=-a;
+            const petal=mineCluster(pivot,0,0,0);petals.push(petal);
+            shape(petal,"ball",[pink,peach,lavender][(i+index)%3],radius*.48,0,0,radius*1.10,.28,radius*.68);
+            shape(petal,"ball",m.accent,radius*.83,.025,0,radius*.34,.19,radius*.37);
+          }
+          move(head,t=>{
+            const near=boatNearPoint(u,4,10),bloom=.20+near*.80;
+            head.rotation.y=t*.18+index;head.position.y=height+Math.sin(t*.8+index)*.06;
+            petals.forEach((p,i)=>p.rotation.z=.95*(1-bloom)+.07*Math.sin(t*1.5+i));
           });
         }
-        // Pterosaur glides over the low show section (never over a lift).
-        const bird=mineCluster(root,-41,7.0,4);
-        shape(bird,"ball",m.dark,0,0,0,.63,.40,1.24);box(bird,m.trim,0,0,.76,.23,.16,.65);
-        const wings=[];
-        for(const side of [-1,1]){
-          const wing=mineCluster(bird,side*.24,0,-.10);wings.push(wing);
-          box(wing,m.main,side*1.04,0,0,2.14,.12,.77,0,side*.18);
-          box(wing,m.trim,side*1.81,-.015,-.12,.78,.10,.35,0,side*.27);
-        }
-        boatWorldMotion.push(t=>{bird.position.set(-41+Math.sin(t*.48)*3.0,7.1+Math.sin(t*.9)*.40,4+Math.cos(t*.48)*2.3);bird.rotation.y=t*.48+Math.PI/2;wings.forEach((g,i)=>g.rotation.z=(i?1:-1)*Math.sin(t*2.1)*.26);});
-      }else if(lv===3){
-        // Crystal outcrops and a flowing luminous waterfall between twin rock spires.
-        for(const pos of [[-36,2],[-44,-5],[-49,16],[-55,0],[-42,-17],[-35,14]]){
-          site(pos,2.5,2.5,g=>{
-            shape(g,"cyl",m.dark,0,.19,0,2.4,.38,2.4);
-            for(let i=0;i<6;i++){
-              const a=i*2.4,h=i===0?3.3:1.0+(i%3)*.65;
-              shape(g,"gem",i%2?m.accent:m.second,Math.cos(a)*.62,h*.54,Math.sin(a)*.68,.66,h,.66,.09*Math.sin(a),a,.18*Math.cos(a));
-            }
-          });
-        }
-        site([-43,-7],3.1,2.7,g=>{
-          for(const side of [-1,1])for(let y=0;y<4;y++)box(g,y%2?m.main:m.dark,side*.97, .55+y*.89,0,.94,1.0,1.3);
-          box(g,m.main,0,4.0,0,2.7,.45,1.35);
-          const pool=shape(g,"cyl",m.second,0,.13,.32,2.3,.26,1.8);pool.userData.boatMotion=true;
-          const falls=[];
-          for(let i=0;i<7;i++){const b=box(g,i%2?m.accent:m.light,(i-3)*.18,1.95,.70,.12,3.4,.09);b.userData.boatMotion=true;falls.push(b);}
-          boatWorldMotion.push(t=>{falls.forEach((b,i)=>{b.scale.y=3.05+.30*Math.sin(t*4+i);b.position.y=1.9+.12*Math.sin(t*4+i);});pool.scale.z=1.8+.17*Math.sin(t*2);});
-        });
-      }else if(lv===4){
-        // A volcano with a pulsing crater, lava streams, hot vents and rising ash.
-        const volcano=site([-44,-6],4.8,4.5,g=>{
-          shape(g,"cone",m.dark,0,2.25,0,4.65,4.5,4.4);
-          shape(g,"cone",m.main,0,4.97,0,2.85,2.6,2.7);
-          shape(g,"cyl",m.accent,0,6.31,0,1.5,.24,1.5);
-          for(let i=0;i<9;i++){
-            const a=i*Math.PI*2/9;
-            box(g,m.accent,Math.cos(a)*1.48,2.25,Math.sin(a)*1.35,.28,3.45,.20,0,-a,-.43);
-          }
-          const plumes=[];
-          for(let i=0;i<7;i++){const p=shape(g,"ball",i%2?m.dark:m.light,0,6.55,0,.72,.72,.72);p.userData.boatMotion=true;plumes.push(p);}
-          boatWorldMotion.push(t=>{plumes.forEach((p,i)=>{const q=(t*.67+i*.33)%2.3;p.position.set(Math.sin(q*1.3+i)*.47,6.35+q,Math.cos(q+i)*.4);p.scale.setScalar(.46+q*.38);});});
-        });
-        for(const pos of [[-36,3],[-43,16],[-54,5],[-50,-15],[-35,13],[-40,-8]]){
-          site(pos,2.3,2.3,g=>{
-            shape(g,"cyl",m.dark,0,.18,0,2.15,.36,2.15);
-            shape(g,"cyl",m.accent,0,.39,0,1.68,.1,1.68);
-            for(let i=0;i<5;i++){const a=i*2*Math.PI/5;shape(g,"cone",m.main,Math.cos(a)*.87,.75,Math.sin(a)*.87,.53,1.5,.53,0,a,.2);}
-            const jet=shape(g,"gem",m.second,0,.65,0,.30,1.5,.30),phase=occupied.length*.71;jet.userData.boatMotion=true;
-            boatWorldMotion.push(t=>{const a=Math.max(.06,Math.sin(t*1.4+phase))**2;jet.scale.y=.18+2.0*a;jet.position.y=.46+jet.scale.y*.5;});
-          });
-        }
-      }else if(lv===5){
-        // Original oceanic mythology: golden sea temple, moving giant sea dragon,
-        // corals and glowing pearl pools. The ancient creatures remain elsewhere.
-        site([-43,-5],4.2,3.8,g=>{
-          shape(g,"cyl",m.main,0,.2,0,4.15,.4,3.65);
-          box(g,m.dark,0,.55,0,3.8,.35,3.1);
-          for(const x of [-1.4,1.4])for(const z of [-1.08,1.08]){
-            shape(g,"cyl",m.light,x,2.08,z,.53,2.95,.53);
-            shape(g,"cyl",m.trim,x,3.48,z,.77,.20,.77);
-          }
-          box(g,m.trim,0,3.62,0,3.85,.35,3.05);
-          shape(g,"cone",m.main,0,4.48,0,3.55,1.4,2.9);
-          const pearl=shape(g,"ball",m.accent,0,5.32,0,.85,.85,.85);pearl.userData.boatMotion=true;
-          box(g,m.second,0,2.08,-1.4,.94,1.9,.12);
-          boatWorldMotion.push(t=>{pearl.position.y=5.32+Math.sin(t*1.3)*.18;pearl.rotation.y=t*.5;});
-        });
-        site([-44,8],3.6,3.7,g=>{
-          shape(g,"cyl",m.main,0,.16,0,3.4,.28,3.4);
-          shape(g,"cyl",m.accent,0,.34,0,3.02,.08,3.02);
-          const serpent=mineCluster(g,0,.36,0),segments=[];
-          for(let i=0;i<10;i++){
-            const seg=mineCluster(serpent,0,i*.49,0);segments.push(seg);
-            shape(seg,"ball",i%2?m.main:m.dark,0,0,0,1.18-i*.039,.80,.98-i*.034);
-            shape(seg,"gem",m.trim,0,.20,-.44,.40,.65,.39,.2);
-          }
-          const head=mineCluster(serpent,0,4.72,0);
-          box(head,m.main,0,0,.20,1.24,.69,1.55);box(head,m.light,0,-.23,.73,1.08,.21,.78);
+        archAt(.27,"幻光花境・巨花拱門",(g,u)=>{
           for(const side of [-1,1]){
-            box(head,m.accent,side*.60,.10,.55,.13,.20,.25);
-            shape(head,"cone",m.trim,side*.55,.41,-.16,.28,.82,.28,0,0,-side*.25);
-            shape(head,"gem",m.second,side*.70,.08,-.13,.60,.46,.65,0,0,-side*.22);
+            box(g,m.green,side*3.1,2.05,0,.62,4.10,.65);
+            for(let i=0;i<4;i++){
+              shape(g,"ball",i%2?pink:lavender,side*(2.75-i*.67),4.18+.23*Math.sin(i*.5),0,1.15,.65,1.03);
+              shape(g,"ball",m.second,side*(2.75-i*.67),4.58+.17*Math.sin(i*.5),0,.29,.26,.29);
+            }
           }
-          boatWorldMotion.push(t=>{for(let i=0;i<segments.length;i++){segments[i].position.x=Math.sin(t*.85+i*.65)*(.09+i*.050);segments[i].position.z=Math.cos(t*.63+i*.45)*.26;}head.position.x=segments.at(-1).position.x;head.position.z=segments.at(-1).position.z;head.rotation.y=Math.sin(t*.82)*.50;});
+          const crown=shape(g,"ball",m.accent,0,4.7,0,.83,.65,.80);
+          move(crown,t=>{crown.scale.setScalar(.83+.13*boatNearPoint(u)+.04*Math.sin(t*2));});
         });
-        for(const pos of [[-36,3],[-54,2],[-45,16],[-35,15],[-41,-17],[-48,-7]]){
-          site(pos,2.0,2.0,g=>{
-            shape(g,"cyl",m.main,0,.15,0,1.92,.3,1.92);
-            for(let i=0;i<5;i++){
-              const a=i*2.4,h=.6+(i%3)*.55;
-              box(g,i%2?m.second:m.trim,Math.cos(a)*.46,h*.5,Math.sin(a)*.46,.25,h,.25,0,a,.28);
-              shape(g,"ball",m.accent,Math.cos(a)*.49,h,Math.sin(a)*.49,.36,.36,.36);
+        site([-39,2],3.0,3.0,(g,u)=>flower(g,u,3.7,1.42,0),true);
+        site([-44,7],3.0,3.0,(g,u)=>flower(g,u,4.1,1.48,1),true);
+        site([-48,3],2.5,2.5,(g,u)=>flower(g,u,3.2,1.17,2),true);
+        for(const [i,p] of [[0,[-35,13]],[1,[-49,17]],[2,[-54,4]],[3,[-43,-9]],[4,[-37,-3]]]){
+          site(p,2.3,2.3,(g,u)=>{
+            for(let j=0;j<3;j++){
+              const a=j*Math.PI*2/3,h=1.25+(j+i)%3*.45;
+              shape(g,"cyl",m.light,Math.cos(a)*.52,h*.48,Math.sin(a)*.52,.24,h,.24);
+              shape(g,"ball",j%2?lavender:peach,Math.cos(a)*.52,h,Math.sin(a)*.52,1.0,.57,1.0);
+              shape(g,"ball",m.second,Math.cos(a)*.52,h+.31,Math.sin(a)*.52,.23,.23,.23);
             }
           });
         }
+        for(let i=0;i<3;i++){
+          const butterfly=mineCluster(root,-41,5.6,4),wings=[];
+          shape(butterfly,"ball",m.dark,0,0,0,.24,.25,.68);
+          for(const side of [-1,1]){
+            const g=mineCluster(butterfly,side*.10,0,0);wings.push(g);
+            shape(g,"ball",i%2?lavender:pink,side*.52,.02,.10,1.18,.09,.72,0,side*.22);
+            shape(g,"ball",m.second,side*.43,.03,-.37,.80,.09,.52);
+          }
+          move(butterfly,t=>{
+            const a=t*.32+i*2.09;butterfly.position.set(-41+Math.sin(a)*2.8,5.4+i*.40+Math.sin(t*1.3+i)*.32,4+Math.cos(a)*3.4);
+            butterfly.rotation.y=a+Math.PI/2;wings.forEach((g,j)=>g.rotation.z=(j?1:-1)*Math.sin(t*5+i)*.50);
+          });
+        }
+      }else if(lv===3){
+        // A real covered crystal grotto: multiple close rock arches form a vault, with
+        // a wave of crystal lights following each boat through the underground scene.
+        for(const [idx,b] of [.267,.294,.321,.348,.375].entries()){
+          archAt(b,"水晶秘境・晶洞穹頂",(g,u)=>{
+            for(const side of [-1,1]){
+              // All bases remain outside the outer channel rim. The roof is >3.8m tall.
+              box(g,m.dark,side*3.10,1.95,0,.90,3.90,1.85);
+              shape(g,"gem",m.main,side*3.03,3.47,0,1.45,1.65,2.0,0,0,-side*.12);
+              shape(g,"gem",m.accent,side*2.93,2.22,0,0.72,1.8,.86,0,0,side*.15);
+            }
+            box(g,m.dark,0,4.10,0,6.5,.58,1.92);
+            for(let j=-2;j<=2;j++){
+              const lamp=shape(g,"gem",j%2?m.second:m.accent,j*1.02,3.93,0,.52,.58,.58);
+              move(lamp,t=>{const a=boatNearPoint(u,3,10);lamp.scale.set(.46+.13*a,.54+.14*a,.52+.11*a);lamp.rotation.y=t*.25+idx*.6+j;});
+            }
+          });
+        }
+        // Crystals on the first river bend, and two luminous waterfalls.
+        for(const [i,pos] of [[0,[-37,2]],[1,[-43,4]],[2,[-47,8]],[3,[-54,3]],[4,[-44,-6]],[5,[-35,13]]]){
+          site(pos,2.8,2.8,(g,u)=>{
+            shape(g,"cyl",m.dark,0,.18,0,2.55,.36,2.55);
+            for(let j=0;j<7;j++){
+              const a=j*2.4,h=j===0?3.8:1.0+(j%3)*.65;
+              shape(g,"gem",j%2?m.accent:m.second,Math.cos(a)*.72,h*.52,Math.sin(a)*.72,.78,h,.78,.11*Math.sin(a),a,.2*Math.cos(a));
+            }
+            const core=shape(g,"gem",m.light,0,3.8,0,.66,.72,.66);
+            move(core,t=>{core.position.y=3.8+.22*boatNearPoint(u)+.13*Math.sin(t*1.4+i);core.rotation.y=t*.5;});
+          },i<3);
+        }
+        for(const p of [[-42,-5],[-46,1]]){
+          site(p,3.2,2.7,(g,u)=>{
+            for(const side of [-1,1])for(let j=0;j<4;j++)box(g,j%2?m.main:m.dark,side*1.07,.55+j*.9,-.25,.97,1.05,1.38);
+            box(g,m.main,0,4.05,-.25,2.85,.40,1.4);
+            shape(g,"cyl",m.second,0,.14,.50,2.6,.28,1.7);
+            for(let i=0;i<8;i++){
+              const b=box(g,i%2?m.accent:m.light,(i-3.5)*.19,1.98,.52,.11,3.45,.10);
+              move(b,t=>{b.scale.y=3.14+.30*Math.sin(t*4+i);b.position.y=1.82+.17*Math.sin(t*4.2+i);});
+            }
+          },true);
+        }
+      }else if(lv===4){
+        // A haunted castle dark-ride on water: gothic towers, moving portcullis,
+        // floating spectral hosts and animated clock faces. All performers are original.
+        function tower(g,x,z,h,w){
+          box(g,m.dark,x,h/2,z,w,h,w);
+          box(g,m.main,x,h*.52,z-.015,w*.83,h*.9,w*1.03);
+          for(let k=0;k<3;k++)box(g,m.light,x,h*.37+k*h*.16,z+w*.525,.20,h*.09,.08);
+          box(g,m.trim,x,h+.08,z,w*1.12,.23,w*1.12);
+          shape(g,"cone",m.main,x,h+.76,z,w*1.05,1.35,w*1.05);
+          shape(g,"gem",m.accent,x,h+1.49,z,.28,.44,.28);
+        }
+        archAt(.236,"幻影古堡・升降鐵閘",(g,u)=>{
+          tower(g,-3.1,0,4.05,.90);tower(g,3.1,0,4.05,.90);
+          box(g,m.dark,0,4.06,0,6.5,.57,1.25);
+          for(let i=-3;i<=3;i++)box(g,m.main,i*.91,4.64,0,.56,.62,1.10);
+          const gate=mineCluster(g,0,0,0);
+          // Portcullis reaches full clearance before the leading end of any boat.
+          for(let i=-4;i<=4;i++)box(gate,m.trim,i*.40,.30,0,.075,1.43,.09);
+          for(const y of [-.23,.46,.93])box(gate,m.trim,0,y,0,3.45,.10,.13);
+          for(let i=-4;i<=4;i++)shape(gate,"cone",m.trim,i*.40,-.53,0,.10,.25,.10,Math.PI);
+          move(gate,t=>{gate.position.y=.60+3.28*boatNearPoint(u,4.7,10.0);});
+          gate.userData.boatGateU=u;gate.userData.boatGate=true;
+        });
+        archAt(.355,"幻影古堡・午夜鐘樓",(g,u)=>{
+          tower(g,-3.1,0,4.3,.92);tower(g,3.1,0,4.3,.92);
+          box(g,m.dark,0,4.34,0,6.45,.70,1.30);
+          const clock=mineCluster(g,0,4.78,.67);
+          shape(clock,"cyl",m.light,0,0,0,1.19,.14,1.19,Math.PI/2);
+          const hand=mineCluster(clock,0,0,.10);
+          box(hand,m.dark,0,.23,0,.075,.46,.06);
+          const hourHand=mineCluster(clock,0,0,.13);
+          box(hourHand,m.dark,0,.14,0,.10,.28,.06);
+          move(hand,t=>{hand.rotation.z=-t*.47;hourHand.rotation.z=-t*.047;});
+        });
+        site([-42,0],5.2,4.8,(g,u)=>{
+          for(const x of [-1.73,1.73])tower(g,x,-.55,5.1,1.38);
+          box(g,m.dark,0,2.50,-.56,2.25,5.0,2.0);
+          shape(g,"cone",m.main,0,5.72,-.56,2.8,1.5,2.45);
+          box(g,m.accent,0,2.15,.52,.62,1.24,.08);
+          const door=mineCluster(g,0,.87,.51);
+          for(const x of [-.40,.40])box(door,m.trim,x,.67,0,.72,1.55,.15);
+          move(door,t=>{door.position.y=.72+boatNearPoint(u,5,11)*1.22;});
+        },true);
+        const spectral=rideGlow(0xcfdafa,.78),spectralFace=mat(0x3c425f);
+        boatWorldGlows.push(spectral);
+        function phantom(g,u,idx){
+          const ghost=mineCluster(g,0,2.26,0);
+          shape(ghost,"ball",spectral,0,.29,0,.88,.86,.77);
+          shape(ghost,"cone",spectral,0,-.55,0,1.12,1.30,1.02,Math.PI);
+          for(const side of [-1,1]){
+            box(ghost,spectralFace,side*.14,.39,.37,.09,.15,.05);
+            shape(ghost,"ball",spectral,side*.58,-.30,0,.37,.56,.40,0,0,side*.52);
+          }
+          box(ghost,spectralFace,0,.14,.38,.14,.10,.06);
+          move(ghost,t=>{
+            const a=boatNearPoint(u,4,9.5);ghost.position.y=.95+1.70*a+.19*Math.sin(t*1.7+idx);
+            ghost.position.x=Math.sin(t*.9+idx)*.28;ghost.rotation.y=Math.sin(t*.75+idx)*.48;
+          });
+          for(const side of [-1,1]){box(g,m.main,side*.73,.42,.15,.22,.84,.22);shape(g,"gem",m.second,side*.73,.98,.15,.25,.44,.25);}
+        }
+        for(const [i,p] of [[0,[-37,2]],[1,[-47,8]],[2,[-52,1]],[3,[-39,-8]],[4,[-45,16]]])site(p,2.4,2.4,(g,u)=>phantom(g,u,i),i<3);
+      }else if(lv===5){
+        // Oceanic mythology: illuminated sea-temple, responsive fountains and an
+        // opening clamshell; the giant jellyfish is an entirely new character.
+        for(const [i,b] of [.235,.305,.375].entries()){
+          archAt(b,"海神國・潮汐神門",(g,u)=>{
+            for(const side of [-1,1]){
+              shape(g,"cyl",m.light,side*3.1,1.91,0,.77,3.82,.77);
+              shape(g,"cyl",m.trim,side*3.1,3.76,0,1.12,.21,1.12);
+              shape(g,"ball",m.accent,side*3.1,4.14,0,.72,.72,.72);
+              // Stand outside the boat envelope; illuminated water jets activate
+              // as the vessel passes the temple (no accidental collision).
+              const fountain=mineCluster(g,side*2.88,0,.50);
+              shape(fountain,"cyl",m.main,0,.18,0,.79,.36,.79);
+              const jets=[];
+              for(let j=-1;j<=1;j++){
+                const jet=shape(fountain,"cyl",m.accent,j*.17,.50,0,.13,.70,.13);jets.push(jet);
+                move(jet,t=>{
+                  const a=boatNearPoint(u,4,10),h=.22+a*(1.6+.40*Math.sin(t*4+j+i));
+                  jet.scale.y=h;jet.position.y=.35+h*.5;
+                });
+              }
+            }
+            box(g,m.trim,0,4.18,0,6.35,.49,1.08);
+            shape(g,"cone",m.main,0,4.89,0,3.05,1.00,1.15);
+            const jewel=shape(g,"gem",m.second,0,5.52,0,.77,.85,.65);
+            move(jewel,t=>{jewel.rotation.y=t*.6;jewel.position.y=5.52+.18*boatNearPoint(u);});
+          });
+        }
+        site([-41,1],4.75,4.35,(g,u)=>{
+          shape(g,"cyl",m.main,0,.18,0,4.2,.36,4.2);
+          shape(g,"cyl",m.trim,0,.38,0,3.75,.15,3.75);
+          const jelly=mineCluster(g,0,3.6,0);
+          shape(jelly,"ball",m.second,0,.5,0,2.2,1.45,2.2);
+          shape(jelly,"ball",m.accent,0,.78,0,1.30,.68,1.30);
+          const arms=[];
+          for(let i=0;i<7;i++){
+            const a=i*Math.PI*2/7,arm=mineCluster(jelly,Math.cos(a)*.74,-.10,Math.sin(a)*.74);
+            arms.push(arm);
+            for(let j=0;j<5;j++)shape(arm,"ball",j%2?m.accent:m.second,Math.sin(j*.68+i)*.16,-.27-j*.34,0,.29,.51,.29);
+          }
+          move(jelly,t=>{
+            const a=boatNearPoint(u,4,10);
+            jelly.position.y=3.35+.45*a+.25*Math.sin(t*1.25);
+            jelly.rotation.y=t*.24;
+            arms.forEach((arm,i)=>{arm.rotation.x=.16*Math.sin(t*1.9+i);arm.rotation.z=.24*Math.cos(t*1.6+i);});
+          });
+        },true);
+        site([-44,8],4.0,3.7,(g,u)=>{
+          shape(g,"cyl",m.main,0,.18,0,3.6,.36,3.3);
+          shape(g,"ball",m.light,0,.67,.12,2.95,.76,2.55);
+          const lid=mineCluster(g,0,.77,-.79);
+          shape(lid,"ball",m.light,0,.18,.94,2.83,.62,2.47);
+          for(let i=-2;i<=2;i++)box(lid,m.trim,i*.36,.42,.96,.085,.12,1.5,0,i*.15,0);
+          const pearl=shape(g,"ball",m.accent,0,1.05,.37,.80,.80,.80);
+          move(lid,t=>{const a=boatNearPoint(u,4.5,11);lid.rotation.x=-.15-1.12*a;pearl.position.y=1.02+.36*a+.08*Math.sin(t*2.1);});
+        },true);
+        site([-43,-7],4.5,3.9,(g,u)=>{
+          shape(g,"cyl",m.main,0,.20,0,4.2,.40,3.75);
+          for(const x of [-1.4,1.4])for(const z of [-1.1,1.1])shape(g,"cyl",m.light,x,1.95,z,.54,3.1,.54);
+          box(g,m.trim,0,3.59,0,3.85,.34,3.1);
+          shape(g,"cone",m.main,0,4.48,0,3.60,1.45,2.8);
+          const jewel=shape(g,"gem",m.second,0,5.45,0,.78,1.08,.78);
+          move(jewel,t=>{jewel.position.y=5.45+.20*Math.sin(t*1.2);jewel.rotation.y=t*.6;});
+        },true);
+        for(const pos of [[-36,3],[-54,2],[-45,16],[-35,15],[-41,-17],[-49,-5]])site(pos,2.0,2.0,(g,u)=>{
+          shape(g,"cyl",m.main,0,.15,0,1.92,.3,1.92);
+          for(let i=0;i<5;i++){
+            const a=i*2.4,h=.55+(i%3)*.58;
+            box(g,i%2?m.second:m.trim,Math.cos(a)*.46,h*.5,Math.sin(a)*.46,.23,h,.23,0,a,.32);
+            shape(g,"ball",m.accent,Math.cos(a)*.49,h,Math.sin(a)*.49,.34,.34,.34);
+          }
+        });
       }
-      // Dense thematic ground props tie the broad scenes together, while static geometry
-      // is instanced by shape/material. They never occupy the moving channel.
+      // Fill the whole park plot with color-coherent landscape props, not remnants of
+      // the old dinosaur forest. All scattered props fit outside the river & main stages.
       let scatter=0;
-      for(let z=-17.8;z<=17.8;z+=2.4)for(let x=-55.1;x<=-31.5;x+=2.3){
-        if(scatter>=42)break;
+      for(let z=-17.6;z<=17.6;z+=2.25)for(let x=-55.1;x<=-31.5;x+=2.15){
+        if(scatter>=48)break;
         const hash=Math.abs(Math.round((x*181+z*131+lv*43)*10));
-        if(hash%5>=2||occupied.some(p=>Math.abs(p.x-x)<p.w/2+.7&&Math.abs(p.z-z)<p.d/2+.7))continue;
-        if(samples.some(p=>Math.hypot(p.x-x,p.z-z)<3.2)||dinosaurSites.some(p=>Math.hypot(x-p[0],z-p[1])<2.5))continue;
+        if(hash%5>=2||occupied.some(p=>Math.abs(p.x-x)<p.w/2+.75&&Math.abs(p.z-z)<p.d/2+.75))continue;
+        if(samples.some(p=>Math.hypot(p.x-x,p.z-z)<3.10))continue;
         if(x>-35&&z<-8&&z>-16)continue;
-        const a=hash%18*.35,h=.26+(hash%7)*.07;
+        const a=hash%18*.35,h=.27+(hash%7)*.08;
         if(lv===2){
-          box(root,m.green,x,h/2,z,.32,h,.32,0,a,.30);
-          shape(root,"ball",hash%2?m.accent:m.second,x,h+.12,z,.31,.28,.32);
+          box(root,m.green,x,h*.51,z,.14,h,.14,0,a,.16);
+          shape(root,"ball",hash%2?pink:lavender,x,h+.13,z,.56,.22,.56);
+          shape(root,"ball",m.second,x,h+.24,z,.16,.16,.16);
         }else if(lv===3){
-          shape(root,"gem",hash%2?m.accent:m.second,x,h/2,z,.32,h,.34,.16,a,.19);
-          shape(root,"gem",m.dark,x+.25,.16,z+.18,.38,.32,.35,.1,a);
+          shape(root,"gem",hash%2?m.accent:m.second,x,h*.65,z,.35,h*1.3,.36,.15,a,.19);
+          shape(root,"gem",m.dark,x+.26,.17,z+.19,.42,.34,.39,.1,a);
         }else if(lv===4){
-          shape(root,"gem",m.dark,x,.22,z,.69,.48,.55,.12,a);
-          box(root,m.accent,x,.025,z+.43,.62,.04,.12,0,a);
+          box(root,m.dark,x,.27,z,.42,.54,.37);box(root,m.trim,x,.55,z,.48,.12,.43);
+          shape(root,"gem",m.second,x,.72,z,.19,.35,.19);
         }else{
           shape(root,"ball",m.main,x,.19,z,.55,.38,.55);
           for(const sign of [-1,1])box(root,sign===1?m.second:m.trim,x+sign*.14,h/2+.10,z,.15,h,.15,0,a,sign*.35);
         }
         scatter++;
       }
-      // The channel gains actual illuminated wayfinding rails at elevated levels.
-      // Place small lamps on the outer rim; never across the airspace above the boat.
+      // Themed bankside beacons; high channel retains its own permanent lamps.
       for(let ds=7;ds<boatLength-7;ds+=4.0){
         const f=boatFrame(ds/boatLength);
         if(f.p.y>1.25||f.p.y<.6&&ds%8<3)continue;
+        if(boatTurns.some(t=>Math.abs(t.s-ds)<2.35))continue;
         for(const side of [-1,1]){
           const p=f.p.clone().addScaledVector(f.right,side*2.32);
           box(root,m.dark,p.x,p.y+.30,p.z,.19,.52,.19);
-          box(root,m.accent,p.x,p.y+.59,p.z,.29,.22,.29);
+          shape(root,lv===4?"gem":"ball",m.accent,p.x,p.y+.59,p.z,.29,.25,.29);
         }
       }
+      // Shared geometry / static instancing across each site. Moving props stay separate.
       const groups=[];root.traverse(g=>{if(g.isGroup)groups.push(g);});
       for(const g of groups){
         const moving=g.children.filter(o=>o.userData.boatMotion);
         moving.forEach(o=>g.remove(o));batchMineParts(g);moving.forEach(o=>g.add(o));
       }
-      // Animated components must retain individual transforms, so dynamic groups above
-      // use unique shapes/materials or child groups; do not batch animated direct meshes.
       root.userData.sites=occupied.filter(p=>!p.portal);
       return root;
     }
@@ -9289,6 +9477,7 @@
       if(ridingBoat)leaveBoat(true);
       boatWaiting=false;boatPlayerVessel=null;boatCarry=0;boatSinceDispatch=Infinity;
       for(const t of boatFleet)reserveBoat(t);
+      for(const rig of boatTurnRigs)rig.disk.rotation.y=0;
       if(boatFleet.length){lostBoat=boatFleet[0].group;if(rideEnabled("boat"))activateBoat(boatFleet[0],boatOpen());}
       boatServiceEnabled=rideEnabled("boat");
     }
@@ -9301,6 +9490,7 @@
         boatCurve=thrill===1?boatBaseCurve:createBoatCurve(thrill);boatLength=boatCurve.getLength();
         boatPhysics=makeTrackPhysics(boatCurve,boatLength);boatThrillLevel=thrill;boatHeadway=9.0;
         rebuildBoatChannel();rebuildBoatArches();relocateBoatMist();
+        boatTurns=makeBoatTurns(thrill);rebuildBoatTurnPlatforms();
       }
       if(!boatFleet.length){
         mergeCartParts(lostBoat);
@@ -9322,15 +9512,21 @@
       if(boatFleetKey!==key){
         let state={u:0,v:0},duration=0;
         while(state.u<1&&duration<200){state=advanceTrack(boatPhysics,state,.25,boatAcceleration);duration+=.25;}
-        boatDispatchInterval=Math.max(3.6,(duration+4.2)/boatFleetCount);
+        boatDispatchInterval=Math.max(3.6,(duration+4.2+boatTurns.length*(boatTurnSeconds+1.7))/boatFleetCount*(boatTurns.length&&boatFleetCount>=4?.72:1));
         boatFleetKey=key;resetBoatFleet();
       }
       if(themeChanged){
         disposeBoatWorld();boatThemeLevel=theme;
-        boatForest.visible=theme===1||theme===2;
-        boatArchGroup.visible=theme<=2;
+        boatForest.visible=theme===1;
+        boatDinoGroup.visible=theme===1;
+        boatArchGroup.visible=theme===1;
+        torchGroup.visible=theme===1||theme===4;
         const art=boatWorldArt[theme];
         riverMat.color.setHex(art.water);
+        riverStone.color.setHex(theme===1?0x98886d:art.main);
+        boatRailLamp.color.setHex(theme===1?0xffd69e:art.accent);
+        boatRailLamp.emissive.setHex(theme===1?0xffcc80:art.accent);
+        for(const l of torchLightPool)l.color.setHex(theme===1||theme===4?0xffae5c:art.accent);
         boatHull.color.setHex(theme===1?boatHullBase[0]:art.main);boatEdge.color.setHex(theme===1?boatHullBase[1]:art.trim);
         boatDark.color.setHex(theme===1?boatHullBase[2]:art.main);
         updateBoatSign(theme);
