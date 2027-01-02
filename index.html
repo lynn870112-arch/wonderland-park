@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Wonderland Park｜奇幻樂園 v0.19.0.1</title>
+  <title>Wonderland Park｜奇幻樂園 v0.19.1</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -449,7 +449,7 @@
     @media (orientation:landscape) and (max-height:520px){
       #rideExitPanel{right:calc(var(--dock-right) + 88px);bottom:max(14px,calc(env(safe-area-inset-bottom,0px) + 10px));}
     }
-    /* v0.19.0.1: shared career / experience and independent demo. */
+    /* v0.19.1: shared career / experience and independent demo. */
     [hidden]{display:none!important}
     .wp-button{font-size:13px;font-weight:700;line-height:1.35;font-family:inherit;color:#fff0c4;background:#354c5c;border:1px solid #d4ba83;border-radius:2px;min-height:40px;padding:8px 10px;cursor:pointer;touch-action:manipulation;box-shadow:2px 2px 0 #17293799}
     .wp-button:disabled{opacity:.42;cursor:not-allowed;box-shadow:none}
@@ -493,7 +493,7 @@
     .time-options .career-hidden[hidden]{display:none!important}
     @media(max-width:560px){.wp-start-card{padding:16px}.wp-menu-actions button{min-height:48px;padding:7px 10px}.wp-start-card .menu-sub{margin-bottom:12px}#sessionControls{gap:3px;margin-top:5px}#sessionControls .wp-button{min-height:34px;padding:4px 6px;font-size:10px}#careerStats{font-size:10px}#careerGoalPanel{width:min(240px,calc(100vw - 24px));top:50%;max-height:calc(100dvh - 40px)}}
     @media(orientation:landscape) and (max-height:520px){#mainMenu{place-items:start center;padding:10px}.wp-start-card{margin:0 auto;width:min(470px,100%);padding:13px}.wp-start-card .menu-sub{margin:4px 0 9px}.wp-menu-actions{grid-template-columns:1fr 1fr}.wp-menu-actions button{font-size:14px;min-height:45px;padding:7px}.wp-start-card h1{font-size:22px}#careerGoalPanel{width:220px;max-height:calc(100dvh - 24px)}}
-    /* v0.19.0.1: compact session header, three separate stats and vertical icon rail. */
+    /* v0.19.1: compact session header, three separate stats and vertical icon rail. */
     :root{
       --hud-left:max(14px,calc(env(safe-area-inset-left,0px) + 8px));
       --hud-width: min(310px,calc(100vw - var(--hud-left) - var(--dock-right) - var(--dock-width) - 10px));
@@ -608,7 +608,7 @@
       .touch-controls #joystick{left:calc(var(--hud-left) + var(--hud-icon) + 12px);width:96px;height:96px}
       .touch-controls #joystickKnob{width:38px;height:38px}
     }
-    /* v0.19.0.1 - aligned interaction notice, destination-aware mode icon, icon-only controls. */
+    /* v0.19.1 - aligned interaction notice, destination-aware mode icon, icon-only controls. */
     #sessionMode[data-target-mode="experience"] .mode-management,
     #sessionMode[data-target-mode="management"] .mode-experience,
     #careerPause[data-action="play"] .career-pause,
@@ -641,7 +641,7 @@
         left:calc(var(--hud-left) + var(--hud-icon) + 12px);
       }
     }
-    /* v0.19.0.1: balanced park header and on-demand financial panel. */
+    /* v0.19.1: balanced park header and on-demand financial panel. */
     .wp-start-card h1,#hud #careerNameLine,.touch-controls #hud #careerNameLine{
       font-family:"Arial Black","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;font-weight:900;
     }
@@ -697,7 +697,7 @@
       #careerHeader{padding:4px 8px;gap:7px}
       #careerFinancePanel{top:var(--hud-rail-top);left:calc(var(--hud-left) + var(--hud-icon) + 9px);max-height:calc(100dvh - var(--hud-rail-top) - max(14px,env(safe-area-inset-bottom,0px)))}
     }
-    /* v0.19.0.1 — passive overview, upper gameplay controls, lower business actions. */
+    /* v0.19.1 — passive overview, upper gameplay controls, lower business actions. */
     :root{
       --hud-stats-h:48px;
       --top-dock-stack:140px;
@@ -899,7 +899,7 @@
       body.wp-management,body[data-wp-mode="demo"]{--nav-cols:2;--nav-rows:2}
     }
 
-    /* v0.19.0.1 — aligned overview, non-blocking tool rail and facility catalogue. */
+    /* v0.19.1 — aligned overview, non-blocking tool rail and facility catalogue. */
     body.wp-management{
       --nav-start:var(--hud-rail-top);
       --top-dock-stack:calc(var(--hud-head-h) + var(--hud-stats-h) + 2 * var(--hud-gap) + var(--nav-height));
@@ -965,7 +965,7 @@
       .build-catalog-grid{grid-template-columns:minmax(0,1fr)}
     }
 
-    /* v0.19.0.1 — consistent clock bars, close icon, two-step construction catalogue. */
+    /* v0.19.1 — consistent clock bars, close icon, two-step construction catalogue. */
     body:not(.wp-management){
       --nav-start:var(--hud-rail-top);
       --top-dock-stack:calc(var(--hud-head-h) + var(--hud-gap) + var(--nav-height));
@@ -976,7 +976,7 @@
     #uiDock #sessionControls #viewToggle{gap:2px;padding:2px 0}
     #uiDock #sessionControls #viewToggle svg{width:21px;height:21px}
     body.wp-management #rideStatus{display:none!important}
-    /* v0.19.0.1: half-size close square, anchored at the upper right without enlarging the header. */
+    /* v0.19.1: half-size close square, anchored at the upper right without enlarging the header. */
     #uiPanels .dock-panel .dock-heading,#careerBuildPanel .build-head,
     #careerFinancePanel .finance-head,#careerGoalPanel .goal-head,
     #rideExitPanel .dock-heading,#panel .dock-heading{
@@ -1054,7 +1054,7 @@
     #carouselDeckPanel p{margin:4px 0 10px;font-size:12px;color:#d0e0d3}
     #carouselDeckPanel .deck-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
     #carouselDeckPanel .deck-grid button{min-height:48px;line-height:1.3}
-    /* v0.19.0.1: private-by-convention test workspace, no extra controls in the ordinary park. */
+    /* v0.19.1: private-by-convention test workspace, no extra controls in the ordinary park. */
     #menuDevEntry{display:block;margin:6px auto 0;padding:6px 12px;min-height:32px;border:0;background:none;color:#a8c1b8;font:inherit;font-size:11px;cursor:pointer;touch-action:manipulation}
     #menuDevEntry:focus-visible{outline:2px solid #c3f3e3}
     #menuDevPin input,#devPanel input,#devPanel select{width:100%;min-width:0;min-height:40px;border:1px solid #aabca4;border-radius:2px;background:#172d3b;color:#fff0c4;font:inherit;font-size:16px;padding:6px 8px;box-sizing:border-box}
@@ -1079,7 +1079,7 @@
     #devPanel .dev-wide{grid-column:1/-1}
     #devPanel #devReset{border-color:#b99d85;color:#f6d9bf;background:#594c43}
     #devPanel .dev-summary{color:#f6e4b4;font-weight:700}
-    /* v0.19.0.1 — one low, balanced management toolbar, with safe-area spacing. */
+    /* v0.19.1 — one low, balanced management toolbar, with safe-area spacing. */
     body.wp-management{
       --op-height:56px;
       --op-bottom:env(safe-area-inset-bottom,0px);
@@ -1119,7 +1119,7 @@
     .goal-axis-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:6px}
     .goal-axis-grid small{padding:5px 2px;text-align:center;color:#ffe4b0;font-weight:700;background:#594b36;border:1px solid #bda16b;font-size:10px;overflow-wrap:anywhere}
     .goal-axis-grid small[data-met="true"]{background:#35574a;color:#d6efbd;border-color:#91ac83}
-    .report-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 10px}
+    .report-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 10px}
     .report-tabs .wp-button{min-width:0;min-height:34px;padding:5px;font-size:11px}
     .report-tabs .wp-button[aria-pressed="true"]{background:#e2c78f;color:#24394a;font-weight:800}
     .quality-total{display:grid;gap:2px;background:#172e3b9c;padding:9px;border:1px solid #a9a07d6e}
@@ -1135,6 +1135,12 @@
     .quality-future{font-size:11px;margin-top:9px;border-top:1px solid #e2c78f44;padding-top:8px;color:#c4d8d2}
     .quality-future summary{cursor:pointer;line-height:1.5;padding:5px 0}
     .quality-future dl{display:grid;gap:6px;margin:5px 0}.quality-future dl div{display:flex;justify-content:space-between;gap:4px}.quality-future dd{margin:0;color:#b4beb5;text-align:right;font-size:10px}
+      .guest-types{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+    .guest-type{display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center;background:#192f3d90;border:1px solid #e2c78f44;padding:6px;font-size:10px}
+    .guest-type b{color:#f1dfb5}.guest-type progress{grid-column:1/-1;width:100%;height:6px;accent-color:#9dbfa4}
+    .guest-ride{border-bottom:1px solid #e2c78f33;padding:7px 0;display:grid;gap:3px;font-size:12px}
+    .guest-ride strong{color:#f2dfb9}.guest-ride progress{width:100%;height:6px;accent-color:#d4b77b}.guest-ride small{color:#c2d2ce;font-size:10px}
+    .guest-ride[hidden]{display:none!important}
   </style>
 </head>
 <body class="wp-menu">
@@ -1150,7 +1156,7 @@
       <div class="career-stat rating"><span class="stat-label">評分</span><strong id="careerRating" aria-label="樂園評分 70">70分</strong></div>
     </div>
   </header>
-  <div id="gameSignature" aria-label="Wonderland Park 版本 0.19.0.1">✦ WONDERLAND PARK · v0.19.0.1</div>
+  <div id="gameSignature" aria-label="Wonderland Park 版本 0.19.1">✦ WONDERLAND PARK · v0.19.1</div>
 
   <div id="help">
     移動：WASD 或方向鍵／點擊地面<br>
@@ -1253,7 +1259,7 @@
   <canvas id="game"></canvas>
   <div id="mainMenu" role="dialog" aria-modal="true" aria-label="Wonderland Park 主選單">
     <div class="wp-start-card">
-      <h1>✦ WONDERLAND PARK</h1><p class="menu-sub">奇幻樂園 · 像素版 0.19.0.1</p>
+      <h1>✦ WONDERLAND PARK</h1><p class="menu-sub">奇幻樂園 · 像素版 0.19.1</p>
       <section id="menuHome">
         <div class="wp-menu-actions">
           <button id="menuManage" class="wp-button primary" type="button">營運模式<small id="menuManageDesc">建立自己的夢想樂園</small></button>
@@ -1463,7 +1469,7 @@
   <section id="careerGoalPanel" aria-label="樂園發展目標" hidden>
     <div class="goal-head"><h2>樂園發展指引</h2><button id="goalClose" class="wp-button panel-close" type="button" title="關閉發展目標" aria-label="關閉發展目標"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
     <p id="goalTitle">下一階段：Lv.2 小型樂園</p>
-    <div id="goalRequirements"><p id="goalVisitors"></p><progress id="goalVisitorProgress" max="400" value="0"></progress>
+    <div id="goalRequirements"><p id="goalVisitors"></p><progress id="goalVisitorProgress" max="1200" value="0"></progress>
     <p id="goalRating"></p><progress id="goalRatingProgress" max="72" value="0"></progress>
     <p id="goalRides"></p><progress id="goalRideProgress" max="2" value="0"></progress>
     <p id="goalUpgrades"></p><progress id="goalUpgradeProgress" max="4" value="0"></progress>
@@ -1487,7 +1493,7 @@
     <p class="finance-note">票價每次調整 $5，僅影響之後入園的遊客。</p>
     </div>
     <div id="financeReportSection" hidden>
-    <div class="report-tabs" role="group" aria-label="營運報表分類"><button id="financeTabLedger" class="wp-button" type="button" aria-pressed="true">財務收支</button><button id="financeTabQuality" class="wp-button" type="button" aria-pressed="false">評價分析</button></div>
+    <div class="report-tabs" role="group" aria-label="營運報表分類"><button id="financeTabLedger" class="wp-button" type="button" aria-pressed="true">財務收支</button><button id="financeTabQuality" class="wp-button" type="button" aria-pressed="false">評價分析</button><button id="financeTabGuests" class="wp-button" type="button" aria-pressed="false">遊客動態</button></div>
     <div id="financeLedgerPage">
     <h3 id="financeDay">第 1 天</h3>
     <dl class="finance-ledger">
@@ -1510,8 +1516,14 @@
 <div class="quality-row" id="qualityRow-capacity" data-status="fair"><div><strong>容客能力</strong><b id="qualityValue-capacity">—</b></div><progress id="qualityProgress-capacity" max="100" value="0"></progress><small id="qualityHint-capacity"></small></div>
 <div class="quality-row" id="qualityRow-price" data-status="fair"><div><strong>票價合理度</strong><b id="qualityValue-price">—</b></div><progress id="qualityProgress-price" max="100" value="0"></progress><small id="qualityHint-price"></small></div></div>
       <h3>改善建議</h3><p class="quality-recommendation" id="qualityRecommendation"></p>
-      <details class="quality-future"><summary>後續評價項目（暫不計分）</summary><dl><div><dt>乾淨度、廁所</dt><dd>待衛生及服務系統</dd></div><div><dt>餐飲與商店</dt><dd>待商店系統</dd></div><div><dt>排隊、遊客偏好</dt><dd>待遊客行為系統</dd></div></dl></details>
+      <details class="quality-future"><summary>後續評價項目（暫不計分）</summary><dl><div><dt>乾淨度、廁所</dt><dd>待衛生及服務系統</dd></div><div><dt>餐飲與商店</dt><dd>待商店系統</dd></div><div><dt>排隊、遊客偏好</dt><dd>已模擬動態；滿意度待整合</dd></div></dl></details>
       <p class="finance-note">評價分析依已建設施與定價估算；整體遊客評價於新遊客入園後逐步更新。</p>
+    </div>
+    <div id="financeGuestsPage" hidden>
+      <div class="quality-total"><small>園區代表遊客（含搭乘中）</small><strong id="guestSampleTotal">0 位</strong><span id="guestSampleState"></span></div>
+      <h3>遊客偏好</h3><div class="guest-types"><div class="guest-type"><span>親子型</span><b id="guestType-0">0 位</b><progress id="guestTypeBar-0" value="0" max="100"></progress></div><div class="guest-type"><span>刺激型</span><b id="guestType-1">0 位</b><progress id="guestTypeBar-1" value="0" max="100"></progress></div><div class="guest-type"><span>沉浸體驗型</span><b id="guestType-2">0 位</b><progress id="guestTypeBar-2" value="0" max="100"></progress></div><div class="guest-type"><span>休閒觀光型</span><b id="guestType-3">0 位</b><progress id="guestTypeBar-3" value="0" max="100"></progress></div></div>
+      <h3>設施吸引力與動態</h3><div><div class="guest-ride" id="guestRide-carousel" hidden><strong id="guestRideName-carousel">夢幻旋轉木馬</strong><progress id="guestRideBar-carousel" value="0" max="100"></progress><small id="guestRideState-carousel"></small><small id="guestRideTrips-carousel"></small></div><div class="guest-ride" id="guestRide-ferris" hidden><strong id="guestRideName-ferris">星光摩天輪</strong><progress id="guestRideBar-ferris" value="0" max="100"></progress><small id="guestRideState-ferris"></small><small id="guestRideTrips-ferris"></small></div><div class="guest-ride" id="guestRide-pirate" hidden><strong id="guestRideName-pirate">風暴海盜船</strong><progress id="guestRideBar-pirate" value="0" max="100"></progress><small id="guestRideState-pirate"></small><small id="guestRideTrips-pirate"></small></div><div class="guest-ride" id="guestRide-skyfall" hidden><strong id="guestRideName-skyfall">天穹之塔</strong><progress id="guestRideBar-skyfall" value="0" max="100"></progress><small id="guestRideState-skyfall"></small><small id="guestRideTrips-skyfall"></small></div><div class="guest-ride" id="guestRide-coaster" hidden><strong id="guestRideName-coaster">琥珀礦山探險</strong><progress id="guestRideBar-coaster" value="0" max="100"></progress><small id="guestRideState-coaster"></small><small id="guestRideTrips-coaster"></small></div><div class="guest-ride" id="guestRide-boat" hidden><strong id="guestRideName-boat">遠古失落世界</strong><progress id="guestRideBar-boat" value="0" max="100"></progress><small id="guestRideState-boat"></small><small id="guestRideTrips-boat"></small></div><div class="guest-ride" id="guestRide-dark" hidden><strong id="guestRideName-dark">極光奇航</strong><progress id="guestRideBar-dark" value="0" max="100"></progress><small id="guestRideState-dark"></small><small id="guestRideTrips-dark"></small></div></div>
+      <p class="finance-note">吸引力依遊客偏好及設施升級估算，長條為相對吸引力。畫面代表遊客與沙盤乘客不等於實際入園人數；上述動態只統計有步行、排隊、搭乘記錄的代表遊客，重新載入時重新模擬。</p>
     </div>
     </div>
   </section>
@@ -1525,7 +1537,7 @@
     }
   </script>
 
-  <div id="startupStatus" style="position:fixed;top:125px;left:20px;right:20px;z-index:100;background:#26364b;color:white;padding:16px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere">正在載入遊戲引擎…（像素樂園 v0.19.0.1）</div>
+  <div id="startupStatus" style="position:fixed;top:125px;left:20px;right:20px;z-index:100;background:#26364b;color:white;padding:16px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere">正在載入遊戲引擎…（像素樂園 v0.19.1）</div>
   <script>
     window.addEventListener('error', function(e) { document.getElementById('startupStatus').style.display='block'; document.getElementById('startupStatus').textContent='遊戲錯誤：'+(e.message || '資源載入失敗')+' '+(e.lineno || ''); });
     window.addEventListener('unhandledrejection', function(e) { document.getElementById('startupStatus').style.display='block'; document.getElementById('startupStatus').textContent='遊戲錯誤：'+String(e.reason); });
@@ -1535,7 +1547,7 @@
     try {
     const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
     status.textContent = '引擎載入成功，正在建立樂園…';
-    // v0.19.0.1: data model is separate from the existing render/ride simulation.
+    // v0.19.1: data model is separate from the existing render/ride simulation.
     // Roadmap: v0.18.2 adds boat/dark upgrades; then autonomous cycles/boarding for the five currently idle rides; then build show infrastructure (fireworks plaza, fountain,
     // parade base and stage); upgrade production quality independently; manage schedules
     // and show operating costs in a dedicated activity panel. Upgrade spending is an optional v1 ledger field; older saves migrate without changes.
@@ -5217,7 +5229,7 @@
       serviceSignGlow.emissiveIntensity=.24+parkNight*.85;
       for(const sign of [ticketsSign,wcSign,parkSign])sign.emissiveIntensity=.10+parkNight*.60;
     }
-    function countParkVisitors(){return scheduleReady?visitors.reduce((n,v)=>n+Number(v.group.visible),0):0;}
+    function countParkVisitors(){return scheduleReady?visitors.reduce((n,v)=>n+Number(v.group.visible||v.phaseState==="onboard"),0):0;}
     let lastTimePanelKey="";
     function refreshTimePanel(){
       if(timePanel.hidden)return;
@@ -5325,7 +5337,7 @@
     let insideCastle=false,castlePriorMode="third",castlePriorDistance=24;
     let ridingPirate=false,pirateTime=0,pirateDispatch=0,piratePriorMode="third";
     let pirateLookYaw=0,pirateLookPitch=0,pirateOrbitYaw=0,pirateOrbitDistance=10;
-    // v0.19.0.1: independent public dispatch for the three batch-operated rides.
+    // v0.19.1: independent public dispatch for the three batch-operated rides.
     // The original motion programs are shared by NPC and player trips.
     // Passengers are visual representatives; physical pedestrian queues are a later stage.
     const publicBatchIds=["carousel","pirate","skyfall"];
@@ -6811,6 +6823,7 @@
       if(spare&&darkRoomFree(0)&&darkRoomFree(1)){activateDarkCar(spare,open);return spare;}
       if(darkInterior.visible)return null;
       const car=station||spare||darkFleet[0];
+      for(const v of visitors)if(v.phaseState==="onboard"&&v.ride==="dark")visitorRelease(v,false);
       for(const t of darkFleet)reserveDarkCar(t);
       activateDarkCar(car,open);
       if(open){
@@ -7102,205 +7115,302 @@
     });
 
     
-    // ---------- 遊客 NPC 系統：道路漫遊＋景點探索 ----------
-
-    const visitors = [];
-
-    const visitorColors = [
-      0xe58d9e,
-      0x75a9d9,
-      0xe6b75f,
-      0x8eaf83,
-      0xa98bd0,
-      0xe6a16c
+    // v0.19.1: pooled representative guests, road-only graph and real ride boarding windows.
+    // The cash ledger remains aggregate; a single visual representative is not one paid admission.
+    const visitors=[],visitorPoolSize=28;
+    const visitorTypes=[
+      {id:"family",name:"親子型",colors:[0xe58d9e,0xe6b75f],affinity:{carousel:5,ferris:4,pirate:2,skyfall:.25,coaster:.7,boat:3,dark:3}},
+      {id:"thrill",name:"刺激型",colors:[0x75a9d9,0xb56b55],affinity:{carousel:.6,ferris:.8,pirate:3,skyfall:5,coaster:5,boat:2,dark:2}},
+      {id:"immersive",name:"沉浸體驗型",colors:[0xa98bd0,0x558d9f],affinity:{carousel:1.8,ferris:1.6,pirate:2.6,skyfall:1.4,coaster:3,boat:5,dark:5}},
+      {id:"relax",name:"休閒觀光型",colors:[0x8eaf83,0xe6a16c],affinity:{carousel:3,ferris:5,pirate:1,skyfall:.25,coaster:.45,boat:2.8,dark:2.1}}
     ];
-
-    // waypoint 格式：{ x, z, stop }
-    // stop 代表抵達後停留幾秒
-
-    const P = (x, z, stop = 0) => ({ x, z, stop });
-
-    const walkingRoutes = [
-      // 1. 沿著主道路散步，到湖邊拍照
-      [
-        P(-2, 5), P(4, 5), P(10, 5),
-        P(12, 5), P(9, 6.5), P(8.5, 6.7, 4),
-        P(9, 6.5), P(12, 5), P(4, 5)
-      ],
-
-      // 2. 沿著左側道路前往城堡廣場
-      [
-        P(-7, 4), P(-7, -3), P(-7, -10),
-        P(-4, -12), P(0, -12), P(0, -10.1, 4),
-        P(0, -12), P(-7, -12), P(-7, -3)
-      ],
-
-      // 3. 沿著右側道路欣賞城堡
-      [
-        P(8, 3), P(8, -5), P(8, -10),
-        P(5, -12), P(1, -12), P(1, -10.1, 3),
-        P(1, -12), P(8, -12), P(8, -5)
-      ],
-
-      // 4. 到旋轉木馬附近探索
-      [
-        P(-2, 5), P(-7, 5), P(-7.1, 6.3, 4),
-        P(-7, 5), P(-4, 5)
-      ],
-
-      // 5. 到湖邊休息
-      [
-        P(8, 5), P(12, 5), P(9.2, 6.4),
-        P(8.3, 6.6, 5), P(9.2, 6.4), P(12, 5)
-      ],
-
-      // 6. 到園區草地散步
-      [
-        P(-2, 5), P(0, 5), P(0, 12),
-        P(0, 18, 4), P(0, 12), P(0, 5)
-      ]
+    const visitorTypeOrder=[0,1,2,3,0,3,2,1,0,2,3,1,0,1,2,3];
+    const visitorRideIds=Object.keys(RIDE_CATALOG);
+    const P=(x,z,stop=0)=>({x,z,stop});
+    const visitorNodes={
+      entry:P(0,42),parking:P(0,35),ticketWalk:P(0,30.4),ticket:P(-6,30.4),gate:P(0,24),south:P(0,20),pirateTurn:P(0,14),center:P(0,5),
+      west:P(-7,5),carousel:P(-6.8,4),westNorth:P(-7,-12),castle:P(0,-12),gardenWest:P(-7,-4.5),
+      east:P(8,5),ferrisTurn:P(8,-5),ferris:P(10.5,-5),northEast:P(8,-12),lake:P(12,5),
+      eastGateIn:P(16.8,5),eastGateOut:P(24,5),towerTurn:P(27.4,5),coaster:P(30.4,5),skyfallTurn:P(27.4,17.4),skyfall:P(36,17.4),
+      pirate:P(-4.8,14),westGateIn:P(-19.5,-12),westGateOut:P(-24,-12),boat:P(-28.4,-12),
+      northGateIn:P(-7,-19.5),northGateOut:P(-7,-24.5),darkTurn:P(-7,-26),dark:P(-12,-26)
+    };
+    const visitorEdges=[
+      ["entry","parking"],["parking","ticketWalk"],["ticketWalk","ticket"],["ticketWalk","gate"],["gate","south"],["south","pirateTurn"],["pirateTurn","center"],["pirateTurn","pirate"],
+      ["center","west"],["west","carousel"],["west","gardenWest"],["gardenWest","westNorth"],["westNorth","castle"],["castle","northEast"],["northEast","ferrisTurn"],
+      ["center","east"],["east","ferrisTurn"],["ferrisTurn","ferris"],["east","lake"],["lake","eastGateIn"],["eastGateIn","eastGateOut"],["eastGateOut","towerTurn"],["towerTurn","coaster"],["towerTurn","skyfallTurn"],["skyfallTurn","skyfall"],
+      ["westNorth","westGateIn"],["westGateIn","westGateOut"],["westGateOut","boat"],["westNorth","northGateIn"],["northGateIn","northGateOut"],["northGateOut","darkTurn"],["darkTurn","dark"]
     ];
-
-    // 建立遊客外觀
-    function createVisitor(color, routeIndex) {
-      const visitor = new THREE.Group();
-
-      const legs=blockCharacter(visitor,color,.82,[0x594334,0x694d3c,0x9b6849,0x514257,0x56463d,0xa4664a][routeIndex]);
-
-      const route = walkingRoutes[routeIndex];
-
-      visitor.position.set(route[0].x, 0, route[0].z);
-      scene.add(visitor);
-
-      visitors.push({
-        group: visitor,
-        route: route,homeRoute:route,phaseState:"outside",transit:[],transitIndex:0,transitWait:0,
-        targetIndex: 1,
-        speed: 0.018 + Math.random() * 0.009,
-        phase: Math.random() * Math.PI * 2,
-        legs: legs,
-        waiting: false,
-        pauseUntil: 0
-      });
-    }
-
-    // 建立六位遊客
-    visitorColors.forEach((color, index) => {
-      createVisitor(color, index);
-    });
-
-    // ---------- 遊客日程：既有六個角色重用，不在每次開園重新建立模型 ----------
-    // 入口動線沿停車場中央走道、售票廣場、南門與主道路；不穿越花圃或設施。
-    const visitorArrivalStart=P(0,42);
-    const visitorArrivalSpine=[P(0,35),P(0,30.4),P(-6,30.4,.65),P(0,30.4),P(0,24),P(0,20),P(0,5)];
-    const visitorExitSpine=[P(0,5),P(0,20),P(0,24),P(0,30.4),P(0,35),P(0,42)];
-    function visitorRouteLink(v){
-      const p=v.homeRoute[0];return [P(p.x,5),P(p.x,p.z)];
-    }
-    function clearVisitorTransit(v){
-      v.transit=[];v.transitIndex=0;v.transitWait=0;v.waiting=false;v.pauseUntil=0;
-    }
-    function hideVisitor(v,phase="outside"){
-      v.phaseState=phase;v.group.visible=false;
-      clearVisitorTransit(v);v.group.position.y=0;
-      v.legs.forEach(l=>l.rotation.x=0);
-    }
-    function putVisitorInPark(v){
-      clearVisitorTransit(v);v.route=v.homeRoute;v.targetIndex=1;v.phaseState="visiting";
-      v.group.visible=true;const p=v.homeRoute[0];v.group.position.set(p.x,0,p.z);
-    }
-    function startVisitorArrival(v){
-      clearVisitorTransit(v);v.phaseState="entering";v.group.visible=true;
-      v.group.position.set(visitorArrivalStart.x,0,visitorArrivalStart.z);
-      v.transit=[...visitorArrivalSpine,...visitorRouteLink(v)];
-    }
-    function routeLengthFrom(group,points){
-      let x=group.position.x,z=group.position.z,length=0;
-      for(const p of points){length+=Math.hypot(p.x-x,p.z-z);x=p.x;z=p.z;}
-      return length;
-    }
-    // 由行走中的路徑位置回到既有漫遊路線起點，可選擇較短方向。
-    function visitorReturnToRouteStart(v){
-      const route=v.route,n=route.length,idx=v.targetIndex;
-      const sequence=(direction,start)=>{
-        const arr=[];let i=(start+n)%n;
-        for(let k=0;k<n;k++){arr.push(P(route[i].x,route[i].z));if(i===0)break;i=(i+direction+n)%n;}
-        return arr;
-      };
-      const forward=sequence(1,idx),back=sequence(-1,idx-1);
-      return routeLengthFrom(v.group,forward)<=routeLengthFrom(v.group,back)?forward:back;
-    }
-    function startVisitorDeparture(v){
-      if(v.phaseState==="leaving"||v.phaseState==="departed"||v.phaseState==="outside")return;
-      let path;
-      if(v.phaseState==="entering"){
-        // 若手動快轉到閉園前，沿已走過的入口路程逆向返回，不穿牆。
-        path=[...v.transit.slice(0,v.transitIndex).reverse().map(p=>P(p.x,p.z)),visitorArrivalStart];
-      }else{
-        const p=v.homeRoute[0];
-        path=[...visitorReturnToRouteStart(v),P(p.x,5),...visitorExitSpine];
+    // Queues extend along the corresponding existing access road, not through the ride or central plaza.
+    const visitorQueueOffsets={carousel:[.60,.86],ferris:[-.65,0],pirate:[.72,0],skyfall:[-.78,0],coaster:[-.65,0],boat:[.65,0],dark:[.72,0]};
+    const visitorSights=["castle","gardenWest","lake","center","south"];
+    const visitorWalkMat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.93,flatShading:true});
+    function visitorGeometry(parts){
+      const positions=[],normals=[],colors=[];
+      for(const [x,y,z,w,h,d,tint] of parts){
+        const box=new THREE.BoxGeometry(w,h,d),geo=box.toNonIndexed();geo.translate(x,y,z);
+        const p=geo.getAttribute("position").array,n=geo.getAttribute("normal").array,c=new THREE.Color(tint);
+        for(let i=0;i<p.length;i+=3){positions.push(p[i],p[i+1],p[i+2]);normals.push(n[i],n[i+1],n[i+2]);colors.push(c.r,c.g,c.b);}
+        box.dispose();geo.dispose();
       }
-      clearVisitorTransit(v);v.phaseState="leaving";v.transit=path;
+      const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(positions,3));g.setAttribute("normal",new THREE.Float32BufferAttribute(normals,3));g.setAttribute("color",new THREE.Float32BufferAttribute(colors,3));g.computeBoundingSphere();return g;
     }
-    function resetVisitorSchedule(hour){
-      manualVisitorAge=0;
-      for(const v of visitors){
-        if(!isParkOpenAt(hour)||hour<parkOpenHour+1e-5)hideVisitor(v);
-        else putVisitorInPark(v);
-      }
-      updateTimeLabel();
+    const visitorLegGeo=visitorGeometry([[0,-.20,0,.20,.40,.23,0x414d67],[0,-.45,.055,.23,.18,.33,0x344154]]);
+    const visitorBodyGeos=visitorTypes.flatMap((t,index)=>t.colors.map((color,variant)=>{
+      const skin=[0xf3c3a0,0xdfab88,0xb98264][(index+variant)%3],hair=[0x594334,0x473b50,0x755342][(index+variant)%3];
+      return visitorGeometry([[0,.83,0,.53,.62,.31,color],[0,1.40,0,.51,.51,.46,skin],[0,1.63,-.035,.54,.17,.49,hair],[0,1.44,-.20,.53,.30,.12,hair],
+        ...[-1,1].flatMap(side=>[[side*.36,.84,0,.16,.48,.19,color],[side*.36,.57,0,.15,.16,.16,skin],[side*.115,1.43,.239,.066,.079,.026,0x3d3941]]),[0,1.30,.239,.09,.028,.025,0xb87c70]]);
+    }));
+    for(let index=0;index<visitorPoolSize;index++){
+      const type=visitorTypeOrder[index%visitorTypeOrder.length],group=new THREE.Group();
+      group.name="遊客 "+(index+1)+"・"+visitorTypes[type].name;group.scale.setScalar(.78+(index%3)*.025);
+      group.add(new THREE.Mesh(visitorBodyGeos[type*2+Math.floor(index/4)%2],visitorWalkMat));
+      const legs=[-1,1].map(side=>{const l=new THREE.Group();l.position.set(side*.14,.57,0);l.add(new THREE.Mesh(visitorLegGeo,visitorWalkMat));group.add(l);return l;});
+      group.visible=false;scene.add(group);
+      visitors.push({index,type,group,legs,phase:index*2.399,speed:.030+(index%5)*.003,phaseState:"outside",path:[],pathIndex:0,destination:null,node:"entry",ride:null,vehicle:null,leftStation:false,serial:0,rest:0,queueAge:0,queueSlot:-1,lastRide:null,completed:0,retire:false,stuck:0});
     }
-    function scheduleVisitors(frameScale){
-      if((isCareer()&&!careerState.started)||!isParkOpenAt()){
-        for(const v of visitors){if(v.phaseState!=="outside"||v.group.visible)hideVisitor(v);}
-        return;
+    let visitorReportAt=-Infinity,visitorClock=0,visitorDirectorAge=0,visitorClockDay=-1,visitorDepartureLocked=false,visitorInterestKey="",visitorInterest={},visitorHistory={},visitorTrackingRevision=0;
+    const visitorGraph=new Map(),visitorPathCache=new Map(),visitorQueueCache=new Map();
+    function visitorLineClear(a,b){
+      const distance=Math.hypot(a.x-b.x,a.z-b.z),n=Math.max(1,Math.ceil(distance/.30));
+      for(let i=0;i<=n;i++)if(!canMoveTo(lerp(a.x,b.x,i/n),lerp(a.z,b.z,i/n)))return false;
+      return true;
+    }
+    function rebuildVisitorGraph(){
+      visitorGraph.clear();visitorPathCache.clear();visitorQueueCache.clear();
+      for(const id of Object.keys(visitorNodes))visitorGraph.set(id,[]);
+      for(const [a,b] of visitorEdges)if(visitorLineClear(visitorNodes[a],visitorNodes[b])){
+        visitorGraph.get(a).push(b);visitorGraph.get(b).push(a);
       }
-      manualVisitorAge+=Math.max(0,frameScale)/60;
-      const fixedOpening=timeModeIndex!==0&&parkHour===parkOpenHour;
-      visitors.forEach((v,i)=>{
-        const depart=parkHour>=parkDepartureHour+i*.05;
-        const arrive=fixedOpening?manualVisitorAge>=i*1.8:parkHour>=parkOpenHour+i*.12;
-        if(v.phaseState==="outside"){
-          if(depart){hideVisitor(v,"departed");return;}
-          if(arrive)startVisitorArrival(v);
-        }
-        if(depart&&(v.phaseState==="visiting"||v.phaseState==="entering"))startVisitorDeparture(v);
-      });
+      visitorInterestKey="";
+      for(const id of visitorRideIds)for(let q=0;q<visitorQueueLimit(id);q++)visitorQueuePoint(id,q);
+    }
+    function visitorGraphRoute(from,to){
+      const key=from+">"+to;if(visitorPathCache.has(key))return visitorPathCache.get(key);
+      const pending=[from],parents=new Map([[from,null]]);
+      for(let i=0;i<pending.length;i++){
+        const a=pending[i];if(a===to)break;
+        for(const b of visitorGraph.get(a)||[])if(!parents.has(b)){parents.set(b,a);pending.push(b);}
+      }
+      const path=[];if(parents.has(to)){for(let a=to;a!==null;a=parents.get(a))path.unshift(a);}
+      visitorPathCache.set(key,path);return path;
+    }
+    function visitorNearestNode(v){
+      // Prefer the last road segment's endpoint; it remains on the same road even midway through walking.
+      const p=v.group.position,near=[v.node,v.path[v.pathIndex],v.destination].filter(id=>id&&visitorNodes[id]);
+      for(const id of near)if(visitorLineClear(p,visitorNodes[id]))return id;
+      return Object.keys(visitorNodes).sort((a,b)=>Math.hypot(p.x-visitorNodes[a].x,p.z-visitorNodes[a].z)-Math.hypot(p.x-visitorNodes[b].x,p.z-visitorNodes[b].z)).find(id=>Math.hypot(p.x-visitorNodes[id].x,p.z-visitorNodes[id].z)<2&&visitorLineClear(p,visitorNodes[id]))||null;
+    }
+    function visitorSetPath(v,to,state){
+      const from=visitorNearestNode(v);if(!from)return false;
+      const route=visitorGraphRoute(from,to);if(!route.length)return false;
+      v.destination=to;v.path=route.slice();v.pathIndex=0;v.phaseState=state;v.stuck=0;return true;
     }
     function animateVisitor(v,elapsed,walking){
-      v.legs.forEach((leg,i)=>leg.rotation.x=walking?Math.sin(elapsed*9+v.phase+i*Math.PI)*.45:0);
+      for(let i=0;i<v.legs.length;i++)v.legs[i].rotation.x=walking?Math.sin(elapsed*9+v.phase+i*Math.PI)*.45:0;
       v.group.position.y=walking?Math.abs(Math.sin(elapsed*9+v.phase))*.04:0;
     }
-    function updateVisitorTransit(v,elapsed,frameScale){
-      if(v.transitWait>0){v.transitWait=Math.max(0,v.transitWait-frameScale/60);animateVisitor(v,elapsed,false);return;}
-      const target=v.transit[v.transitIndex];
-      if(!target){
-        if(v.phaseState==="entering"){putVisitorInPark(v);}
-        else hideVisitor(v,"departed");
+    function visitorRestoreSeat(v){
+      if(v.seatNPC){v.seatNPC.geometry=v.seatOriginal;v.seatNPC=null;v.seatOriginal=null;}
+    }
+    function hideVisitor(v,state="outside"){
+      if(v.phaseState==="onboard"){visitorRestoreSeat(v);visitorTrackingRevision++;}
+      v.phaseState=state;v.group.visible=false;v.path=[];v.pathIndex=0;v.destination=null;v.ride=null;v.vehicle=null;v.leftStation=false;v.queueAge=0;v.queueSlot=-1;v.rest=0;v.retire=false;v.stuck=0;animateVisitor(v,0,false);
+    }
+    function putVisitorInPark(v,node="center"){
+      hideVisitor(v,"resting");v.node=node;v.group.position.set(visitorNodes[node].x,0,visitorNodes[node].z);v.group.visible=true;v.rest=.2+(v.index%5)*.38;
+    }
+    function startVisitorArrival(v){
+      putVisitorInPark(v,"entry");v.retire=false;visitorSetPath(v,"ticket","entering");
+    }
+    function visitorPreferenceScore(type,id,levels){
+      const t=visitorTypes[type],thrill=levels.thrill-1,theme=levels.theme-1,capacity=levels.capacity-1;
+      let stimulation=1;
+      if(t.id==="thrill")stimulation=1+.27*thrill;
+      else if(t.id==="family"||t.id==="relax")stimulation=["carousel","ferris","boat","dark"].includes(id)?1/(1+.12*thrill):1/(1+.30*thrill);
+      else stimulation=1+.08*thrill;
+      return t.affinity[id]*stimulation*(1+(t.id==="immersive"?.30:.16)*theme)*(1+.095*capacity);
+    }
+    function visitorRideLevels(id){return {capacity:rideLevel(id,"capacity"),thrill:rideLevel(id,"thrill"),theme:rideLevel(id,"theme")};}
+    function refreshVisitorInterest(){
+      const key=visitorRideIds.map(id=>rideEnabled(id)?id+":"+Object.values(visitorRideLevels(id)).join(""):"-").join("|");
+      if(key===visitorInterestKey)return;
+      visitorInterestKey=key;visitorInterest={};
+      for(const id of visitorRideIds)if(rideEnabled(id))visitorInterest[id]=visitorTypes.reduce((sum,_,type)=>sum+visitorPreferenceScore(type,id,visitorRideLevels(id)),0)/visitorTypes.length;
+    }
+    function visitorRidePopularity(id){return visitorInterest[id]||0;}
+    function visitorQueueCount(id){return visitors.filter(v=>v.ride===id&&["approaching","queue"].includes(v.phaseState)).length;}
+    function visitorBoardCount(id){return visitors.filter(v=>v.ride===id&&v.phaseState==="onboard").length;}
+    function visitorChooseRide(v){
+      if(!publicParkOpen()||parkHour>=parkDepartureHour)return null;
+      const choices=[];
+      let total=0;
+      for(const id of visitorRideIds){
+        if(!rideEnabled(id)||!visitorGraphRoute("center",id).length)continue;
+        const queue=visitorQueueCount(id),limit=visitorQueueLimit(id);if(queue>=limit)continue;
+        const distance=Math.hypot(v.group.position.x-visitorNodes[id].x,v.group.position.z-visitorNodes[id].z);
+        let weight=visitorPreferenceScore(v.type,id,visitorRideLevels(id))/(1+.023*distance+.48*queue);
+        if(v.lastRide===id)weight*=.19;
+        total+=weight;choices.push([id,total]);
+      }
+      if(!total)return null;const r=Math.random()*total;return choices.find(x=>r<x[1])?.[0]||choices.at(-1)[0];
+    }
+    function visitorQueueLimit(id){return id==="carousel"?3:id==="pirate"?5:["ferris","coaster","boat"].includes(id)?4:5;}
+    function visitorQueuePoint(id,index){
+      const p=visitorNodes[id],d=visitorQueueOffsets[id];
+      const offset=Math.min(index,visitorQueueLimit(id)-1),key=id+":"+offset;
+      if(visitorQueueCache.has(key))return visitorQueueCache.get(key);
+      const candidate=P(p.x+d[0]*offset,p.z+d[1]*offset),result=visitorLineClear(p,candidate)?candidate:p;
+      visitorQueueCache.set(key,result);return result;
+    }
+    function visitorPlanNext(v){
+      if(v.retire||parkHour>=parkDepartureHour){startVisitorDeparture(v);return;}
+      // Each personality is willing to stroll; thrill/immersive guests head to rides more frequently.
+      const chance=[.82,.94,.90,.68][v.type],id=Math.random()<chance?visitorChooseRide(v):null;
+      if(id&&visitorSetPath(v,id,"approaching")){
+        v.ride=id;v.queueAge=0;v.queueSlot=-1;return;
+      }
+      v.ride=null;
+      const sights=visitorSights.filter(id=>id!==v.node&&visitorGraphRoute(v.node,id).length);
+      const sight=sights[Math.floor(Math.random()*sights.length)];
+      if(!sight||!visitorSetPath(v,sight,"walking")){v.phaseState="resting";v.rest=1.5;}
+    }
+    function startVisitorDeparture(v){
+      if(["outside","departed","leaving"].includes(v.phaseState))return;
+      if(v.phaseState==="onboard"){v.retire=true;return;}
+      v.ride=null;v.vehicle=null;v.queueSlot=-1;v.retire=true;
+      if(!visitorSetPath(v,"entry","leaving"))hideVisitor(v,"departed");
+    }
+    function visitorTargetCount(hour=parkHour){
+      if(!isParkOpenAt(hour)||(isCareer()&&!careerState.started))return 0;
+      const cap=qualityTier===0?14:qualityTier===1?21:visitorPoolSize;
+      const rate=isCareer()?careerDailyEstimate(careerState)/12.25:105;
+      const base=Math.max(4,Math.min(cap,Math.round(3+rate/6.4)));
+      const factor=hour<10?.28+.72*(hour-8)/2:hour<parkDepartureHour?1:Math.max(0,(22-hour)/(22-parkDepartureHour));
+      return Math.min(cap,Math.max(0,Math.round(base*factor)));
+    }
+    function resetVisitorSchedule(hour){
+      manualVisitorAge=0;visitorDirectorAge=0;visitorClock=0;visitorReportAt=-Infinity;visitorClockDay=parkDayNumber;visitorDepartureLocked=false;visitorHistory={};
+      rebuildVisitorGraph();
+      for(const v of visitors){hideVisitor(v);v.lastRide=null;v.completed=0;}
+      // Enter through the main gate for opening. Time previews into a busy day distribute
+      // existing walking representatives over real road intersections, then choose destinations.
+      if(isParkOpenAt(hour)&&hour>parkOpenHour+1e-5&&(!isCareer()||careerState.started)&&hour<parkDepartureHour){
+        const count=visitorTargetCount(hour),nodes=["center","west","east","south","castle","gardenWest","lake","ferrisTurn"];
+        for(let i=0;i<count;i++){const v=visitors[i];putVisitorInPark(v,nodes[i%nodes.length]);const row=Math.floor(i/nodes.length);if(row){const p=v.group.position,dir=row%2?1:-1,dx=nodes[i%nodes.length]==="south"?0:dir*.53*Math.ceil(row/2),dz=nodes[i%nodes.length]==="south"?dir*.62:0;if(canMoveTo(p.x+dx,p.z+dz))p.set(p.x+dx,0,p.z+dz);}v.rest+=row*.55;}
+      }
+      refreshVisitorInterest();updateTimeLabel();
+    }
+    function scheduleVisitors(frameScale){
+      const dt=Math.max(0,frameScale)/60;visitorClock+=dt;
+      if((isCareer()&&!careerState.started)||!isParkOpenAt()){
+        for(const v of visitors)if(v.phaseState!=="outside"||v.group.visible)hideVisitor(v);
         return;
       }
-      const group=v.group,dx=target.x-group.position.x,dz=target.z-group.position.z,distance=Math.hypot(dx,dz);
-      const step=Math.min(distance,(v.phaseState==="entering"?.047:.063)*frameScale);
-      if((distance<.001||distance<=step)&&canMoveTo(target.x,target.z)){
-        group.position.x=target.x;group.position.z=target.z;v.transitIndex++;
-        v.transitWait=target.stop||0;animateVisitor(v,elapsed,false);return;
+      manualVisitorAge+=dt;visitorDirectorAge+=dt;
+      if(visitorClockDay!==parkDayNumber){visitorClockDay=parkDayNumber;visitorHistory={};visitorDepartureLocked=false;}
+      if(visitorDirectorAge<.85)return;visitorDirectorAge=0;refreshVisitorInterest();
+      const target=visitorTargetCount(),depart=parkHour>=parkDepartureHour;
+      if(depart){
+        // Begin staggered departures from the farthest reaches first; boarding is no longer available to NPCs.
+        if(!visitorDepartureLocked){visitorDepartureLocked=true;for(const v of visitors)if(!["outside","departed","onboard"].includes(v.phaseState))startVisitorDeparture(v);}
+        return;
       }
-      const mx=dx/distance*step,mz=dz/distance*step;
-      // 軌跡以道路 waypoints 為主，遇到阻擋時沿可行走網格短程繞行。
-      if(!canMoveTo(group.position.x+mx,group.position.z+mz)||distance<.001){
-        const detour=findPath(group.position.x,group.position.z,target.x,target.z);
-        if(detour.length&&canMoveTo(detour[0].x,detour[0].z)){
-          v.transit.splice(v.transitIndex,1,...detour.map(p=>P(p.x,p.z)),P(target.x,target.z,target.stop||0));
-        }else{
-          // 邊界容錯：不穿障礙物、不反覆重算；閉園時會由日程安全清空。
-          v.transitIndex++;
-        }
-        animateVisitor(v,elapsed,false);return;
+      visitorDepartureLocked=false;
+      let present=visitors.filter(v=>!["outside","departed","leaving"].includes(v.phaseState)).length;
+      if(present<target){
+        const v=visitors.find(v=>v.phaseState==="outside"||v.phaseState==="departed");
+        if(v){startVisitorArrival(v);present++;}
+      }else if(present>target){
+        // Avoid popping pedestrians out of view after a quality or pricing change.
+        const v=visitors.slice().reverse().find(v=>["resting","walking","entering","approaching","queue"].includes(v.phaseState));
+        if(v)startVisitorDeparture(v);
       }
-      group.position.x+=mx;group.position.z+=mz;group.rotation.y=Math.atan2(mx,mz);
-      animateVisitor(v,elapsed,true);
     }
-    // 只在時間狀態或模式真的轉換時執行操作；營業提示僅顯示於時鐘旁。
+    function visitorStepToward(v,p,elapsed,frameScale,avoid=false){
+      const group=v.group,dx=p.x-group.position.x,dz=p.z-group.position.z,distance=Math.hypot(dx,dz);
+      if(distance<.11){animateVisitor(v,elapsed,false);return true;}
+      const step=Math.min(distance,(v.phaseState==="leaving"?.060:v.phaseState==="entering"?.051:v.speed)*frameScale);
+      if(step<=0)return false;
+      let mx=dx/distance*step,mz=dz/distance*step;
+      // Yield rather than walking off paved roads: no sideways avoidance on narrow gate edges.
+      if(avoid){for(const o of visitors){if(o===v||!o.group.visible||o.phaseState==="queue")continue;
+        const ox=o.group.position.x-group.position.x,oz=o.group.position.z-group.position.z,sep=Math.hypot(ox,oz);
+        if(sep>.16&&sep<.55&&ox*mx+oz*mz>0){mx*=.7;mz*=.7;break;}
+      }}
+      if(canMoveTo(group.position.x+mx,group.position.z+mz)&&!paradeBlocks(group.position.x+mx,group.position.z+mz,group.position.x,group.position.z)){
+        group.position.x+=mx;group.position.z+=mz;group.rotation.y=Math.atan2(mx,mz);animateVisitor(v,elapsed,true);v.stuck=0;
+      }else{animateVisitor(v,elapsed,false);v.stuck+=frameScale/60;}
+      return false;
+    }
+    function updateVisitorTransit(v,elapsed,frameScale){
+      const id=v.path[v.pathIndex],target=visitorNodes[id];
+      if(target){
+        if(visitorStepToward(v,target,elapsed,frameScale,true)){v.node=id;v.pathIndex++;}
+        return;
+      }
+      if(v.phaseState==="entering"){
+        if(v.destination==="ticket"){v.node="ticket";visitorSetPath(v,"center","entering");}
+        else{v.phaseState="resting";v.rest=.2;}
+      }else if(v.phaseState==="leaving")hideVisitor(v,"departed");
+      else if(v.phaseState==="approaching"){v.phaseState="queue";v.queueAge=0;v.queueSlot=-1;v.node=v.ride;}
+      else{v.phaseState="resting";v.rest=2+(v.index%4)*.7;}
+    }
+    function visitorBoard(v,id,vehicle,serial=0){
+      v.phaseState="onboard";v.group.visible=false;v.vehicle=vehicle;v.serial=serial;v.leftStation=false;v.queueSlot=-1;v.ride=id;v.queueAge=0;
+      visitorHistory[id]??={boarded:0,finished:0};visitorHistory[id].boarded++;visitorTrackingRevision++;
+      // Fleet cars have real reusable seat meshes. Choose a seat which never belongs to the player;
+      // the clothes match the same walking representative. The batch/wheel pools map in their renderer.
+      if(vehicle.npcs&&ridePassengersReady){
+        const available=vehicle.npcs.filter((npc,i)=>(id==="coaster"||i>0)&&(qualityTier!==0||id==="dark"||id==="coaster"&&i===0||id==="boat"&&(i===1||i===2))&&!visitors.some(o=>o!==v&&o.seatNPC===npc));
+        const npc=available[0];if(npc){v.seatNPC=npc;v.seatOriginal=npc.geometry;npc.geometry=visitorPassengerGeos[v.type*2+Math.floor(v.index/4)%2][0];}
+      }
+    }
+    function visitorRelease(v,finished){
+      const id=v.ride,point=visitorNodes[id]||visitorNodes.center;visitorRestoreSeat(v);visitorTrackingRevision++;
+      if(finished){visitorHistory[id]??={boarded:0,finished:0};visitorHistory[id].finished++;v.completed++;v.lastRide=id;}
+      if(!isParkOpenAt()||!rideEnabled(id)){hideVisitor(v);return;}
+      v.group.position.set(point.x,0,point.z);v.group.visible=true;v.node=id;v.ride=null;v.vehicle=null;v.phaseState="resting";v.rest=1.3+(v.index%4)*.35;
+      if(v.retire||parkHour>=parkDepartureHour)startVisitorDeparture(v);
+    }
+    function visitorVehicleState(v){
+      const id=v.ride,t=v.vehicle;
+      if(publicBatchIds.includes(id)){
+        if(!t||t.serial!==v.serial)return "reset";
+        return t.phase==="loading"?"station":t.phase==="running"||t.phase==="stopping"?"moving":t.phase==="unloading"||t.phase==="idle"?"return":"reset";
+      }
+      if(id==="ferris"){if(!ferrisCabins.includes(t))return "reset";return atFerrisStation(t)?(v.leftStation?"return":"station"):"moving";}
+      const fleet=id==="coaster"?mineFleet:id==="boat"?boatFleet:darkFleet;
+      if(!t||!fleet.includes(t)||t.state==="reserve")return "reset";
+      return t.state==="loading"?(v.leftStation?"return":"station"):["unloading","returning"].includes(t.state)?"return":"moving";
+    }
+    function serviceVisitorBoarding(){
+      for(const v of visitors)if(v.phaseState==="onboard"){
+        const s=visitorVehicleState(v);
+        if(s==="moving")v.leftStation=true;
+        else if(s==="return"&&v.leftStation)visitorRelease(v,true);
+        else if(s==="reset"||!rideEnabled(v.ride))visitorRelease(v,false);
+      }
+      if(!publicParkOpen()||parkHour>=parkDepartureHour)return;
+      for(const id of visitorRideIds){
+        if(!rideEnabled(id))continue;
+        // Only agents physically waiting on the station access path may board.
+        const queue=visitors.filter(v=>v.phaseState==="queue"&&v.ride===id&&v.queueAge>.2&&Math.hypot(v.group.position.x-visitorNodes[id].x,v.group.position.z-visitorNodes[id].z)<2.9).sort((a,b)=>b.queueAge-a.queueAge);
+        if(!queue.length)continue;
+        let vehicles=[],limit=1;
+        if(publicBatchIds.includes(id)){
+          const s=publicBatches[id];if(s.phase==="loading"&&s.public)vehicles=[s];
+          limit=id==="carousel"?(qualityTier===0?2:4):id==="pirate"?(qualityTier===0?2:4):2;
+        }else if(id==="ferris"){vehicles=ferrisCabins.filter(t=>atFerrisStation(t)&&wheelGuests.get(t));limit=1;}
+        else if(id==="coaster"){vehicles=activeMineFleet().filter(t=>t.state==="loading"&&t.publicPassengers);limit=qualityTier===0?1:Math.min(3,vehicles[0]?.npcs.length||1);}
+        else if(id==="boat"){vehicles=activeBoatFleet().filter(t=>t.state==="loading"&&t.publicPassengers);limit=qualityTier===0?1:2;}
+        else{vehicles=activeDarkFleet().filter(t=>t.state==="loading"&&t.publicPassengers);limit=2;}
+        for(const vehicle of vehicles){
+          const aboard=visitors.filter(v=>v.phaseState==="onboard"&&v.vehicle===vehicle).length;
+          for(let j=aboard;j<limit&&queue.length;j++)visitorBoard(queue.shift(),id,vehicle,vehicle.serial||0);
+        }
+      }
+    }
     function syncParkOperations(){
       const open=(!isCareer()||careerState.started)&&isParkOpenAt(),rideAccess=allowRideBoarding();
       if(!open)for(const v of visitors){if(v.group.visible||v.phaseState!=="outside")hideVisitor(v);}
@@ -7313,132 +7423,39 @@
         if(ridingFerris)ferrisExitRequested=true;
         if(ridingCarousel)rideExitReserved=true;
       }
-      if(!rideExitPanel.hidden)refreshRideExitPanel();
-      refreshInteractLabel();
-
+      if(!rideExitPanel.hidden)refreshRideExitPanel();refreshInteractLabel();
     }
     scheduleReady=true;
     resetVisitorSchedule(parkHour);
     syncParkOperations();
-
-    // 更新遊客行為
-    function updateVisitors(elapsed,frameScale=1) {
+    function updateVisitors(elapsed,frameScale=1){
       scheduleVisitors(frameScale);
-      visitors.forEach((visitor, index) => {
-        const group = visitor.group;
-        if(!group.visible)return;
-        if(visitor.phaseState==="entering"||visitor.phaseState==="leaving"){updateVisitorTransit(visitor,elapsed,frameScale);return;}
-
-        // 正在景點休息
-        if (visitor.waiting) {
-          if (elapsed >= visitor.pauseUntil) {
-            visitor.waiting = false;
-            visitor.targetIndex =
-              (visitor.targetIndex + 1) % visitor.route.length;
-          }
-        }
-
-        let walking = false;
-
-        if (!visitor.waiting) {
-          const target = visitor.route[visitor.targetIndex];
-
-          const dx = target.x - group.position.x;
-          const dz = target.z - group.position.z;
-          const distance = Math.hypot(dx, dz);
-
-          if (distance < 0.16) {
-            // 抵達目的地
-            if (target.stop > 0) {
-              visitor.waiting = true;
-              visitor.pauseUntil = elapsed + target.stop;
-            } else {
-              visitor.targetIndex =
-                (visitor.targetIndex + 1) % visitor.route.length;
-            }
-          } else {
-            walking = true;
-
-            const step=Math.min(distance,visitor.speed*frameScale);
-            const moveX = dx / distance * step;
-            const moveZ = dz / distance * step;
-
-            // 輕微避讓其他遊客
-            let avoidX = 0;
-            let avoidZ = 0;
-
-            visitors.forEach((other, otherIndex) => {
-              if (index === otherIndex||!other.group.visible) return;
-
-              const ox = group.position.x - other.group.position.x;
-              const oz = group.position.z - other.group.position.z;
-              const separation = Math.hypot(ox, oz);
-
-              if (separation > 0 && separation < 0.8) {
-                const force = (0.8 - separation) * 0.012 * frameScale;
-                avoidX += ox / separation * force;
-                avoidZ += oz / separation * force;
-              }
-            });
-
-            if(canMoveTo(group.position.x+moveX+avoidX,group.position.z+moveZ+avoidZ)&&!paradeBlocks(group.position.x+moveX+avoidX,group.position.z+moveZ+avoidZ,group.position.x,group.position.z)){
-              group.position.x+=moveX+avoidX;group.position.z+=moveZ+avoidZ;
-            }else if(canMoveTo(group.position.x+moveX,group.position.z+moveZ)&&!paradeBlocks(group.position.x+moveX,group.position.z+moveZ,group.position.x,group.position.z)){
-              group.position.x+=moveX;group.position.z+=moveZ;
-            }
-
-            group.rotation.y = Math.atan2(
-              moveX + avoidX,
-              moveZ + avoidZ
-            );
-          }
-        }
-
-        // 行走動畫
-        visitor.legs.forEach((leg, i) => {
-          leg.rotation.x = walking
-            ? Math.sin(elapsed * 9 + visitor.phase + i * Math.PI) * 0.45
-            : 0;
-        });
-
-        // 身體輕微上下晃動
-        group.position.y = walking
-          ? Math.abs(Math.sin(elapsed * 9 + visitor.phase)) * 0.04
-          : 0;
-      });
-    }
-
-    // 玩家與遊客互動
-    function talkToVisitor() {
-      let nearest = null;
-      let nearestDistance = 2.5;
-
-      visitors.forEach(visitor => {
-        if(!visitor.group.visible)return;
-        const distance = player.position.distanceTo(
-          visitor.group.position
-        );
-
-        if (distance < nearestDistance) {
-          nearestDistance = distance;
-          nearest = visitor;
-        }
-      });
-
-      if (nearest) {
-        const messages = [
-          "這裡真的好漂亮，我想再多待一會兒！",
-          "我最喜歡這座旋轉木馬了！",
-          "今天的天氣真適合來遊樂園。",
-          "從星光摩天輪上能看到整座城堡和湖泊喔！",
-          "希望時間可以過得慢一點。",
-          "下次我還想帶朋友一起來！"
-        ];
-
-        showToast(messages[visitors.indexOf(nearest)]);
+      const dt=Math.max(0,frameScale)/60;
+      for(const v of visitors){
+        if(!v.group.visible)continue;
+        if(!isParkOpenAt())continue;
+        if(v.phaseState==="queue"){
+          v.queueAge+=dt;
+          if(parkHour>=parkDepartureHour||!rideEnabled(v.ride)){startVisitorDeparture(v);continue;}
+          // Reneging avoids indefinitely waiting at a very slow ride; the next destination excludes this one.
+          if(v.queueAge>55){v.lastRide=v.ride;v.ride=null;v.phaseState="resting";v.rest=1.5;continue;}
+          const ahead=visitors.filter(o=>o!==v&&o.phaseState==="queue"&&o.ride===v.ride&&(o.queueAge>v.queueAge||o.queueAge===v.queueAge&&o.index<v.index)).length;
+          visitorStepToward(v,visitorQueuePoint(v.ride,ahead),elapsed,frameScale);
+        }else if(["entering","approaching","walking","leaving"].includes(v.phaseState))updateVisitorTransit(v,elapsed,frameScale);
+        else if(v.phaseState==="resting"){animateVisitor(v,elapsed,false);v.rest-=dt;if(v.rest<=0)visitorPlanNext(v);}
+      }
+      // Call after the other vehicles update; all queue handoffs are read-only with respect to the motion/dispatch system.
+      if(gameScreen==="play")serviceVisitorBoarding();
+      if(isManagement()&&financeOpen&&financeView==="report"&&financeReportTab==="guests"&&visitorClock-visitorReportAt>=.8){
+        visitorReportAt=visitorClock;refreshVisitorReport();
       }
     }
-
+    function talkToVisitor(){
+      const nearest=visitors.filter(v=>v.group.visible&&player.position.distanceTo(v.group.position)<2.5).sort((a,b)=>player.position.distanceTo(a.group.position)-player.position.distanceTo(b.group.position))[0];
+      if(!nearest)return;
+      const t=visitorTypes[nearest.type],id=nearest.ride;
+      showToast(id?"「我想搭乘"+RIDE_CATALOG[id].name+"！」":["「我喜歡可以全家一起玩的設施！」","「想找更刺激的遊樂設施！」","「希望每一關都有不同的主題和機關！」","「我想悠閒欣賞樂園風景。」"][nearest.type]);
+    }
 
     // ---------- 北向上即時園區地圖 ----------
     // 固定底圖只在第一次展開時畫一次，不新增 WebGL 渲染器。玩家／目的地只更新 DOM 標記。
@@ -7690,7 +7707,7 @@
       const target=ridingCoaster?(cameraMode==="third"?(camera.aspect<1?72:54):(coasterThrillLevel>=2||mineThemeLevel>1)?(camera.aspect<1?72:58):38):ridingBoat?(cameraMode==="first"?(camera.aspect<1?78:62):(camera.aspect<1?72:56)):ridingDark?(cameraMode==="first"?darkFirstFov():(camera.aspect<1?94:72)):(ridingPirate||insideCastle)?(camera.aspect<1?70:55):isManagement()?38+27*towerManagerFocus():38;
       if(camera.fov!==target){camera.fov=target;camera.updateProjectionMatrix();}
     }
-    // v0.19.0.1：同乘遊客是低多邊形、可重用的視覺代表，不會改變營運客流或收入。
+    // v0.19.1：同乘遊客是低多邊形、可重用的視覺代表，不會改變營運客流或收入。
     // 座位座標以座面為原點；合併所有方塊與頂點色，每位乘客只需一個 mesh。
     const passengerPalette=[0xa86583,0x648b9d,0xc99b56,0x779774,0x8876ad,0xb86c57,0x568d88];
     function makePassengerGeometry(color,index,onHorse=false){
@@ -7729,6 +7746,7 @@
     }
     const passengerMaterial=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.92,flatShading:true});
     const passengerGeometries=passengerPalette.map((color,i)=>[makePassengerGeometry(color,i),makePassengerGeometry(color,i,true)]);
+    const visitorPassengerGeos=visitorTypes.flatMap((t,i)=>t.colors.map((c,j)=>[makePassengerGeometry(c,i+j),makePassengerGeometry(c,i+j,true)]));
     const ridePassengerPool=Array.from({length:28},(_,i)=>{
       const npc=new THREE.Mesh(passengerGeometries[i%passengerGeometries.length][0],passengerMaterial);
       npc.name="同乘遊客 "+(i+1);npc.visible=false;
@@ -7751,7 +7769,7 @@
       const cabin=currentFerrisCabin?.index??-1,horse=currentRideHorse?.id??-1;
       const batchKey=publicBatchIds.map(id=>{const s=publicBatches[id];return [id,rideEnabled(id),s.serial,s.phase,Math.ceil(batchBoardFraction(id)*12)].join(":");}).join("|");
       const wheelKey=ferrisCabins.map(c=>wheelGuests.get(c)?1:0).join("");
-      const key=[active,open,cabin,horse,qualityTier,batchKey,wheelKey,rideEnabled("ferris")].join("|");
+      const key=[active,open,cabin,horse,qualityTier,batchKey,wheelKey,rideEnabled("ferris"),visitorTrackingRevision].join("|");
       if(key===passengerLayoutKey)return;
       passengerLayoutKey=key;
       const slots=[];
@@ -7759,7 +7777,7 @@
         if(parent)slots.push({ride,parent,x,y,z,yaw,scale,companion});
       }
       const reduced=qualityTier===0;
-      function loadCount(id,max){return Math.min(max,Math.ceil(batchBoardFraction(id)*max));}
+      function loadCount(id,max){const count=Math.ceil(batchBoardFraction(id)*max);return Math.min(max,Math.max(count,visitorBoardCount(id)));}
       // The exact boarding seat is always reserved even in NPC-only cycles.
       // Other horses remain stable for a complete batch and unload only at rest.
       if(rideEnabled("carousel")){
@@ -7797,11 +7815,14 @@
       }
       // Train / boat / dark passengers belong to their fleet's actual vehicle.
       // Do not duplicate them in this shared batch pool.
+      const tracked=visitors.filter(v=>v.phaseState==="onboard"),assigned=new Set();
       ridePassengerPool.forEach((npc,i)=>{
         const slot=slots[i];npc.visible=!!slot;
         if(!slot){npc.userData.ride=null;npc.userData.companion=false;if(npc.parent!==scene)scene.add(npc);return;}
         if(npc.parent!==slot.parent)slot.parent.add(npc);
-        npc.geometry=passengerGeometries[i%passengerGeometries.length][slot.ride==="carousel"?1:0];
+        const trackedGuest=tracked.find(v=>v.ride===slot.ride&&!assigned.has(v)&&(slot.ride!=="ferris"||v.vehicle?.group===slot.parent));
+        if(trackedGuest)assigned.add(trackedGuest);
+        npc.geometry=trackedGuest?visitorPassengerGeos[trackedGuest.type*2+Math.floor(trackedGuest.index/4)%2][slot.ride==="carousel"?1:0]:passengerGeometries[i%passengerGeometries.length][slot.ride==="carousel"?1:0];
         npc.position.set(slot.x,slot.y,slot.z);npc.rotation.set(0,slot.yaw,0);npc.scale.setScalar(slot.scale);
         npc.userData.ride=slot.ride;npc.userData.companion=slot.companion;
       });
@@ -8442,7 +8463,7 @@
       if(theme>=3&&!pirateFx)pirateFx=makePirateEffects();
       if(pirateFx)for(const m of [pirateFx.water,pirateFx.smoke,pirateFx.flash,pirateFx.rain])m.visible=false;
     }
-    // ---------- v0.19.0.1：礦山與天穹獨立升級 ----------
+    // ---------- v0.19.1：礦山與天穹獨立升級 ----------
     // Each world is rebuilt only when the selected theme or track changes. Shared primitives,
     // a handful of instanced batches and bounded motion effects keep mobile draw calls low.
     let mineThemeGroups=[],mineThemeGlow=[];
@@ -9308,7 +9329,7 @@
       }
       batchStaticBoxes(root,"tower-extension-"+level);skyfallStructure.add(root);return root;
     }
-    // v0.19.0.1: themed cabin shells and real seat modules; same seat anchors/capacity.
+    // v0.19.1: themed cabin shells and real seat modules; same seat anchors/capacity.
     const towerCabinShells=[],towerWestThemes=[],towerThemeMotion=[];
     function towerMesh(group,geo,material,x,y,z){
       const mesh=new THREE.Mesh(geo,material);mesh.position.set(x,y,z);mesh.castShadow=false;mesh.receiveShadow=true;group.add(mesh);return mesh;
@@ -9572,7 +9593,7 @@
       }
     }
 
-    // ---------- v0.19.0.1: boat theme scenery, channel and fleet are independently upgraded ----------
+    // ---------- v0.19.1: boat theme scenery, channel and fleet are independently upgraded ----------
     const boatWorldArt=[
       null,
       {map:"#557658",floor:0x50714e,main:0x8a6949,trim:0xd5b177,accent:0xffd597,second:0x83bb95,water:0xffffff,sign:["LOST","WORLD"]},
@@ -10443,6 +10464,29 @@
       writeChanged(wp("qualityRecommendation"),recommendation);
     }
 
+    function refreshVisitorReport(){
+      if(!scheduleReady)return;
+      refreshVisitorInterest();
+      const active=visitors.filter(v=>v.group.visible||v.phaseState==="onboard"),queued=active.filter(v=>v.phaseState==="queue").length,aboard=active.filter(v=>v.phaseState==="onboard").length;
+      writeChanged(wp("guestSampleTotal"),active.length+" 位");
+      writeChanged(wp("guestSampleState"),"排隊 "+queued+" · 搭乘 "+aboard+" · 步行／停留 "+(active.length-queued-aboard));
+      const n=Math.max(1,active.length);
+      for(let i=0;i<visitorTypes.length;i++){
+        const count=active.filter(v=>v.type===i).length;
+        writeChanged(wp("guestType-"+i),count+" 位");
+        wp("guestTypeBar-"+i).value=Math.round(count/n*100);
+      }
+      const max=Math.max(1,...Object.values(visitorInterest));
+      for(const id of visitorRideIds){
+        const built=rideEnabled(id);wp("guestRide-"+id).hidden=!built;
+        if(!built)continue;
+        const q=active.filter(v=>v.ride===id&&v.phaseState==="queue").length,riding=visitorBoardCount(id),heading=active.filter(v=>v.ride===id&&v.phaseState==="approaching").length;
+        writeChanged(wp("guestRideName-"+id),id==="coaster"?coasterDisplayName():id==="boat"?boatDisplayName():id==="dark"?darkDisplayName():RIDE_CATALOG[id].name);
+        writeChanged(wp("guestRideState-"+id),"前往 "+heading+" · 排隊 "+q+" · 搭乘 "+riding);
+        wp("guestRideBar-"+id).value=Math.round(visitorRidePopularity(id)/max*100);
+        writeChanged(wp("guestRideTrips-"+id),"本次模擬已完成 "+(visitorHistory[id]?.finished||0)+" 次體驗");
+      }
+    }
     function refreshFinancePanel(){
       const show=isManagement()&&gameScreen==="play"&&financeOpen;
       const ticketView=financeView==="ticket";
@@ -10454,10 +10498,11 @@
       writeChanged(wp("financeTitle"),ticketView?"門票設定":"營運報表");
       if(!show)return;
       const r=careerState,e=r.economy;
-      const ledger=financeReportTab==="ledger";
-      wp("financeLedgerPage").hidden=!ledger;wp("financeQualityPage").hidden=ledger;
-      wp("financeTabLedger").setAttribute("aria-pressed",String(ledger));wp("financeTabQuality").setAttribute("aria-pressed",String(!ledger));
-      if(!ticketView&&!ledger)refreshQualityReport(r);
+      const ledger=financeReportTab==="ledger",quality=financeReportTab==="quality",guest=financeReportTab==="guests";
+      wp("financeLedgerPage").hidden=!ledger;wp("financeQualityPage").hidden=!quality;wp("financeGuestsPage").hidden=!guest;
+      for(const [id,active] of [["financeTabLedger",ledger],["financeTabQuality",quality],["financeTabGuests",guest]])wp(id).setAttribute("aria-pressed",String(active));
+      if(!ticketView&&quality)refreshQualityReport(r);
+      if(!ticketView&&guest)refreshVisitorReport();
       const suggested=careerSuggestedTicket(r),fair=careerFairTicket(r);
       writeChanged(wp("ticketAmount"),economyMoney(r.ticket));
       writeChanged(wp("ticketAdvice"),"建議 "+economyMoney(suggested)+" · 合理上限 "+economyMoney(fair));
@@ -10683,6 +10728,7 @@
         for(const root of roots)root.visible=visible;
       }
       applyRideUpgrades();
+      rebuildVisitorGraph();refreshVisitorInterest();
       if(mineServiceEnabled!==rideEnabled("coaster"))resetMineFleet();
       if(boatServiceEnabled!==rideEnabled("boat"))resetBoatFleet();
       // These visibility flags are animation/light controlled and must be restored consistently.
@@ -11107,7 +11153,7 @@
     wp("ticketToggle").addEventListener("click",()=>toggleFinanceView("ticket"));
     wp("reportToggle").addEventListener("click",()=>toggleFinanceView("report"));
     wp("financeClose").addEventListener("click",()=>{financeOpen=false;refreshFinancePanel();});
-    for(const [id,tab] of [["financeTabLedger","ledger"],["financeTabQuality","quality"]]){
+    for(const [id,tab] of [["financeTabLedger","ledger"],["financeTabQuality","quality"],["financeTabGuests","guests"]]){
       wp(id).addEventListener("click",()=>{if(!isManagement()||!financeOpen||financeView!=="report")return;financeReportTab=tab;refreshFinancePanel();wp("careerFinancePanel").scrollTop=0;});
     }
     wp("ticketDecrease").addEventListener("click",()=>{if(isManagement())setCareerTicket(careerState.ticket-5);});
