@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Wonderland Park｜奇幻樂園 v0.19.0</title>
+  <title>Wonderland Park｜奇幻樂園 v0.19.0.1</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -449,7 +449,7 @@
     @media (orientation:landscape) and (max-height:520px){
       #rideExitPanel{right:calc(var(--dock-right) + 88px);bottom:max(14px,calc(env(safe-area-inset-bottom,0px) + 10px));}
     }
-    /* v0.19.0: shared career / experience and independent demo. */
+    /* v0.19.0.1: shared career / experience and independent demo. */
     [hidden]{display:none!important}
     .wp-button{font-size:13px;font-weight:700;line-height:1.35;font-family:inherit;color:#fff0c4;background:#354c5c;border:1px solid #d4ba83;border-radius:2px;min-height:40px;padding:8px 10px;cursor:pointer;touch-action:manipulation;box-shadow:2px 2px 0 #17293799}
     .wp-button:disabled{opacity:.42;cursor:not-allowed;box-shadow:none}
@@ -493,7 +493,7 @@
     .time-options .career-hidden[hidden]{display:none!important}
     @media(max-width:560px){.wp-start-card{padding:16px}.wp-menu-actions button{min-height:48px;padding:7px 10px}.wp-start-card .menu-sub{margin-bottom:12px}#sessionControls{gap:3px;margin-top:5px}#sessionControls .wp-button{min-height:34px;padding:4px 6px;font-size:10px}#careerStats{font-size:10px}#careerGoalPanel{width:min(240px,calc(100vw - 24px));top:50%;max-height:calc(100dvh - 40px)}}
     @media(orientation:landscape) and (max-height:520px){#mainMenu{place-items:start center;padding:10px}.wp-start-card{margin:0 auto;width:min(470px,100%);padding:13px}.wp-start-card .menu-sub{margin:4px 0 9px}.wp-menu-actions{grid-template-columns:1fr 1fr}.wp-menu-actions button{font-size:14px;min-height:45px;padding:7px}.wp-start-card h1{font-size:22px}#careerGoalPanel{width:220px;max-height:calc(100dvh - 24px)}}
-    /* v0.19.0: compact session header, three separate stats and vertical icon rail. */
+    /* v0.19.0.1: compact session header, three separate stats and vertical icon rail. */
     :root{
       --hud-left:max(14px,calc(env(safe-area-inset-left,0px) + 8px));
       --hud-width: min(310px,calc(100vw - var(--hud-left) - var(--dock-right) - var(--dock-width) - 10px));
@@ -608,7 +608,7 @@
       .touch-controls #joystick{left:calc(var(--hud-left) + var(--hud-icon) + 12px);width:96px;height:96px}
       .touch-controls #joystickKnob{width:38px;height:38px}
     }
-    /* v0.19.0 - aligned interaction notice, destination-aware mode icon, icon-only controls. */
+    /* v0.19.0.1 - aligned interaction notice, destination-aware mode icon, icon-only controls. */
     #sessionMode[data-target-mode="experience"] .mode-management,
     #sessionMode[data-target-mode="management"] .mode-experience,
     #careerPause[data-action="play"] .career-pause,
@@ -641,7 +641,7 @@
         left:calc(var(--hud-left) + var(--hud-icon) + 12px);
       }
     }
-    /* v0.19.0: balanced park header and on-demand financial panel. */
+    /* v0.19.0.1: balanced park header and on-demand financial panel. */
     .wp-start-card h1,#hud #careerNameLine,.touch-controls #hud #careerNameLine{
       font-family:"Arial Black","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;font-weight:900;
     }
@@ -697,7 +697,7 @@
       #careerHeader{padding:4px 8px;gap:7px}
       #careerFinancePanel{top:var(--hud-rail-top);left:calc(var(--hud-left) + var(--hud-icon) + 9px);max-height:calc(100dvh - var(--hud-rail-top) - max(14px,env(safe-area-inset-bottom,0px)))}
     }
-    /* v0.19.0 — passive overview, upper gameplay controls, lower business actions. */
+    /* v0.19.0.1 — passive overview, upper gameplay controls, lower business actions. */
     :root{
       --hud-stats-h:48px;
       --top-dock-stack:140px;
@@ -899,7 +899,7 @@
       body.wp-management,body[data-wp-mode="demo"]{--nav-cols:2;--nav-rows:2}
     }
 
-    /* v0.19.0 — aligned overview, non-blocking tool rail and facility catalogue. */
+    /* v0.19.0.1 — aligned overview, non-blocking tool rail and facility catalogue. */
     body.wp-management{
       --nav-start:var(--hud-rail-top);
       --top-dock-stack:calc(var(--hud-head-h) + var(--hud-stats-h) + 2 * var(--hud-gap) + var(--nav-height));
@@ -965,7 +965,7 @@
       .build-catalog-grid{grid-template-columns:minmax(0,1fr)}
     }
 
-    /* v0.19.0 — consistent clock bars, close icon, two-step construction catalogue. */
+    /* v0.19.0.1 — consistent clock bars, close icon, two-step construction catalogue. */
     body:not(.wp-management){
       --nav-start:var(--hud-rail-top);
       --top-dock-stack:calc(var(--hud-head-h) + var(--hud-gap) + var(--nav-height));
@@ -976,7 +976,7 @@
     #uiDock #sessionControls #viewToggle{gap:2px;padding:2px 0}
     #uiDock #sessionControls #viewToggle svg{width:21px;height:21px}
     body.wp-management #rideStatus{display:none!important}
-    /* v0.19.0: half-size close square, anchored at the upper right without enlarging the header. */
+    /* v0.19.0.1: half-size close square, anchored at the upper right without enlarging the header. */
     #uiPanels .dock-panel .dock-heading,#careerBuildPanel .build-head,
     #careerFinancePanel .finance-head,#careerGoalPanel .goal-head,
     #rideExitPanel .dock-heading,#panel .dock-heading{
@@ -1054,7 +1054,7 @@
     #carouselDeckPanel p{margin:4px 0 10px;font-size:12px;color:#d0e0d3}
     #carouselDeckPanel .deck-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
     #carouselDeckPanel .deck-grid button{min-height:48px;line-height:1.3}
-    /* v0.19.0: private-by-convention test workspace, no extra controls in the ordinary park. */
+    /* v0.19.0.1: private-by-convention test workspace, no extra controls in the ordinary park. */
     #menuDevEntry{display:block;margin:6px auto 0;padding:6px 12px;min-height:32px;border:0;background:none;color:#a8c1b8;font:inherit;font-size:11px;cursor:pointer;touch-action:manipulation}
     #menuDevEntry:focus-visible{outline:2px solid #c3f3e3}
     #menuDevPin input,#devPanel input,#devPanel select{width:100%;min-width:0;min-height:40px;border:1px solid #aabca4;border-radius:2px;background:#172d3b;color:#fff0c4;font:inherit;font-size:16px;padding:6px 8px;box-sizing:border-box}
@@ -1079,7 +1079,7 @@
     #devPanel .dev-wide{grid-column:1/-1}
     #devPanel #devReset{border-color:#b99d85;color:#f6d9bf;background:#594c43}
     #devPanel .dev-summary{color:#f6e4b4;font-weight:700}
-    /* v0.19.0 — one low, balanced management toolbar, with safe-area spacing. */
+    /* v0.19.0.1 — one low, balanced management toolbar, with safe-area spacing. */
     body.wp-management{
       --op-height:56px;
       --op-bottom:env(safe-area-inset-bottom,0px);
@@ -1115,6 +1115,26 @@
       body.wp-management #careerTools{gap:3px;padding-left:4px;padding-right:4px}
       body.wp-management #careerTools .tool-label{font-size:10px}
     }
+      /* Growth balance: compact progress tracking and two-page report; use existing scroll panel. */
+    .goal-axis-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:6px}
+    .goal-axis-grid small{padding:5px 2px;text-align:center;color:#ffe4b0;font-weight:700;background:#594b36;border:1px solid #bda16b;font-size:10px;overflow-wrap:anywhere}
+    .goal-axis-grid small[data-met="true"]{background:#35574a;color:#d6efbd;border-color:#91ac83}
+    .report-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 10px}
+    .report-tabs .wp-button{min-width:0;min-height:34px;padding:5px;font-size:11px}
+    .report-tabs .wp-button[aria-pressed="true"]{background:#e2c78f;color:#24394a;font-weight:800}
+    .quality-total{display:grid;gap:2px;background:#172e3b9c;padding:9px;border:1px solid #a9a07d6e}
+    .quality-total small,.quality-total span{font-size:11px;color:#c4d8d2}.quality-total strong{font-size:23px;color:#ffe8ac}
+    .quality-list{display:grid;gap:0;margin-top:8px}
+    .quality-row{padding:7px 0;border-bottom:1px solid #e2c78f22}
+    .quality-row>div{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px}
+    .quality-row b{color:#f0ca8c}.quality-row progress{width:100%;height:7px;accent-color:#e2c78f;display:block;margin:5px 0}
+    .quality-row[data-status="good"] b{color:#c6e5bd}.quality-row[data-status="good"] progress{accent-color:#95bc9a}
+    .quality-row[data-status="low"] b{color:#ffbaaa}.quality-row[data-status="low"] progress{accent-color:#d49d87}
+    .quality-row small{font-size:10px;color:#c4d8d2}
+    .quality-recommendation{background:#3657519e;border-left:2px solid #a6c8a2;padding:8px;line-height:1.5;overflow-wrap:anywhere;margin:4px 0;font-size:11px}
+    .quality-future{font-size:11px;margin-top:9px;border-top:1px solid #e2c78f44;padding-top:8px;color:#c4d8d2}
+    .quality-future summary{cursor:pointer;line-height:1.5;padding:5px 0}
+    .quality-future dl{display:grid;gap:6px;margin:5px 0}.quality-future dl div{display:flex;justify-content:space-between;gap:4px}.quality-future dd{margin:0;color:#b4beb5;text-align:right;font-size:10px}
   </style>
 </head>
 <body class="wp-menu">
@@ -1130,7 +1150,7 @@
       <div class="career-stat rating"><span class="stat-label">評分</span><strong id="careerRating" aria-label="樂園評分 70">70分</strong></div>
     </div>
   </header>
-  <div id="gameSignature" aria-label="Wonderland Park 版本 0.19.0">✦ WONDERLAND PARK · v0.19.0</div>
+  <div id="gameSignature" aria-label="Wonderland Park 版本 0.19.0.1">✦ WONDERLAND PARK · v0.19.0.1</div>
 
   <div id="help">
     移動：WASD 或方向鍵／點擊地面<br>
@@ -1233,7 +1253,7 @@
   <canvas id="game"></canvas>
   <div id="mainMenu" role="dialog" aria-modal="true" aria-label="Wonderland Park 主選單">
     <div class="wp-start-card">
-      <h1>✦ WONDERLAND PARK</h1><p class="menu-sub">奇幻樂園 · 像素版 0.19.0</p>
+      <h1>✦ WONDERLAND PARK</h1><p class="menu-sub">奇幻樂園 · 像素版 0.19.0.1</p>
       <section id="menuHome">
         <div class="wp-menu-actions">
           <button id="menuManage" class="wp-button primary" type="button">營運模式<small id="menuManageDesc">建立自己的夢想樂園</small></button>
@@ -1260,7 +1280,7 @@
           <button id="devContinue" class="wp-button primary" type="button">繼續測試<small id="devContinueDesc">尚無測試存檔</small></button>
           <button id="devPresetInitial" class="wp-button" type="button">初期園區<small>$12,000 · Lv.1 · 2 座設施</small></button>
           <button id="devPresetGrowth" class="wp-button" type="button">成長型園區<small>$100,000 · Lv.3 · 4 座設施</small></button>
-          <button id="devPresetFull" class="wp-button" type="button">完整園區<small>$1,000,000 · Lv.4 · 7 座設施</small></button>
+          <button id="devPresetFull" class="wp-button" type="button">完整園區<small>$1,000,000 · Lv.5 · 7 座設施</small></button>
         </div>
         <p id="devLobbyMessage" role="status" aria-live="polite"></p>
         <div class="menu-footer"><button id="devLobbyBack" class="wp-button" type="button">返回並上鎖</button></div>
@@ -1303,7 +1323,7 @@
           <button id="devCashApply" class="wp-button" type="button">套用金額</button>
           <button id="devCashAdd" class="wp-button" type="button">增加 $100,000</button>
           <button id="devUnlockAll" class="wp-button" type="button">解鎖全部設施</button>
-          <div><label for="devLevel">樂園等級</label><select id="devLevel"><option value="1">Lv.1</option><option value="2">Lv.2</option><option value="3">Lv.3</option><option value="4">Lv.4</option></select></div>
+          <div><label for="devLevel">樂園等級</label><select id="devLevel"><option value="1">Lv.1</option><option value="2">Lv.2</option><option value="3">Lv.3</option><option value="4">Lv.4</option><option value="5">Lv.5</option></select></div>
           <button id="devLevelApply" class="wp-button" type="button">套用等級</button>
         </div>
       </div>
@@ -1443,9 +1463,12 @@
   <section id="careerGoalPanel" aria-label="樂園發展目標" hidden>
     <div class="goal-head"><h2>樂園發展指引</h2><button id="goalClose" class="wp-button panel-close" type="button" title="關閉發展目標" aria-label="關閉發展目標"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
     <p id="goalTitle">下一階段：Lv.2 小型樂園</p>
-    <p id="goalVisitors"></p><progress id="goalVisitorProgress" max="400" value="0"></progress>
+    <div id="goalRequirements"><p id="goalVisitors"></p><progress id="goalVisitorProgress" max="400" value="0"></progress>
     <p id="goalRating"></p><progress id="goalRatingProgress" max="72" value="0"></progress>
     <p id="goalRides"></p><progress id="goalRideProgress" max="2" value="0"></progress>
+    <p id="goalUpgrades"></p><progress id="goalUpgradeProgress" max="4" value="0"></progress>
+    <div class="goal-axis-grid"><small id="goalAxis-capacity"></small><small id="goalAxis-thrill"></small><small id="goalAxis-theme"></small></div>
+    <p id="goalDeveloped"></p><progress id="goalDevelopedProgress" max="2" value="0"></progress></div>
     <div class="goal-items"><p id="goalUnlock">達到 Lv.2 後解鎖天穹之塔與琥珀礦山探險。</p><p id="goalTip"></p></div>
   </section>
   <section id="careerFinancePanel" aria-label="營運財務與票價" hidden>
@@ -1464,6 +1487,8 @@
     <p class="finance-note">票價每次調整 $5，僅影響之後入園的遊客。</p>
     </div>
     <div id="financeReportSection" hidden>
+    <div class="report-tabs" role="group" aria-label="營運報表分類"><button id="financeTabLedger" class="wp-button" type="button" aria-pressed="true">財務收支</button><button id="financeTabQuality" class="wp-button" type="button" aria-pressed="false">評價分析</button></div>
+    <div id="financeLedgerPage">
     <h3 id="financeDay">第 1 天</h3>
     <dl class="finance-ledger">
       <div><dt>今日入園</dt><dd id="financeGuests">0 人</dd></div>
@@ -1478,6 +1503,17 @@
     <p id="financeYesterday" class="finance-yesterday" hidden></p>
     <p class="finance-note">遊客人數採數值模擬；畫面角色只是示意。</p>
     </div>
+    <div id="financeQualityPage" hidden>
+      <div class="quality-total"><small>目前遊客評價</small><strong id="qualityCurrent">70 分</strong><span id="qualityForecast"></span></div>
+      <div class="quality-list"><div class="quality-row" id="qualityRow-fun" data-status="fair"><div><strong>趣味性</strong><b id="qualityValue-fun">—</b></div><progress id="qualityProgress-fun" max="100" value="0"></progress><small id="qualityHint-fun"></small></div>
+<div class="quality-row" id="qualityRow-theme" data-status="fair"><div><strong>主題豐富度</strong><b id="qualityValue-theme">—</b></div><progress id="qualityProgress-theme" max="100" value="0"></progress><small id="qualityHint-theme"></small></div>
+<div class="quality-row" id="qualityRow-capacity" data-status="fair"><div><strong>容客能力</strong><b id="qualityValue-capacity">—</b></div><progress id="qualityProgress-capacity" max="100" value="0"></progress><small id="qualityHint-capacity"></small></div>
+<div class="quality-row" id="qualityRow-price" data-status="fair"><div><strong>票價合理度</strong><b id="qualityValue-price">—</b></div><progress id="qualityProgress-price" max="100" value="0"></progress><small id="qualityHint-price"></small></div></div>
+      <h3>改善建議</h3><p class="quality-recommendation" id="qualityRecommendation"></p>
+      <details class="quality-future"><summary>後續評價項目（暫不計分）</summary><dl><div><dt>乾淨度、廁所</dt><dd>待衛生及服務系統</dd></div><div><dt>餐飲與商店</dt><dd>待商店系統</dd></div><div><dt>排隊、遊客偏好</dt><dd>待遊客行為系統</dd></div></dl></details>
+      <p class="finance-note">評價分析依已建設施與定價估算；整體遊客評價於新遊客入園後逐步更新。</p>
+    </div>
+    </div>
   </section>
 
 
@@ -1489,7 +1525,7 @@
     }
   </script>
 
-  <div id="startupStatus" style="position:fixed;top:125px;left:20px;right:20px;z-index:100;background:#26364b;color:white;padding:16px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere">正在載入遊戲引擎…（像素樂園 v0.19.0）</div>
+  <div id="startupStatus" style="position:fixed;top:125px;left:20px;right:20px;z-index:100;background:#26364b;color:white;padding:16px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere">正在載入遊戲引擎…（像素樂園 v0.19.0.1）</div>
   <script>
     window.addEventListener('error', function(e) { document.getElementById('startupStatus').style.display='block'; document.getElementById('startupStatus').textContent='遊戲錯誤：'+(e.message || '資源載入失敗')+' '+(e.lineno || ''); });
     window.addEventListener('unhandledrejection', function(e) { document.getElementById('startupStatus').style.display='block'; document.getElementById('startupStatus').textContent='遊戲錯誤：'+String(e.reason); });
@@ -1499,7 +1535,7 @@
     try {
     const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
     status.textContent = '引擎載入成功，正在建立樂園…';
-    // v0.19.0: data model is separate from the existing render/ride simulation.
+    // v0.19.0.1: data model is separate from the existing render/ride simulation.
     // Roadmap: v0.18.2 adds boat/dark upgrades; then autonomous cycles/boarding for the five currently idle rides; then build show infrastructure (fireworks plaza, fountain,
     // parade base and stage); upgrade production quality independently; manage schedules
     // and show operating costs in a dedicated activity panel. Upgrade spending is an optional v1 ledger field; older saves migrate without changes.
@@ -1525,24 +1561,25 @@
       skyfall:{seats:[3,6,8,10,12],speed:[30,45,60,80,100],themes:["天穹觀測塔","蒸汽機械塔","浮空神殿","UFO 引力塔","星際母艦"]},
     });
     const UPGRADE_AXES={capacity:"容客量",thrill:"刺激度",theme:"主題度"};
-    const UPGRADE_MULTIPLIERS=[.40,.65,.95,1.35];
+    const UPGRADE_MULTIPLIERS=[.48,.90,1.75,3.00];
     function rideLevel(id,axis){return isCareer()?(careerState.rides.find(r=>r.id===id)?.[axis]??1):1;}
     function upgradePrice(id,level){return Math.ceil(RIDE_CATALOG[id].cost*UPGRADE_MULTIPLIERS[level-1]/100)*100;}
+    function upgradeRequiredParkLevel(axisLevel){return axisLevel===4?5:axisLevel;}
     function upgradeEligibility(r,id,axis){
       if(!r||!Object.hasOwn(UPGRADE_RIDES,id)||!Object.hasOwn(UPGRADE_AXES,axis))return "invalid";
       const ride=r.rides.find(x=>x.id===id);
       if(!ride)return "unbuilt";
       if(ride[axis]>=5)return "max";
-      if(r.level<ride[axis])return "locked";
+      if(r.level<upgradeRequiredParkLevel(ride[axis]))return "locked";
       if(r.economy.owed>0||r.cash<upgradePrice(id,ride[axis]))return "funds";
       return "ready";
     }
     function upgradeRideValue(ride){
-      return Object.hasOwn(UPGRADE_RIDES,ride.id)?RIDE_CATALOG[ride.id].value*(.06*(ride.capacity-1)+.08*(ride.thrill-1)+.10*(ride.theme-1)):0;
+      return Object.hasOwn(UPGRADE_RIDES,ride.id)?RIDE_CATALOG[ride.id].value*(.11*(ride.capacity-1)+.14*(ride.thrill-1)+.18*(ride.theme-1)):0;
     }
     function upgradeCapacitySteps(r){return r.rides.reduce((n,x)=>n+(Object.hasOwn(UPGRADE_RIDES,x.id)?x.capacity-1:0),0);}
-    function upgradeRatingBonus(r){return r.rides.reduce((n,x)=>n+(Object.hasOwn(UPGRADE_RIDES,x.id)?(.4*(x.capacity-1)+.5*(x.thrill-1)+.9*(x.theme-1)):0),0);}
-    function upgradeCostFactor(ride){return Object.hasOwn(UPGRADE_RIDES,ride.id)?1+.05*(ride.capacity-1)+.08*(ride.thrill-1)+.06*(ride.theme-1):1;}
+    // Guest quality is blended from several independent experience dimensions; see careerQuality.
+    function upgradeCostFactor(ride){return Object.hasOwn(UPGRADE_RIDES,ride.id)?1+.08*(ride.capacity-1)+.13*(ride.thrill-1)+.11*(ride.theme-1):1;}
     function upgradeEffect(id,axis,level){
       const d=UPGRADE_RIDES[id],i=level-1;
       if(axis==="capacity"&&id==="dark")return d.cars[i]+" 輛車・每輛 "+d.perCar[i]+" 席（房間分區調度）";
@@ -1573,9 +1610,10 @@
       dark:{level:4,location:"北側極光預留地",x:0,z:-41.5,w:36.8,d:25.8,zoom:49}
     });
     const CAREER_GOALS=Object.freeze({
-      2:{name:"小型樂園",guests:650,rating:72,rides:2,unlocks:"天穹之塔、琥珀礦山探險"},
-      3:{name:"人氣樂園",guests:1600,rating:76,rides:3,unlocks:"遠古失落世界"},
-      4:{name:"大型主題樂園",guests:3000,rating:80,rides:4,unlocks:"極光奇航"}
+      2:{name:"小型樂園",guests:1200,rating:72,rides:2,steps:4,each:1,developed:2,perRide:1,unlocks:"天穹之塔、琥珀礦山探險；設施 Lv.3"},
+      3:{name:"人氣樂園",guests:4000,rating:77,rides:3,steps:12,each:3,developed:3,perRide:2,unlocks:"遠古失落世界；設施 Lv.4"},
+      4:{name:"大型主題樂園",guests:9000,rating:84,rides:5,steps:25,each:6,developed:5,perRide:3,unlocks:"極光奇航"},
+      5:{name:"世界級夢幻樂園",guests:20000,rating:90,rides:7,steps:48,each:12,developed:7,perRide:4,unlocks:"所有設施 Lv.5"}
     });
     let menuNeedsRender=true,sessionKind="demo",gameScreen="menu",careerState=null,careerPaused=true,careerClockRate=1;
     // 觸控裝置會在場景尚未建完時呼叫 syncRideControls；先等同乘系統就緒。
@@ -1592,7 +1630,7 @@
     function createCareer(name,choices){
       if(!validStarters(choices))throw Error("請選擇 1–2 座設施並保留至少 $6,000。");
       const clean=Array.from(String(name??"").trim()).slice(0,18).join("")||"Wonderland Park";
-      const fair=30+choices.reduce((s,id)=>s+RIDE_CATALOG[id].value,0);
+      const fair=Math.round(30+choices.reduce((s,id)=>s+RIDE_CATALOG[id].value*.85,0));
       return {schema:1,name:clean,cash:35000-choiceCost(choices),ticket:Math.floor(fair*.85/5)*5,rating:70,level:1,
         lifetimeGuests:0,economy:newEconomyLedger(1),day:1,hour:8,closedSpeed:2,clockRate:1,started:false,paused:true,landLevel:1,
         rides:choices.map(id=>({id,capacity:1,thrill:1,theme:1})),
@@ -1616,7 +1654,7 @@
       for(const k of ["parade","fountain","fireworks"]){if(typeof raw.shows?.[k]!=="boolean")throw Error("演出資料不正確。");shows[k]=raw.shows[k];}
       const e=raw.experience;
       if(!e||!num(e.x,-60,60)||!num(e.z,-59,50)||!num(e.angle,-1e9,1e9)||!num(e.distance,13,38)||!num(e.pitch,-.75,.35)||!["first","third"].includes(e.view))throw Error("角色位置或視角資料不正確。");
-      return {schema:1,name:raw.name.trim(),cash:raw.cash,ticket:raw.ticket,rating:raw.rating,level:raw.level,lifetimeGuests:raw.lifetimeGuests,
+      return {schema:1,name:raw.name.trim(),cash:raw.cash,ticket:raw.ticket,rating:raw.rating,level:Math.min(5,raw.level),lifetimeGuests:raw.lifetimeGuests,
         day:raw.day,hour:raw.hour,closedSpeed:raw.closedSpeed,clockRate:raw.clockRate,started:raw.started,paused:raw.paused,landLevel:raw.landLevel,
         rides,services,shows,experience:{x:e.x,z:e.z,angle:e.angle,distance:e.distance,pitch:e.pitch,view:e.view},lastMode:raw.lastMode,economy:normalizeEconomy(raw.economy,raw.day)};
     }
@@ -1642,7 +1680,7 @@
       const previous=day===e.day+1?{day:e.day,guests:e.guests,income:e.income,costs:e.costs,construction:e.construction??0,upgrades:e.upgrades??0}:null;
       r.economy={...newEconomyLedger(day),owed:e.owed,yesterday:previous};return true;
     }
-    function careerFairTicket(r){return Math.round(30+r.rides.reduce((n,ride)=>n+RIDE_CATALOG[ride.id].value+upgradeRideValue(ride),0));}
+    function careerFairTicket(r){const value=r.rides.reduce((n,ride)=>n+RIDE_CATALOG[ride.id].value*.85+upgradeRideValue(ride),0);return Math.round(30+Math.min(value,100)+Math.max(0,value-100)*.45);}
     function careerSuggestedTicket(r){return Math.floor(careerFairTicket(r)*.85/5)*5;}
     function careerMaxTicket(r){return Math.ceil(careerFairTicket(r)*2/5)*5;}
     function careerPriceFactor(r){
@@ -1653,18 +1691,45 @@
       // Late departures stop selling tickets at 20:15 but maintenance runs until 22:00.
       const traffic=h<8||h>=20.25?0:h<10?.72:h<12?1.05:h<16?1.15:h<19?1:.55;
       const base=14+(careerFairTicket(r)-30)*.42;
-      return Math.min(80+upgradeCapacitySteps(r)*5,base*(.8+r.rating/350)*careerPriceFactor(r)*traffic*(1+upgradeCapacitySteps(r)*.018));
+      return Math.min(80+upgradeCapacitySteps(r)*5,base*(.55+.65*r.rating/100)*careerPriceFactor(r)*traffic*(1+upgradeCapacitySteps(r)*.018));
     }
-    function careerCostRate(r){return 150+r.rides.reduce((n,ride)=>n+RIDE_CATALOG[ride.id].cost*.018*upgradeCostFactor(ride),0);}
-    function careerRatingTarget(r){
-      const ratio=r.ticket/careerFairTicket(r),priceScore=ratio<=1?2+5*(1-ratio):-30*(ratio-1);
-      return Math.max(0,Math.min(100,70+(r.rides.length-1)*4+priceScore+upgradeRatingBonus(r)));
-    }
+    function careerCostRate(r){return 150+r.rides.reduce((n,ride)=>n+RIDE_CATALOG[ride.id].cost*(.018+Math.max(0,r.rides.length-3)*.003)*upgradeCostFactor(ride),0);}
     function careerDailyEstimate(r){return Math.round(careerGuestRate(r,9)*2+careerGuestRate(r,11)*2+careerGuestRate(r,13)*4+careerGuestRate(r,17)*3+careerGuestRate(r,19.5)*1.25);}
+    function careerUpgradeStats(r){
+      const stats={capacity:0,thrill:0,theme:0,total:0,rides:[]};
+      for(const ride of r.rides){
+        const steps=["capacity","thrill","theme"].map(axis=>Math.max(0,ride[axis]-1));
+        stats.capacity+=steps[0];stats.thrill+=steps[1];stats.theme+=steps[2];
+        const sum=steps.reduce((a,b)=>a+b,0);stats.total+=sum;stats.rides.push(sum);
+      }
+      return stats;
+    }
+    function scoreClamp(x){return Math.max(0,Math.min(100,x));}
+    // Current edition rates only systems the player can actually improve.
+    // Restrooms, shops, hygiene, and real waiting time are intentionally excluded
+    // until their respective systems are playable.
+    function careerQuality(r){
+      const s=careerUpgradeStats(r),n=Math.max(1,r.rides.length),variety=Math.max(0,n-1),ratio=r.ticket/Math.max(1,careerFairTicket(r));
+      const fun=scoreClamp(58+Math.min(18,variety*3)+6.8*s.thrill/n);
+      const theme=scoreClamp(57+Math.min(12,variety*2)+8.2*s.theme/n);
+      const capacity=scoreClamp(60+Math.min(9,variety*1.5)+7.8*s.capacity/n);
+      const price=scoreClamp(98-Math.max(0,ratio-.85)*85+Math.max(0,.85-ratio)*3);
+      return {fun,theme,capacity,price,target:scoreClamp(.34*fun+.30*theme+.18*capacity+.18*price)};
+    }
+    function careerRatingTarget(r){return careerQuality(r).target;}
+    function careerGoalMetrics(r,g){
+      const s=careerUpgradeStats(r),forecast=careerRatingTarget(r);
+      const developed=s.rides.filter(n=>n>=g.perRide).length;
+      // Both measured guest reviews and today's projected experience must clear
+      // the threshold. A legacy high review or sudden premium price cannot skip it.
+      const rating=Math.min(Math.round(r.rating),Math.round(forecast));
+      return {stats:s,developed,rating,forecast,ready:r.started&&r.lifetimeGuests>=g.guests&&rating>=g.rating&&r.rides.length>=g.rides&&
+        s.total>=g.steps&&s.capacity>=g.each&&s.thrill>=g.each&&s.theme>=g.each&&developed>=g.developed};
+    }
     function careerLv2Ready(r){return careerGoalReady(r,CAREER_GOALS[2]);}
-    function careerGoalReady(r,g){return !!g&&r.lifetimeGuests>=g.guests&&Math.round(r.rating)>=g.rating&&r.rides.length>=g.rides;}
+    function careerGoalReady(r,g){return !!g&&careerGoalMetrics(r,g).ready;}
     function updateCareerLevel(r){
-      while(r.level<4&&careerGoalReady(r,CAREER_GOALS[r.level+1]))r.level++;
+      while(r.level<5&&careerGoalReady(r,CAREER_GOALS[r.level+1]))r.level++;
     }
     function buildEligibility(r,id){
       if(!r||!Object.hasOwn(BUILD_PLOTS,id))return "invalid";
@@ -1676,7 +1741,7 @@
     function accountCareerMinutes(r,start,end){
       const from=Math.max(480,Math.floor(start*60+1e-7)),to=Math.min(1320,Math.floor(end*60+1e-7));
       if(to<=from)return false;
-      const e=r.economy;
+      const e=r.economy,qualityTarget=careerRatingTarget(r);
       for(let minute=from;minute<to;minute++){
         e.guestCarry+=careerGuestRate(r,minute/60)/60;
         const guests=Math.floor(e.guestCarry);e.guestCarry-=guests;
@@ -1687,8 +1752,8 @@
         r.cash=Math.max(0,available-due);e.owed=Math.max(0,due-available);
         e.guests+=guests;e.income+=income;e.costs+=costs;r.lifetimeGuests+=guests;
         // Rating reacts only to newly simulated visits; no overnight or paused drift.
-        if(guests)r.rating+=(careerRatingTarget(r)-r.rating)*(1-Math.pow(.994,guests));
-        updateCareerLevel(r);
+        if(guests){r.rating+=(qualityTarget-r.rating)*(1-Math.pow(.994,guests));
+          updateCareerLevel(r);}
       }
       return true;
     }
@@ -5260,7 +5325,7 @@
     let insideCastle=false,castlePriorMode="third",castlePriorDistance=24;
     let ridingPirate=false,pirateTime=0,pirateDispatch=0,piratePriorMode="third";
     let pirateLookYaw=0,pirateLookPitch=0,pirateOrbitYaw=0,pirateOrbitDistance=10;
-    // v0.19.0: independent public dispatch for the three batch-operated rides.
+    // v0.19.0.1: independent public dispatch for the three batch-operated rides.
     // The original motion programs are shared by NPC and player trips.
     // Passengers are visual representatives; physical pedestrian queues are a later stage.
     const publicBatchIds=["carousel","pirate","skyfall"];
@@ -7625,7 +7690,7 @@
       const target=ridingCoaster?(cameraMode==="third"?(camera.aspect<1?72:54):(coasterThrillLevel>=2||mineThemeLevel>1)?(camera.aspect<1?72:58):38):ridingBoat?(cameraMode==="first"?(camera.aspect<1?78:62):(camera.aspect<1?72:56)):ridingDark?(cameraMode==="first"?darkFirstFov():(camera.aspect<1?94:72)):(ridingPirate||insideCastle)?(camera.aspect<1?70:55):isManagement()?38+27*towerManagerFocus():38;
       if(camera.fov!==target){camera.fov=target;camera.updateProjectionMatrix();}
     }
-    // v0.19.0：同乘遊客是低多邊形、可重用的視覺代表，不會改變營運客流或收入。
+    // v0.19.0.1：同乘遊客是低多邊形、可重用的視覺代表，不會改變營運客流或收入。
     // 座位座標以座面為原點；合併所有方塊與頂點色，每位乘客只需一個 mesh。
     const passengerPalette=[0xa86583,0x648b9d,0xc99b56,0x779774,0x8876ad,0xb86c57,0x568d88];
     function makePassengerGeometry(color,index,onHorse=false){
@@ -8377,7 +8442,7 @@
       if(theme>=3&&!pirateFx)pirateFx=makePirateEffects();
       if(pirateFx)for(const m of [pirateFx.water,pirateFx.smoke,pirateFx.flash,pirateFx.rain])m.visible=false;
     }
-    // ---------- v0.19.0：礦山與天穹獨立升級 ----------
+    // ---------- v0.19.0.1：礦山與天穹獨立升級 ----------
     // Each world is rebuilt only when the selected theme or track changes. Shared primitives,
     // a handful of instanced batches and bounded motion effects keep mobile draw calls low.
     let mineThemeGroups=[],mineThemeGlow=[];
@@ -9243,7 +9308,7 @@
       }
       batchStaticBoxes(root,"tower-extension-"+level);skyfallStructure.add(root);return root;
     }
-    // v0.19.0: themed cabin shells and real seat modules; same seat anchors/capacity.
+    // v0.19.0.1: themed cabin shells and real seat modules; same seat anchors/capacity.
     const towerCabinShells=[],towerWestThemes=[],towerThemeMotion=[];
     function towerMesh(group,geo,material,x,y,z){
       const mesh=new THREE.Mesh(geo,material);mesh.position.set(x,y,z);mesh.castShadow=false;mesh.receiveShadow=true;group.add(mesh);return mesh;
@@ -9507,7 +9572,7 @@
       }
     }
 
-    // ---------- v0.19.0: boat theme scenery, channel and fleet are independently upgraded ----------
+    // ---------- v0.19.0.1: boat theme scenery, channel and fleet are independently upgraded ----------
     const boatWorldArt=[
       null,
       {map:"#557658",floor:0x50714e,main:0x8a6949,trim:0xd5b177,accent:0xffd597,second:0x83bb95,water:0xffffff,sign:["LOST","WORLD"]},
@@ -10290,7 +10355,7 @@
     }
     function refreshStarterSelection(){
       for(const [id,b] of Object.entries(starterButtons))b.setAttribute("aria-pressed",String(newChoices.includes(id)));
-      const cost=choiceCost(newChoices),remaining=35000-cost,valid=validStarters(newChoices),ticket=Math.floor((30+newChoices.reduce((sum,id)=>sum+RIDE_CATALOG[id].value,0))*.85/5)*5;
+      const cost=choiceCost(newChoices),remaining=35000-cost,valid=validStarters(newChoices),ticket=Math.floor((30+newChoices.reduce((sum,id)=>sum+RIDE_CATALOG[id].value*.85,0))*.85/5)*5;
       wp("starterSummary").textContent="建造支出 $"+cost.toLocaleString("zh-TW")+"\n剩餘資金 $"+remaining.toLocaleString("zh-TW")+(valid?"\n預設門票 $"+ticket+"（開始營業後可調整）":"\n請保留至少 $6,000 並選擇 1–2 座。");
       wp("newConfirm").disabled=!valid;
     }
@@ -10308,24 +10373,76 @@
       wp("careerGoalPanel").hidden=!show;
       wp("goalToggle").setAttribute("aria-expanded",String(show));
       if(!show)return;
-      const r=careerState;
-      const rating=Math.round(r.rating),next=CAREER_GOALS[r.level+1],g=next||{...CAREER_GOALS[4],rides:7};
-      writeChanged(wp("goalTitle"),next?"下一階段：Lv."+(r.level+1)+" "+next.name:"Lv."+r.level+" 大型主題樂園");
-      writeChanged(wp("goalVisitors"),"累積入園人數 "+r.lifetimeGuests.toLocaleString("zh-TW")+" / "+g.guests.toLocaleString("zh-TW"));
-      wp("goalVisitorProgress").max=g.guests;wp("goalVisitorProgress").value=Math.min(r.lifetimeGuests,g.guests);
-      writeChanged(wp("goalRating"),"樂園評價 "+rating+" / "+g.rating);
-      wp("goalRatingProgress").max=g.rating;wp("goalRatingProgress").value=Math.min(rating,g.rating);
-      writeChanged(wp("goalRides"),"不同遊樂設施 "+r.rides.length+" / "+g.rides);
-      wp("goalRideProgress").max=g.rides;wp("goalRideProgress").value=Math.min(r.rides.length,g.rides);
-      writeChanged(wp("goalUnlock"),next?"升級解鎖："+next.unlocks+"。":"全部設施已解鎖，接著建造完整七座設施。");
-      writeChanged(wp("goalTip"),!r.started?"先按右上播放圖示開始營業，再點右下報表查看收支。":
-        r.rides.length>=7?"恭喜！七座設施全部完成，點右下「升級」改善體驗。":
-        r.ticket>careerFairTicket(r)?"票價偏高，試著降到建議票價以提升入園與評價。":
-        r.rides.length<g.rides?"累積資金後，點右下「建造」增加設施。":
-        rating<g.rating?"維持合理票價，讓遊客評價逐步改善。":
-        "持續營業增加累積遊客；點右下報表觀察每日收支。");
+      const r=careerState,next=CAREER_GOALS[r.level+1],g=next||CAREER_GOALS[5],m=careerGoalMetrics(r,g),s=m.stats;
+      writeChanged(wp("goalTitle"),next?"下一階段：Lv."+(r.level+1)+" "+next.name:"Lv.5 世界級夢幻樂園");
+      wp("goalRequirements").hidden=!next;
+      const bar=(id,value,max)=>{const el=wp(id);if(el.max!==max)el.max=max;const v=Math.min(value,max);if(el.value!==v)el.value=v;};
+      if(next){
+        writeChanged(wp("goalVisitors"),"累積入園人數 "+r.lifetimeGuests.toLocaleString("zh-TW")+" / "+g.guests.toLocaleString("zh-TW"));
+        bar("goalVisitorProgress",r.lifetimeGuests,g.guests);
+        writeChanged(wp("goalRating"),"樂園評價 "+Math.round(r.rating)+" / "+g.rating+"（預估 "+Math.round(m.forecast)+"）");
+        bar("goalRatingProgress",m.rating,g.rating);
+        writeChanged(wp("goalRides"),"不同遊樂設施 "+r.rides.length+" / "+g.rides);
+        bar("goalRideProgress",r.rides.length,g.rides);
+        writeChanged(wp("goalUpgrades"),"累積設施升級 "+s.total+" / "+g.steps+" 次");
+        bar("goalUpgradeProgress",s.total,g.steps);
+        writeChanged(wp("goalDeveloped"),"各升級至少 "+g.perRide+" 次的設施 "+m.developed+" / "+g.developed);
+        bar("goalDevelopedProgress",m.developed,g.developed);
+        for(const axis of Object.keys(UPGRADE_AXES)){
+          writeChanged(wp("goalAxis-"+axis),UPGRADE_AXES[axis]+" "+s[axis]+"/"+g.each);
+          wp("goalAxis-"+axis).setAttribute("data-met",String(s[axis]>=g.each));
+        }
+      }
+      writeChanged(wp("goalUnlock"),next?"升級解鎖："+next.unlocks+"。":"已達最高樂園等級，全設施 Lv.5 升級開放。");
+      let tip;
+      if(!r.started)tip="先按右上播放圖示開始營業，再點右下報表查看收支。";
+      else if(!next)tip=s.total<84?"繼續打造招牌設施，達成七座設施全滿級（"+s.total+" / 84 次升級）。":"七座設施全滿級！持續維持遊客評價與財務健康。";
+      else if(r.ticket>careerFairTicket(r))tip="票價偏高，請先調整票價並等待新遊客改善評價。";
+      else if(r.rides.length<g.rides)tip="累積資金後，點右下「建造」增設不同遊樂設施。";
+      else if(s.total<g.steps||m.developed<g.developed||Object.keys(UPGRADE_AXES).some(axis=>s[axis]<g.each)){
+        const missing=Object.keys(UPGRADE_AXES).filter(axis=>s[axis]<g.each).map(axis=>UPGRADE_AXES[axis]);
+        tip=missing.length?"優先升級："+missing.join("、")+"。單純增建無法升等。":m.developed<g.developed?"不要只升級單一設施；分配投資到更多設施。":"再完成 "+(g.steps-s.total)+" 次設施升級。";
+      }else if(m.rating<g.rating)tip=m.forecast<g.rating?"查看報表的「評價分析」，改善較低的評價項目。":"體驗品質已達標，等待新遊客入園後評價逐步更新。";
+      else if(r.lifetimeGuests<g.guests)tip="持續營業，尚需 "+(g.guests-r.lifetimeGuests).toLocaleString("zh-TW")+" 位累積入園遊客。";
+      else tip="各項條件已達標，營業時會自動升至下一級。";
+      writeChanged(wp("goalTip"),tip);
     }
+
     function economyMoney(value){return (value<0?"−":"")+"$"+Math.abs(Math.round(value)).toLocaleString("zh-TW");}
+    const QUALITY_REPORT_AXES=[
+      ["fun","趣味性","thrill","增加設施選擇、提升刺激度"],
+      ["theme","主題豐富度","theme","升級主題佈景與機關"],
+      ["capacity","容客能力","capacity","升級座位與車班數"],
+      ["price","票價合理度",null,"調整到建議票價"]
+    ];
+    let financeReportTab="ledger";
+    function refreshQualityReport(r){
+      const q=careerQuality(r);
+      writeChanged(wp("qualityCurrent"),Math.round(r.rating)+" 分");
+      writeChanged(wp("qualityForecast"),"依現在的設施與票價，預估 "+Math.round(q.target)+" 分");
+      for(const [key,,axis,hint] of QUALITY_REPORT_AXES){
+        const value=Math.round(q[key]),row=wp("qualityRow-"+key);
+        const status=value>=85?"good":value>=72?"fair":"low";
+        if(row.getAttribute?.("data-status")!==status)row.setAttribute("data-status",status);
+        writeChanged(wp("qualityValue-"+key),value+" 分");
+        const bar=wp("qualityProgress-"+key);if(bar.value!==value)bar.value=value;
+        const advice=value>=85?"表現良好":hint;
+        writeChanged(wp("qualityHint-"+key),advice);
+      }
+      const weak=QUALITY_REPORT_AXES.slice().sort((a,b)=>q[a[0]]-q[b[0]])[0];
+      let recommendation;
+      if(q[weak[0]]>=85)recommendation="目前各項可評估指標良好，持續維持遊園品質。";
+      else if(weak[0]==="price")recommendation="優先調整票價至 "+economyMoney(careerSuggestedTicket(r))+"，改善性價比。";
+      else {
+        const axis=weak[2],options=r.rides.slice().sort((a,b)=>a[axis]-b[axis]||RIDE_CATALOG[a.id].cost-RIDE_CATALOG[b.id].cost);
+        const ready=options.find(x=>upgradeEligibility(r,x.id,axis)==="ready");
+        const affordable=ready||options.find(x=>x[axis]<5&&upgradeEligibility(r,x.id,axis)!=="locked");
+        recommendation=affordable?"優先改善"+weak[1]+"：升級「"+RIDE_CATALOG[affordable.id].name+"」的"+UPGRADE_AXES[axis]+(ready?"。":"（先累積資金）。"):
+          "優先改善"+weak[1]+"："+weak[3]+"；若已達當前上限，先完成樂園升等目標。";
+      }
+      writeChanged(wp("qualityRecommendation"),recommendation);
+    }
+
     function refreshFinancePanel(){
       const show=isManagement()&&gameScreen==="play"&&financeOpen;
       const ticketView=financeView==="ticket";
@@ -10336,7 +10453,12 @@
       wp("financeReportSection").hidden=ticketView;
       writeChanged(wp("financeTitle"),ticketView?"門票設定":"營運報表");
       if(!show)return;
-      const r=careerState,e=r.economy,suggested=careerSuggestedTicket(r),fair=careerFairTicket(r);
+      const r=careerState,e=r.economy;
+      const ledger=financeReportTab==="ledger";
+      wp("financeLedgerPage").hidden=!ledger;wp("financeQualityPage").hidden=ledger;
+      wp("financeTabLedger").setAttribute("aria-pressed",String(ledger));wp("financeTabQuality").setAttribute("aria-pressed",String(!ledger));
+      if(!ticketView&&!ledger)refreshQualityReport(r);
+      const suggested=careerSuggestedTicket(r),fair=careerFairTicket(r);
       writeChanged(wp("ticketAmount"),economyMoney(r.ticket));
       writeChanged(wp("ticketAdvice"),"建議 "+economyMoney(suggested)+" · 合理上限 "+economyMoney(fair));
       wp("ticketDecrease").disabled=r.ticket<=0;wp("ticketIncrease").disabled=r.ticket>=careerMaxTicket(r);
@@ -10480,8 +10602,8 @@
         writeChanged(wp("upgradeLevel-"+axis),"Lv."+level+(level<5?" → "+next:" ・滿級"));
         writeChanged(wp("upgradeEffect-"+axis),upgradeEffect(id,axis,level)+(level<5?" → "+upgradeEffect(id,axis,next):""));
         const projected={...r,rides:r.rides.map(x=>x.id!==id?x:{...x,[axis]:next})};
-        const advice=state==="max"?"已達最高等級。":state==="locked"?"樂園 Lv."+level+" 解鎖。":r.economy.owed>0?"請先清償營運費用。":
-          "建議票價 "+economyMoney(careerSuggestedTicket(r))+" → "+economyMoney(careerSuggestedTicket(projected))+"；每小時成本 +"+economyMoney(careerCostRate(projected)-careerCostRate(r));
+        const advice=state==="max"?"已達最高等級。":state==="locked"?"樂園 Lv."+upgradeRequiredParkLevel(level)+" 解鎖。":r.economy.owed>0?"請先清償營運費用。":
+          "建議票價 "+economyMoney(careerSuggestedTicket(r))+" → "+economyMoney(careerSuggestedTicket(projected))+"；每小時成本 +"+economyMoney(careerCostRate(projected)-careerCostRate(r))+"；預估評價 "+careerRatingTarget(r).toFixed(1)+" → "+careerRatingTarget(projected).toFixed(1);
         writeChanged(wp("upgradeAdvice-"+axis),advice);
         writeChanged(wp("upgradePrice-"+axis),level===5?"已完成":economyMoney(price)+(state==="funds"&&r.cash<price?"・不足":""));
         const buy=wp("upgradeBuy-"+axis);buy.disabled=state!=="ready";
@@ -10493,7 +10615,7 @@
       const r=careerState,ride=r.rides.find(x=>x.id===id),old=ride[axis],price=upgradePrice(id,old);
       if(!window.confirm(RIDE_CATALOG[id].name+"｜"+UPGRADE_AXES[axis]+" Lv."+old+" → "+(old+1)+"\n費用 "+economyMoney(price)+"；剩餘 "+economyMoney(r.cash-price)+"。"))return false;
       if(r!==careerState||ride[axis]!==old||upgradeEligibility(r,id,axis)!=="ready")return false;
-      captureCareerState();r.cash-=price;r.economy.upgrades=(r.economy.upgrades??0)+price;ride[axis]++;
+      captureCareerState();r.cash-=price;r.economy.upgrades=(r.economy.upgrades??0)+price;ride[axis]++;updateCareerLevel(r);
       applyRideUpgrades();refreshSessionUI();const saved=saveCareer();
       showToast(RIDE_CATALOG[id].name+" "+UPGRADE_AXES[axis]+" Lv."+ride[axis]+(saved?" 已升級！":" 已升級，但儲存失敗，請匯出備份。"));
       return true;
@@ -10601,7 +10723,7 @@
       return true;
     }
     function stopSessionInputs(){
-      batchWait=null;clearRidePassengers();closeUpgradePanel();closeCarouselDeckPicker();
+      batchWait=null;financeReportTab="ledger";clearRidePassengers();closeUpgradePanel();closeCarouselDeckPicker();
       clearHeldInputs();autoPath=[];autoDestination=null;destinationMarker.style.display="none";financeOpen=false;closeBuildPanel();setDockPanel(null);setRideExitPanel(false);
       if(devOpen)setDevPanel(false);
     }
@@ -10699,7 +10821,7 @@
     const DEV_SCENARIOS=Object.freeze({
       initial:{name:"測試・初期園區",cash:12000,level:1,guests:0,rating:70,rides:["carousel","ferris"]},
       growth:{name:"測試・成長園區",cash:100000,level:3,guests:1600,rating:78,rides:["carousel","ferris","pirate","skyfall"]},
-      full:{name:"測試・完整園區",cash:1000000,level:4,guests:3000,rating:85,rides:Object.keys(RIDE_CATALOG)}
+      full:{name:"測試・完整園區",cash:1000000,level:5,guests:20000,rating:90,rides:Object.keys(RIDE_CATALOG)}
     });
     function createTestCareer(preset){
       if(!Object.hasOwn(DEV_SCENARIOS,preset))return null;
@@ -10794,7 +10916,7 @@
       if(!isTestSession()||!devOpen)return;
       const r=careerState;
       wp("devSummary").textContent="第 "+r.day+" 天 · "+economyMoney(r.cash)+" · Lv."+r.level+" · "+r.rides.length+"/7 座";
-      wp("devCash").value=String(Math.floor(r.cash));wp("devLevel").value=String(Math.min(4,r.level));
+      wp("devCash").value=String(Math.floor(r.cash));wp("devLevel").value=String(Math.min(5,r.level));
       wp("devTime").value=formatParkTime(parkHour);wp("devTimeResume").disabled=!devPreviewBase;
       const enabled=Object.values(r.shows).every(Boolean);
       wp("devShows").textContent="預覽演出："+(enabled?"開":"關");wp("devShows").setAttribute("aria-pressed",String(enabled));
@@ -10828,7 +10950,7 @@
     function devSetLevel(){
       if(!canDevEdit())return false;
       const level=Number(wp("devLevel").value);
-      if(!Number.isInteger(level)||level<1||level>4)return false;
+      if(!Number.isInteger(level)||level<1||level>5)return false;
       careerState.level=level;
       return devCommit("已設定 Lv."+level+"。後續正常營運仍會依達標條件再次升級。");
     }
@@ -10836,7 +10958,7 @@
       if(!canDevEdit())return false;
       captureCareerState();
       const r=careerState;for(const id of Object.keys(RIDE_CATALOG))if(!r.rides.some(x=>x.id===id))r.rides.push({id,capacity:1,thrill:1,theme:1});
-      r.level=4;applyCareerWorld();
+      r.level=5;applyCareerWorld();
       if(!canMoveTo(r.experience.x,r.experience.z)){r.experience.x=0;r.experience.z=8;player.position.set(0,0,8);}
       for(const v of visitors){const p=v.group.position;if(v.group.visible&&!canMoveTo(p.x,p.z))putVisitorInPark(v);}
       lastRideAccess=null;syncParkOperations();
@@ -10985,6 +11107,9 @@
     wp("ticketToggle").addEventListener("click",()=>toggleFinanceView("ticket"));
     wp("reportToggle").addEventListener("click",()=>toggleFinanceView("report"));
     wp("financeClose").addEventListener("click",()=>{financeOpen=false;refreshFinancePanel();});
+    for(const [id,tab] of [["financeTabLedger","ledger"],["financeTabQuality","quality"]]){
+      wp(id).addEventListener("click",()=>{if(!isManagement()||!financeOpen||financeView!=="report")return;financeReportTab=tab;refreshFinancePanel();wp("careerFinancePanel").scrollTop=0;});
+    }
     wp("ticketDecrease").addEventListener("click",()=>{if(isManagement())setCareerTicket(careerState.ticket-5);});
     wp("ticketIncrease").addEventListener("click",()=>{if(isManagement())setCareerTicket(careerState.ticket+5);});
     wp("ticketRecommended").addEventListener("click",()=>{if(isManagement())setCareerTicket(careerSuggestedTicket(careerState));});
