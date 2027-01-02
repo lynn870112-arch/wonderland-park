@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Wonderland Park｜奇幻樂園 v0.18.2.2.1</title>
+  <title>Wonderland Park｜奇幻樂園 v0.19.0</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -449,7 +449,7 @@
     @media (orientation:landscape) and (max-height:520px){
       #rideExitPanel{right:calc(var(--dock-right) + 88px);bottom:max(14px,calc(env(safe-area-inset-bottom,0px) + 10px));}
     }
-    /* v0.18.2.2.1: shared career / experience and independent demo. */
+    /* v0.19.0: shared career / experience and independent demo. */
     [hidden]{display:none!important}
     .wp-button{font-size:13px;font-weight:700;line-height:1.35;font-family:inherit;color:#fff0c4;background:#354c5c;border:1px solid #d4ba83;border-radius:2px;min-height:40px;padding:8px 10px;cursor:pointer;touch-action:manipulation;box-shadow:2px 2px 0 #17293799}
     .wp-button:disabled{opacity:.42;cursor:not-allowed;box-shadow:none}
@@ -493,7 +493,7 @@
     .time-options .career-hidden[hidden]{display:none!important}
     @media(max-width:560px){.wp-start-card{padding:16px}.wp-menu-actions button{min-height:48px;padding:7px 10px}.wp-start-card .menu-sub{margin-bottom:12px}#sessionControls{gap:3px;margin-top:5px}#sessionControls .wp-button{min-height:34px;padding:4px 6px;font-size:10px}#careerStats{font-size:10px}#careerGoalPanel{width:min(240px,calc(100vw - 24px));top:50%;max-height:calc(100dvh - 40px)}}
     @media(orientation:landscape) and (max-height:520px){#mainMenu{place-items:start center;padding:10px}.wp-start-card{margin:0 auto;width:min(470px,100%);padding:13px}.wp-start-card .menu-sub{margin:4px 0 9px}.wp-menu-actions{grid-template-columns:1fr 1fr}.wp-menu-actions button{font-size:14px;min-height:45px;padding:7px}.wp-start-card h1{font-size:22px}#careerGoalPanel{width:220px;max-height:calc(100dvh - 24px)}}
-    /* v0.18.2.2.1: compact session header, three separate stats and vertical icon rail. */
+    /* v0.19.0: compact session header, three separate stats and vertical icon rail. */
     :root{
       --hud-left:max(14px,calc(env(safe-area-inset-left,0px) + 8px));
       --hud-width: min(310px,calc(100vw - var(--hud-left) - var(--dock-right) - var(--dock-width) - 10px));
@@ -608,7 +608,7 @@
       .touch-controls #joystick{left:calc(var(--hud-left) + var(--hud-icon) + 12px);width:96px;height:96px}
       .touch-controls #joystickKnob{width:38px;height:38px}
     }
-    /* v0.18.2.2.1 - aligned interaction notice, destination-aware mode icon, icon-only controls. */
+    /* v0.19.0 - aligned interaction notice, destination-aware mode icon, icon-only controls. */
     #sessionMode[data-target-mode="experience"] .mode-management,
     #sessionMode[data-target-mode="management"] .mode-experience,
     #careerPause[data-action="play"] .career-pause,
@@ -641,7 +641,7 @@
         left:calc(var(--hud-left) + var(--hud-icon) + 12px);
       }
     }
-    /* v0.18.2.2.1: balanced park header and on-demand financial panel. */
+    /* v0.19.0: balanced park header and on-demand financial panel. */
     .wp-start-card h1,#hud #careerNameLine,.touch-controls #hud #careerNameLine{
       font-family:"Arial Black","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;font-weight:900;
     }
@@ -697,7 +697,7 @@
       #careerHeader{padding:4px 8px;gap:7px}
       #careerFinancePanel{top:var(--hud-rail-top);left:calc(var(--hud-left) + var(--hud-icon) + 9px);max-height:calc(100dvh - var(--hud-rail-top) - max(14px,env(safe-area-inset-bottom,0px)))}
     }
-    /* v0.18.2.2.1 — passive overview, upper gameplay controls, lower business actions. */
+    /* v0.19.0 — passive overview, upper gameplay controls, lower business actions. */
     :root{
       --hud-stats-h:48px;
       --top-dock-stack:140px;
@@ -899,7 +899,7 @@
       body.wp-management,body[data-wp-mode="demo"]{--nav-cols:2;--nav-rows:2}
     }
 
-    /* v0.18.2.2.1 — aligned overview, non-blocking tool rail and facility catalogue. */
+    /* v0.19.0 — aligned overview, non-blocking tool rail and facility catalogue. */
     body.wp-management{
       --nav-start:var(--hud-rail-top);
       --top-dock-stack:calc(var(--hud-head-h) + var(--hud-stats-h) + 2 * var(--hud-gap) + var(--nav-height));
@@ -965,7 +965,7 @@
       .build-catalog-grid{grid-template-columns:minmax(0,1fr)}
     }
 
-    /* v0.18.2.2.1 — consistent clock bars, close icon, two-step construction catalogue. */
+    /* v0.19.0 — consistent clock bars, close icon, two-step construction catalogue. */
     body:not(.wp-management){
       --nav-start:var(--hud-rail-top);
       --top-dock-stack:calc(var(--hud-head-h) + var(--hud-gap) + var(--nav-height));
@@ -976,7 +976,7 @@
     #uiDock #sessionControls #viewToggle{gap:2px;padding:2px 0}
     #uiDock #sessionControls #viewToggle svg{width:21px;height:21px}
     body.wp-management #rideStatus{display:none!important}
-    /* v0.18.2.2.1: half-size close square, anchored at the upper right without enlarging the header. */
+    /* v0.19.0: half-size close square, anchored at the upper right without enlarging the header. */
     #uiPanels .dock-panel .dock-heading,#careerBuildPanel .build-head,
     #careerFinancePanel .finance-head,#careerGoalPanel .goal-head,
     #rideExitPanel .dock-heading,#panel .dock-heading{
@@ -1054,7 +1054,7 @@
     #carouselDeckPanel p{margin:4px 0 10px;font-size:12px;color:#d0e0d3}
     #carouselDeckPanel .deck-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
     #carouselDeckPanel .deck-grid button{min-height:48px;line-height:1.3}
-    /* v0.18.2.2.1: private-by-convention test workspace, no extra controls in the ordinary park. */
+    /* v0.19.0: private-by-convention test workspace, no extra controls in the ordinary park. */
     #menuDevEntry{display:block;margin:6px auto 0;padding:6px 12px;min-height:32px;border:0;background:none;color:#a8c1b8;font:inherit;font-size:11px;cursor:pointer;touch-action:manipulation}
     #menuDevEntry:focus-visible{outline:2px solid #c3f3e3}
     #menuDevPin input,#devPanel input,#devPanel select{width:100%;min-width:0;min-height:40px;border:1px solid #aabca4;border-radius:2px;background:#172d3b;color:#fff0c4;font:inherit;font-size:16px;padding:6px 8px;box-sizing:border-box}
@@ -1079,7 +1079,7 @@
     #devPanel .dev-wide{grid-column:1/-1}
     #devPanel #devReset{border-color:#b99d85;color:#f6d9bf;background:#594c43}
     #devPanel .dev-summary{color:#f6e4b4;font-weight:700}
-    /* v0.18.2.2.1 — one low, balanced management toolbar, with safe-area spacing. */
+    /* v0.19.0 — one low, balanced management toolbar, with safe-area spacing. */
     body.wp-management{
       --op-height:56px;
       --op-bottom:env(safe-area-inset-bottom,0px);
@@ -1130,7 +1130,7 @@
       <div class="career-stat rating"><span class="stat-label">評分</span><strong id="careerRating" aria-label="樂園評分 70">70分</strong></div>
     </div>
   </header>
-  <div id="gameSignature" aria-label="Wonderland Park 版本 0.18.2.2.1">✦ WONDERLAND PARK · v0.18.2.2.1</div>
+  <div id="gameSignature" aria-label="Wonderland Park 版本 0.19.0">✦ WONDERLAND PARK · v0.19.0</div>
 
   <div id="help">
     移動：WASD 或方向鍵／點擊地面<br>
@@ -1233,7 +1233,7 @@
   <canvas id="game"></canvas>
   <div id="mainMenu" role="dialog" aria-modal="true" aria-label="Wonderland Park 主選單">
     <div class="wp-start-card">
-      <h1>✦ WONDERLAND PARK</h1><p class="menu-sub">奇幻樂園 · 像素版 0.18.2.2.1</p>
+      <h1>✦ WONDERLAND PARK</h1><p class="menu-sub">奇幻樂園 · 像素版 0.19.0</p>
       <section id="menuHome">
         <div class="wp-menu-actions">
           <button id="menuManage" class="wp-button primary" type="button">營運模式<small id="menuManageDesc">建立自己的夢想樂園</small></button>
@@ -1317,7 +1317,7 @@
         </div>
         <div class="dev-grid" style="margin-top:6px">
           <button id="devRideApply" class="wp-button" type="button">套用測試等級</button>
-          <button id="devLocate" class="wp-button" type="button">快速定位</button>
+          <button id="devLocate" class="wp-button" type="button">快速定位</button><button id="devQuickBatch" class="wp-button dev-wide" type="button" hidden>立即試乘（測試班次）</button>
         </div>
         <p id="devRideNote">七座設施的容客量、刺激度與主題度均可即時套用。</p>
       </div>
@@ -1489,7 +1489,7 @@
     }
   </script>
 
-  <div id="startupStatus" style="position:fixed;top:125px;left:20px;right:20px;z-index:100;background:#26364b;color:white;padding:16px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere">正在載入遊戲引擎…（像素樂園 v0.18.2.2.1）</div>
+  <div id="startupStatus" style="position:fixed;top:125px;left:20px;right:20px;z-index:100;background:#26364b;color:white;padding:16px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere">正在載入遊戲引擎…（像素樂園 v0.19.0）</div>
   <script>
     window.addEventListener('error', function(e) { document.getElementById('startupStatus').style.display='block'; document.getElementById('startupStatus').textContent='遊戲錯誤：'+(e.message || '資源載入失敗')+' '+(e.lineno || ''); });
     window.addEventListener('unhandledrejection', function(e) { document.getElementById('startupStatus').style.display='block'; document.getElementById('startupStatus').textContent='遊戲錯誤：'+String(e.reason); });
@@ -1499,7 +1499,7 @@
     try {
     const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
     status.textContent = '引擎載入成功，正在建立樂園…';
-    // v0.18.2.2.1: data model is separate from the existing render/ride simulation.
+    // v0.19.0: data model is separate from the existing render/ride simulation.
     // Roadmap: v0.18.2 adds boat/dark upgrades; then autonomous cycles/boarding for the five currently idle rides; then build show infrastructure (fireworks plaza, fountain,
     // parade base and stage); upgrade production quality independently; manage schedules
     // and show operating costs in a dedicated activity panel. Upgrade spending is an optional v1 ledger field; older saves migrate without changes.
@@ -5260,6 +5260,145 @@
     let insideCastle=false,castlePriorMode="third",castlePriorDistance=24;
     let ridingPirate=false,pirateTime=0,pirateDispatch=0,piratePriorMode="third";
     let pirateLookYaw=0,pirateLookPitch=0,pirateOrbitYaw=0,pirateOrbitDistance=10;
+    // v0.19.0: independent public dispatch for the three batch-operated rides.
+    // The original motion programs are shared by NPC and player trips.
+    // Passengers are visual representatives; physical pedestrian queues are a later stage.
+    const publicBatchIds=["carousel","pirate","skyfall"];
+    const publicBatches=Object.fromEntries(publicBatchIds.map(id=>[id,{phase:"idle",remaining:0,total:0,time:0,public:false,serial:0,completed:0}]));
+    let batchWait=null;
+    const wheelGuests=new Map(),wheelPlatform=new Set();
+    let wheelVisitSerial=0,wheelGuestModelKey="";
+    function publicParkOpen(){return gameScreen==="play"&&(!isCareer()||careerState.started)&&isParkOpenAt();}
+    function batchPlayer(id){return id==="carousel"?ridingCarousel:id==="pirate"?ridingPirate:ridingSkyfall;}
+    function batchNear(id){return id==="carousel"?nearCarouselStation():id==="pirate"?nearPirateStation():nearSkyfallStation();}
+    function batchDuration(id){return id==="carousel"?2*Math.PI/carouselTargetSpeed()+.7:id==="pirate"?pirateDuration:skyfallDuration;}
+    function resetPublicBatch(id){
+      const s=publicBatches[id];Object.assign(s,{phase:"idle",remaining:0,total:0,time:0,public:false,serial:0,completed:0});
+      if(batchWait?.id===id)batchWait=null;
+      if(id==="pirate"){pirateTime=pirateDispatch=0;posePirate(0);}
+      if(id==="skyfall"){skyfallTime=skyfallDispatch=0;poseSkyfall(0);}
+      if(id==="carousel")carouselOmega=0;
+      passengerLayoutKey="";
+    }
+    function resetPublicOperations(){
+      publicBatchIds.forEach(resetPublicBatch);batchWait=null;wheelGuests.clear();wheelPlatform.clear();wheelVisitSerial=0;ferrisOmega=0;passengerLayoutKey="";
+    }
+    function beginPublicBatch(id,withGuests){
+      const s=publicBatches[id];
+      const seconds=id==="carousel"?3.8:id==="skyfall"?3.2:3.4;
+      Object.assign(s,{phase:"loading",remaining:seconds,total:seconds,time:0,public:withGuests,serial:s.serial+1});
+      syncBatchPose(id);
+    }
+    function syncBatchPose(id){
+      const s=publicBatches[id],wait=s.phase==="loading"?s.remaining:0;
+      if(id==="pirate"){pirateTime=s.time;pirateDispatch=wait;posePirate(s.time);}
+      else if(id==="skyfall"){skyfallTime=s.time;skyfallDispatch=wait;poseSkyfall(s.time);}
+    }
+    function batchRunning(id){return publicBatches[id].phase==="running";}
+    function batchBoardFraction(id){
+      const s=publicBatches[id];
+      if(!s.public)return 0;
+      if(s.phase==="loading")return Math.max(.28,Math.min(1,1-s.remaining/Math.max(.01,s.total)));
+      if(s.phase==="running"||s.phase==="stopping")return 1;
+      if(s.phase==="unloading")return Math.max(0,s.remaining/Math.max(.01,s.total));
+      return 0;
+    }
+    function batchWaitSeconds(id){
+      const s=publicBatches[id];
+      if(s.phase==="running")return Math.max(0,batchDuration(id)-s.time)+2.4+(id==="carousel"?carouselTargetSpeed()/(carouselAngularAcceleration*(1+.08*(rideLevel("carousel","thrill")-1))):0);
+      if(s.phase==="stopping")return 2.4+carouselOmega/Math.max(.001,carouselAngularAcceleration);
+      if(s.phase==="unloading")return s.remaining;
+      return 0;
+    }
+    function batchApproachHint(id,ready){const s=publicBatches[id];return ["running","stopping","unloading"].includes(s.phase)?RIDE_CATALOG[id].name+"｜下一班約 "+Math.ceil(batchWaitSeconds(id))+" 秒・可預約":ready;}
+    function attachPublicBatch(id,deck=0){
+      const s=publicBatches[id];
+      if(s.phase!=="loading"||isRiding()||!batchNear(id)||!allowRideBoarding())return false;
+      batchWait=null;
+      s.remaining=Math.max(s.remaining,2.4);s.total=Math.max(s.total,s.remaining);
+      syncBatchPose(id);
+      if(id==="carousel")return attachCarouselDeck(deck);
+      if(id==="pirate")return attachPiratePlayer();
+      return attachSkyfallPlayer();
+    }
+    function requestPublicBatch(id,deck=0){
+      if(!allowRideBoarding()||isRiding()||batchWait||ferrisWaiting||coasterWaiting||boatWaiting||darkWaiting||!batchNear(id))return false;
+      const s=publicBatches[id];
+      if(s.phase==="idle")beginPublicBatch(id,publicParkOpen());
+      if(s.phase==="loading")return attachPublicBatch(id,deck);
+      batchWait={id,deck};stopRideMovement();syncRideControls();updateRideStatus();
+      showToast("已優先預約下一班，請在月台等候設施安全停靠。");return true;
+    }
+    function cancelBatchWait(notify=false){
+      if(!batchWait)return false;
+      batchWait=null;syncRideControls();updateRideStatus();if(notify)showToast("已取消等候。");return true;
+    }
+    function updatePublicBatch(id,dt){
+      const s=publicBatches[id],step=Math.max(0,Math.min(.15,dt));
+      if(gameScreen!=="play"||!rideEnabled(id)){if(s.phase!=="idle")resetPublicBatch(id);return;}
+      const open=publicParkOpen();
+      if(batchWait?.id===id&&(!allowRideBoarding()||!batchNear(id)||isRiding()||isManagement()))cancelBatchWait(false);
+      if(s.phase==="idle"){
+        if(open||batchWait?.id===id){
+          beginPublicBatch(id,open);
+          if(batchWait?.id===id)attachPublicBatch(id,batchWait.deck);
+        }
+      }
+      // At closing cancel unstarted public-only trips; a boarded player can still trial.
+      if(s.phase==="loading"&&!open){
+        s.public=false;
+        if(!batchPlayer(id)&&batchWait?.id!==id){resetPublicBatch(id);return;}
+      }
+      if(s.phase==="loading"){
+        if(batchWait?.id===id)attachPublicBatch(id,batchWait.deck);
+        s.remaining=Math.max(0,s.remaining-step);
+        if(s.remaining<=1e-7){s.remaining=0;s.phase="running";s.time=0;}
+        syncBatchPose(id);
+        if(batchPlayer(id)&&s.phase==="running")syncRideControls();
+      }else if(s.phase==="running"){
+        s.time=Math.min(batchDuration(id),s.time+step);syncBatchPose(id);
+        if(s.time>=batchDuration(id)-1e-7){
+          if(id==="carousel")s.phase="stopping";
+          else finishPublicBatch(id);
+        }
+      }else if(s.phase==="stopping"){
+        if(carouselOmega<=1e-6)finishPublicBatch(id);
+      }else if(s.phase==="unloading"){
+        s.remaining=Math.max(0,s.remaining-step);
+        if(s.remaining<=1e-7){s.phase="idle";s.public=false;s.time=0;syncBatchPose(id);}
+      }
+    }
+    function finishPublicBatch(id){
+      const s=publicBatches[id];
+      // Player and real public carriage finish the very same motion program.
+      if(batchPlayer(id)){
+        if(id==="carousel")leaveCarousel();else if(id==="pirate")leavePirate();else leaveSkyfall();
+      }
+      s.phase="unloading";s.total=s.remaining=2.4;s.completed++;syncBatchPose(id);
+    }
+    function updatePublicCarousel(dt){
+      updatePublicBatch("carousel",dt);
+      const s=publicBatches.carousel,target=s.phase==="running"?carouselTargetSpeed():0;
+      const move=motorAdvance(carouselOmega,target,carouselAngularAcceleration*(1+.08*(rideLevel("carousel","thrill")-1)),Math.max(0,Math.min(.15,dt)));
+      carouselOmega=move.omega;carouselAngle+=move.angle;carousel.rotation.y=angleWrap(carouselAngle);
+      if(s.phase==="stopping"&&carouselOmega<=1e-6)finishPublicBatch("carousel");
+      // Motion ceases completely at the platform; no idle bobbing.
+      horses.forEach((horse,i)=>{horse.position.y=(horse.userData.baseY??1.6)+Math.sin(carouselAngle*4+i)*carouselBob[rideLevel("carousel","thrill")-1]*Math.min(1,carouselOmega/Math.max(.001,carouselTargetSpeed()));});
+    }
+    function updateWheelGuests(){
+      const open=publicParkOpen()&&rideEnabled("ferris");
+      for(const c of ferrisCabins){
+        const station=atFerrisStation(c);
+        if(station&&!wheelPlatform.has(c)){
+          wheelPlatform.add(c);wheelVisitSerial++;
+          // One turn per group: unloading/boarding happens only at the bottom.
+          wheelGuests.set(c,open&&(wheelVisitSerial%3!==0||c===currentFerrisCabin));
+        }else if(!station)wheelPlatform.delete(c);
+        else if(!open)wheelGuests.set(c,false);
+      }
+      for(const c of [...wheelGuests.keys()])if(!ferrisCabins.includes(c)){wheelGuests.delete(c);wheelPlatform.delete(c);}
+    }
+
     function isRiding() { return ridingCarousel || ridingFerris || ridingCoaster || ridingBoat || ridingDark || ridingSkyfall || ridingPirate; }
     scene.add(player);
     player.position.set(0, 0, 8);
@@ -5352,7 +5491,7 @@
       rideExitReserve.disabled=closing;
       writeChanged(rideExitReserve,closing?"閉園返站中":rideExitPending()?"取消預約":"預約下車");
       writeChanged(rideExitHint,rideExitPending()?"已預約：下一次抵達安全出口時下車。":
-        ridingPirate?"預約後，船身停止擺動並返回月台時離開。":ridingCarousel?"預約後，木馬轉到東側出口時離開。":ridingFerris?"預約後，座艙抵達地面月台時離開。":"預約後，完成本次路程並回到月台／碼頭時離開。");
+        ridingPirate?"預約後，船身停止擺動並返回月台時離開。":ridingCarousel?"木馬完成本輪、停穩後於月台安全下車。":ridingFerris?"預約後，座艙抵達地面月台時離開。":"預約後，完成本次路程並回到月台／碼頭時離開。");
     }
     function leaveCarousel(){
       if(!ridingCarousel)return false;
@@ -5387,7 +5526,7 @@
       return true;
     }
     function updateCarouselExit(){
-      if(!ridingCarousel||!rideExitReserved||!currentRideHorse)return;
+      if(!ridingCarousel||!rideExitReserved||!currentRideHorse||carouselOmega>1e-6)return;
       const pos=currentRideHorse.getWorldPosition(new THREE.Vector3()),dx=pos.x-carousel.position.x,dz=pos.z-carousel.position.z;
       if(dx>0&&Math.abs(dz)<.48)leaveCarousel();
     }
@@ -5416,17 +5555,17 @@
       if(!isParkOpenAt()&&!allowRideBoarding()&&nearRideAccess())return target("closed","打烊中","園區打烊中｜08:00 開園");
       if(insideCastle)return nearCastleExit()?target("castle-exit","離開城堡","星願城堡｜按互動返回廣場"):target("castle-explore","探索城堡","星願城堡｜自由參觀・出口在入口方向");
       if(nearCastleEntrance())return target("castle-enter","參觀城堡","星願城堡｜按互動進入大廳");
-      if(nearPirateStation())return target("board-pirate","搭乘海盜船",boardHint("風暴海盜船","搭乘海盜船"));
+      if(nearPirateStation())return target("board-pirate","搭乘海盜船",batchApproachHint("pirate",boardHint("風暴海盜船","搭乘海盜船")));
       if(nearFerrisStation())return target("board-ferris","搭乘摩天輪",boardHint("星光摩天輪","搭乘摩天輪"));
       if(nearDarkStation())return target("board-dark","搭乘飛梭",boardHint(darkDisplayName(),"搭乘飛梭"));
       if(nearDarkPlaza())return target("guide-dark","前往入口",darkDisplayName()+"｜沿標記到左側入口，或按"+(touchControls?"「前往入口」":" E 自動前往"));
       if(nearBoatStation())return target("board-boat","搭乘遊船",boardHint(boatDisplayName(),"搭乘遊船"));
       if(nearCoasterStation())return target("board-coaster","搭乘飛車",boardHint(coasterDisplayName(),"搭乘飛車"));
-      if(nearSkyfallStation())return target("board-skyfall","搭乘天穹",touchControls?"天穹之塔｜已抵達登車區，按「搭乘天穹」":"天穹之塔｜已抵達登車區，按 E 搭乘");
+      if(nearSkyfallStation())return target("board-skyfall","搭乘天穹",batchApproachHint("skyfall",touchControls?"天穹之塔｜已抵達登車區，按「搭乘天穹」":"天穹之塔｜已抵達登車區，按 E 搭乘"));
       if(nearSkyfallPlaza())return target("guide-skyfall","前往天穹",touchControls?"天穹之塔｜沿金色箭頭，或按「前往天穹」":"天穹之塔｜沿金色箭頭，或按 E 自動前往");
       const service=nearParkService();
       if(service)return target("service-info","查看資訊",parkServiceText(service)+"\n"+(touchControls?"按「查看資訊」":"按 E 查看資訊"),service);
-      if(nearCarouselStation())return target("board-carousel","搭乘木馬",boardHint("夢幻旋轉木馬","搭乘木馬"));
+      if(nearCarouselStation())return target("board-carousel","搭乘木馬",batchApproachHint("carousel",boardHint("夢幻旋轉木馬","搭乘木馬")));
       // Optional wayfinding is informational only, not a boarding action.
       const {x,z}=player.position;
       if(rideEnabled("dark")&&z<-18&&z>-25.5&&Math.abs(x+7)<2.3)return target("","互動",darkDisplayName()+"｜沿北側入口前進");
@@ -5440,9 +5579,9 @@
     function refreshInteractLabel(nearby=null){
       let label="互動",action="";
       if(gameScreen==="play"&&!isManagement()){
-        if(ridingPirate&&pirateDispatch>0||ridingSkyfall&&skyfallDispatch>0||ridingDark&&darkDispatch>0||ridingBoat&&boatDispatch>0||ridingCoaster&&coasterDispatch>0){label="取消搭乘";action="cancel-boarding";}
+        if(ridingCarousel&&publicBatches.carousel.phase==="loading"||ridingPirate&&pirateDispatch>0||ridingSkyfall&&skyfallDispatch>0||ridingDark&&darkDispatch>0||ridingBoat&&boatDispatch>0||ridingCoaster&&coasterDispatch>0){label="取消搭乘";action="cancel-boarding";}
         else if(isRiding()){label=rideExitPending()?"已預約":"下車選單";action="ride-exit";}
-        else if(ferrisWaiting||coasterWaiting||boatWaiting||darkWaiting){label="取消等候";action="cancel-wait";}
+        else if(batchWait||ferrisWaiting||coasterWaiting||boatWaiting||darkWaiting){label="取消等候";action="cancel-wait";}
         else{const target=nearby??nearbyInteraction();label=target.label;action=target.action;}
       }
       const text=touchControls?label:label+" E";
@@ -6047,7 +6186,7 @@
     }
     function updateRideStatus() {
       if(gameScreen!=="play"||isManagement()){writeRideStatus("");refreshInteractLabel();return;}
-      const target=!isRiding()&&!ferrisWaiting&&!coasterWaiting&&!boatWaiting&&!darkWaiting?nearbyInteraction():null;
+      const target=!isRiding()&&!batchWait&&!ferrisWaiting&&!coasterWaiting&&!boatWaiting&&!darkWaiting?nearbyInteraction():null;
       refreshInteractLabel(target);
       if(ridingPirate){writeRideStatus("風暴海盜船｜"+(pirateDispatch>0?"準備啟航 · "+Math.ceil(pirateDispatch)+" 秒":"乘坐中 · "+Math.floor(pirateTime/pirateDuration*100)+"%"));}
       else if(ridingSkyfall){
@@ -6072,10 +6211,11 @@
         const secs=Math.ceil(cabinArrival(currentFerrisCabin));
         const progress=secs===0?"座艙位於月台":("回到月台約 "+secs+" 秒");
         writeRideStatus("星光摩天輪｜"+(ferrisExitRequested?"已預約下車 · "+progress:"乘坐中 · "+progress));
+      } else if(batchWait){writeRideStatus(RIDE_CATALOG[batchWait.id].name+"｜下一班優先搭乘・約 "+Math.ceil(batchWaitSeconds(batchWait.id))+" 秒");
       } else if(ferrisWaiting) {
         writeRideStatus("星光摩天輪｜等候座艙 · 約 "+Math.ceil(cabinArrival(nextCabin()))+" 秒");
       } else if(ridingCarousel){
-        writeRideStatus("夢幻旋轉木馬｜乘坐中"+(rideLevel("carousel","capacity")>=4?(currentRideHorse?.userData.deck===1?"・上層":"・下層"):""));
+        writeRideStatus("夢幻旋轉木馬｜"+(publicBatches.carousel.phase==="loading"?"即將出發・"+Math.ceil(publicBatches.carousel.remaining)+" 秒":"乘坐中")+(rideLevel("carousel","capacity")>=4?(currentRideHorse?.userData.deck===1?"・上層":"・下層"):""));
       } else writeRideStatus(target?.hint??"");
     }
     function stopRideMovement() {
@@ -6086,7 +6226,7 @@
     function boardFerris(cabin) {
       if(!allowRideBoarding())return false;
       if(!ferrisWaiting || isRiding() || !atFerrisStation(cabin) || !nearFerrisStation()) return false;
-      ferrisWaiting=false;ferrisPriorMode=cameraMode;ridingFerris=true;currentFerrisCabin=cabin;ferrisExitRequested=false;player.scale.setScalar(cabin.group.getWorldScale(new THREE.Vector3()).x);
+      ferrisWaiting=false;ferrisPriorMode=cameraMode;ridingFerris=true;currentFerrisCabin=cabin;if(publicParkOpen())wheelGuests.set(cabin,true);ferrisExitRequested=false;player.scale.setScalar(cabin.group.getWorldScale(new THREE.Vector3()).x);
       ferrisLookYaw=0;ferrisLookPitch=-.12;ferrisOrbitYaw=0;ferrisOrbitDistance=9.5;
       stopRideMovement();syncRideControls();
       showToast("已登上星光摩天輪！拖曳觀看四周。");
@@ -6106,11 +6246,11 @@
     }
     function updateFerris(dt) {
       // 以可見遊戲時間推進，分頁切回時不會突然跳過上下車月台。
-      const step=Math.max(0,Math.min(.15,dt)),move=motorAdvance(ferrisOmega,ferrisTargetSpeed(),ferrisAngularAcceleration,step);
+      const step=Math.max(0,Math.min(.15,dt)),working=publicParkOpen()||ridingFerris||ferrisWaiting||[...wheelGuests.values()].some(Boolean),move=motorAdvance(ferrisOmega,working?ferrisTargetSpeed():0,ferrisAngularAcceleration,step);
       ferrisOmega=move.omega;ferrisAngle=angleWrap(ferrisAngle+move.angle);
       wheelRotor.rotation.z=ferrisAngle;
       // 座艙反向旋轉抵銷輪圈旋轉，因此世界座標的座艙始終水平。
-      ferrisCabins.forEach(c=>{c.group.rotation.z=-ferrisAngle;});
+      ferrisCabins.forEach(c=>{c.group.rotation.z=-ferrisAngle;});updateWheelGuests();
       if(ferrisWaiting) {
         if(!allowRideBoarding()||!nearFerrisStation() || isRiding()){
           ferrisWaiting=false;syncRideControls();
@@ -6284,7 +6424,7 @@
       showToast("已搭上第 "+t.id+" 列車！拖曳觀看四周。");updateRideStatus();return true;
     }
     function boardCoaster(){
-      if(!allowRideBoarding()||isRiding()||ferrisWaiting||!nearCoasterStation())return false;
+      if(!allowRideBoarding()||isRiding()||batchWait||ferrisWaiting||!nearCoasterStation())return false;
       if(!mineFleetKey)layoutMineTrain(rideLevel("coaster","capacity"),rideLevel("coaster","thrill"),rideLevel("coaster","theme"));
       if(mineAtStation())return attachMinePlayer(mineAtStation());
       coasterWaiting=true;syncRideControls();updateRideStatus();showToast("請在月台旁等候下一列車。");return true;
@@ -6384,7 +6524,7 @@
       while(mineSimulationCarry>=maxPhysicsStep-1e-9){mineStep(maxPhysicsStep,open);mineSimulationCarry-=maxPhysicsStep;}
       for(const t of mineFleet){
         if(t.state!=="reserve")poseFleetTrain(t,t.s/coasterLength);
-        for(let i=0;i<t.npcs.length;i++)t.npcs[i].visible=t.state!=="reserve"&&t.publicPassengers&&t!==minePlayerTrain&&(qualityTier!==0||i===0);
+        for(let i=0;i<t.npcs.length;i++)t.npcs[i].visible=t.state!=="reserve"&&t.publicPassengers&&(qualityTier!==0||i===0);
       }
       if(minePlayerTrain){
         const t=minePlayerTrain,prior=coasterDispatch;
@@ -6473,7 +6613,7 @@
       showToast("已登上第 "+t.id+" 艘遊船！拖曳觀看四周。");updateRideStatus();return true;
     }
     function boardBoat(){
-      if(!allowRideBoarding()||isRiding()||ferrisWaiting||coasterWaiting||!nearBoatStation())return false;
+      if(!allowRideBoarding()||isRiding()||batchWait||ferrisWaiting||coasterWaiting||!nearBoatStation())return false;
       if(!boatFleetKey)layoutBoat(rideLevel("boat","capacity"),rideLevel("boat","thrill"),rideLevel("boat","theme"));
       const t=boatAtStation();if(t)return attachBoatPlayer(t);
       boatWaiting=true;syncRideControls();updateRideStatus();showToast("請在碼頭旁等候下一艘遊船。");return true;
@@ -6630,7 +6770,7 @@
       placeDarkPlayer();syncRideControls();showToast("已登上第 "+t.id+" 輛車！"+(touchControls?"雙指縮放視野":"滾輪縮放視野"));updateRideStatus();return true;
     }
     function boardDark(){
-      if(!allowRideBoarding()||isRiding()||ferrisWaiting||coasterWaiting||boatWaiting||darkWaiting||!nearDarkStation())return false;
+      if(!allowRideBoarding()||isRiding()||batchWait||ferrisWaiting||coasterWaiting||boatWaiting||darkWaiting||!nearDarkStation())return false;
       if(!darkFleetKey)layoutDark(rideLevel("dark","capacity"),rideLevel("dark","thrill"),rideLevel("dark","theme"));
       const t=prepareDarkPriorityCar();if(t)return attachDarkPlayer(t);
       showToast("月台暫時無法安排，請再試一次。");return false;
@@ -6748,39 +6888,25 @@
       player.rotation.set(0,skyfallHeading,0);
       playerLegs.forEach(leg=>leg.rotation.x=-1.35);
     }
-    function boardSkyfall(){
+    function boardSkyfall(){return requestPublicBatch("skyfall");}
+    function attachSkyfallPlayer(){
       if(!allowRideBoarding())return false;
       if(isRiding()||ferrisWaiting||!nearSkyfallStation())return false;
-      ridingSkyfall=true;skyfallTime=0;skyfallDispatch=2.5;skyfallPriorMode=cameraMode;
+      ridingSkyfall=true;skyfallPriorMode=cameraMode;
       skyfallLookYaw=-.34;skyfallLookPitch=-.30;skyfallOrbitYaw=0;skyfallOrbitDistance=rideLevel("skyfall","theme")>=3?9.2:7.6;
-      poseSkyfall(0);stopRideMovement();setCameraMode("first");placeSkyfallRider();syncRideControls();
+      stopRideMovement();setCameraMode("first");placeSkyfallRider();syncRideControls();
       showToast("天穹之塔｜星能引擎即將啟動，向天際出發！");updateRideStatus();return true;
     }
     function leaveSkyfall(force=false){
       if(!ridingSkyfall||!(force||skyfallTime>=skyfallDuration||skyfallDispatch>0&&skyfallTime===0))return false;
       const prior=skyfallPriorMode;
-      ridingSkyfall=false;skyfallTime=0;skyfallDispatch=0;poseSkyfall(0);
+      ridingSkyfall=false;
       player.position.copy(skyfallStation);player.rotation.set(0,0,0);
       playerLegs.forEach(leg=>leg.rotation.x=0);
       stopRideMovement();setCameraMode(prior);syncRideControls();updateRideStatus();
       showToast("星能已穩定，歡迎回到天穹之塔月台！");return true;
     }
-    function updateSkyfall(dt){
-      if(!ridingSkyfall)return;
-      let step=Math.max(0,Math.min(.15,dt));
-      if(skyfallDispatch>0){
-        const used=Math.min(step,skyfallDispatch);
-        skyfallDispatch=Math.max(0,skyfallDispatch-used);step-=used;
-        if(skyfallDispatch<=1e-9){skyfallDispatch=0;syncRideControls();}
-      }
-      if(skyfallDispatch===0&&step>0){
-        skyfallTime=Math.min(skyfallDuration,skyfallTime+step);
-        poseSkyfall(skyfallTime);
-        if(skyfallTime>=skyfallDuration){leaveSkyfall();return;}
-      }
-      // 角色隨座椅而動，任何時間都不能直接在空中下車。
-      if(ridingSkyfall)placeSkyfallRider();
-    }
+    function updateSkyfall(dt){updatePublicBatch("skyfall",dt);if(ridingSkyfall)placeSkyfallRider();}
     function updateSkyfallEffects(elapsed){
       skyfallCrystal.rotation.y=elapsed*.31;
       // 柔和的能量脈衝，不使用畫面閃光或額外點光源。
@@ -6815,30 +6941,21 @@
       showToast("已回到城堡廣場。");return true;
     }
     function nearPirateStation(){return rideEnabled("pirate")&&!insideCastle&&Math.hypot(player.position.x-pirateStation.x,player.position.z-pirateStation.z)<2.0;}
-    function boardPirate(){
+    function boardPirate(){return requestPublicBatch("pirate");}
+    function attachPiratePlayer(){
       if(!allowRideBoarding()||isRiding()||ferrisWaiting||!nearPirateStation())return false;
-      ridingPirate=true;pirateTime=0;pirateDispatch=2.4;piratePriorMode=cameraMode;
+      ridingPirate=true;piratePriorMode=cameraMode;
       pirateLookYaw=0;pirateLookPitch=0;pirateOrbitYaw=0;pirateOrbitDistance=10;
-      posePirate(0);stopRideMovement();setCameraMode("first");syncRideControls();
+      stopRideMovement();setCameraMode("first");syncRideControls();
       showToast("風暴海盜船即將啟航！");updateRideStatus();return true;
     }
     function leavePirate(force=false){
       if(!ridingPirate||!(force||pirateDispatch>0||pirateTime>=pirateDuration))return false;
-      ridingPirate=false;pirateTime=0;pirateDispatch=0;posePirate(0);camera.up.set(0,1,0);
+      ridingPirate=false;camera.up.set(0,1,0);
       player.position.copy(pirateStation);player.rotation.set(0,0,0);stopRideMovement();setCameraMode(piratePriorMode);
       syncRideControls();updateRideStatus();showToast("已回到海盜船月台。");return true;
     }
-    function updatePirate(dt){
-      if(!ridingPirate){posePirate(0);return;}
-      let step=Math.min(.15,Math.max(0,dt));
-      if(pirateDispatch>0){
-        const used=Math.min(pirateDispatch,step);pirateDispatch-=used;step-=used;
-        if(pirateDispatch<=1e-9){pirateDispatch=0;syncRideControls();}
-      }
-      if(step>0){pirateTime=Math.min(pirateDuration,pirateTime+step);posePirate(pirateTime);}
-      if(pirateTime>=pirateDuration)leavePirate();
-    }
-
+    function updatePirate(dt){updatePublicBatch("pirate",dt);}
     function interact() {
       if(gameScreen!=="play"||isManagement()||devOpen)return true;
       if(isCareer()&&!isRiding()&&!insideCastle)captureCareerState();
@@ -6846,12 +6963,14 @@
       autoDestination = null;
       destinationMarker.style.display = "none";
 
+      if(ridingCarousel&&publicBatches.carousel.phase==="loading")return leaveCarousel();
       if(ridingPirate&&pirateDispatch>0)return leavePirate();
       if(ridingSkyfall&&skyfallDispatch>0)return leaveSkyfall();
       if(ridingDark&&darkDispatch>0)return leaveDark();
       if(ridingBoat&&boatDispatch>0)return leaveBoat();
       if(ridingCoaster&&coasterDispatch>0)return leaveCoaster();
       if(isRiding()){setRideExitPanel(rideExitPanel.hidden);return true;}
+      if(batchWait)return cancelBatchWait(true);
       if(darkWaiting){darkWaiting=false;syncRideControls();updateRideStatus();showToast("已取消等候乘車。");return true;}
       if(boatWaiting){boatWaiting=false;syncRideControls();updateRideStatus();showToast("已取消等候遊船。");return true;}
       if(coasterWaiting){coasterWaiting=false;syncRideControls();updateRideStatus();showToast("已取消等候列車。");return true;}
@@ -6890,6 +7009,10 @@
       return false;
     }
     function boardCarouselDeck(deck){
+        if(![0,1].includes(deck)||!horses.some(h=>(h.userData.deck??0)===deck)||devOpen)return false;
+        closeCarouselDeckPicker();return requestPublicBatch("carousel",deck);
+    }
+    function attachCarouselDeck(deck){
         if(![0,1].includes(deck)||gameScreen!=="play"||!allowRideBoarding()||isRiding()||!nearCarouselStation()||devOpen)return false;
         const horse=horses.find(h=>(h.userData.deck??0)===deck);if(!horse)return false;
         closeCarouselDeckPicker();carouselPriorMode=cameraMode;
@@ -6901,7 +7024,7 @@
         rideLookPitch = -0.04;
         rideOrbitYaw = 0;
         rideOrbitDistance = 7.5;
-        stopJoystick();
+        stopRideMovement();
         syncRideControls();updateRideStatus();
 
         showToast(touchControls ? "🎠 拖曳可觀看四周，按下車選單離開。" : "🎠 搭乘旋轉木馬！拖曳可觀看四周，再按 E 開啟下車選單。");
@@ -7120,6 +7243,7 @@
       if(!changed)return;
       lastOperatingOpen=open;lastRideAccess=rideAccess;
       if(!rideAccess){
+        if(batchWait)cancelBatchWait(false);
         if(ferrisWaiting||coasterWaiting||boatWaiting||darkWaiting){ferrisWaiting=false;coasterWaiting=false;boatWaiting=false;darkWaiting=false;syncRideControls();}
         if(ridingFerris)ferrisExitRequested=true;
         if(ridingCarousel)rideExitReserved=true;
@@ -7501,7 +7625,7 @@
       const target=ridingCoaster?(cameraMode==="third"?(camera.aspect<1?72:54):(coasterThrillLevel>=2||mineThemeLevel>1)?(camera.aspect<1?72:58):38):ridingBoat?(cameraMode==="first"?(camera.aspect<1?78:62):(camera.aspect<1?72:56)):ridingDark?(cameraMode==="first"?darkFirstFov():(camera.aspect<1?94:72)):(ridingPirate||insideCastle)?(camera.aspect<1?70:55):isManagement()?38+27*towerManagerFocus():38;
       if(camera.fov!==target){camera.fov=target;camera.updateProjectionMatrix();}
     }
-    // v0.18.2.2.1：同乘遊客是低多邊形、可重用的視覺代表，不會改變營運客流或收入。
+    // v0.19.0：同乘遊客是低多邊形、可重用的視覺代表，不會改變營運客流或收入。
     // 座位座標以座面為原點；合併所有方塊與頂點色，每位乘客只需一個 mesh。
     const passengerPalette=[0xa86583,0x648b9d,0xc99b56,0x779774,0x8876ad,0xb86c57,0x568d88];
     function makePassengerGeometry(color,index,onHorse=false){
@@ -7540,8 +7664,8 @@
     }
     const passengerMaterial=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.92,flatShading:true});
     const passengerGeometries=passengerPalette.map((color,i)=>[makePassengerGeometry(color,i),makePassengerGeometry(color,i,true)]);
-    const ridePassengerPool=passengerPalette.map((color,i)=>{
-      const npc=new THREE.Mesh(passengerGeometries[i][0],passengerMaterial);
+    const ridePassengerPool=Array.from({length:28},(_,i)=>{
+      const npc=new THREE.Mesh(passengerGeometries[i%passengerGeometries.length][0],passengerMaterial);
       npc.name="同乘遊客 "+(i+1);npc.visible=false;
       npc.castShadow=false;npc.receiveShadow=false;scene.add(npc);return npc;
     });
@@ -7557,58 +7681,62 @@
     }
     function updateRidePassengers(){
       if(!ridePassengersReady)return;
-      const active=activePassengerRide();
-      const open=gameScreen==="play"&&(!isCareer()||careerState.started)&&isParkOpenAt();
+      const active=activePassengerRide(),open=publicParkOpen();
       if(active!==passengerRide){passengerRide=active;passengerRideOpen=!!active&&open;}
-      const together=!!active&&passengerRideOpen&&rideEnabled(active);
-      // 同一次搭乘期間不因 22:00 打烊或畫質切換而清空同車乘客。
-      const cabin=currentFerrisCabin?.index??-1;
-      const key=[active,together,open,cabin,minePlayerTrain?.id??0,qualityTier,rideEnabled("carousel"),rideEnabled("ferris")].join("|");
+      const cabin=currentFerrisCabin?.index??-1,horse=currentRideHorse?.id??-1;
+      const batchKey=publicBatchIds.map(id=>{const s=publicBatches[id];return [id,rideEnabled(id),s.serial,s.phase,Math.ceil(batchBoardFraction(id)*12)].join(":");}).join("|");
+      const wheelKey=ferrisCabins.map(c=>wheelGuests.get(c)?1:0).join("");
+      const key=[active,open,cabin,horse,qualityTier,batchKey,wheelKey,rideEnabled("ferris")].join("|");
       if(key===passengerLayoutKey)return;
       passengerLayoutKey=key;
       const slots=[];
       function seat(ride,parent,x,y,z,yaw,scale,companion=false){
         if(parent)slots.push({ride,parent,x,y,z,yaw,scale,companion});
       }
-      // 保留玩家自己的座位，先分配同車角色，再分配背景乘客。
-      if(together){
-        if(active==="carousel"){
-          for(const horse of carouselCompanionHorses())seat(active,horse,-.04,.575,0,Math.PI/2,.82,true);
-        }else if(active==="ferris"){
-          seat(active,currentFerrisCabin?.group,-.48,-1.425,-.45,0,.68,true);
-        }else if(active==="pirate"){
-          for(const x of pirateCompanionRows())seat(active,pirateShip,x,.46,0,Math.PI/2,.86,true);
-        }else if(active==="coaster"){
-          // One companion visibly occupies the adjacent front seat. Additional companions sit behind.
-          // Keep occupancy stable when the adaptive resolution changes.
-          seat(active,mineTrain,.30,.765,-.26,0,.68,true);
-          seat(active,mineRear,.30,.765,-.26,0,.77,true);
-          seat(active,mineRear,-.30,.765,-.26,0,.70,true);
-        }else if(active==="boat"){
-          // 船上的乘客由船班本身管理，避免共用乘客池與同船遊客重疊。
-        }else if(active==="dark"){
-          // Each independently dispatched car owns all its passenger meshes.
-        }else if(active==="skyfall"){
-          for(const z of [-1.11,1.11])seat(active,skyfallCarriage,-2.14,.595,z,-Math.PI/2,.94,true);
-          for(const side of activeTowerSides.slice(0,2)){
-            const z=side.userData.seats===3?.84:.57;
-            seat(active,side,-2.18,.595,z,-Math.PI/2,.82,true);
-          }
+      const reduced=qualityTier===0;
+      function loadCount(id,max){return Math.min(max,Math.ceil(batchBoardFraction(id)*max));}
+      // The exact boarding seat is always reserved even in NPC-only cycles.
+      // Other horses remain stable for a complete batch and unload only at rest.
+      if(rideEnabled("carousel")){
+        const allowed=loadCount("carousel",reduced?3:8);
+        let ordered=[];
+        for(const deck of [0,1]){
+          const list=horses.filter(h=>(h.userData.deck??0)===deck),reserved=list[0];
+          if(!reserved)continue;
+          const order=[1,list.length-1,3,5,2,4].map(i=>list[i]).filter(h=>h&&h!==reserved&&h!==currentRideHorse);
+          const unique=[...new Set(order)].slice(0,reduced?2:4+(deck===0&&rideLevel("carousel","capacity")<4?2:0));
+          ordered.push(...unique);
         }
+        // At double-deck capacity alternate the budget across the decks.
+        ordered.sort((a,b)=>{const da=a.userData.deck??0,db=b.userData.deck??0;return (da===db?0:(active==="carousel"&&currentRideHorse?.userData.deck===1?-1:1)*(da-db));});
+        if(rideLevel("carousel","capacity")>=4&&active!=="carousel"){
+          const low=ordered.filter(h=>h.userData.deck===0),high=ordered.filter(h=>h.userData.deck===1);
+          ordered=low.flatMap((h,i)=>high[i]?[h,high[i]]:[h]);
+        }
+        for(const h of ordered.slice(0,allowed))seat("carousel",h,-.04,.575,0,Math.PI/2,.82,active==="carousel"&&h.userData.deck===currentRideHorse?.userData.deck);
       }
-      if(open&&rideEnabled("carousel")&&active!=="carousel"){
-        const choices=qualityTier===0?[horses[1]]:[horses[1],horses.find(h=>h.userData.deck===1)||horses[4]];
-        for(const h of choices)seat("carousel",h,-.04,.575,0,Math.PI/2,.82);
+      if(rideEnabled("ferris")){
+        const occupied=ferrisCabins.filter(c=>wheelGuests.get(c));
+        const mine=occupied.find(c=>c===currentFerrisCabin);
+        if(mine)seat("ferris",mine.group,-.48,-1.425,-.45,0,.68,true);
+        for(const c of occupied.filter(c=>c!==mine).slice(0,reduced?3:7))seat("ferris",c.group,-.48,-1.425,-.45,0,.68);
       }
-      if(open&&rideEnabled("ferris")){
-        const indices=qualityTier===0?[2]:[2,6];
-        for(const i of indices)if(i!==cabin)seat("ferris",ferrisCabins[i]?.group,0,-1.425,-.45,0,.77);
+      if(rideEnabled("pirate")){
+        const others=pirateRows.map(r=>r.position.x).filter(x=>Math.abs(x-piratePlayerSeatX())>.12);
+        const order=[...new Set([...pirateCompanionRows(),...others])];
+        for(const x of order.slice(0,loadCount("pirate",Math.min(order.length,reduced?2:6))))seat("pirate",pirateShip,x,.46,0,Math.PI/2,.86,active==="pirate");
       }
+      if(rideEnabled("skyfall")){
+        const placements=[...[-1.11,1.11].map(z=>[skyfallCarriage,-2.14,z,.94]),...activeTowerSides.map(side=>[side,-2.18,side.userData.seats===3?.84:.57,.82])];
+        for(const [parent,x,z,size] of placements.slice(0,loadCount("skyfall",Math.min(placements.length,reduced?2:5))))seat("skyfall",parent,x,.595,z,-Math.PI/2,size,active==="skyfall");
+      }
+      // Train / boat / dark passengers belong to their fleet's actual vehicle.
+      // Do not duplicate them in this shared batch pool.
       ridePassengerPool.forEach((npc,i)=>{
         const slot=slots[i];npc.visible=!!slot;
         if(!slot){npc.userData.ride=null;npc.userData.companion=false;if(npc.parent!==scene)scene.add(npc);return;}
         if(npc.parent!==slot.parent)slot.parent.add(npc);
-        npc.geometry=passengerGeometries[i][slot.ride==="carousel"?1:0];
+        npc.geometry=passengerGeometries[i%passengerGeometries.length][slot.ride==="carousel"?1:0];
         npc.position.set(slot.x,slot.y,slot.z);npc.rotation.set(0,slot.yaw,0);npc.scale.setScalar(slot.scale);
         npc.userData.ride=slot.ride;npc.userData.companion=slot.companion;
       });
@@ -8249,7 +8377,7 @@
       if(theme>=3&&!pirateFx)pirateFx=makePirateEffects();
       if(pirateFx)for(const m of [pirateFx.water,pirateFx.smoke,pirateFx.flash,pirateFx.rain])m.visible=false;
     }
-    // ---------- v0.18.2.2.1：礦山與天穹獨立升級 ----------
+    // ---------- v0.19.0：礦山與天穹獨立升級 ----------
     // Each world is rebuilt only when the selected theme or track changes. Shared primitives,
     // a handful of instanced batches and bounded motion effects keep mobile draw calls low.
     let mineThemeGroups=[],mineThemeGlow=[];
@@ -9115,7 +9243,7 @@
       }
       batchStaticBoxes(root,"tower-extension-"+level);skyfallStructure.add(root);return root;
     }
-    // v0.18.2.2.1: themed cabin shells and real seat modules; same seat anchors/capacity.
+    // v0.19.0: themed cabin shells and real seat modules; same seat anchors/capacity.
     const towerCabinShells=[],towerWestThemes=[],towerThemeMotion=[];
     function towerMesh(group,geo,material,x,y,z){
       const mesh=new THREE.Mesh(geo,material);mesh.position.set(x,y,z);mesh.castShadow=false;mesh.receiveShadow=true;group.add(mesh);return mesh;
@@ -9350,7 +9478,7 @@
       towerMaterials.forEach((m,i)=>m.color.setHex(colors[i]));
       skyfallGlow.color.setHex(d?d.light:towerBaseGlow[0]);skyfallGlow.emissive.setHex(d?d.light:towerBaseGlow[1]);
       skyfallBeacon.color.setHex(d?d.second:towerBaseGlow[2]);skyfallBeacon.emissive.setHex(d?d.second:towerBaseGlow[3]);
-      towerThemeLevel=theme;poseSkyfall(ridingSkyfall?skyfallTime:0);
+      towerThemeLevel=theme;poseSkyfall(skyfallTime);
     }
     function updateThrillRideThemes(elapsed){
       // Shared emissive materials keep mobile costs low. No extra real-time point lights, no camera flashes.
@@ -9359,12 +9487,12 @@
         updateMineScene(elapsed);
       }
       if(towerThemeLevel>1&&rideEnabled("skyfall")){
-        const dropping=ridingSkyfall&&skyfallDispatch<=0&&skyfallPoseAt(skyfallTime).segment.kind==="drop";
+        const dropping=batchRunning("skyfall")&&skyfallPoseAt(skyfallTime).segment.kind==="drop";
         for(const [i,m] of towerThemeGlow[towerThemeLevel].entries())m.emissiveIntensity=.45+parkNight*1.35+(dropping?.50:.12)*(.75+.25*Math.sin(elapsed*2.1+i));
         const motion=towerThemeMotion[towerThemeLevel];
         if(motion?.gear){if(towerThemeLevel===2)motion.gear.rotation.z=elapsed*.52;else motion.gear.rotation.y=elapsed*.34;}
         if(motion?.beam){
-          motion.beam.visible=ridingSkyfall&&skyfallDispatch===0&&skyfallCarriage.position.y>2.7;
+          motion.beam.visible=batchRunning("skyfall")&&skyfallCarriage.position.y>2.7;
           motion.beam.material.opacity=.10+.06*(.5+.5*Math.sin(elapsed*2.5))+(dropping?.025:0);
         }
         if(motion?.vapor){
@@ -9379,7 +9507,7 @@
       }
     }
 
-    // ---------- v0.18.2.2.1: boat theme scenery, channel and fleet are independently upgraded ----------
+    // ---------- v0.19.0: boat theme scenery, channel and fleet are independently upgraded ----------
     const boatWorldArt=[
       null,
       {map:"#557658",floor:0x50714e,main:0x8a6949,trim:0xd5b177,accent:0xffd597,second:0x83bb95,water:0xffffff,sign:["LOST","WORLD"]},
@@ -9880,6 +10008,12 @@
       const key=Object.keys(UPGRADE_RIDES).map(id=>["capacity","thrill","theme"].map(axis=>rideLevel(id,axis)).join("")).join("|");
       if(key===appliedUpgradeKey)return;
       appliedUpgradeKey=key;clearRidePassengers();
+      for(const id of publicBatchIds){
+        const k=[rideLevel(id,"capacity"),rideLevel(id,"thrill"),rideLevel(id,"theme"),rideEnabled(id)].join("|");
+        if(publicBatches[id].modelKey!==k){resetPublicBatch(id);publicBatches[id].modelKey=k;}
+      }
+      const wheelKey=[rideLevel("ferris","capacity"),rideLevel("ferris","theme"),rideEnabled("ferris")].join("|");
+      if(wheelGuestModelKey!==wheelKey){wheelGuests.clear();wheelPlatform.clear();wheelGuestModelKey=wheelKey;}
       layoutCarousel(rideLevel("carousel","capacity"),rideLevel("carousel","theme"));
       layoutFerris(rideLevel("ferris","capacity"),rideLevel("ferris","theme"));
       layoutPirate(rideLevel("pirate","capacity"));updatePirateVisuals(rideLevel("pirate","theme"));
@@ -9905,7 +10039,7 @@
       updateThrillRideThemes(elapsed);
       if(!pirateFx)return;
       const {water,smoke,flash,rain,dummy}=pirateFx;
-      const t=pirateTime,active=ridingPirate&&pirateDispatch<=0&&t>1&&t<35;
+      const t=pirateTime,active=batchRunning("pirate")&&t>1&&t<35;
       const waterAge=t%4.4,shotAge=(t+1.3)%6.1;
       water.visible=active&&pt>=3&&waterAge<1.4;
       smoke.visible=active&&pt>=4&&t>7&&t<29&&shotAge<1.8;
@@ -9973,11 +10107,7 @@
 
       if(carouselDeckOpen&&!nearCarouselStation())closeCarouselDeckPicker();
       updateUpgradeEffects(elapsed);
-      const carouselMotion=motorAdvance(carouselOmega,carouselTargetSpeed(),carouselAngularAcceleration*(1+.08*(rideLevel("carousel","thrill")-1)),Math.max(0,Math.min(.15,dt)));
-      carouselOmega=carouselMotion.omega;carouselAngle+=carouselMotion.angle;
-      carousel.rotation.y=angleWrap(carouselAngle);
-      updateCarouselExit();
-      horses.forEach((horse,i)=>{horse.position.y=(horse.userData.baseY??1.6)+Math.sin(carouselAngle*4+i)*carouselBob[rideLevel("carousel","thrill")-1];});
+      updatePublicCarousel(dt);
       // 搭乘時以木馬鞍座為基準，而非把站立角色放在鞍座上方。
       if(ridingPirate){
         player.position.copy(pirateShip.localToWorld(new THREE.Vector3(piratePlayerSeatX(),.54,0)));
@@ -10466,11 +10596,12 @@
     }
     function canChangeSession(){
       if(isRiding()||insideCastle){showToast("請先下車或離開城堡，再切換模式。");return false;}
+      if(batchWait)cancelBatchWait(false);
       if(ferrisWaiting||coasterWaiting||boatWaiting||darkWaiting){ferrisWaiting=false;coasterWaiting=false;boatWaiting=false;darkWaiting=false;ferrisExitRequested=false;syncRideControls();}
       return true;
     }
     function stopSessionInputs(){
-      clearRidePassengers();closeUpgradePanel();closeCarouselDeckPicker();
+      batchWait=null;clearRidePassengers();closeUpgradePanel();closeCarouselDeckPicker();
       clearHeldInputs();autoPath=[];autoDestination=null;destinationMarker.style.display="none";financeOpen=false;closeBuildPanel();setDockPanel(null);setRideExitPanel(false);
       if(devOpen)setDevPanel(false);
     }
@@ -10480,7 +10611,7 @@
       parkHour=careerState.hour;parkDayNumber=careerState.day;timeModeIndex=0;closedClockSpeed=careerState.closedSpeed;
       careerPaused=careerState.paused;careerClockRate=careerState.clockRate;lastCareerDay=parkDayNumber;careerAutosave=0;
       manualNightShowAge=0;manualParadeAge=0;nightShowKey="";insideCastle=false;
-      applyCareerWorld();resetMineFleet();resetBoatFleet();resetDarkFleet();recoverExperiencePose();
+      applyCareerWorld();resetMineFleet();resetBoatFleet();resetDarkFleet();resetPublicOperations();recoverExperiencePose();
       managerAnchor.set(0,0,5);managerYaw=Math.PI/4;managerZoom=42;
       if(isManagement()){cameraMode="third";cameraAngle=managerYaw;cameraDistance=managerZoom;refreshViewUI();}
       resetVisitorSchedule(careerState.started?parkHour:0);lastOperatingOpen=null;lastRideAccess=null;syncParkOperations();
@@ -10492,7 +10623,7 @@
       if(isCareer())saveCareer();
       stopSessionInputs();sessionKind="demo";parkMode="experience";gameScreen="play";parkHour=8;parkDayNumber=1;
       timeModeIndex=0;closedClockSpeed=2;manualNightShowAge=manualParadeAge=0;nightShowKey="";goalOpen=false;
-      insideCastle=false;applyCareerWorld();resetMineFleet();resetBoatFleet();resetDarkFleet();player.position.set(0,0,8);player.rotation.set(0,0,0);
+      insideCastle=false;applyCareerWorld();resetMineFleet();resetBoatFleet();resetDarkFleet();resetPublicOperations();player.position.set(0,0,8);player.rotation.set(0,0,0);
       cameraMode="third";cameraAngle=Math.PI/4;cameraDistance=24;cameraPitch=-.12;refreshViewUI();
       resetVisitorSchedule(parkHour);lastOperatingOpen=null;lastRideAccess=null;syncParkOperations();updateParade(0,0);updateNightShows(0,0);
       refreshSessionUI();lastFrameTime=null;resetPerf();return true;
@@ -10638,7 +10769,7 @@
       careerState=original?.state??null;careerHasStoredData=original?.has??false;careerSaveError=original?.error??"";
       sessionKind="demo";parkMode="experience";parkHour=8;parkDayNumber=1;timeModeIndex=0;
       manualNightShowAge=manualParadeAge=0;nightShowKey="";
-      applyCareerWorld();resetMineFleet();resetBoatFleet();resetDarkFleet();updateNightShows(0,0);updateParade(0,0);
+      applyCareerWorld();resetMineFleet();resetBoatFleet();resetDarkFleet();resetPublicOperations();updateNightShows(0,0);updateParade(0,0);
       wp("devOverlay").hidden=true;wp("devPin").value="";
     }
     function devFeedback(message){
@@ -10656,7 +10787,7 @@
         wp(field).value=String(r?.[key]??1);wp(field).disabled=!r;
       }
       wp("devRideApply").disabled=!r;
-      wp("devLocate").disabled=!r&&!isManagement();
+      wp("devLocate").disabled=!r&&!isManagement();wp("devQuickBatch").hidden=!publicBatchIds.includes(id);wp("devQuickBatch").disabled=!r||isManagement();
       wp("devRideNote").textContent=r?"目前 Lv."+r.capacity+"／"+r.thrill+"／"+r.theme+"。"+(Object.hasOwn(UPGRADE_RIDES,id)?"已即時生效。":"升級效果後續開放。"):"尚未建造；可先解鎖全部設施或以建造工具購買。";
     }
     function refreshDevPanel(){
@@ -10738,6 +10869,13 @@
       }
       setDevPanel(false);updateRideStatus();saveCareer();showToast("已定位至 "+RIDE_CATALOG[id].name+"。");return true;
     }
+    function devQuickBatch(){
+      if(!canDevEdit()||isManagement())return false;
+      const id=readDevRide();
+      if(!publicBatchIds.includes(id)||!rideEnabled(id))return false;
+      if(!devLocateRide())return false;
+      resetPublicBatch(id);return requestPublicBatch(id,0);
+    }
     function resetDevVisualTime(){
       manualNightShowAge=manualParadeAge=0;nightShowKey="";lastTimePanelKey="";
       setParkLighting(parkHour);resetVisitorSchedule(parkHour);lastOperatingOpen=null;lastRideAccess=null;syncParkOperations();
@@ -10802,7 +10940,7 @@
     wp("devUnlockAll").addEventListener("click",devUnlockAll);
     wp("devRide").addEventListener("change",refreshDevRideFields);
     wp("devRideApply").addEventListener("click",devSetRideLevels);
-    wp("devLocate").addEventListener("click",devLocateRide);
+    wp("devLocate").addEventListener("click",devLocateRide);wp("devQuickBatch").addEventListener("click",devQuickBatch);
     wp("devTimeApply").addEventListener("click",devPreviewTime);
     wp("devTimeResume").addEventListener("click",devResumeTime);
     wp("devShows").addEventListener("click",devToggleShows);
